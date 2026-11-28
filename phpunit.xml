@@ -19,6 +19,7 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <env name="APP_URL" value="http://localhost" force="true"/>
         <env name="PLATFORM_APP_HOST" value="localhost" force="true"/>
         <env name="PLATFORM_ROOT_DOMAIN" value="rafflelabs.test" force="true"/>
         <env name="PLATFORM_MARKETING_HOST" value="rafflelabs.test" force="true"/>
