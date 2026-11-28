@@ -19,9 +19,9 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
-        <env name="PLATFORM_APP_HOST" value="localhost"/>
-        <env name="PLATFORM_ROOT_DOMAIN" value="rafflelabs.test"/>
-        <env name="PLATFORM_MARKETING_HOST" value="rafflelabs.test"/>
+        <env name="PLATFORM_APP_HOST" value="localhost" force="true"/>
+        <env name="PLATFORM_ROOT_DOMAIN" value="rafflelabs.test" force="true"/>
+        <env name="PLATFORM_MARKETING_HOST" value="rafflelabs.test" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_STORE" value="array"/>
