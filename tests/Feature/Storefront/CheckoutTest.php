@@ -7,10 +7,13 @@ use App\Mail\OrderConfirmed;
 use App\Mail\PrizeWon;
 use App\Models\Plan;
 use App\Models\PlatformFee;
+use App\Models\Tenant\CreditTransaction;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
 use App\Models\Tenant\Winner;
+use App\Orders\ConfirmPayment;
 use App\Payments\CashflowsGateway;
+use App\Payments\TestGateway;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use RaffleLabs\Verity\Facades\Verity;
@@ -249,6 +252,44 @@ class CheckoutTest extends StorefrontTestCase
         $this->inOperator($this->operator, function () use ($order, $customer) {
             $this->assertSame('cancelled', $order->refresh()->status);
             $this->assertSame(50, $customer->refresh()->credit_pence);
+        });
+    }
+
+    public function test_a_payment_that_arrives_after_the_order_closed_becomes_site_credit(): void
+    {
+        $c = $this->competition();
+        $customer = $this->customer();
+        $order = $this->buy($customer, $c->id, 2);
+        $this->travel(61)->minutes();
+        $this->artisan('orders:expire')->assertSuccessful();
+
+        // The provider now says it was paid (the customer finished paying late, or a notification was missed).
+        $this->inOperator($this->operator, fn () => $order->refresh()->forceFill(['gateway_payment_reference' => TestGateway::PAID])->save());
+        $confirm = fn () => $this->inOperator($this->operator, fn () => app(ConfirmPayment::class)($order->refresh(), $this->operator));
+        $confirm();
+        $confirm(); // a retried notification changes nothing
+
+        $this->inOperator($this->operator, function () use ($order, $customer) {
+            $order->refresh();
+            $this->assertSame('cancelled', $order->status);
+            $this->assertNotNull($order->paid_at);
+            $this->assertSame($order->total_pence, $customer->refresh()->credit_pence);
+            $this->assertSame(1, CreditTransaction::where('reference', 'late:'.$order->reference)->count());
+            $this->assertSame(0, $order->lines()->where('status', 'entered')->count());
+            $this->assertStringContainsString('site credit', $order->failure_reason);
+        });
+    }
+
+    public function test_a_closed_order_the_provider_never_took_payment_for_stays_as_it_is(): void
+    {
+        $order = $this->buy($this->customer(), $this->competition()->id, 1);
+        $this->travel(61)->minutes();
+        $this->artisan('orders:expire')->assertSuccessful();
+
+        $this->inOperator($this->operator, function () use ($order) {
+            app(ConfirmPayment::class)($order->refresh(), $this->operator);
+            $this->assertNull($order->refresh()->paid_at);
+            $this->assertSame(0, CreditTransaction::count());
         });
     }
 }
