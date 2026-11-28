@@ -1,0 +1,52 @@
+{
+  "description": "Fixed, published test seeds for the Verity raw-stream evidence (HMAC_DRBG-SHA256, SP 800-90A Rev. 1 10.1.2). Instantiate(entropy_input, nonce, personalization_string), then repeated Generate(chunk) calls with no additional input; the stream is their concatenation.",
+  "derivation": {
+    "entropy_input": "SHA-256(ASCII \"Verity evidence test seed <k> entropy\") (32 bytes)",
+    "nonce": "first 16 bytes of SHA-256(ASCII \"Verity evidence test seed <k> nonce\")",
+    "personalization_string": "ASCII \"VERITY-2 evidence stream\" (24 bytes)",
+    "generate_bytes": "65536 per Generate call unless a report says otherwise (generate4 / generate32 = 4 or 32 bytes per call)"
+  },
+  "testu01_word": "4 consecutive stream bytes read big-endian",
+  "seeds": [
+    {
+      "id": 1,
+      "entropy_hex": "88525da6d41f3dbf918f93e53b817681f753320805fa25664c0ca93cf03d5e5d",
+      "nonce_hex": "9b6116100d03226fe9e3bb3609e15840"
+    },
+    {
+      "id": 2,
+      "entropy_hex": "131b66ae47b8c108a2903dc66186091cc2e8c8f954e98ed9c8b5328a365dc999",
+      "nonce_hex": "769507e1727682da9fa24ac8b86b9501"
+    },
+    {
+      "id": 3,
+      "entropy_hex": "9d4593d3e4257c3afcad5f57735f3f7bfbcad16fbb39efbbcfdfd7cc8f80752a",
+      "nonce_hex": "8b897b57829fb7edba99c6ddafc6d48f"
+    },
+    {
+      "id": 4,
+      "entropy_hex": "eacd655bedfbc182a590c0f0a04ce40c103024e61407e9d971f7b17ff3695455",
+      "nonce_hex": "a0c55e854a590df3b7a45f77c67eb22e"
+    },
+    {
+      "id": 5,
+      "entropy_hex": "916774a8f43bb2ebf913469b0db1472220c8956caa8f4b0f9fe41eb88c5ef622",
+      "nonce_hex": "306e47a7cbc79e83561fe75410852a5a"
+    },
+    {
+      "id": 6,
+      "entropy_hex": "706f32f3e2b71551b85eff521edb2e108f75a66372058519feb61b06a1845582",
+      "nonce_hex": "4543b9341ca8335f1055d77d424e153b"
+    },
+    {
+      "id": 7,
+      "entropy_hex": "139616a03e812052d59dea18df87bb5c61c01e5c9059328dfa6ea4245b0dc246",
+      "nonce_hex": "35e22aeb0991cff84935d4248f68f803"
+    },
+    {
+      "id": 8,
+      "entropy_hex": "05d54aba2d828f6fdc3de90d0fe6a6fedfc4ecc93cc30d10db2cfc9e2690ce39",
+      "nonce_hex": "2aca7f176a938058e6e3c63072ac814d"
+    }
+  ]
+}

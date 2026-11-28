@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\UsesCentralConnection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /** A competition business running its site on RaffleLabs (a tenant). */
 class Operator extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, UsesCentralConnection;
 
     public const ROLES = ['owner', 'admin', 'staff'];
 
@@ -20,7 +21,13 @@ class Operator extends Model
 
     protected function casts(): array
     {
-        return ['theme' => 'array', 'went_live_at' => 'datetime'];
+        return ['theme' => 'array', 'went_live_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
+    }
+
+    /** URLs use the slug: /sites/northstar, /admin/operators/northstar. */
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
     }
 
     public function plan(): BelongsTo
@@ -51,5 +58,16 @@ class Operator extends Model
     public function freeHost(): string
     {
         return $this->slug.'.'.config('platform.root_domain');
+    }
+
+    /** The address the site is served on: its verified primary domain, or the free address. */
+    public function primaryHost(): string
+    {
+        return $this->domains()->whereNotNull('verified_at')->orderByDesc('is_primary')->value('host') ?? $this->freeHost();
+    }
+
+    public function hasDatabase(): bool
+    {
+        return $this->database_provisioned_at !== null;
     }
 }

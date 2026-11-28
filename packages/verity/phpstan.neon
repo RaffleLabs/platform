@@ -1,0 +1,30 @@
+# PHPStan with Larastan, level 8. The engine (src/Engine) is excluded on purpose: its code is pinned to the
+# reviewed upstream release (tests/Unit/EngineProvenanceTest.php), so it may not change, not even to add
+# types; it is covered instead by the known-answer vectors, the NIST CAVP vectors and three independent
+# implementations (PHP, JavaScript, Python). Run: composer stan
+includes:
+    - vendor/larastan/larastan/extension.neon
+    # PHPStan 2.3 / Larastan 3.15 report 77 findings in code carried over unchanged from v3.3.0 (stricter list and
+    # property inference than the versions it was checked with). Recorded here so new code is held to level 8;
+    # shrink it as those files are touched. Regenerate: composer stan -- --generate-baseline=phpstan-baseline.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 8
+    reportUnmatchedIgnoredErrors: false # Laravel 12 and 13 differ slightly in what they report
+    parseModelCastsMethod: true
+    paths:
+        - src
+        - config
+        - database
+        - verifiers/php
+        - example/host
+    excludePaths:
+        - src/Engine/*
+        - src/Console/RandomnessReportCommand.php
+        - src/Console/EvidenceCommand.php
+    ignoreErrors:
+        # config/verity.php is the package's config file: env() belongs there (Larastan only knows the app's config/ dir).
+        -
+            identifier: larastan.noEnvCallsOutsideOfConfig
+            path: config/verity.php

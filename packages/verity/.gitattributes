@@ -1,0 +1,14 @@
+# No line-ending conversion anywhere: file bytes are hashed for SOURCE-MANIFEST.txt and the code
+# fingerprint, so every checkout (Windows included) must have exactly the bytes in git.
+* -text
+
+# Not shipped to host applications (composer dist archives).
+/.github export-ignore
+/example export-ignore
+/tests export-ignore
+/tools/verity-evidence export-ignore
+/scripts export-ignore
+/phpunit.xml export-ignore
+/phpstan.neon export-ignore
+/pint.json export-ignore
+/testbench.yaml export-ignore

@@ -6,4 +6,26 @@ return [
     'app_host' => env('PLATFORM_APP_HOST', 'app.rafflelabs.test'),
     'marketing_host' => env('PLATFORM_MARKETING_HOST', 'rafflelabs.test'),
     'currency' => 'GBP',
+
+    // Times are stored in UTC (APP_TIMEZONE) and shown and entered in UK time.
+    'timezone' => 'Europe/London',
+
+    // Where operators' images go (competition photos, logos).
+    'media_disk' => env('PLATFORM_MEDIA_DISK', 'public'),
+
+    // The platform's own database (users, operators, plans, sessions, queue): the app's default connection.
+    'central_connection' => env('DB_CONNECTION', 'sqlite'),
+
+    /*
+    | Every operator has its own database for its competitions, customers, orders and Verity's draw tables
+    | (Verity keeps one audit chain and set of guards per database, spec §19).
+    |  - sqlite: one file per operator in `path` (local, tests, small installs)
+    |  - mysql/mariadb: one database per operator named {prefix}{id}, created on the same server with the
+    |    central connection's credentials (the user needs CREATE and TRIGGER, see Verity's INTEGRATION.md §1)
+    */
+    'operator_database' => [
+        'driver' => env('OPERATOR_DB_DRIVER', 'sqlite'),
+        'path' => (fn (string $p) => str_starts_with($p, '/') ? $p : base_path($p))(env('OPERATOR_DB_PATH', 'database/operators')),
+        'prefix' => env('OPERATOR_DB_PREFIX', 'rl_op_'),
+    ],
 ];

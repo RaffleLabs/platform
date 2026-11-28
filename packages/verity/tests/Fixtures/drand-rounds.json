@@ -1,0 +1,29 @@
+{
+    "note": "Real drand quicknet rounds (public data from api.drand.sh), BLS-verified with src/Engine/Drand.php when this file was made. Used to fake the relays in tests and when writing fixture records.",
+    "rounds": {
+        "1000": {
+            "randomness": "fe290beca10872ef2fb164d2aa4442de4566183ec51c56ff3cd603d930e54fdd",
+            "signature": "b44679b9a59af2ec876b1a6b1ad52ea9b1615fc3982b19576350f93447cb1125e342b73a8dd2bacbe47e4b6b63ed5e39"
+        },
+        "2000000": {
+            "randomness": "3fcc32da81d3de7243f1b702a3a502a3118e0492e19e39e30f3da36be1eef788",
+            "signature": "a7c94d62fa50475c65f259bc4d50afc0cebc5cb29848568f90dff842789c05d7f6b2414971a0b67bf532624ad6bab054"
+        },
+        "3000000": {
+            "randomness": "203a7c5b8fbfd91a241ad899b92ddfcdac649d204ce7fd0ea1f9c7065849ccc0",
+            "signature": "84d1e033ed78c50893bfcaabe0642b2a69b235948447b8f1379891ae58d30d468ed9addf0d3c4ecaf111dd3377c7a1d9"
+        },
+        "4000000": {
+            "randomness": "2ca36e4cae1805e90d0a3aef5e19a8643da178d20acc3acab03abe09ffaa7c4e",
+            "signature": "a7005377a4b7f3ee54b0bd673bfb96b2e53fbf29475f7ae43d2ff9e37d04d11b7cbae4b9329e798c95e30b1a4f27471a"
+        },
+        "4500000": {
+            "randomness": "d0d04e059607369cf2693ac0792447de9928e6c66e845103dd1bd53f3e555a08",
+            "signature": "8376ab0a5934f0e4b20a0d4a56b1ba62a3830d591c214465a6b3b43e5c9c2efebc39e2dab8d7a0ca51dfef3d1de845b3"
+        },
+        "5000000": {
+            "randomness": "4c6c26dc9b7f65728845b67eb8d3c4a5f0f6c5f582de936df22bea654e68d4a9",
+            "signature": "a597f735255263bf239b481d8065e0ef91eed416290da51e3ee6f128a9be29b4429525552c32fbbdb0dee406743a863b"
+        }
+    }
+}

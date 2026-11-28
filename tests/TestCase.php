@@ -2,7 +2,10 @@
 
 namespace Tests;
 
+use App\Tenancy\OperatorDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\File;
+use RaffleLabs\Verity\Tenancy\Tenancy;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -11,5 +14,17 @@ abstract class TestCase extends BaseTestCase
         parent::setUp();
         $this->withoutVite(); // PHP tests don't need built front-end assets
     }
-    //
+
+    protected function tearDown(): void
+    {
+        if ($this->app !== null) {
+            $this->app->make(OperatorDatabase::class)->leaveAll();
+            $dir = config('platform.operator_database.path');
+            foreach (File::glob($dir.'/'.config('platform.operator_database.prefix').'*') as $file) {
+                File::delete($file);
+            }
+        }
+        Tenancy::reset();
+        parent::tearDown();
+    }
 }

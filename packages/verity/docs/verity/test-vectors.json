@@ -1,0 +1,5060 @@
+{
+    "title": "Verity known-answer test vectors (VERITY-1, VERITY-2 and redraw protocol R2)",
+    "spec_document": "docs/verity/VERITY-1-SPEC.md",
+    "generated_by": "backend/tests/make-verity-test-vectors.php (the PHP engine)",
+    "format": {
+        "hex": "All byte strings are lowercase hex. server_seed, beacon_randomness and hashes are hex text exactly as published.",
+        "drbg": "HMAC_DRBG-SHA256 Instantiate(entropy_input, nonce, personalization_string), then one Generate per entry of requests; outputs[i] is its hex output (or the SHA-256 of it when the request is over 64 bytes).",
+        "below": "One DRBG instance; for each n in ns, call below(n) (Simple Discard); values[i] and discarded[i] are its result.",
+        "first_k": "One DRBG instance; the first k values of the forward Fisher\u2013Yates shuffle of 0..n-1.",
+        "entries_generator": "Entry i (0-based, i < count): ticket = ticket_start + i * ticket_step, owner = owner_tag(\"ORD-\" + (i mod owner_mod)). Used instead of an explicit \"entries\" list for large cases.",
+        "draw": "Run the main draw of the given spec with winner_count winners; compare commitment, entries_hash, draw_seed, winning_tickets (in position order) and winning_index (VERITY-2: index into the sorted list; VERITY-1: index into the shrinking pool). expected.error = true: the implementation must refuse the input.",
+        "redraw": "winning_tickets: the draw with winner_count winners; redraw_ticket: position winner_count + 1 of the draw with winner_count + 1 winners.",
+        "instant_table": "Rows [ticket, prize, slot] sorted by ticket, and the table hash.",
+        "redraw_r2": "Redraw protocol R2 (spec \u00a75.6): eligible = entries without the tickets in won (every ticket that has won so far), eligible_hash over it with redraw number n, the redraw stream from draw_seed, n, forfeit_hash, eligible_hash and beacon_randomness, and index = below(eligible_count) on it; ticket = eligible[index].ticket, counter = attempts discarded. competition_spec only says which spec made draw_seed (the redraw is the same for both). expected.error = true: the implementation must refuse the input.",
+        "redraw_round": "The drand round a forfeit at scheduled_at (Unix seconds) commits to (spec \u00a75.6.1), with drand's latest round read seconds_since_latest seconds earlier when given."
+    },
+    "cases": [
+        {
+            "id": "001-drbg-empty-personalisation",
+            "kind": "drbg",
+            "entropy_input": "0000000000000000000000000000000000000000000000000000000000000000",
+            "nonce": "",
+            "personalization_string": "",
+            "requests": [
+                32,
+                1,
+                6,
+                64,
+                3
+            ],
+            "expected": {
+                "outputs": [
+                    "3bfcfcbce13be445f7a300bb7c9fcf74ff3e9739735a418f87bfaaf46c0cee17",
+                    "dd",
+                    "457da7c423c5",
+                    "66161f6ce17594d73cda01ab302a11e43258373e67e52a17f64b2109f0103b483614b8bcbe437772af749499b9200703d9b09bf32b9ead130b014ec920593c2d",
+                    "7b9852"
+                ],
+                "note": "requests over 64 bytes are given as the SHA-256 of the output"
+            }
+        },
+        {
+            "id": "002-drbg-main-shape",
+            "kind": "drbg",
+            "entropy_input": "7504cad9fdb9438dc77a5979c2914b5a4ba4434464785bc7fa5f774b31e8d10a",
+            "nonce": "9d4901cea644d56712ab53888272ab18d3d6f65e8d108700d75e5a2c99a1651b0c044a36c373b6a8955cc7ce45b9be389e7bf39ec3690747e9f0a0f298fdca0a",
+            "personalization_string": "5645524954592d327c6d61696e7c5654592d5645432d303031",
+            "requests": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "expected": {
+                "outputs": [
+                    "c0",
+                    "4015",
+                    "c730dd",
+                    "5647a21c",
+                    "7f8a865fb6",
+                    "71067a63e4bd"
+                ],
+                "note": "requests over 64 bytes are given as the SHA-256 of the output"
+            }
+        },
+        {
+            "id": "003-drbg-long-request",
+            "kind": "drbg",
+            "entropy_input": "abddc1f8290293ddb677318df2cd7bc978cc07853655de89496e976a19b1984b",
+            "nonce": "abcd",
+            "personalization_string": "70",
+            "requests": [
+                65536,
+                33
+            ],
+            "expected": {
+                "outputs": [
+                    "303fe0c772aea65bfb23df820d02da20690c44dcda8384249ca48329a011ec67",
+                    "fec415c5441af9bf89f31d5a2f3eaaddf2e3168a245e78736b18bbddec9d6c3fdc"
+                ],
+                "note": "requests over 64 bytes are given as the SHA-256 of the output"
+            }
+        },
+        {
+            "id": "004-below-1",
+            "kind": "below",
+            "entropy_input": "4cc87de9af67b8a322e4b3b4b3d42e8bd3ec910509d59a987f03f19382228234",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                1,
+                1,
+                1
+            ],
+            "expected": {
+                "values": [
+                    0,
+                    0,
+                    0
+                ],
+                "discarded": [
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "005-below-2",
+            "kind": "below",
+            "entropy_input": "6ed0fc784e8af725e24679eacb821e3958b86dc30b4aad6b2478cfa55d971065",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+            ],
+            "expected": {
+                "values": [
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1,
+                    0
+                ],
+                "discarded": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "006-below-3",
+            "kind": "below",
+            "entropy_input": "a056aec7ae35b0aa42a569ea959731d7eccd8cb062e2e3f4d707eb5f441df985",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+            ],
+            "expected": {
+                "values": [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0,
+                    1
+                ],
+                "discarded": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "007-below-7",
+            "kind": "below",
+            "entropy_input": "57f23cd0ddf228611aa89900b41349b135f8827f84b59c358e4390f51d3faa9e",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7
+            ],
+            "expected": {
+                "values": [
+                    6,
+                    6,
+                    5,
+                    3,
+                    2,
+                    1,
+                    0,
+                    3
+                ],
+                "discarded": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "008-below-100",
+            "kind": "below",
+            "entropy_input": "b4a58552a35327a88f3886038bd38ec030384ce7f0463c9a72419f2e0234cd88",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100,
+                100
+            ],
+            "expected": {
+                "values": [
+                    20,
+                    53,
+                    24,
+                    16,
+                    83,
+                    99,
+                    67,
+                    10
+                ],
+                "discarded": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "id": "009-below-1113",
+            "kind": "below",
+            "entropy_input": "f9af3f8b94f57672e6e6cfd19599118cdfb262a3cac021d848205babb14e315e",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                1113,
+                1113,
+                1113,
+                1113,
+                1113,
+                1113,
+                1113,
+                1113
+            ],
+            "expected": {
+                "values": [
+                    34,
+                    554,
+                    956,
+                    91,
+                    591,
+                    981,
+                    587,
+                    408
+                ],
+                "discarded": [
+                    3,
+                    0,
+                    1,
+                    3,
+                    0,
+                    1,
+                    4,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "010-below-2140",
+            "kind": "below",
+            "entropy_input": "d7f8f5e5d4834b8716b9f35d3e5a050cc4d6372dabea386c887c5e7cf3819f6e",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                2140,
+                2140,
+                2140,
+                2140,
+                2140,
+                2140,
+                2140,
+                2140
+            ],
+            "expected": {
+                "values": [
+                    1982,
+                    911,
+                    1751,
+                    1018,
+                    1507,
+                    1413,
+                    220,
+                    224
+                ],
+                "discarded": [
+                    0,
+                    3,
+                    4,
+                    3,
+                    1,
+                    3,
+                    3,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "011-below-65537",
+            "kind": "below",
+            "entropy_input": "a3cd930e1b680a4e4b974653f264fbc2232b1f2e196eb42856ab2272c96b117a",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                65537,
+                65537,
+                65537,
+                65537,
+                65537,
+                65537,
+                65537,
+                65537
+            ],
+            "expected": {
+                "values": [
+                    5865,
+                    64461,
+                    43299,
+                    4452,
+                    63110,
+                    18632,
+                    118,
+                    39813
+                ],
+                "discarded": [
+                    3,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "id": "012-below-999999",
+            "kind": "below",
+            "entropy_input": "4188ad4141e6fbf4561a1f1875aca44a2f5674495113e60b2458d57ac0e2cdb4",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                999999,
+                999999,
+                999999,
+                999999,
+                999999,
+                999999,
+                999999,
+                999999
+            ],
+            "expected": {
+                "values": [
+                    510143,
+                    699764,
+                    605751,
+                    204799,
+                    175516,
+                    302746,
+                    784603,
+                    738831
+                ],
+                "discarded": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "013-below-281474976710656",
+            "kind": "below",
+            "entropy_input": "b2495f31635b1cb49ea49e1cfe0b8653cf93c89e125763b510b24ddd29d9abdf",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                281474976710656,
+                281474976710656,
+                281474976710656,
+                281474976710656,
+                281474976710656,
+                281474976710656,
+                281474976710656,
+                281474976710656
+            ],
+            "expected": {
+                "values": [
+                    134316642639214,
+                    217522485885838,
+                    106714156572292,
+                    220515097921222,
+                    139287870057113,
+                    271203974669094,
+                    114008280426751,
+                    164312665111873
+                ],
+                "discarded": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "014-below-mixed",
+            "kind": "below",
+            "entropy_input": "b35a309171f062532cca3fb9f19690578342cafb7732ae24cccf1b58338fbe37",
+            "nonce": "6e6f6e6365",
+            "personalization_string": "73616d706c6572",
+            "ns": [
+                2,
+                3,
+                4,
+                5,
+                255,
+                256,
+                257,
+                65535,
+                65536,
+                2,
+                3,
+                4,
+                5,
+                255,
+                256,
+                257,
+                65535,
+                65536,
+                2,
+                3,
+                4,
+                5,
+                255,
+                256,
+                257,
+                65535,
+                65536,
+                2,
+                3,
+                4,
+                5,
+                255,
+                256,
+                257,
+                65535,
+                65536,
+                2,
+                3,
+                4,
+                5,
+                255,
+                256,
+                257,
+                65535,
+                65536,
+                2,
+                3,
+                4,
+                5,
+                255,
+                256,
+                257,
+                65535,
+                65536,
+                2,
+                3,
+                4,
+                5,
+                255,
+                256,
+                257,
+                65535,
+                65536,
+                2,
+                3,
+                4,
+                5,
+                255,
+                256,
+                257,
+                65535,
+                65536
+            ],
+            "expected": {
+                "values": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    56,
+                    126,
+                    214,
+                    45056,
+                    8343,
+                    1,
+                    1,
+                    0,
+                    3,
+                    66,
+                    209,
+                    37,
+                    3757,
+                    56820,
+                    0,
+                    1,
+                    0,
+                    2,
+                    228,
+                    187,
+                    221,
+                    58012,
+                    21883,
+                    1,
+                    2,
+                    0,
+                    2,
+                    213,
+                    61,
+                    45,
+                    32548,
+                    53030,
+                    0,
+                    1,
+                    0,
+                    2,
+                    119,
+                    235,
+                    255,
+                    1786,
+                    34127,
+                    1,
+                    0,
+                    3,
+                    2,
+                    196,
+                    253,
+                    158,
+                    60559,
+                    29043,
+                    0,
+                    2,
+                    1,
+                    3,
+                    185,
+                    188,
+                    127,
+                    5820,
+                    25384,
+                    1,
+                    2,
+                    1,
+                    0,
+                    217,
+                    7,
+                    156,
+                    19860,
+                    44541
+                ],
+                "discarded": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    3,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "015-firstk-1-1",
+            "kind": "first_k",
+            "entropy_input": "24713e29cee1314a70ba22288beed4f143439c0feebad4deb29b082c398be6e0",
+            "nonce": "",
+            "personalization_string": "73687566666c65",
+            "n": 1,
+            "k": 1,
+            "expected": {
+                "values": [
+                    0
+                ]
+            }
+        },
+        {
+            "id": "016-firstk-5-5",
+            "kind": "first_k",
+            "entropy_input": "c95594f89dae6b269c9df279fecfb065c7b19dcb8ee489866117d30ada6c21f4",
+            "nonce": "",
+            "personalization_string": "73687566666c65",
+            "n": 5,
+            "k": 5,
+            "expected": {
+                "values": [
+                    3,
+                    0,
+                    4,
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "id": "017-firstk-10-3",
+            "kind": "first_k",
+            "entropy_input": "c142a250da0cb90b031dbb7538fc89c8305a95c3ef7bdf4070c926f353c63bb6",
+            "nonce": "",
+            "personalization_string": "73687566666c65",
+            "n": 10,
+            "k": 3,
+            "expected": {
+                "values": [
+                    8,
+                    5,
+                    2
+                ]
+            }
+        },
+        {
+            "id": "018-firstk-52-52",
+            "kind": "first_k",
+            "entropy_input": "521fea2f332a6ba8f2313ebf81f83c86ce3d0fc3784001bc76df0d8574147af3",
+            "nonce": "",
+            "personalization_string": "73687566666c65",
+            "n": 52,
+            "k": 52,
+            "expected": {
+                "values": [
+                    40,
+                    47,
+                    30,
+                    45,
+                    21,
+                    3,
+                    28,
+                    15,
+                    14,
+                    35,
+                    6,
+                    38,
+                    43,
+                    22,
+                    23,
+                    19,
+                    1,
+                    48,
+                    24,
+                    49,
+                    13,
+                    29,
+                    41,
+                    32,
+                    11,
+                    16,
+                    9,
+                    27,
+                    39,
+                    5,
+                    12,
+                    37,
+                    26,
+                    46,
+                    20,
+                    44,
+                    34,
+                    42,
+                    36,
+                    50,
+                    33,
+                    51,
+                    31,
+                    25,
+                    10,
+                    17,
+                    2,
+                    4,
+                    0,
+                    7,
+                    18,
+                    8
+                ]
+            }
+        },
+        {
+            "id": "019-firstk-1113-25",
+            "kind": "first_k",
+            "entropy_input": "e93cd881098cf525059f44170b078416d53f526da52f8a83180abc4147d3cd26",
+            "nonce": "",
+            "personalization_string": "73687566666c65",
+            "n": 1113,
+            "k": 25,
+            "expected": {
+                "values": [
+                    549,
+                    557,
+                    31,
+                    214,
+                    219,
+                    1076,
+                    204,
+                    305,
+                    143,
+                    511,
+                    445,
+                    760,
+                    446,
+                    969,
+                    160,
+                    561,
+                    832,
+                    87,
+                    415,
+                    200,
+                    937,
+                    380,
+                    555,
+                    1018,
+                    273
+                ]
+            }
+        },
+        {
+            "id": "020-firstk-999999-10",
+            "kind": "first_k",
+            "entropy_input": "53b7e13669339e9338ea0a6e8948f4ee410490a9e9db53947ca3a11eef93042d",
+            "nonce": "",
+            "personalization_string": "73687566666c65",
+            "n": 999999,
+            "k": 10,
+            "expected": {
+                "values": [
+                    800617,
+                    749178,
+                    833287,
+                    779872,
+                    657396,
+                    400544,
+                    155868,
+                    464954,
+                    129588,
+                    64696
+                ]
+            }
+        },
+        {
+            "id": "021-owner-tag",
+            "kind": "owner_tag",
+            "order_reference": "ORD-ABCDEFGH",
+            "expected": {
+                "owner_tag": "98d9c013e6e9"
+            }
+        },
+        {
+            "id": "022-owner-tag",
+            "kind": "owner_tag",
+            "order_reference": "ORD-00000001",
+            "expected": {
+                "owner_tag": "d97a87dfd063"
+            }
+        },
+        {
+            "id": "023-owner-tag",
+            "kind": "owner_tag",
+            "order_reference": "POSTAL-1",
+            "expected": {
+                "owner_tag": "61bbcd2cc24e"
+            }
+        },
+        {
+            "id": "024-commitment",
+            "kind": "commitment",
+            "server_seed": "cdd5a09196a51ff0be4898964ecb1f3db44107ff0775939472ea45e089143a75",
+            "expected": {
+                "commitment": "f4b4fd1c7abf1ea46d873423bad3189fc6fef638b4d22c4fc64d8371d9b5f994"
+            }
+        },
+        {
+            "id": "025-entries-hash-empty-VERITY-1",
+            "kind": "entries_hash",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-EMPTY",
+            "entries": [],
+            "expected": {
+                "entries_hash": "5d5dcfa540bde402967a7506762fc71ebf9c15533dd14fe3c648b0f3c5de2e20"
+            }
+        },
+        {
+            "id": "026-entries-hash-unsorted-VERITY-1",
+            "kind": "entries_hash",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-SORT",
+            "entries": [
+                {
+                    "ticket": 30,
+                    "owner": "ab"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "0f"
+                },
+                {
+                    "ticket": 11,
+                    "owner": "ab"
+                }
+            ],
+            "expected": {
+                "entries_hash": "7e68b8ab29979c3ccae07211d9e5db6f59ac2f2743958cf86e9bc481dc2e9ee9"
+            }
+        },
+        {
+            "id": "027-entries-hash-empty-VERITY-2",
+            "kind": "entries_hash",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-EMPTY",
+            "entries": [],
+            "expected": {
+                "entries_hash": "34b8c522fb4790a7bc057a0dfefcdc85fe7bf8ffb7ae0145ae43a1388862ab06"
+            }
+        },
+        {
+            "id": "028-entries-hash-unsorted-VERITY-2",
+            "kind": "entries_hash",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-SORT",
+            "entries": [
+                {
+                    "ticket": 30,
+                    "owner": "ab"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "0f"
+                },
+                {
+                    "ticket": 11,
+                    "owner": "ab"
+                }
+            ],
+            "expected": {
+                "entries_hash": "08c3d7719417a96ed0b5016eed5321c89ee9e4796e455f6896f3fd849b38808f"
+            }
+        },
+        {
+            "id": "029-draw-one-entry-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-C4D525",
+            "server_seed": "5c3f329230d26ae87d5b85abea0ae2d77f3903b431813df79f9bf5d0bca08706",
+            "beacon_randomness": "e40de49b3512fc996691dce45245af57ed961f5bafcedd06b0ddff89146f52fa",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 1,
+                "ticket_start": 2,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "d61e9c09267422b30eca2f34bbdcff10b20d3bfb324c7196756036a8b3952be7",
+                "entries_hash": "5c0ab881dd2c001966eee203fa1089febb3816b585cbed128bddd06384a8e9fa",
+                "draw_seed": "a9c1e4b68fd7988fc099113a7318dbd187df546ee71579dcc346f129c5ec69f3",
+                "winning_tickets": [
+                    2
+                ],
+                "winning_index": [
+                    0
+                ]
+            }
+        },
+        {
+            "id": "030-draw-two-entries-one-winner-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-293CFB",
+            "server_seed": "ff8a9b850c12adcf5fc1ec930ae9e8c0248819a700839e3fec78854a43384206",
+            "beacon_randomness": "c384e48da5521f50792c3a40d8f7318789013504c67920f1beefdef130a62fa8",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 2,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "f2446c207656aecc9957653a33292518fb263ae2a25da96d44cb32d369604aa2",
+                "entries_hash": "150ca3bea3fe0f9f3169e63e5f91dbeb2d00b5129eaaecc3989cdc0b1c384913",
+                "draw_seed": "8d2cad9e949d8e29c2dfe8fa0f404d7b63db008f6c2845f40285dc33c5226a52",
+                "winning_tickets": [
+                    6
+                ],
+                "winning_index": [
+                    1
+                ]
+            }
+        },
+        {
+            "id": "031-draw-two-entries-two-winners-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-FDF1EF",
+            "server_seed": "6a83447099501ef4232cdeeb05236c4d1cb1773d7a5ca5ffd82a1f64dce6ec2e",
+            "beacon_randomness": "bb76eec98b27b5c621b90e4e4ea76a5be12337b79dbeb22ead2ed56b5dbe8a74",
+            "winner_count": 2,
+            "entries_generator": {
+                "count": 2,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "a63028392b1953c33c6a32d3040fddc33f8c5d82a3f7624709580a5818aa13e6",
+                "entries_hash": "e8c36d3c231cac81402f6c13b17ac76b4ce131821b58f6f367c7f4ed7986fb4e",
+                "draw_seed": "fa59654e357a4458a19c340255110d0f521ea0d0b307976870b872d46ea86b45",
+                "winning_tickets": [
+                    3,
+                    6
+                ],
+                "winning_index": [
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "032-draw-three-entries-three-winners-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-84798B",
+            "server_seed": "cd8621e032aa98109fe4f23c480dfee2adba630049e88bfd0b6d73899f113442",
+            "beacon_randomness": "b4d55b07ac0c474be7365259865dad6e03491117e7d459346d60906080f83cfb",
+            "winner_count": 3,
+            "entries_generator": {
+                "count": 3,
+                "ticket_start": 4,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "1639248f0eedd4e8291ca087ce45a0c475285cd5905b7a3bdb7017a8fcd0f29b",
+                "entries_hash": "9a76616f48b646a5e0db2fb48bc1ac70a7578a113caa83c92629d917d7daca47",
+                "draw_seed": "026399f022fa39336fde6c496df4bdf3693df36cadc798a491d9dd8d35a822cf",
+                "winning_tickets": [
+                    4,
+                    7,
+                    10
+                ],
+                "winning_index": [
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "033-draw-seven-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-BB3AEC",
+            "server_seed": "92b2830ee4b0402cd8428087afca15686d38eb24c600109400b5318cc590f6f1",
+            "beacon_randomness": "cae78b57c83656ff06dcd9317eb289c5422d913ae44f110bf8f79e1cd2f7eb4d",
+            "winner_count": 3,
+            "entries_generator": {
+                "count": 7,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "f82757a95ecd389fbf5aa4672f05c5057014c85eede20d8c207354632a019ca2",
+                "entries_hash": "79c6089f776a20e5eca9a45ba7777f122b6ac2728a631098d7c9395a7a93ac74",
+                "draw_seed": "22b95bec95fb38c42b77d7b48e3568e4558f447b54d4410aaa54d19e3315b10f",
+                "winning_tickets": [
+                    6,
+                    12,
+                    18
+                ],
+                "winning_index": [
+                    1,
+                    2,
+                    3
+                ]
+            }
+        },
+        {
+            "id": "034-draw-hundred-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-34B569",
+            "server_seed": "3e8a4b23410354a201ce8e546e0b00420566fa6b21622a29c2c42f7800a0112f",
+            "beacon_randomness": "483c5c0ddb36a5508dc48d519012bca6562bc652b0153919474c8cba2434badc",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 100,
+                "ticket_start": 1,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "30aad4b88916dc1cea14811bf144f3a9f361019117b14027b9c3573a0e61b7cb",
+                "entries_hash": "16592fed6c9c4d63299908d3d3f9867f130d79940ff191898ebf075637c36944",
+                "draw_seed": "51c5ca6a378661de038f12ee5006c19b881b5d2bfbb7115db7fe8c97883c60d3",
+                "winning_tickets": [
+                    274
+                ],
+                "winning_index": [
+                    91
+                ]
+            }
+        },
+        {
+            "id": "035-draw-n-1113-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-5FA3F4",
+            "server_seed": "435b74817517d4fa51001bef31bfb9bd6850005b3f6fe903b123610b7b59c871",
+            "beacon_randomness": "3b02466d6d0682b2acdfb1634ae78ea327494bd0af726611479976ed77878dbc",
+            "winner_count": 3,
+            "entries_generator": {
+                "count": 1113,
+                "ticket_start": 4,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "7eef590a0ca350fedf81e41b063c0ee55265977532430e2e4ac1477c49b77d0d",
+                "entries_hash": "c1a2ee0e8e521dfb924d071a3baad7d8ef030487722e22960a080c24164d3c4a",
+                "draw_seed": "3d0e06a386ad6b23cfc7bc7b9d74646223899e9e4c5d6580f0792046c686764b",
+                "winning_tickets": [
+                    2167,
+                    289,
+                    1360
+                ],
+                "winning_index": [
+                    721,
+                    95,
+                    451
+                ]
+            }
+        },
+        {
+            "id": "036-draw-n-2140-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-D64067",
+            "server_seed": "3da07f7beeebeb50bb62cc0ea03bfd1afdf81a319a56ead3bf2e52e1b3fcd346",
+            "beacon_randomness": "ad1735ca1ca455297ffce28f691c9695c59f92a859b5dc0a635a0518445bd278",
+            "winner_count": 5,
+            "entries_generator": {
+                "count": 2140,
+                "ticket_start": 1,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "ab0a81dc34d74e47e2179b88b91a721b7eb6b6f7a007aea114d39d340116fae3",
+                "entries_hash": "90a62230de48eb8c04d9fabef5395fa4a732267b45b306f3503ab3496bd6c817",
+                "draw_seed": "0cb8dcbb0cdc2c3c6903d1deff9ca3a174fd8d23c57f1e902d3cdc8c3bc74bcd",
+                "winning_tickets": [
+                    3748,
+                    6370,
+                    6217,
+                    3064,
+                    928
+                ],
+                "winning_index": [
+                    1249,
+                    2122,
+                    2071,
+                    1021,
+                    309
+                ]
+            }
+        },
+        {
+            "id": "037-draw-n-65537-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-7C9056",
+            "server_seed": "48df1573e390263b3b0676715d520119a79612de17d524789e9525c49779f278",
+            "beacon_randomness": "b47eaa194ca0296f61935a714b1fa1f3930c90ed171fc068b8b1acac56664962",
+            "winner_count": 2,
+            "entries_generator": {
+                "count": 65537,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "e4df6cc450d56e2609088c374d09ac1893ce98c7198fcff91b2c3e7b2fbafbf9",
+                "entries_hash": "97b8d2c84040724be0f5c5805b7c34fd82a87cf5e3d62363c6e70a70519b1f1f",
+                "draw_seed": "522bd4ec71964f3c0c14b8183ef6803923d427f84ab4eef08c4ab78d94f66f38",
+                "winning_tickets": [
+                    16956,
+                    120879
+                ],
+                "winning_index": [
+                    5651,
+                    40291
+                ]
+            }
+        },
+        {
+            "id": "038-draw-n-999999-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-F23CBD",
+            "server_seed": "b90a0871a2ad4392467eda7145218b62a69ee0328780e600d6eba43dd6c98cad",
+            "beacon_randomness": "8ad129547d3254cec2c840bdba29d898ff0ec3959c608d7fb4404ed0fc823246",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 999999,
+                "ticket_start": 5,
+                "ticket_step": 1,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "075cb2c254cd96ab76907285c3ea82991faf5d9cb46751359b13fbaa72c8d2a9",
+                "entries_hash": "b1fd3a7e4b4e25ad6d3a5608f336a405b4a00bb1788760ac3596ffde0988d608",
+                "draw_seed": "ed7ef3771da701f659951deab539b517f13cb4f9231bcc28d37d47eac8278ceb",
+                "winning_tickets": [
+                    626814
+                ],
+                "winning_index": [
+                    626809
+                ]
+            }
+        },
+        {
+            "id": "039-draw-all-win-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-9D4E66",
+            "server_seed": "fcc1354a38e64c2e426f57b6edab7acd541ef8daa0e5a7e5db427b1fa7e4ed16",
+            "beacon_randomness": "293d457985f04e33b36c42e35bc225f3b412c5f5154bf5d19a383c54e9e4b2dc",
+            "winner_count": 40,
+            "entries_generator": {
+                "count": 40,
+                "ticket_start": 1,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "798a132d11881a1d1e699ff93620908283acb69229ecc431316f72c7a30146bc",
+                "entries_hash": "2432d73ea437d9c26ad480ec2cdbabdb7c426ccb2537700fbf25e1c8780a8601",
+                "draw_seed": "083b0b127ab9ff80f94637929e7233a86f414f0e8130ab1178be8a99c9034944",
+                "winning_tickets": [
+                    10,
+                    67,
+                    100,
+                    79,
+                    118,
+                    97,
+                    28,
+                    73,
+                    1,
+                    16,
+                    76,
+                    40,
+                    25,
+                    88,
+                    43,
+                    106,
+                    22,
+                    34,
+                    49,
+                    58,
+                    70,
+                    46,
+                    19,
+                    31,
+                    82,
+                    94,
+                    85,
+                    115,
+                    109,
+                    4,
+                    7,
+                    103,
+                    52,
+                    112,
+                    13,
+                    61,
+                    55,
+                    91,
+                    37,
+                    64
+                ],
+                "winning_index": [
+                    3,
+                    21,
+                    31,
+                    24,
+                    35,
+                    29,
+                    8,
+                    21,
+                    0,
+                    3,
+                    19,
+                    9,
+                    5,
+                    19,
+                    8,
+                    21,
+                    4,
+                    5,
+                    7,
+                    9,
+                    11,
+                    6,
+                    3,
+                    3,
+                    8,
+                    10,
+                    8,
+                    12,
+                    10,
+                    0,
+                    0,
+                    7,
+                    2,
+                    6,
+                    0,
+                    2,
+                    1,
+                    2,
+                    0,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "040-redraw-small-VERITY-1",
+            "kind": "redraw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-0DCA1F",
+            "server_seed": "0596ba5fa1b361e026b14ea3e1d9f9c57169d093e87eea1dc6cf62cbb8b64140",
+            "beacon_randomness": "9bced3239ee0d7b4316b1b08f8223ac15dd1a3d65629346524743efb7404bc45",
+            "winner_count": 2,
+            "entries_generator": {
+                "count": 10,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 13
+            },
+            "expected": {
+                "winning_tickets": [
+                    5,
+                    9
+                ],
+                "redraw_ticket": 6,
+                "draw_seed": "24108279c1a0aa9c992f589319d05b5d83b98dc3802e5d70a7ae9e1ee0ca163d"
+            }
+        },
+        {
+            "id": "041-redraw-large-VERITY-1",
+            "kind": "redraw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-VEC-BF4F4A",
+            "server_seed": "2279e8c93e6f982d52c7612460e41e8931fe74bb086a8bffad27a4268c9a6f39",
+            "beacon_randomness": "b04f633a8855b086665082bb114e97bf70acbaf6e0ed8f5ab0920d19a77b25d9",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 5000,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 13
+            },
+            "expected": {
+                "winning_tickets": [
+                    3873
+                ],
+                "redraw_ticket": 4567,
+                "draw_seed": "79c00a472bbd6bdbd0ce8533b1e89c15f81a2f58b04c3b63a24af5972f53c8d2"
+            }
+        },
+        {
+            "id": "042-draw-one-entry-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-C4D525",
+            "server_seed": "5c3f329230d26ae87d5b85abea0ae2d77f3903b431813df79f9bf5d0bca08706",
+            "beacon_randomness": "e40de49b3512fc996691dce45245af57ed961f5bafcedd06b0ddff89146f52fa",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 1,
+                "ticket_start": 2,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "d61e9c09267422b30eca2f34bbdcff10b20d3bfb324c7196756036a8b3952be7",
+                "entries_hash": "6834a180d57b909a6e2fb66ab3f562c03e4cdffd52e9510dac6e7a9717238faf",
+                "draw_seed": "a80849067fcb6446545aeb172c4e10207d7ba041d7e3cbe773a5228802603745",
+                "winning_tickets": [
+                    2
+                ],
+                "winning_index": [
+                    0
+                ]
+            }
+        },
+        {
+            "id": "043-draw-two-entries-one-winner-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-293CFB",
+            "server_seed": "ff8a9b850c12adcf5fc1ec930ae9e8c0248819a700839e3fec78854a43384206",
+            "beacon_randomness": "c384e48da5521f50792c3a40d8f7318789013504c67920f1beefdef130a62fa8",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 2,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "f2446c207656aecc9957653a33292518fb263ae2a25da96d44cb32d369604aa2",
+                "entries_hash": "28010f346a6437ffd2b88a4a25072d7d3630912d7382832fc95f951183f70bb3",
+                "draw_seed": "33e8e90179d68106b5f08268775f49eaac46e0ff01bd13f410361e9ad8532880",
+                "winning_tickets": [
+                    6
+                ],
+                "winning_index": [
+                    1
+                ]
+            }
+        },
+        {
+            "id": "044-draw-two-entries-two-winners-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-FDF1EF",
+            "server_seed": "6a83447099501ef4232cdeeb05236c4d1cb1773d7a5ca5ffd82a1f64dce6ec2e",
+            "beacon_randomness": "bb76eec98b27b5c621b90e4e4ea76a5be12337b79dbeb22ead2ed56b5dbe8a74",
+            "winner_count": 2,
+            "entries_generator": {
+                "count": 2,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "a63028392b1953c33c6a32d3040fddc33f8c5d82a3f7624709580a5818aa13e6",
+                "entries_hash": "551b6b0ae75e6720f6e971afabad1c681c8ef473b16cf6c279a990a7a52b336f",
+                "draw_seed": "7f9f7abeb63d2ba6ef2e6d72adc55ecbab215320a321966bf35195c8857721f4",
+                "winning_tickets": [
+                    6,
+                    3
+                ],
+                "winning_index": [
+                    1,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "045-draw-three-entries-three-winners-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-84798B",
+            "server_seed": "cd8621e032aa98109fe4f23c480dfee2adba630049e88bfd0b6d73899f113442",
+            "beacon_randomness": "b4d55b07ac0c474be7365259865dad6e03491117e7d459346d60906080f83cfb",
+            "winner_count": 3,
+            "entries_generator": {
+                "count": 3,
+                "ticket_start": 4,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "1639248f0eedd4e8291ca087ce45a0c475285cd5905b7a3bdb7017a8fcd0f29b",
+                "entries_hash": "1267e95aa4c988673bcea276f36b66009434fb947556ad37fa38f62b8615bd8f",
+                "draw_seed": "85c987cf8b4a30f2250009b599db07b66361ffb7336d069887e1c95aa2b685e8",
+                "winning_tickets": [
+                    7,
+                    4,
+                    10
+                ],
+                "winning_index": [
+                    1,
+                    0,
+                    2
+                ]
+            }
+        },
+        {
+            "id": "046-draw-seven-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-BB3AEC",
+            "server_seed": "92b2830ee4b0402cd8428087afca15686d38eb24c600109400b5318cc590f6f1",
+            "beacon_randomness": "cae78b57c83656ff06dcd9317eb289c5422d913ae44f110bf8f79e1cd2f7eb4d",
+            "winner_count": 3,
+            "entries_generator": {
+                "count": 7,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "f82757a95ecd389fbf5aa4672f05c5057014c85eede20d8c207354632a019ca2",
+                "entries_hash": "b3b359ac651e35aa927536e2df7cea590b692e3accd5df3dbea9bdbb429e3887",
+                "draw_seed": "b45759c5347cad5708757729b9d0fae8b8190e39d050667d5ce2299660f6e8fb",
+                "winning_tickets": [
+                    12,
+                    18,
+                    15
+                ],
+                "winning_index": [
+                    3,
+                    5,
+                    4
+                ]
+            }
+        },
+        {
+            "id": "047-draw-hundred-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-34B569",
+            "server_seed": "3e8a4b23410354a201ce8e546e0b00420566fa6b21622a29c2c42f7800a0112f",
+            "beacon_randomness": "483c5c0ddb36a5508dc48d519012bca6562bc652b0153919474c8cba2434badc",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 100,
+                "ticket_start": 1,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "30aad4b88916dc1cea14811bf144f3a9f361019117b14027b9c3573a0e61b7cb",
+                "entries_hash": "198b0d179875d8dacfe7dace29bf7ff61cecacc1c8cddcee4c5a32ff251f2785",
+                "draw_seed": "f355b6a29fbc66a2346742446c53fe2cfdadba43a8dc55ccb23e92d1d30026fd",
+                "winning_tickets": [
+                    298
+                ],
+                "winning_index": [
+                    99
+                ]
+            }
+        },
+        {
+            "id": "048-draw-n-1113-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-5FA3F4",
+            "server_seed": "435b74817517d4fa51001bef31bfb9bd6850005b3f6fe903b123610b7b59c871",
+            "beacon_randomness": "3b02466d6d0682b2acdfb1634ae78ea327494bd0af726611479976ed77878dbc",
+            "winner_count": 3,
+            "entries_generator": {
+                "count": 1113,
+                "ticket_start": 4,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "7eef590a0ca350fedf81e41b063c0ee55265977532430e2e4ac1477c49b77d0d",
+                "entries_hash": "bb50566124ed432782483cff27724ec7c766875e557aca80410428968ae1bcc8",
+                "draw_seed": "b2441b8fb0dc41a3c545f07876ffc5cc3a56636e366b71ab82befdfc23502f9d",
+                "winning_tickets": [
+                    2932,
+                    1093,
+                    1180
+                ],
+                "winning_index": [
+                    976,
+                    363,
+                    392
+                ]
+            }
+        },
+        {
+            "id": "049-draw-n-2140-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-D64067",
+            "server_seed": "3da07f7beeebeb50bb62cc0ea03bfd1afdf81a319a56ead3bf2e52e1b3fcd346",
+            "beacon_randomness": "ad1735ca1ca455297ffce28f691c9695c59f92a859b5dc0a635a0518445bd278",
+            "winner_count": 5,
+            "entries_generator": {
+                "count": 2140,
+                "ticket_start": 1,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "ab0a81dc34d74e47e2179b88b91a721b7eb6b6f7a007aea114d39d340116fae3",
+                "entries_hash": "f6d94a8b8b0a4c216c859117ffb5841599b4215250fd5c45d18b3b500e70a04a",
+                "draw_seed": "91e36cc97b4174d5e2b7ecb7679f01e4619b87b5543a7bd44c9b829315b02b9f",
+                "winning_tickets": [
+                    4912,
+                    2566,
+                    3166,
+                    652,
+                    4396
+                ],
+                "winning_index": [
+                    1637,
+                    855,
+                    1055,
+                    217,
+                    1465
+                ]
+            }
+        },
+        {
+            "id": "050-draw-n-65537-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-7C9056",
+            "server_seed": "48df1573e390263b3b0676715d520119a79612de17d524789e9525c49779f278",
+            "beacon_randomness": "b47eaa194ca0296f61935a714b1fa1f3930c90ed171fc068b8b1acac56664962",
+            "winner_count": 2,
+            "entries_generator": {
+                "count": 65537,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "e4df6cc450d56e2609088c374d09ac1893ce98c7198fcff91b2c3e7b2fbafbf9",
+                "entries_hash": "a125c911dee1d2e8fb8af7610a8c2eb6388a35d84af53b3df0550e6307272470",
+                "draw_seed": "7dcb104d3d54e0ddbd1ce400b56d335ab3ba36c7e7ac3efd8a33067790377801",
+                "winning_tickets": [
+                    189618,
+                    912
+                ],
+                "winning_index": [
+                    63205,
+                    303
+                ]
+            }
+        },
+        {
+            "id": "051-draw-n-999999-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-F23CBD",
+            "server_seed": "b90a0871a2ad4392467eda7145218b62a69ee0328780e600d6eba43dd6c98cad",
+            "beacon_randomness": "8ad129547d3254cec2c840bdba29d898ff0ec3959c608d7fb4404ed0fc823246",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 999999,
+                "ticket_start": 5,
+                "ticket_step": 1,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "075cb2c254cd96ab76907285c3ea82991faf5d9cb46751359b13fbaa72c8d2a9",
+                "entries_hash": "6673ad6597eec48f5c3cc8a543cd1e99c74a8d960e9991123b0d2f1b9064e820",
+                "draw_seed": "7b1fbfb86345dfd30d71bf394c485dc42b49ce801540b51ed7efe39450785a3a",
+                "winning_tickets": [
+                    733267
+                ],
+                "winning_index": [
+                    733262
+                ]
+            }
+        },
+        {
+            "id": "052-draw-all-win-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-9D4E66",
+            "server_seed": "fcc1354a38e64c2e426f57b6edab7acd541ef8daa0e5a7e5db427b1fa7e4ed16",
+            "beacon_randomness": "293d457985f04e33b36c42e35bc225f3b412c5f5154bf5d19a383c54e9e4b2dc",
+            "winner_count": 40,
+            "entries_generator": {
+                "count": 40,
+                "ticket_start": 1,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "798a132d11881a1d1e699ff93620908283acb69229ecc431316f72c7a30146bc",
+                "entries_hash": "9bff655ec82f0c2956085307f7db01c3821c79ebcc49d0fbf6aa167f575fe362",
+                "draw_seed": "8db2525d4b5f078ab28ba8702b8f413eaab5193458f6b7b28640154a96e3dd18",
+                "winning_tickets": [
+                    43,
+                    40,
+                    94,
+                    19,
+                    112,
+                    91,
+                    4,
+                    1,
+                    34,
+                    37,
+                    10,
+                    67,
+                    88,
+                    58,
+                    85,
+                    49,
+                    52,
+                    103,
+                    73,
+                    55,
+                    79,
+                    64,
+                    100,
+                    109,
+                    22,
+                    76,
+                    31,
+                    61,
+                    13,
+                    106,
+                    118,
+                    82,
+                    115,
+                    16,
+                    70,
+                    7,
+                    28,
+                    25,
+                    46,
+                    97
+                ],
+                "winning_index": [
+                    14,
+                    13,
+                    31,
+                    6,
+                    37,
+                    30,
+                    1,
+                    0,
+                    11,
+                    12,
+                    3,
+                    22,
+                    29,
+                    19,
+                    28,
+                    16,
+                    17,
+                    34,
+                    24,
+                    18,
+                    26,
+                    21,
+                    33,
+                    36,
+                    7,
+                    25,
+                    10,
+                    20,
+                    4,
+                    35,
+                    39,
+                    27,
+                    38,
+                    5,
+                    23,
+                    2,
+                    9,
+                    8,
+                    15,
+                    32
+                ]
+            }
+        },
+        {
+            "id": "053-redraw-small-VERITY-2",
+            "kind": "redraw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-0DCA1F",
+            "server_seed": "0596ba5fa1b361e026b14ea3e1d9f9c57169d093e87eea1dc6cf62cbb8b64140",
+            "beacon_randomness": "9bced3239ee0d7b4316b1b08f8223ac15dd1a3d65629346524743efb7404bc45",
+            "winner_count": 2,
+            "entries_generator": {
+                "count": 10,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 13
+            },
+            "expected": {
+                "winning_tickets": [
+                    8,
+                    10
+                ],
+                "redraw_ticket": 4,
+                "draw_seed": "f4e029fb56b6254cb0fb0db2e3fdffded6381f49efb281228c6088e8c0cf6f50"
+            }
+        },
+        {
+            "id": "054-redraw-large-VERITY-2",
+            "kind": "redraw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-VEC-BF4F4A",
+            "server_seed": "2279e8c93e6f982d52c7612460e41e8931fe74bb086a8bffad27a4268c9a6f39",
+            "beacon_randomness": "b04f633a8855b086665082bb114e97bf70acbaf6e0ed8f5ab0920d19a77b25d9",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 5000,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 13
+            },
+            "expected": {
+                "winning_tickets": [
+                    2877
+                ],
+                "redraw_ticket": 407,
+                "draw_seed": "15e9cddfb471412cc7c07b3169b37325cfad2afca6b8c057d5d175dc1eda6ff3"
+            }
+        },
+        {
+            "id": "055-instant-tiny-VERITY-1",
+            "kind": "instant_table",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-IW-D60CAD",
+            "server_seed": "c7ea29b62696f9429a42e7cd06bc7f09845193d4c91edd2a3f3eb354ac2d9d3e",
+            "max_tickets": 10,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 1
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        6,
+                        "p1",
+                        1
+                    ]
+                ],
+                "instant_table_hash": "49c2b9a8436ab4b4ea816402b4ff5da3941679f652e17c9dc660bb9617e5bb95"
+            }
+        },
+        {
+            "id": "056-instant-every-ticket-VERITY-1",
+            "kind": "instant_table",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-IW-1FC2AC",
+            "server_seed": "4cc3d4f78f8a764090092dc116da4619743dcbcc28d166248033f29e20a1d953",
+            "max_tickets": 20,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 5
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 15
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        1,
+                        "p1",
+                        5
+                    ],
+                    [
+                        2,
+                        "p2",
+                        10
+                    ],
+                    [
+                        3,
+                        "p2",
+                        7
+                    ],
+                    [
+                        4,
+                        "p2",
+                        20
+                    ],
+                    [
+                        5,
+                        "p2",
+                        6
+                    ],
+                    [
+                        6,
+                        "p2",
+                        9
+                    ],
+                    [
+                        7,
+                        "p2",
+                        15
+                    ],
+                    [
+                        8,
+                        "p1",
+                        1
+                    ],
+                    [
+                        9,
+                        "p2",
+                        8
+                    ],
+                    [
+                        10,
+                        "p2",
+                        14
+                    ],
+                    [
+                        11,
+                        "p2",
+                        12
+                    ],
+                    [
+                        12,
+                        "p2",
+                        18
+                    ],
+                    [
+                        13,
+                        "p2",
+                        17
+                    ],
+                    [
+                        14,
+                        "p2",
+                        11
+                    ],
+                    [
+                        15,
+                        "p1",
+                        2
+                    ],
+                    [
+                        16,
+                        "p2",
+                        16
+                    ],
+                    [
+                        17,
+                        "p2",
+                        19
+                    ],
+                    [
+                        18,
+                        "p1",
+                        3
+                    ],
+                    [
+                        19,
+                        "p1",
+                        4
+                    ],
+                    [
+                        20,
+                        "p2",
+                        13
+                    ]
+                ],
+                "instant_table_hash": "08db681b4f8526159a24cb1dbd5ad7d5dcd78381bf9c1ecb646af38cc7629883"
+            }
+        },
+        {
+            "id": "057-instant-tiers-VERITY-1",
+            "kind": "instant_table",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-IW-49F466",
+            "server_seed": "6b301daaf2fedffa914e6af41d5037a1ac389470c81ee6821df8171cd5b8dcc1",
+            "max_tickets": 2000,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 1
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 10
+                },
+                {
+                    "prize": "p3",
+                    "quantity": 100
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        18,
+                        "p3",
+                        40
+                    ],
+                    [
+                        41,
+                        "p3",
+                        90
+                    ],
+                    [
+                        58,
+                        "p3",
+                        107
+                    ],
+                    [
+                        62,
+                        "p3",
+                        72
+                    ],
+                    [
+                        70,
+                        "p3",
+                        71
+                    ],
+                    [
+                        90,
+                        "p3",
+                        93
+                    ],
+                    [
+                        98,
+                        "p3",
+                        58
+                    ],
+                    [
+                        105,
+                        "p3",
+                        32
+                    ],
+                    [
+                        123,
+                        "p3",
+                        62
+                    ],
+                    [
+                        126,
+                        "p3",
+                        70
+                    ],
+                    [
+                        130,
+                        "p3",
+                        89
+                    ],
+                    [
+                        141,
+                        "p3",
+                        44
+                    ],
+                    [
+                        158,
+                        "p3",
+                        95
+                    ],
+                    [
+                        179,
+                        "p3",
+                        13
+                    ],
+                    [
+                        211,
+                        "p3",
+                        109
+                    ],
+                    [
+                        221,
+                        "p3",
+                        47
+                    ],
+                    [
+                        269,
+                        "p3",
+                        48
+                    ],
+                    [
+                        301,
+                        "p3",
+                        102
+                    ],
+                    [
+                        345,
+                        "p3",
+                        59
+                    ],
+                    [
+                        367,
+                        "p3",
+                        76
+                    ],
+                    [
+                        374,
+                        "p3",
+                        18
+                    ],
+                    [
+                        378,
+                        "p3",
+                        92
+                    ],
+                    [
+                        434,
+                        "p3",
+                        110
+                    ],
+                    [
+                        435,
+                        "p3",
+                        53
+                    ],
+                    [
+                        437,
+                        "p2",
+                        7
+                    ],
+                    [
+                        440,
+                        "p3",
+                        64
+                    ],
+                    [
+                        446,
+                        "p3",
+                        15
+                    ],
+                    [
+                        461,
+                        "p3",
+                        82
+                    ],
+                    [
+                        463,
+                        "p3",
+                        94
+                    ],
+                    [
+                        468,
+                        "p3",
+                        68
+                    ],
+                    [
+                        471,
+                        "p3",
+                        51
+                    ],
+                    [
+                        507,
+                        "p3",
+                        97
+                    ],
+                    [
+                        508,
+                        "p1",
+                        1
+                    ],
+                    [
+                        525,
+                        "p3",
+                        45
+                    ],
+                    [
+                        534,
+                        "p3",
+                        43
+                    ],
+                    [
+                        536,
+                        "p3",
+                        106
+                    ],
+                    [
+                        553,
+                        "p3",
+                        85
+                    ],
+                    [
+                        566,
+                        "p3",
+                        38
+                    ],
+                    [
+                        567,
+                        "p3",
+                        21
+                    ],
+                    [
+                        583,
+                        "p3",
+                        77
+                    ],
+                    [
+                        594,
+                        "p2",
+                        8
+                    ],
+                    [
+                        675,
+                        "p3",
+                        35
+                    ],
+                    [
+                        712,
+                        "p3",
+                        20
+                    ],
+                    [
+                        729,
+                        "p3",
+                        105
+                    ],
+                    [
+                        742,
+                        "p3",
+                        57
+                    ],
+                    [
+                        749,
+                        "p3",
+                        80
+                    ],
+                    [
+                        768,
+                        "p2",
+                        3
+                    ],
+                    [
+                        790,
+                        "p3",
+                        34
+                    ],
+                    [
+                        800,
+                        "p3",
+                        60
+                    ],
+                    [
+                        804,
+                        "p3",
+                        99
+                    ],
+                    [
+                        834,
+                        "p3",
+                        108
+                    ],
+                    [
+                        835,
+                        "p3",
+                        96
+                    ],
+                    [
+                        879,
+                        "p3",
+                        63
+                    ],
+                    [
+                        901,
+                        "p3",
+                        52
+                    ],
+                    [
+                        909,
+                        "p2",
+                        9
+                    ],
+                    [
+                        915,
+                        "p3",
+                        74
+                    ],
+                    [
+                        926,
+                        "p3",
+                        111
+                    ],
+                    [
+                        954,
+                        "p3",
+                        86
+                    ],
+                    [
+                        959,
+                        "p3",
+                        84
+                    ],
+                    [
+                        995,
+                        "p3",
+                        42
+                    ],
+                    [
+                        1027,
+                        "p3",
+                        16
+                    ],
+                    [
+                        1033,
+                        "p3",
+                        73
+                    ],
+                    [
+                        1044,
+                        "p3",
+                        23
+                    ],
+                    [
+                        1061,
+                        "p3",
+                        79
+                    ],
+                    [
+                        1129,
+                        "p3",
+                        104
+                    ],
+                    [
+                        1139,
+                        "p3",
+                        87
+                    ],
+                    [
+                        1141,
+                        "p3",
+                        54
+                    ],
+                    [
+                        1144,
+                        "p3",
+                        14
+                    ],
+                    [
+                        1153,
+                        "p3",
+                        36
+                    ],
+                    [
+                        1168,
+                        "p3",
+                        81
+                    ],
+                    [
+                        1176,
+                        "p3",
+                        69
+                    ],
+                    [
+                        1189,
+                        "p3",
+                        39
+                    ],
+                    [
+                        1215,
+                        "p3",
+                        12
+                    ],
+                    [
+                        1233,
+                        "p3",
+                        83
+                    ],
+                    [
+                        1242,
+                        "p2",
+                        4
+                    ],
+                    [
+                        1286,
+                        "p3",
+                        27
+                    ],
+                    [
+                        1331,
+                        "p3",
+                        67
+                    ],
+                    [
+                        1349,
+                        "p3",
+                        37
+                    ],
+                    [
+                        1354,
+                        "p3",
+                        98
+                    ],
+                    [
+                        1361,
+                        "p2",
+                        10
+                    ],
+                    [
+                        1368,
+                        "p3",
+                        19
+                    ],
+                    [
+                        1411,
+                        "p3",
+                        31
+                    ],
+                    [
+                        1412,
+                        "p3",
+                        33
+                    ],
+                    [
+                        1424,
+                        "p3",
+                        103
+                    ],
+                    [
+                        1471,
+                        "p3",
+                        101
+                    ],
+                    [
+                        1510,
+                        "p3",
+                        46
+                    ],
+                    [
+                        1538,
+                        "p2",
+                        6
+                    ],
+                    [
+                        1579,
+                        "p3",
+                        56
+                    ],
+                    [
+                        1581,
+                        "p3",
+                        28
+                    ],
+                    [
+                        1599,
+                        "p3",
+                        55
+                    ],
+                    [
+                        1602,
+                        "p3",
+                        41
+                    ],
+                    [
+                        1604,
+                        "p3",
+                        29
+                    ],
+                    [
+                        1607,
+                        "p2",
+                        2
+                    ],
+                    [
+                        1618,
+                        "p3",
+                        50
+                    ],
+                    [
+                        1644,
+                        "p3",
+                        30
+                    ],
+                    [
+                        1650,
+                        "p3",
+                        65
+                    ],
+                    [
+                        1674,
+                        "p3",
+                        49
+                    ],
+                    [
+                        1726,
+                        "p3",
+                        78
+                    ],
+                    [
+                        1742,
+                        "p3",
+                        91
+                    ],
+                    [
+                        1797,
+                        "p2",
+                        5
+                    ],
+                    [
+                        1815,
+                        "p3",
+                        66
+                    ],
+                    [
+                        1821,
+                        "p3",
+                        17
+                    ],
+                    [
+                        1860,
+                        "p2",
+                        11
+                    ],
+                    [
+                        1878,
+                        "p3",
+                        100
+                    ],
+                    [
+                        1879,
+                        "p3",
+                        88
+                    ],
+                    [
+                        1949,
+                        "p3",
+                        25
+                    ],
+                    [
+                        1951,
+                        "p3",
+                        26
+                    ],
+                    [
+                        1966,
+                        "p3",
+                        22
+                    ],
+                    [
+                        1979,
+                        "p3",
+                        75
+                    ],
+                    [
+                        1984,
+                        "p3",
+                        61
+                    ],
+                    [
+                        2000,
+                        "p3",
+                        24
+                    ]
+                ],
+                "instant_table_hash": "bbf43369b07c60e9c624944306f6e1e763b8bb1eeccfe48711ddf92ae2942cf2"
+            }
+        },
+        {
+            "id": "058-instant-zero-quantity-tier-VERITY-1",
+            "kind": "instant_table",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-IW-A1EB22",
+            "server_seed": "4c38dd7d6f2959c10756a0ec13e633df43ac6d4acb5f6a3ecf3adcec7468d0e4",
+            "max_tickets": 500,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 0
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 4
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        163,
+                        "p2",
+                        4
+                    ],
+                    [
+                        238,
+                        "p2",
+                        1
+                    ],
+                    [
+                        258,
+                        "p2",
+                        2
+                    ],
+                    [
+                        468,
+                        "p2",
+                        3
+                    ]
+                ],
+                "instant_table_hash": "13c98dca8836562f3a93cffcdc7e36c5898f7de59c9d77a0e7091713815c7de5"
+            }
+        },
+        {
+            "id": "059-instant-million-VERITY-1",
+            "kind": "instant_table",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-IW-BAFD00",
+            "server_seed": "abcf20c72e662ac9e2b1300d68c253bd8ad8e77d80f1821db3f9e43343d2fb39",
+            "max_tickets": 999999,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 3
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 50
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        11229,
+                        "p2",
+                        41
+                    ],
+                    [
+                        32449,
+                        "p2",
+                        38
+                    ],
+                    [
+                        36253,
+                        "p2",
+                        28
+                    ],
+                    [
+                        50537,
+                        "p2",
+                        36
+                    ],
+                    [
+                        58571,
+                        "p2",
+                        4
+                    ],
+                    [
+                        100557,
+                        "p2",
+                        50
+                    ],
+                    [
+                        102792,
+                        "p2",
+                        31
+                    ],
+                    [
+                        105855,
+                        "p2",
+                        42
+                    ],
+                    [
+                        106710,
+                        "p1",
+                        1
+                    ],
+                    [
+                        169477,
+                        "p2",
+                        29
+                    ],
+                    [
+                        188510,
+                        "p2",
+                        14
+                    ],
+                    [
+                        196995,
+                        "p2",
+                        47
+                    ],
+                    [
+                        226924,
+                        "p2",
+                        9
+                    ],
+                    [
+                        251856,
+                        "p2",
+                        5
+                    ],
+                    [
+                        271596,
+                        "p2",
+                        25
+                    ],
+                    [
+                        289319,
+                        "p2",
+                        10
+                    ],
+                    [
+                        317509,
+                        "p2",
+                        21
+                    ],
+                    [
+                        321793,
+                        "p2",
+                        18
+                    ],
+                    [
+                        328753,
+                        "p2",
+                        49
+                    ],
+                    [
+                        340437,
+                        "p2",
+                        27
+                    ],
+                    [
+                        374879,
+                        "p2",
+                        40
+                    ],
+                    [
+                        390034,
+                        "p2",
+                        34
+                    ],
+                    [
+                        400404,
+                        "p2",
+                        46
+                    ],
+                    [
+                        414733,
+                        "p2",
+                        35
+                    ],
+                    [
+                        415886,
+                        "p2",
+                        33
+                    ],
+                    [
+                        425115,
+                        "p2",
+                        44
+                    ],
+                    [
+                        427206,
+                        "p2",
+                        19
+                    ],
+                    [
+                        436192,
+                        "p2",
+                        11
+                    ],
+                    [
+                        451419,
+                        "p2",
+                        16
+                    ],
+                    [
+                        461660,
+                        "p2",
+                        43
+                    ],
+                    [
+                        495639,
+                        "p2",
+                        7
+                    ],
+                    [
+                        498855,
+                        "p2",
+                        20
+                    ],
+                    [
+                        528546,
+                        "p2",
+                        39
+                    ],
+                    [
+                        639738,
+                        "p2",
+                        12
+                    ],
+                    [
+                        648252,
+                        "p2",
+                        37
+                    ],
+                    [
+                        663815,
+                        "p2",
+                        24
+                    ],
+                    [
+                        713446,
+                        "p1",
+                        3
+                    ],
+                    [
+                        735537,
+                        "p2",
+                        45
+                    ],
+                    [
+                        737024,
+                        "p2",
+                        22
+                    ],
+                    [
+                        764629,
+                        "p2",
+                        48
+                    ],
+                    [
+                        780156,
+                        "p2",
+                        53
+                    ],
+                    [
+                        810607,
+                        "p2",
+                        23
+                    ],
+                    [
+                        826411,
+                        "p2",
+                        52
+                    ],
+                    [
+                        826681,
+                        "p2",
+                        15
+                    ],
+                    [
+                        839201,
+                        "p2",
+                        26
+                    ],
+                    [
+                        904375,
+                        "p2",
+                        6
+                    ],
+                    [
+                        926524,
+                        "p2",
+                        17
+                    ],
+                    [
+                        928004,
+                        "p2",
+                        8
+                    ],
+                    [
+                        941151,
+                        "p2",
+                        51
+                    ],
+                    [
+                        950322,
+                        "p2",
+                        30
+                    ],
+                    [
+                        988048,
+                        "p2",
+                        13
+                    ],
+                    [
+                        996392,
+                        "p2",
+                        32
+                    ],
+                    [
+                        997721,
+                        "p1",
+                        2
+                    ]
+                ],
+                "instant_table_hash": "03b591882b383be725074cbc27fb106292805686014f5f182de4124153aa4f8b"
+            }
+        },
+        {
+            "id": "060-instant-tiny-VERITY-2",
+            "kind": "instant_table",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-IW-D60CAD",
+            "server_seed": "c7ea29b62696f9429a42e7cd06bc7f09845193d4c91edd2a3f3eb354ac2d9d3e",
+            "max_tickets": 10,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 1
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        5,
+                        "p1",
+                        1
+                    ]
+                ],
+                "instant_table_hash": "fe390c21e28269b5e78ad091869d520944944c1b85969c8c3526a4b27312e217"
+            }
+        },
+        {
+            "id": "061-instant-every-ticket-VERITY-2",
+            "kind": "instant_table",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-IW-1FC2AC",
+            "server_seed": "4cc3d4f78f8a764090092dc116da4619743dcbcc28d166248033f29e20a1d953",
+            "max_tickets": 20,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 5
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 15
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        1,
+                        "p2",
+                        7
+                    ],
+                    [
+                        2,
+                        "p2",
+                        20
+                    ],
+                    [
+                        3,
+                        "p1",
+                        3
+                    ],
+                    [
+                        4,
+                        "p2",
+                        9
+                    ],
+                    [
+                        5,
+                        "p2",
+                        19
+                    ],
+                    [
+                        6,
+                        "p2",
+                        8
+                    ],
+                    [
+                        7,
+                        "p2",
+                        17
+                    ],
+                    [
+                        8,
+                        "p2",
+                        12
+                    ],
+                    [
+                        9,
+                        "p2",
+                        15
+                    ],
+                    [
+                        10,
+                        "p2",
+                        16
+                    ],
+                    [
+                        11,
+                        "p2",
+                        10
+                    ],
+                    [
+                        12,
+                        "p2",
+                        13
+                    ],
+                    [
+                        13,
+                        "p1",
+                        2
+                    ],
+                    [
+                        14,
+                        "p1",
+                        4
+                    ],
+                    [
+                        15,
+                        "p1",
+                        5
+                    ],
+                    [
+                        16,
+                        "p1",
+                        1
+                    ],
+                    [
+                        17,
+                        "p2",
+                        14
+                    ],
+                    [
+                        18,
+                        "p2",
+                        11
+                    ],
+                    [
+                        19,
+                        "p2",
+                        18
+                    ],
+                    [
+                        20,
+                        "p2",
+                        6
+                    ]
+                ],
+                "instant_table_hash": "004f4217b0c979dfa1650af9d992b62e0c4dcf947b1a5b38d194048f49271d4b"
+            }
+        },
+        {
+            "id": "062-instant-tiers-VERITY-2",
+            "kind": "instant_table",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-IW-49F466",
+            "server_seed": "6b301daaf2fedffa914e6af41d5037a1ac389470c81ee6821df8171cd5b8dcc1",
+            "max_tickets": 2000,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 1
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 10
+                },
+                {
+                    "prize": "p3",
+                    "quantity": 100
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        5,
+                        "p3",
+                        32
+                    ],
+                    [
+                        8,
+                        "p3",
+                        34
+                    ],
+                    [
+                        76,
+                        "p3",
+                        96
+                    ],
+                    [
+                        78,
+                        "p3",
+                        105
+                    ],
+                    [
+                        80,
+                        "p3",
+                        93
+                    ],
+                    [
+                        87,
+                        "p3",
+                        18
+                    ],
+                    [
+                        130,
+                        "p3",
+                        102
+                    ],
+                    [
+                        145,
+                        "p3",
+                        84
+                    ],
+                    [
+                        168,
+                        "p2",
+                        7
+                    ],
+                    [
+                        176,
+                        "p2",
+                        6
+                    ],
+                    [
+                        181,
+                        "p3",
+                        110
+                    ],
+                    [
+                        194,
+                        "p3",
+                        41
+                    ],
+                    [
+                        205,
+                        "p3",
+                        55
+                    ],
+                    [
+                        209,
+                        "p3",
+                        61
+                    ],
+                    [
+                        220,
+                        "p3",
+                        89
+                    ],
+                    [
+                        234,
+                        "p3",
+                        21
+                    ],
+                    [
+                        253,
+                        "p3",
+                        40
+                    ],
+                    [
+                        299,
+                        "p3",
+                        87
+                    ],
+                    [
+                        306,
+                        "p3",
+                        63
+                    ],
+                    [
+                        307,
+                        "p3",
+                        50
+                    ],
+                    [
+                        333,
+                        "p3",
+                        72
+                    ],
+                    [
+                        348,
+                        "p3",
+                        20
+                    ],
+                    [
+                        382,
+                        "p3",
+                        29
+                    ],
+                    [
+                        397,
+                        "p3",
+                        76
+                    ],
+                    [
+                        438,
+                        "p3",
+                        94
+                    ],
+                    [
+                        460,
+                        "p3",
+                        38
+                    ],
+                    [
+                        473,
+                        "p3",
+                        51
+                    ],
+                    [
+                        516,
+                        "p3",
+                        92
+                    ],
+                    [
+                        529,
+                        "p3",
+                        16
+                    ],
+                    [
+                        542,
+                        "p3",
+                        70
+                    ],
+                    [
+                        547,
+                        "p3",
+                        49
+                    ],
+                    [
+                        548,
+                        "p3",
+                        22
+                    ],
+                    [
+                        585,
+                        "p3",
+                        106
+                    ],
+                    [
+                        631,
+                        "p3",
+                        75
+                    ],
+                    [
+                        673,
+                        "p3",
+                        26
+                    ],
+                    [
+                        680,
+                        "p2",
+                        8
+                    ],
+                    [
+                        685,
+                        "p2",
+                        9
+                    ],
+                    [
+                        687,
+                        "p3",
+                        48
+                    ],
+                    [
+                        688,
+                        "p3",
+                        100
+                    ],
+                    [
+                        710,
+                        "p2",
+                        5
+                    ],
+                    [
+                        714,
+                        "p3",
+                        68
+                    ],
+                    [
+                        715,
+                        "p3",
+                        39
+                    ],
+                    [
+                        730,
+                        "p3",
+                        111
+                    ],
+                    [
+                        761,
+                        "p3",
+                        95
+                    ],
+                    [
+                        770,
+                        "p3",
+                        103
+                    ],
+                    [
+                        780,
+                        "p3",
+                        46
+                    ],
+                    [
+                        799,
+                        "p3",
+                        108
+                    ],
+                    [
+                        800,
+                        "p3",
+                        90
+                    ],
+                    [
+                        819,
+                        "p3",
+                        82
+                    ],
+                    [
+                        826,
+                        "p1",
+                        1
+                    ],
+                    [
+                        840,
+                        "p3",
+                        58
+                    ],
+                    [
+                        887,
+                        "p2",
+                        4
+                    ],
+                    [
+                        889,
+                        "p3",
+                        62
+                    ],
+                    [
+                        890,
+                        "p3",
+                        12
+                    ],
+                    [
+                        891,
+                        "p3",
+                        85
+                    ],
+                    [
+                        893,
+                        "p3",
+                        67
+                    ],
+                    [
+                        907,
+                        "p3",
+                        52
+                    ],
+                    [
+                        920,
+                        "p3",
+                        17
+                    ],
+                    [
+                        954,
+                        "p3",
+                        28
+                    ],
+                    [
+                        960,
+                        "p3",
+                        25
+                    ],
+                    [
+                        963,
+                        "p3",
+                        13
+                    ],
+                    [
+                        984,
+                        "p3",
+                        35
+                    ],
+                    [
+                        1013,
+                        "p3",
+                        80
+                    ],
+                    [
+                        1065,
+                        "p3",
+                        27
+                    ],
+                    [
+                        1081,
+                        "p3",
+                        53
+                    ],
+                    [
+                        1084,
+                        "p3",
+                        37
+                    ],
+                    [
+                        1086,
+                        "p3",
+                        45
+                    ],
+                    [
+                        1097,
+                        "p3",
+                        83
+                    ],
+                    [
+                        1113,
+                        "p3",
+                        86
+                    ],
+                    [
+                        1120,
+                        "p3",
+                        65
+                    ],
+                    [
+                        1160,
+                        "p3",
+                        30
+                    ],
+                    [
+                        1199,
+                        "p3",
+                        56
+                    ],
+                    [
+                        1215,
+                        "p3",
+                        66
+                    ],
+                    [
+                        1217,
+                        "p3",
+                        15
+                    ],
+                    [
+                        1218,
+                        "p3",
+                        19
+                    ],
+                    [
+                        1258,
+                        "p3",
+                        104
+                    ],
+                    [
+                        1262,
+                        "p3",
+                        36
+                    ],
+                    [
+                        1281,
+                        "p3",
+                        42
+                    ],
+                    [
+                        1411,
+                        "p3",
+                        107
+                    ],
+                    [
+                        1439,
+                        "p3",
+                        78
+                    ],
+                    [
+                        1450,
+                        "p3",
+                        98
+                    ],
+                    [
+                        1500,
+                        "p3",
+                        54
+                    ],
+                    [
+                        1513,
+                        "p3",
+                        91
+                    ],
+                    [
+                        1528,
+                        "p2",
+                        11
+                    ],
+                    [
+                        1533,
+                        "p2",
+                        2
+                    ],
+                    [
+                        1537,
+                        "p3",
+                        79
+                    ],
+                    [
+                        1591,
+                        "p3",
+                        101
+                    ],
+                    [
+                        1625,
+                        "p3",
+                        60
+                    ],
+                    [
+                        1628,
+                        "p3",
+                        69
+                    ],
+                    [
+                        1654,
+                        "p3",
+                        97
+                    ],
+                    [
+                        1691,
+                        "p3",
+                        71
+                    ],
+                    [
+                        1729,
+                        "p3",
+                        99
+                    ],
+                    [
+                        1743,
+                        "p3",
+                        88
+                    ],
+                    [
+                        1744,
+                        "p3",
+                        81
+                    ],
+                    [
+                        1746,
+                        "p3",
+                        73
+                    ],
+                    [
+                        1764,
+                        "p3",
+                        44
+                    ],
+                    [
+                        1773,
+                        "p3",
+                        59
+                    ],
+                    [
+                        1775,
+                        "p3",
+                        31
+                    ],
+                    [
+                        1796,
+                        "p3",
+                        43
+                    ],
+                    [
+                        1804,
+                        "p3",
+                        14
+                    ],
+                    [
+                        1827,
+                        "p3",
+                        23
+                    ],
+                    [
+                        1830,
+                        "p3",
+                        74
+                    ],
+                    [
+                        1869,
+                        "p3",
+                        57
+                    ],
+                    [
+                        1872,
+                        "p3",
+                        33
+                    ],
+                    [
+                        1880,
+                        "p2",
+                        3
+                    ],
+                    [
+                        1897,
+                        "p3",
+                        47
+                    ],
+                    [
+                        1922,
+                        "p3",
+                        64
+                    ],
+                    [
+                        1933,
+                        "p3",
+                        77
+                    ],
+                    [
+                        1950,
+                        "p3",
+                        109
+                    ],
+                    [
+                        1977,
+                        "p2",
+                        10
+                    ],
+                    [
+                        1987,
+                        "p3",
+                        24
+                    ]
+                ],
+                "instant_table_hash": "56321d6ddb92543a97e46a6cdfe4274da9cf602ed088582ebfed807941444b21"
+            }
+        },
+        {
+            "id": "063-instant-zero-quantity-tier-VERITY-2",
+            "kind": "instant_table",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-IW-A1EB22",
+            "server_seed": "4c38dd7d6f2959c10756a0ec13e633df43ac6d4acb5f6a3ecf3adcec7468d0e4",
+            "max_tickets": 500,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 0
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 4
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        75,
+                        "p2",
+                        4
+                    ],
+                    [
+                        145,
+                        "p2",
+                        3
+                    ],
+                    [
+                        222,
+                        "p2",
+                        2
+                    ],
+                    [
+                        293,
+                        "p2",
+                        1
+                    ]
+                ],
+                "instant_table_hash": "4658f66513eaf264c18e153695fe8fc7c7afb781e707af447aca50c3bac937b1"
+            }
+        },
+        {
+            "id": "064-instant-million-VERITY-2",
+            "kind": "instant_table",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-IW-BAFD00",
+            "server_seed": "abcf20c72e662ac9e2b1300d68c253bd8ad8e77d80f1821db3f9e43343d2fb39",
+            "max_tickets": 999999,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 3
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 50
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        68331,
+                        "p2",
+                        44
+                    ],
+                    [
+                        112694,
+                        "p2",
+                        15
+                    ],
+                    [
+                        115584,
+                        "p2",
+                        8
+                    ],
+                    [
+                        121490,
+                        "p2",
+                        47
+                    ],
+                    [
+                        121712,
+                        "p2",
+                        17
+                    ],
+                    [
+                        144639,
+                        "p1",
+                        1
+                    ],
+                    [
+                        161280,
+                        "p2",
+                        45
+                    ],
+                    [
+                        174897,
+                        "p1",
+                        2
+                    ],
+                    [
+                        181702,
+                        "p2",
+                        14
+                    ],
+                    [
+                        184152,
+                        "p2",
+                        48
+                    ],
+                    [
+                        184361,
+                        "p2",
+                        22
+                    ],
+                    [
+                        185616,
+                        "p2",
+                        18
+                    ],
+                    [
+                        188195,
+                        "p2",
+                        49
+                    ],
+                    [
+                        193396,
+                        "p2",
+                        6
+                    ],
+                    [
+                        199079,
+                        "p2",
+                        43
+                    ],
+                    [
+                        209838,
+                        "p2",
+                        19
+                    ],
+                    [
+                        242621,
+                        "p2",
+                        28
+                    ],
+                    [
+                        254250,
+                        "p2",
+                        5
+                    ],
+                    [
+                        281510,
+                        "p2",
+                        10
+                    ],
+                    [
+                        323225,
+                        "p2",
+                        13
+                    ],
+                    [
+                        325728,
+                        "p2",
+                        38
+                    ],
+                    [
+                        333843,
+                        "p2",
+                        27
+                    ],
+                    [
+                        401199,
+                        "p2",
+                        32
+                    ],
+                    [
+                        410940,
+                        "p2",
+                        36
+                    ],
+                    [
+                        435649,
+                        "p2",
+                        37
+                    ],
+                    [
+                        441187,
+                        "p2",
+                        33
+                    ],
+                    [
+                        449820,
+                        "p2",
+                        23
+                    ],
+                    [
+                        458499,
+                        "p2",
+                        30
+                    ],
+                    [
+                        482572,
+                        "p2",
+                        24
+                    ],
+                    [
+                        516139,
+                        "p2",
+                        21
+                    ],
+                    [
+                        529242,
+                        "p2",
+                        31
+                    ],
+                    [
+                        615471,
+                        "p2",
+                        51
+                    ],
+                    [
+                        622811,
+                        "p2",
+                        40
+                    ],
+                    [
+                        631569,
+                        "p2",
+                        12
+                    ],
+                    [
+                        651282,
+                        "p2",
+                        29
+                    ],
+                    [
+                        680075,
+                        "p2",
+                        4
+                    ],
+                    [
+                        690416,
+                        "p2",
+                        11
+                    ],
+                    [
+                        711564,
+                        "p2",
+                        7
+                    ],
+                    [
+                        721509,
+                        "p2",
+                        26
+                    ],
+                    [
+                        747076,
+                        "p2",
+                        46
+                    ],
+                    [
+                        757884,
+                        "p2",
+                        16
+                    ],
+                    [
+                        777833,
+                        "p2",
+                        41
+                    ],
+                    [
+                        821659,
+                        "p2",
+                        52
+                    ],
+                    [
+                        829628,
+                        "p2",
+                        34
+                    ],
+                    [
+                        839369,
+                        "p2",
+                        42
+                    ],
+                    [
+                        855090,
+                        "p2",
+                        25
+                    ],
+                    [
+                        922347,
+                        "p2",
+                        35
+                    ],
+                    [
+                        927668,
+                        "p2",
+                        53
+                    ],
+                    [
+                        958971,
+                        "p2",
+                        20
+                    ],
+                    [
+                        960950,
+                        "p2",
+                        39
+                    ],
+                    [
+                        962375,
+                        "p2",
+                        9
+                    ],
+                    [
+                        981312,
+                        "p2",
+                        50
+                    ],
+                    [
+                        995681,
+                        "p1",
+                        3
+                    ]
+                ],
+                "instant_table_hash": "5001ef852880e376e0b009b8daac4995e0601c98b28bd68a5c8b0db7e659ab01"
+            }
+        },
+        {
+            "id": "065-error-no-entries-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [],
+            "winner_count": 1,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "066-error-more-winners-than-entries-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab"
+                }
+            ],
+            "winner_count": 2,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "067-error-duplicate-ticket-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab"
+                },
+                {
+                    "ticket": 1,
+                    "owner": "cd"
+                }
+            ],
+            "winner_count": 1,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "068-error-ticket-zero-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [
+                {
+                    "ticket": 0,
+                    "owner": "ab"
+                }
+            ],
+            "winner_count": 1,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "069-error-owner-with-separator-VERITY-1",
+            "kind": "draw",
+            "spec": "VERITY-1",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab|c"
+                }
+            ],
+            "winner_count": 1,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "070-error-no-entries-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [],
+            "winner_count": 1,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "071-error-more-winners-than-entries-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab"
+                }
+            ],
+            "winner_count": 2,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "072-error-duplicate-ticket-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab"
+                },
+                {
+                    "ticket": 1,
+                    "owner": "cd"
+                }
+            ],
+            "winner_count": 1,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "073-error-ticket-zero-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [
+                {
+                    "ticket": 0,
+                    "owner": "ab"
+                }
+            ],
+            "winner_count": 1,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "074-error-owner-with-separator-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "ceea920524faae50f3b4667f1c198ec6e43ddf6b3fd9f988e258f78c250fcacb",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab|c"
+                }
+            ],
+            "winner_count": 1,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "075-error-odd-length-beacon-VERITY-2",
+            "kind": "draw",
+            "spec": "VERITY-2",
+            "competition_ref": "VTY-ERR",
+            "server_seed": "677151ec5f3260b0b68af59f52be63db4c7ae935b4b9b316b9d0a9beb298ef7e",
+            "beacon_randomness": "abc",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab"
+                }
+            ],
+            "winner_count": 1,
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "076-r2-two-entries-VERITY-2-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-5E45CA",
+            "draw_seed": "3de811cac0e19a46aaa59cc1cd39fe14105827dac7e5af8c856964c391ab1ea2",
+            "n": 1,
+            "forfeit_hash": "5c3359878a4edea8918fe5791b688c65d54962699ba9a6fd246a3789f18c38c6",
+            "beacon_randomness": "c21e3482fe0b6c1933db21908460802d7b49b2b607c31b1b716a30cf6ae703d7",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1c45ba7c38e4"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "3f4a244b4692"
+                }
+            ],
+            "won": [
+                2
+            ],
+            "expected": {
+                "eligible_count": 1,
+                "eligible_hash": "8065ee2c28ae3cf95129206d46e6c8b1ab9d0064ddd5ad969004e960da10884b",
+                "redraw_seed": "fa99c3290009b341b23bf50671231100120a995cb32e59aca1f323174703ae7b",
+                "index": 0,
+                "counter": 0,
+                "ticket": 1
+            }
+        },
+        {
+            "id": "077-r2-three-entries-VERITY-1-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-1",
+            "competition_ref": "VTY-R2-0AFF94",
+            "draw_seed": "36824feead2738d68d9ae24fbc49005121549d3bd0f2dced0161d8459b4f428e",
+            "n": 1,
+            "forfeit_hash": "4e8c5896d5fd21e6c7b207a1da10afd0a99a0b756f188dad2f60ec9a87318a02",
+            "beacon_randomness": "dd27367599d763d98da1abcc73a13e5f16940fe98459bed1c7c58918db8583f4",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1c45ba7c38e4"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "3f4a244b4692"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "d9358e934387"
+                }
+            ],
+            "won": [
+                1
+            ],
+            "expected": {
+                "eligible_count": 2,
+                "eligible_hash": "a7f06143452591d9995071933595ebdefb1f3087669eb7937365ae6625cea5fb",
+                "redraw_seed": "eab26253fec05566fbbd756841546853b5f7e834aed45e58cf065fa9dfe77a4c",
+                "index": 1,
+                "counter": 0,
+                "ticket": 3
+            }
+        },
+        {
+            "id": "078-r2-three-entries-VERITY-1-redraw-2",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-1",
+            "competition_ref": "VTY-R2-0AFF94",
+            "draw_seed": "36824feead2738d68d9ae24fbc49005121549d3bd0f2dced0161d8459b4f428e",
+            "n": 2,
+            "forfeit_hash": "70ad7b26cb19ae7f63918d0533017a5e805421acb3a6eb788eedb472e2aa317d",
+            "beacon_randomness": "50c2fd99445039389238e2808fa1dd3cb90900680ed2e879fc75d47b7a371525",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1c45ba7c38e4"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "3f4a244b4692"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "d9358e934387"
+                }
+            ],
+            "won": [
+                1,
+                3
+            ],
+            "expected": {
+                "eligible_count": 1,
+                "eligible_hash": "89a8a102b79a1b861117807c061ed61e358b2bbe5d4df447ba19c01c29d0d08b",
+                "redraw_seed": "cd92147247ca3e469b7895b2f70c87ddfb33d94e896dad0f7025d5f206e141d8",
+                "index": 0,
+                "counter": 0,
+                "ticket": 2
+            }
+        },
+        {
+            "id": "079-r2-small-VERITY-2-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-E88694",
+            "draw_seed": "678714f79f772161e7824ebb7a6d2ffe7a7f3d53bd4a9782db9217ab90b4c0a6",
+            "n": 1,
+            "forfeit_hash": "e9642818b2f96a93f4084e166f118cd702c5e1858a9a521cd4857f71ff2a07b4",
+            "beacon_randomness": "9bff51cff2e5c407b76e4ab5cbcb282ed4d5d6b9a5f740a77d4456c30eb14082",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1c45ba7c38e4"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "3f4a244b4692"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "d9358e934387"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "ee786b56d947"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "517a8a37a90b"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "03a3cdfb48a3"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "d5ddd3631a9b"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "a10415da47f5"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "6c0496a125ed"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "d594eedf4627"
+                }
+            ],
+            "won": [
+                10
+            ],
+            "expected": {
+                "eligible_count": 9,
+                "eligible_hash": "2bbef1f8b5f100814af219d6dbc856de156268800e4183fa7da0148ba44b2fba",
+                "redraw_seed": "8ee4c4e26569c9e76e66653018aaa94da4a2b67c2226a5ecec2aeeee23e124ce",
+                "index": 5,
+                "counter": 0,
+                "ticket": 6
+            }
+        },
+        {
+            "id": "080-r2-small-VERITY-2-redraw-2",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-E88694",
+            "draw_seed": "678714f79f772161e7824ebb7a6d2ffe7a7f3d53bd4a9782db9217ab90b4c0a6",
+            "n": 2,
+            "forfeit_hash": "e5b95e8c9132f6c132c609ad83551a0ea184cdb585660d5a3e6aa84b7decd2e2",
+            "beacon_randomness": "d0f3e707512e24da91d12e29fa0a422685828f2f11227df61332d9631c8ec426",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1c45ba7c38e4"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "3f4a244b4692"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "d9358e934387"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "ee786b56d947"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "517a8a37a90b"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "03a3cdfb48a3"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "d5ddd3631a9b"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "a10415da47f5"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "6c0496a125ed"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "d594eedf4627"
+                }
+            ],
+            "won": [
+                10,
+                6
+            ],
+            "expected": {
+                "eligible_count": 8,
+                "eligible_hash": "207b2c2a4481c76edd7a5ff46ed1c530c2dc84f6ccb65d7d33a2b0c363ac89db",
+                "redraw_seed": "c4651b880f48790c76c0aa0247e8aae0e316cd2a3b9a83e0845b083116665cad",
+                "index": 7,
+                "counter": 0,
+                "ticket": 9
+            }
+        },
+        {
+            "id": "081-r2-small-VERITY-2-redraw-3",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-E88694",
+            "draw_seed": "678714f79f772161e7824ebb7a6d2ffe7a7f3d53bd4a9782db9217ab90b4c0a6",
+            "n": 3,
+            "forfeit_hash": "f5f8b219aba20664be9dfd9cd02971b960a07ce4926ab9f448f87a325ab418a0",
+            "beacon_randomness": "4c61188797322d26414445c3a927a0d1d82a911f2d98cf032237ad8120747344",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1c45ba7c38e4"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "3f4a244b4692"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "d9358e934387"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "ee786b56d947"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "517a8a37a90b"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "03a3cdfb48a3"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "d5ddd3631a9b"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "a10415da47f5"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "6c0496a125ed"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "d594eedf4627"
+                }
+            ],
+            "won": [
+                10,
+                6,
+                9
+            ],
+            "expected": {
+                "eligible_count": 7,
+                "eligible_hash": "0c239153d13510604e9da311663f3b8ec5b0658d275a644837b5e85c9b5476f1",
+                "redraw_seed": "9aa00fe6e21e369525183e5bbe017be6f99593d43acc58d85738061abd141624",
+                "index": 2,
+                "counter": 0,
+                "ticket": 3
+            }
+        },
+        {
+            "id": "082-r2-small-VERITY-1-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-1",
+            "competition_ref": "VTY-R2-9B2428",
+            "draw_seed": "c1a074fabf1f089c2911c97cec7fdbbd0aac9f3d35a482bab83715184569bec0",
+            "n": 1,
+            "forfeit_hash": "842fa681a3db00aa604a3bb493d1bc51c3a2d71803c9d32f0ed09f409a1a9d9c",
+            "beacon_randomness": "1def3df13e8536166e7fbb022f12f4b1194e29d6e7a6b1f226ed93e946c1946f",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1c45ba7c38e4"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "3f4a244b4692"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "d9358e934387"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "ee786b56d947"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "517a8a37a90b"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "03a3cdfb48a3"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "d5ddd3631a9b"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "a10415da47f5"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "6c0496a125ed"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "d594eedf4627"
+                }
+            ],
+            "won": [
+                6
+            ],
+            "expected": {
+                "eligible_count": 9,
+                "eligible_hash": "30d5febb7f6e9d6ce6e8e50bdf1489efc50c7bcecf657d98d2cfd3ff564035c8",
+                "redraw_seed": "1954649c723ad248ad7dcfca3af3c036b4a09da155ec802b8dbe5c091031bb53",
+                "index": 0,
+                "counter": 0,
+                "ticket": 1
+            }
+        },
+        {
+            "id": "083-r2-small-VERITY-1-redraw-2",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-1",
+            "competition_ref": "VTY-R2-9B2428",
+            "draw_seed": "c1a074fabf1f089c2911c97cec7fdbbd0aac9f3d35a482bab83715184569bec0",
+            "n": 2,
+            "forfeit_hash": "395cf9835fc1f08aa94195c93a9572c1c76f0b86811ff20c7439ded6bbfc7605",
+            "beacon_randomness": "bd8425b3e1c694408e0e61f242d8b54450bfdeca10ffc3d06f8ee456802e5305",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1c45ba7c38e4"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "3f4a244b4692"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "d9358e934387"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "ee786b56d947"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "517a8a37a90b"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "03a3cdfb48a3"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "d5ddd3631a9b"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "a10415da47f5"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "6c0496a125ed"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "d594eedf4627"
+                }
+            ],
+            "won": [
+                6,
+                1
+            ],
+            "expected": {
+                "eligible_count": 8,
+                "eligible_hash": "675ecfc9fa0f6076bcc8cd8a558c377f2bdbc4690339c25c31a9e17a12d34502",
+                "redraw_seed": "816035c67b9dbd19eb1064b4a1ed46bb6bafe7ae3b698590d446f2b8c6749db0",
+                "index": 6,
+                "counter": 0,
+                "ticket": 9
+            }
+        },
+        {
+            "id": "084-r2-small-VERITY-1-redraw-3",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-1",
+            "competition_ref": "VTY-R2-9B2428",
+            "draw_seed": "c1a074fabf1f089c2911c97cec7fdbbd0aac9f3d35a482bab83715184569bec0",
+            "n": 3,
+            "forfeit_hash": "ff1bf08ae9224e2191487e5bccbdebaa67f3b6eb2c0a54ec6dfb869683518b3b",
+            "beacon_randomness": "8a82a6c81abb75bb0ef485d3a23cbbe880ba9b1f4e2a4a114cc4e36f79c9d83b",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1c45ba7c38e4"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "3f4a244b4692"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "d9358e934387"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "ee786b56d947"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "517a8a37a90b"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "03a3cdfb48a3"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "d5ddd3631a9b"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "a10415da47f5"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "6c0496a125ed"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "d594eedf4627"
+                }
+            ],
+            "won": [
+                6,
+                1,
+                9
+            ],
+            "expected": {
+                "eligible_count": 7,
+                "eligible_hash": "356d8a63a4f95538eb2ee3c1f1f01ee321078596cfcadba70b5de3eeea93c6e8",
+                "redraw_seed": "6f4a4eefd8f8a0997e2ebde29fc7f633e261f32ff98b0e311cdc0942c72d0657",
+                "index": 0,
+                "counter": 0,
+                "ticket": 2
+            }
+        },
+        {
+            "id": "085-r2-three-prizes-VERITY-2-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-F33F55",
+            "draw_seed": "0ddba5329555c74fa0b419e8e71b7d3160eb8f94a8d5050fb3be57494143a25b",
+            "n": 1,
+            "forfeit_hash": "3f5aceb759b8cff29838e0e867088a405ff441936d0cbeb041ae3cf576c33e13",
+            "beacon_randomness": "e619fecfde36222007b93b498aa9d4ddff4b06df3f4a75805ca0c137fa97f08b",
+            "entries_generator": {
+                "count": 1113,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 400
+            },
+            "won": [
+                417,
+                919,
+                605
+            ],
+            "expected": {
+                "eligible_count": 1110,
+                "eligible_hash": "ecc509b72434b6ba637dfb42d0c6c4af6291ac36028ad9b43feaab6a4def71f7",
+                "redraw_seed": "5051c8ed2ca1238ae22477cc869105e7ea34949657e19cfc2abd239537e784ef",
+                "index": 662,
+                "counter": 1,
+                "ticket": 665
+            }
+        },
+        {
+            "id": "086-r2-three-prizes-VERITY-2-redraw-2",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-F33F55",
+            "draw_seed": "0ddba5329555c74fa0b419e8e71b7d3160eb8f94a8d5050fb3be57494143a25b",
+            "n": 2,
+            "forfeit_hash": "c995a80e5cbb2434b210dc8e878bb742f83e837b318146849e89923676ea22f0",
+            "beacon_randomness": "6b08e82bdbc3d43c23e5773c17062e418eb166bdd3f7e1f70e7da45aaf2fdf98",
+            "entries_generator": {
+                "count": 1113,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 400
+            },
+            "won": [
+                417,
+                919,
+                605,
+                665
+            ],
+            "expected": {
+                "eligible_count": 1109,
+                "eligible_hash": "58cd632af4ae68603a4890d0016df1c9cb7a1f589c4bc386af6ce869fa0ca462",
+                "redraw_seed": "1c597dd495be7d303120971803aad1d65f9f166d8e24f642d443aefa39da12d0",
+                "index": 722,
+                "counter": 0,
+                "ticket": 726
+            }
+        },
+        {
+            "id": "087-r2-three-prizes-VERITY-2-redraw-3",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-F33F55",
+            "draw_seed": "0ddba5329555c74fa0b419e8e71b7d3160eb8f94a8d5050fb3be57494143a25b",
+            "n": 3,
+            "forfeit_hash": "f0c1d2234e6e1f37502a6c5098ac0941b986b69bf9861ce28492182df26b4e47",
+            "beacon_randomness": "f264fc3a90711ee742241cdc1ab7b8ae718b1ee0d885395de9bfa5c0daf29cad",
+            "entries_generator": {
+                "count": 1113,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 400
+            },
+            "won": [
+                417,
+                919,
+                605,
+                665,
+                726
+            ],
+            "expected": {
+                "eligible_count": 1108,
+                "eligible_hash": "f8776e8a680d7f6235f65a6c594afc9273d29531a31595a2b4113d9887312d14",
+                "redraw_seed": "64946e299ec642d4bc2b2ad4436801230d3ae7601797da205d0bbafaaf9f5d8c",
+                "index": 1070,
+                "counter": 0,
+                "ticket": 1076
+            }
+        },
+        {
+            "id": "088-r2-gappy-VERITY-1-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-1",
+            "competition_ref": "VTY-R2-5103B6",
+            "draw_seed": "363e947af27f46413a521a230111bd4973ca7e3133e8bddcf66104a2a441ce12",
+            "n": 1,
+            "forfeit_hash": "e21c191d6bac85335f208c7f8fc5403bef3aa079abae497f110b410afe690fd3",
+            "beacon_randomness": "2bb53a7b84eec5d189cbe088e9d60a24d55dc663d197130c4adf94e18db86e9c",
+            "entries_generator": {
+                "count": 2140,
+                "ticket_start": 7,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "won": [
+                4342,
+                2758
+            ],
+            "expected": {
+                "eligible_count": 2138,
+                "eligible_hash": "5dbf0394346c605d394d28c4722b6bfc2971b8e4d2c0edd2e3815cb5cf6abfc2",
+                "redraw_seed": "d5dc3a457929281ebf6b43f22d5e4f4936e8140a283495e1c8fe9c76688aab55",
+                "index": 1731,
+                "counter": 0,
+                "ticket": 5206
+            }
+        },
+        {
+            "id": "089-r2-gappy-VERITY-1-redraw-2",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-1",
+            "competition_ref": "VTY-R2-5103B6",
+            "draw_seed": "363e947af27f46413a521a230111bd4973ca7e3133e8bddcf66104a2a441ce12",
+            "n": 2,
+            "forfeit_hash": "8434674bd73a6bfb83076147678fa7946ae8bc9bc30fe9ccf147e6ac90bd8387",
+            "beacon_randomness": "19d82c486fe7ae4ba93fab41052f846ef83ee878469e7fd82a3760fc1f2467d9",
+            "entries_generator": {
+                "count": 2140,
+                "ticket_start": 7,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "won": [
+                4342,
+                2758,
+                5206
+            ],
+            "expected": {
+                "eligible_count": 2137,
+                "eligible_hash": "af3ddd77f52ad6dce288e3569feb9b2b2a6228876b26cc0a5fe7e76efb500834",
+                "redraw_seed": "1f0a57f9bd0c929bf13fccea695d76b566541c6e4525301c1e0eaab03acfd84d",
+                "index": 154,
+                "counter": 0,
+                "ticket": 469
+            }
+        },
+        {
+            "id": "090-r2-power-of-two-VERITY-2-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-EA5DC1",
+            "draw_seed": "e15232a88c6f800261865e7d2df0dab3f7d19780e6ab21fd68ca44da26f9a77d",
+            "n": 1,
+            "forfeit_hash": "7547d7762ccb3eb74942caaf115c207a435431d3cc8a2436e5009edd71c40e23",
+            "beacon_randomness": "0270960f970bb89903d3ad7df31b3384d721f211c7ac8c371131cf33cb3fdd70",
+            "entries_generator": {
+                "count": 65537,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 5000
+            },
+            "won": [
+                25849
+            ],
+            "expected": {
+                "eligible_count": 65536,
+                "eligible_hash": "53fde7fe0fdd928cba423ff3587d10aed7441f3b755d4f2d5058b77519c5446b",
+                "redraw_seed": "16d72191217a702f329d7c27307c11ea8e18abcade712317d3c87e1614364412",
+                "index": 26896,
+                "counter": 0,
+                "ticket": 26898
+            }
+        },
+        {
+            "id": "091-r2-power-of-two-VERITY-2-redraw-2",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-EA5DC1",
+            "draw_seed": "e15232a88c6f800261865e7d2df0dab3f7d19780e6ab21fd68ca44da26f9a77d",
+            "n": 2,
+            "forfeit_hash": "a00aa5883adde450c0d8f4c03e913b817ed5dbde2714c6830d04db2f5401d197",
+            "beacon_randomness": "60df2398209eb5d332d429bee9397b6af4307305d24a9667a2fc0a2b9b5905e4",
+            "entries_generator": {
+                "count": 65537,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 5000
+            },
+            "won": [
+                25849,
+                26898
+            ],
+            "expected": {
+                "eligible_count": 65535,
+                "eligible_hash": "262e1a30d8a8430df65c4c45ad8a7834cd856da67af5fb143772dd5d170e626b",
+                "redraw_seed": "b9afb999ea1617c897f7d40497591252a35d066d817999e988b21d4558490248",
+                "index": 46113,
+                "counter": 0,
+                "ticket": 46116
+            }
+        },
+        {
+            "id": "092-r2-large-VERITY-2-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-0966D1",
+            "draw_seed": "bb235fb78eed1d7aeac2464e1efdba2cd02a25804425821325d60a1faa7d38c2",
+            "n": 1,
+            "forfeit_hash": "a5c955d264c3dc57a90c5d17fb4d53cb3eb9b2c6ed1e84cb6de4ca451fdd4a16",
+            "beacon_randomness": "f3abf60d2c5948dbfddd928f3059ff252e92d31c8db410242cbc3a27b6f4f904",
+            "entries_generator": {
+                "count": 999999,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 50000
+            },
+            "won": [
+                584449
+            ],
+            "expected": {
+                "eligible_count": 999998,
+                "eligible_hash": "54c560c9dd128d85af4fb1351f8c2b6aa5f42c2a65be05d0685007ac03536501",
+                "redraw_seed": "bdd125902ddfc8686ecd6409bce4ec8cb7c1387ec8915ce0cdd01338a461b0fc",
+                "index": 85496,
+                "counter": 0,
+                "ticket": 85497
+            }
+        },
+        {
+            "id": "093-r2-256-eligible-VERITY-2-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-2",
+            "competition_ref": "VTY-R2-C2996B",
+            "draw_seed": "a5c6bc780f724dcf69d57502955b9ba3332ce04d2eb121de934f4d405b9e6453",
+            "n": 1,
+            "forfeit_hash": "599f48f0ca98645fe9dfaa9068da3edf66f5b5e1dc62d594c79c46e516379d43",
+            "beacon_randomness": "242958aa25a048ea932b36f2df26362d5fa4db8fd9c94647a37c44d7d8e4180b",
+            "entries_generator": {
+                "count": 258,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 29
+            },
+            "won": [
+                178,
+                233
+            ],
+            "expected": {
+                "eligible_count": 256,
+                "eligible_hash": "ac61fe8ffa4290da0882e63db0fffd3b2d48b5191b27f420683e6a8b85ef0d0e",
+                "redraw_seed": "fd01b10ccce785c4d2ec842c9a3accafed81c9eab9a849f1d680b4b5ba5ae9da",
+                "index": 218,
+                "counter": 0,
+                "ticket": 220
+            }
+        },
+        {
+            "id": "094-r2-257-eligible-VERITY-1-redraw-1",
+            "kind": "redraw_r2",
+            "competition_spec": "VERITY-1",
+            "competition_ref": "VTY-R2-19F759",
+            "draw_seed": "2a6b77939ec92793bb0d7afcef7ae2c8c09c83c56f88cc8e80c78070c2fddd95",
+            "n": 1,
+            "forfeit_hash": "71c39309f898bb6e6217d0256e1416298ae9b158403b8e3cd43ae47182becc66",
+            "beacon_randomness": "e6e1944fa9c2e5379da8beac14c0b63ba95ece515de80ae5b7224b0476a3588b",
+            "entries_generator": {
+                "count": 258,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 29
+            },
+            "won": [
+                248
+            ],
+            "expected": {
+                "eligible_count": 257,
+                "eligible_hash": "efa0bb571716d7b6ab636faa10c4ff1f056c8b0cf1e5b1c65e21c576c3a2fd9a",
+                "redraw_seed": "44d3770e00e73f4aa1130bc039e6e4613a8b20054f76fb5f70cf8311334c4e36",
+                "index": 182,
+                "counter": 0,
+                "ticket": 183
+            }
+        },
+        {
+            "id": "095-r2-none-left",
+            "kind": "redraw_r2",
+            "competition_ref": "VTY-R2-ERR",
+            "draw_seed": "610362fac9d02c400033d42ea7d4ab8bd19b3b477b49ef4349ea5082b71fa207",
+            "n": 1,
+            "forfeit_hash": "93167ec249bca573df2e482817afc9f27db8f6c0f6623e0c24af8f0ab08fce8e",
+            "beacon_randomness": "60b055f516b137222db1d2bc9b9df7616e10d83b75e0ceee23ad373ec51e5160",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "cd"
+                }
+            ],
+            "won": [
+                1,
+                2
+            ],
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "096-r2-n-zero",
+            "kind": "redraw_r2",
+            "competition_ref": "VTY-R2-ERR",
+            "draw_seed": "610362fac9d02c400033d42ea7d4ab8bd19b3b477b49ef4349ea5082b71fa207",
+            "n": 0,
+            "forfeit_hash": "2471213a2aa9c1e8ec5d7af5f017cb61e318dbc926f5746bbdf80680bcb661bd",
+            "beacon_randomness": "701130be9755daca8eaa0a302dfb47d8150e6d7b04d2129c7197d62177532bd4",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "cd"
+                }
+            ],
+            "won": [
+                1
+            ],
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "097-round-on-a-round",
+            "kind": "redraw_round",
+            "scheduled_at": 1782803364,
+            "close_delay_seconds": 60,
+            "commit_ahead_seconds": 9,
+            "expected": {
+                "beacon_planned_round": 30000020,
+                "beacon_round": 30000020,
+                "beacon_late": false
+            }
+        },
+        {
+            "id": "098-round-between-rounds",
+            "kind": "redraw_round",
+            "scheduled_at": 1782803365,
+            "close_delay_seconds": 60,
+            "commit_ahead_seconds": 9,
+            "expected": {
+                "beacon_planned_round": 30000021,
+                "beacon_round": 30000021,
+                "beacon_late": false
+            }
+        },
+        {
+            "id": "099-round-just-before",
+            "kind": "redraw_round",
+            "scheduled_at": 1782803366,
+            "close_delay_seconds": 60,
+            "commit_ahead_seconds": 9,
+            "expected": {
+                "beacon_planned_round": 30000021,
+                "beacon_round": 30000021,
+                "beacon_late": false
+            }
+        },
+        {
+            "id": "100-round-drand-agrees",
+            "kind": "redraw_round",
+            "scheduled_at": 1782803365,
+            "close_delay_seconds": 60,
+            "commit_ahead_seconds": 9,
+            "drand_latest_round": 30000000,
+            "seconds_since_latest": 1,
+            "expected": {
+                "beacon_planned_round": 30000021,
+                "beacon_round": 30000021,
+                "beacon_late": false
+            }
+        },
+        {
+            "id": "101-round-clock-30s-behind",
+            "kind": "redraw_round",
+            "scheduled_at": 1782803364,
+            "close_delay_seconds": 60,
+            "commit_ahead_seconds": 9,
+            "drand_latest_round": 30000010,
+            "seconds_since_latest": 0.5,
+            "expected": {
+                "beacon_planned_round": 30000020,
+                "beacon_round": 30000020,
+                "beacon_late": false
+            }
+        },
+        {
+            "id": "102-round-clock-75s-behind-late",
+            "kind": "redraw_round",
+            "scheduled_at": 1782803364,
+            "close_delay_seconds": 60,
+            "commit_ahead_seconds": 9,
+            "drand_latest_round": 30000025,
+            "seconds_since_latest": 0,
+            "expected": {
+                "beacon_planned_round": 30000020,
+                "beacon_round": 30000029,
+                "beacon_late": true
+            }
+        },
+        {
+            "id": "103-round-clock-behind-slow-relay-late",
+            "kind": "redraw_round",
+            "scheduled_at": 1782803364,
+            "close_delay_seconds": 60,
+            "commit_ahead_seconds": 9,
+            "drand_latest_round": 30000021,
+            "seconds_since_latest": 7.25,
+            "expected": {
+                "beacon_planned_round": 30000020,
+                "beacon_round": 30000028,
+                "beacon_late": true
+            }
+        }
+    ]
+}

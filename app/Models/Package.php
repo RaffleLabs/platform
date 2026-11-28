@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use App\Models\Concerns\Audited;
+use App\Models\Concerns\UsesCentralConnection;
 use Illuminate\Database\Eloquent\Model;
 
 /** A done-for-you build that is paid for upfront (Starter, Growth, Bespoke). */
 class Package extends Model
 {
-    use Audited;
+    use Audited, UsesCentralConnection;
 
     protected $guarded = ['id'];
 

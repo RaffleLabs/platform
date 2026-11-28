@@ -42,6 +42,14 @@ return [
             'synchronous' => null,
         ],
 
+        // Each operator's own database (competitions, orders, customers, Verity's tables). Placeholder only:
+        // App\Tenancy\OperatorDatabase fills it in for the active operator. See config/platform.php.
+        'operator' => [
+            'driver' => 'sqlite',
+            'database' => ':memory:',
+            'prefix' => '',
+        ],
+
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),

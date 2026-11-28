@@ -7,16 +7,17 @@ use App\Models\OperatorDomain;
 use App\Models\User;
 use App\Tenancy\HostResolver;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\WithOperators;
 use Tests\TestCase;
 
 class TenancyTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase, WithOperators;
 
     public function test_free_subdomain_shows_that_operators_storefront(): void
     {
-        Operator::create(['name' => 'Northstar Prizes', 'slug' => 'northstar', 'status' => 'live']);
-        Operator::create(['name' => 'Vault Nine', 'slug' => 'vaultnine', 'status' => 'live']);
+        $this->makeOperator(['name' => 'Northstar Prizes', 'slug' => 'northstar']);
+        $this->makeOperator(['name' => 'Vault Nine', 'slug' => 'vaultnine']);
 
         $this->get('http://northstar.rafflelabs.test/')->assertOk()->assertSee('Northstar Prizes')->assertDontSee('Vault Nine');
         $this->get('http://vaultnine.rafflelabs.test/')->assertOk()->assertSee('Vault Nine');
@@ -31,7 +32,7 @@ class TenancyTest extends TestCase
 
     public function test_custom_domain_only_works_once_verified(): void
     {
-        $op = Operator::create(['name' => 'Northstar Prizes', 'slug' => 'northstar', 'status' => 'live']);
+        $op = $this->makeOperator(['name' => 'Northstar Prizes', 'slug' => 'northstar']);
         $d = OperatorDomain::create(['operator_id' => $op->id, 'host' => 'northstarprizes.co.uk', 'is_primary' => true]);
         $this->get('http://northstarprizes.co.uk/')->assertNotFound();
 
@@ -64,12 +65,12 @@ class TenancyTest extends TestCase
     public function test_operator_admin_pages_are_platform_admin_only(): void
     {
         $op = Operator::create(['name' => 'Northstar', 'slug' => 'northstar']);
-        $this->actingAs(User::factory()->create())->get("/admin/operators/{$op->id}")->assertForbidden();
+        $this->actingAs(User::factory()->create())->get("/admin/operators/{$op->slug}")->assertForbidden();
 
         $admin = User::factory()->create();
         $admin->forceFill(['platform_role' => 'staff'])->save();
         $this->actingAs($admin)->get('/admin/operators')->assertOk();
-        $this->actingAs($admin)->put("/admin/operators/{$op->id}", ['status' => 'live', 'billing_model' => 'done_for_you'])->assertSessionHasNoErrors();
+        $this->actingAs($admin)->put("/admin/operators/{$op->slug}", ['status' => 'live', 'billing_model' => 'done_for_you'])->assertSessionHasNoErrors();
         $this->assertSame('done_for_you', $op->fresh()->billing_model);
     }
 }

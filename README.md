@@ -10,7 +10,9 @@ Pay-monthly competition websites for UK prize-competition operators, plus the do
 
 ## Stack
 
-Laravel 12 · Inertia 2 + React 19 + TypeScript · Tailwind 4 · shadcn/ui. Storefronts and the marketing site render on the server for SEO. Draws run on [Verity](https://github.com/RaffleLabs/Verity) (phase 2).
+Laravel 12 · Inertia 2 + React 19 + TypeScript · Tailwind 4 · shadcn/ui. Storefronts and the marketing site render on the server for SEO. Draws run on [Verity](https://github.com/RaffleLabs/Verity), pinned in `packages/verity`.
+
+Each operator has its own database (competitions, customers, orders and Verity's draw records); the platform's own data (users, operators, plans) is in the central database. See `CLAUDE.md` for how the two fit together.
 
 ## Changing prices
 
@@ -28,14 +30,25 @@ Leave a price blank if it isn't decided yet: the site shows "Price coming soon",
 ```bash
 composer install && npm install
 cp .env.example .env && php artisan key:generate
-touch database/database.sqlite && php artisan migrate --seed
+touch database/database.sqlite && php artisan migrate --seed   # also creates the demo operator's database
 composer dev
+php artisan schedule:work    # in another terminal: closes and draws competitions
 ```
 
 Point `app.rafflelabs.test`, `rafflelabs.test` and `*.rafflelabs.test` at 127.0.0.1 (Herd/Valet do this for you). The local seed creates:
 
 - `admin@rafflelabs.test` / `password`: RaffleLabs super-admin
-- `owner@northstar.test` / `password`: owner of the demo operator at `northstar.rafflelabs.test`
+- `owner@northstar.test` / `password`: owner of the demo operator at `northstar.rafflelabs.test`, with four live demo competitions (admin at `/sites/northstar`)
+
+After pulling new operator migrations run `php artisan operators:migrate`.
+
+## Production checklist
+
+- MySQL or MariaDB, with `OPERATOR_DB_DRIVER=mysql`. The database user needs `CREATE` (a database per operator) and `TRIGGER` (Verity's guards); see `packages/verity/INTEGRATION.md` §1.
+- `ext-gmp` on every server that runs the scheduler.
+- `VERITY_BEACON=drand`, plus `VERITY_SEED_KEY`, `VERITY_OWNER_PEPPER` (back both up offline), `VERITY_ALERT_EMAILS`, `VERITY_ANCHOR_EMAILS`, `VERITY_TSA_URL`.
+- `php artisan schedule:run` every minute and a queue worker (live draws).
+- Deploys run `php artisan migrate --force && php artisan operators:migrate`.
 
 ## Tests
 
@@ -46,8 +59,8 @@ npx tsc --noEmit && npm run lint
 
 ## Build plan
 
-1. **Foundations** (this): multi-tenant operators, roles, super-admin, editable plans/packages/add-ons, audit log
-2. Competitions and Verity draws
+1. **Foundations**: multi-tenant operators, roles, super-admin, editable plans/packages/add-ons, audit log
+2. **Competitions and Verity draws**: operator databases, competition admin, publishing, live and scheduled draws, winners
 3. Storefront and checkout
 4. Sign-up and site builder
 5. Growth features

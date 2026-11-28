@@ -1,0 +1,47 @@
+== VTY-CNLVYP (example-cycle-lbay) status=drawn
+  PASS  spec: VERITY-3
+  PASS  drand parameters are the spec's (chain hash, key, genesis, period)
+  PASS  SHA-256(revealed_seed) == commitment
+  PASS  instant table hash: 43 rows, 721a969f8705c5d6...
+  PASS  instant table rows equal the published table: 43 published
+  PASS  entries hash of the published entries: 123 entries
+  PASS  entries_count matches the list: 123
+  PASS  beacon_randomness == SHA-256(signature)
+  PASS  drand BLS signature (bls-unchained-g1-rfc9380): round 33865614, py_ecc 8.0.0
+  PASS  round_time(beacon_round) > closed_at: 1794400206 > 1794400148
+  PASS  beacon_round == beacon_planned_round: 33865614
+  PASS  planned round is round_at(closes_at + 60): 33865614
+  PASS  draw_seed: eaf13b9f824671df...
+  PASS  winning tickets (k=3), in order: [144, 3580, 730]
+  PASS  redraw 1: numbered in order: position 1 in redraws[]
+  PASS  redraw 1 (R2): forfeit event is on the chain (forfeit_seq, forfeit_hash): seq 46
+  PASS  redraw 1 (R2): forfeit event's ticket and place: ticket 144, position 1
+  PASS  redraw 1 (R2): draw.redraw_scheduled links the forfeit and matches the record: seq 47
+  PASS  redraw 1 (R2): forfeited ticket is a current winner: ticket 144; W = [144, 730, 3580]
+  PASS  redraw 1 (R2): eligible list (count and hash): M = 120, 6ddd3e9697626666...
+  PASS  redraw 1 (R2): margins (close delay >= 60 s, ahead >= 3 s): close_delay_seconds 60, commit_ahead_seconds 9
+  PASS  redraw 1 (R2): round rule re-run (5.6.1 step 3): planned, round, late: published (33865636, 33865636, False), re-run (33865636, 33865636, False)
+  PASS  redraw 1 (R2): round_time(beacon_round) > schedule occurred_at: 1794400272 > 1794400210
+  PASS  redraw 1 (R2): beacon_randomness == SHA-256(signature)
+  PASS  redraw 1 (R2): drand BLS signature: round 33865636
+  PASS  redraw 1 (R2): redraw_seed: b42261a92b0b6e79...
+  PASS  redraw 1 (R2): winning ticket is R[index]: index 96, ticket 4039
+  PASS  redraw 1 (R2): the replacement hadn't won: ticket 4039
+  PASS  redraw 1 (R2): draw.redrawn links the schedule and matches the record: seq 48, schedule_seq 47
+  PASS  this competition's audit events re-hash: 48 events
+  PASS  commitment at publish
+  PASS  spec at publish: VERITY-3
+  PASS  table hash at publish
+  PASS  instant prizes (key, quantity, order) at publish
+  PASS  max_tickets at publish
+  PASS  planned round on the chain: chain 33865614, record 33865614
+  PASS  on-time close used the planned round: round 33865614, planned 33865614
+  PASS  entries hash and count at close
+  PASS  beacon round at close
+  PASS  seed, draw seed and beacon at draw
+  PASS  winning tickets at draw
+  PASS  spec at draw
+  PASS  owner tags of order.paid events (section 3 formula): 42 orders
+  -> verified (43 PASS)
+
+1 verified, 0 failed, 0 not drawn (void or pending)

@@ -1,0 +1,2030 @@
+{
+    "data": {
+        "competition": {
+            "ref": "VTY-CNLVYP",
+            "slug": "example-cycle-lbay",
+            "title": "Example cycle",
+            "status": "drawn",
+            "ticket_price_pence": 200,
+            "winner_count": 3,
+            "closes_at": "2026-11-11T12:29:06Z",
+            "drawn_at": "2026-11-11T12:30:09Z",
+            "end_prizes": [
+                {
+                    "position": 1,
+                    "name": "First prize",
+                    "value_pence": 100000
+                },
+                {
+                    "position": 2,
+                    "name": "Second prize",
+                    "value_pence": 25000
+                },
+                {
+                    "position": 3,
+                    "name": "Third prize",
+                    "value_pence": 5000
+                }
+            ],
+            "minimum": null,
+            "max_tickets": 5000,
+            "tickets_sold": 123
+        },
+        "verity": {
+            "spec": "VERITY-3",
+            "ticket_allocation": "random",
+            "commitment": "c06dc408ff2d54bd579e4f419ec9ed31287b3926da30590f06c0b7385da68382",
+            "instant_table_hash": "721a969f8705c5d6a7385ef79b201226bf13c4b10f977f4090b30ecebf699587",
+            "entries_hash": "1a12fdb50f07872edd2106b10feae4483920d737ccf4a66e415edbe5c5e78ebe",
+            "entries_count": 123,
+            "closed_at": "2026-11-11T12:29:08Z",
+            "closed_late_seconds": null,
+            "beacon_source": "drand-quicknet",
+            "beacon_planned_round": 33865614,
+            "beacon_round": 33865614,
+            "beacon_late": false,
+            "drand_latest_round": 33865594,
+            "beacon_randomness": "ef23c353f6b77402e99ff92ff9182e6b434cdf9cab949c8f65b75dd729df65c2",
+            "beacon_signature": "b58695720ec8a20f0cca7bece2c3fe30d45b96d382400fb8cb3b128d65a0b83298bfce1fb49c368f1f2ae9767530e95b",
+            "draw_seed": "eaf13b9f824671df2cb74666b7b92ff3f4c283bf5f225e66780da26e9c2ab8d3",
+            "revealed_seed": "f4ef690b07b05a7ee0e3c3fcc290bcfe66d220f969ce09289890a3d157219fe9",
+            "winner_count": 3,
+            "min_entries": null
+        },
+        "entries": [
+            {
+                "ticket": 144,
+                "owner": "09802ca294a6",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 179,
+                "owner": "8c474f0b8bcb",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 203,
+                "owner": "a0b439c4c9da",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 215,
+                "owner": "f5e8187a3a14",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 223,
+                "owner": "50b5d176d320",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 255,
+                "owner": "4eb0eaf4dfc7",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 271,
+                "owner": "52a91531b141",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 331,
+                "owner": "6c448e9c6af5",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 368,
+                "owner": "49b9e3d0c69f",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 430,
+                "owner": "a0b439c4c9da",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 439,
+                "owner": "bccfb853eb92",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 530,
+                "owner": "1cb82035cbf6",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 562,
+                "owner": "4eb0eaf4dfc7",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 730,
+                "owner": "c22ca6d6d192",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 750,
+                "owner": "e7a7b05e57be",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 770,
+                "owner": "8c474f0b8bcb",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 823,
+                "owner": "35abfaa09f3c",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 835,
+                "owner": "c22ca6d6d192",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 854,
+                "owner": "d28914979c03",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 881,
+                "owner": "037a7f58f30d",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 888,
+                "owner": "305ac95eb2f7",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 930,
+                "owner": "305ac95eb2f7",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 978,
+                "owner": "cafdfefaacf2",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1044,
+                "owner": "ca5d38b260a7",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1086,
+                "owner": "5a94ce4438c8",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1178,
+                "owner": "35abfaa09f3c",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1195,
+                "owner": "ffcef50dd94a",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1233,
+                "owner": "4ef3b384bd69",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1244,
+                "owner": "0e9c9de6a799",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1353,
+                "owner": "52a91531b141",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1428,
+                "owner": "2f88e2971a1f",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1694,
+                "owner": "d5d9d597381f",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1716,
+                "owner": "1cb82035cbf6",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1738,
+                "owner": "d28914979c03",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1818,
+                "owner": "08f5b1caa23c",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1850,
+                "owner": "f5e8187a3a14",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1853,
+                "owner": "9d55930edeb5",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1858,
+                "owner": "397b7d371242",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1867,
+                "owner": "397b7d371242",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1902,
+                "owner": "308cf67abad3",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1940,
+                "owner": "4726732e2a41",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 1942,
+                "owner": "0e9c9de6a799",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2061,
+                "owner": "308cf67abad3",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2102,
+                "owner": "08f5b1caa23c",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2174,
+                "owner": "e7a7b05e57be",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2185,
+                "owner": "52a91531b141",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2218,
+                "owner": "089eba083819",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2248,
+                "owner": "50b5d176d320",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2284,
+                "owner": "4eb0eaf4dfc7",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2289,
+                "owner": "4eb0eaf4dfc7",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2326,
+                "owner": "c22ca6d6d192",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2353,
+                "owner": "08f5b1caa23c",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2386,
+                "owner": "cafdfefaacf2",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2415,
+                "owner": "089eba083819",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2426,
+                "owner": "037a7f58f30d",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2458,
+                "owner": "8c474f0b8bcb",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2467,
+                "owner": "09802ca294a6",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2510,
+                "owner": "bccfb853eb92",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2524,
+                "owner": "0e9c9de6a799",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2623,
+                "owner": "cb56d49b8f45",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2672,
+                "owner": "ed74b6c4e8fc",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2678,
+                "owner": "e7a7b05e57be",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2721,
+                "owner": "6c448e9c6af5",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2780,
+                "owner": "ed74b6c4e8fc",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2783,
+                "owner": "bccfb853eb92",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2941,
+                "owner": "35abfaa09f3c",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2953,
+                "owner": "07b48d07e294",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2995,
+                "owner": "089eba083819",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 2998,
+                "owner": "09802ca294a6",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3021,
+                "owner": "d4939f35b6fd",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3053,
+                "owner": "e7a7b05e57be",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3117,
+                "owner": "f5e8187a3a14",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3119,
+                "owner": "0d20d370092f",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3136,
+                "owner": "305ac95eb2f7",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3164,
+                "owner": "4726732e2a41",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3304,
+                "owner": "e7a7b05e57be",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3352,
+                "owner": "713ddcfadd58",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3402,
+                "owner": "6c448e9c6af5",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3449,
+                "owner": "ffcef50dd94a",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3473,
+                "owner": "397b7d371242",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3487,
+                "owner": "a0b439c4c9da",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3532,
+                "owner": "4ef3b384bd69",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3552,
+                "owner": "4eb0eaf4dfc7",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3565,
+                "owner": "4ef3b384bd69",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3580,
+                "owner": "d4939f35b6fd",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3615,
+                "owner": "d4939f35b6fd",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3644,
+                "owner": "5a94ce4438c8",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3671,
+                "owner": "6c448e9c6af5",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3724,
+                "owner": "ed74b6c4e8fc",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3730,
+                "owner": "308cf67abad3",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3734,
+                "owner": "bccfb853eb92",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3744,
+                "owner": "0d20d370092f",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3772,
+                "owner": "1cb82035cbf6",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3807,
+                "owner": "a0b439c4c9da",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3855,
+                "owner": "120007007554",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3913,
+                "owner": "49b9e3d0c69f",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3933,
+                "owner": "ffcef50dd94a",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 3960,
+                "owner": "e9cba440d624",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4005,
+                "owner": "9d55930edeb5",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4039,
+                "owner": "a0b439c4c9da",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4060,
+                "owner": "308cf67abad3",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4065,
+                "owner": "08f5b1caa23c",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4108,
+                "owner": "4c424143ed4d",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4124,
+                "owner": "ed74b6c4e8fc",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4165,
+                "owner": "c1353189f5d9",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4212,
+                "owner": "c22ca6d6d192",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4301,
+                "owner": "ffcef50dd94a",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4329,
+                "owner": "ffcef50dd94a",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4448,
+                "owner": "cafdfefaacf2",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4502,
+                "owner": "713ddcfadd58",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4527,
+                "owner": "9d55930edeb5",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4532,
+                "owner": "f5e8187a3a14",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4606,
+                "owner": "0e9c9de6a799",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4661,
+                "owner": "fb46ee6574ba",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4686,
+                "owner": "07b48d07e294",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4748,
+                "owner": "4ef3b384bd69",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4809,
+                "owner": "089eba083819",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4819,
+                "owner": "0e9c9de6a799",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4839,
+                "owner": "089eba083819",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4927,
+                "owner": "08f5b1caa23c",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4960,
+                "owner": "6c448e9c6af5",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4961,
+                "owner": "d4939f35b6fd",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            },
+            {
+                "ticket": 4993,
+                "owner": "cafdfefaacf2",
+                "origin": "VTY-CNLVYP",
+                "from": "-"
+            }
+        ],
+        "carried_in": [],
+        "carried_to": null,
+        "instant_prizes": [
+            {
+                "prize": "p1",
+                "name": "Instant 5",
+                "quantity": 40
+            },
+            {
+                "prize": "p2",
+                "name": "Instant 50",
+                "quantity": 3
+            }
+        ],
+        "instant_table": [
+            {
+                "ticket": 52,
+                "prize": "p1"
+            },
+            {
+                "ticket": 155,
+                "prize": "p1"
+            },
+            {
+                "ticket": 247,
+                "prize": "p1"
+            },
+            {
+                "ticket": 424,
+                "prize": "p1"
+            },
+            {
+                "ticket": 454,
+                "prize": "p1"
+            },
+            {
+                "ticket": 490,
+                "prize": "p1"
+            },
+            {
+                "ticket": 494,
+                "prize": "p1"
+            },
+            {
+                "ticket": 569,
+                "prize": "p1"
+            },
+            {
+                "ticket": 690,
+                "prize": "p1"
+            },
+            {
+                "ticket": 866,
+                "prize": "p1"
+            },
+            {
+                "ticket": 948,
+                "prize": "p1"
+            },
+            {
+                "ticket": 1100,
+                "prize": "p1"
+            },
+            {
+                "ticket": 1103,
+                "prize": "p2"
+            },
+            {
+                "ticket": 1266,
+                "prize": "p1"
+            },
+            {
+                "ticket": 1814,
+                "prize": "p1"
+            },
+            {
+                "ticket": 2827,
+                "prize": "p1"
+            },
+            {
+                "ticket": 2889,
+                "prize": "p1"
+            },
+            {
+                "ticket": 2897,
+                "prize": "p1"
+            },
+            {
+                "ticket": 2981,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3113,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3118,
+                "prize": "p2"
+            },
+            {
+                "ticket": 3175,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3206,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3240,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3288,
+                "prize": "p2"
+            },
+            {
+                "ticket": 3377,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3476,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3606,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3726,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3943,
+                "prize": "p1"
+            },
+            {
+                "ticket": 3989,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4021,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4133,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4281,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4304,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4305,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4306,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4642,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4662,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4679,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4911,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4973,
+                "prize": "p1"
+            },
+            {
+                "ticket": 4978,
+                "prize": "p1"
+            }
+        ],
+        "winning_tickets": [
+            144,
+            3580,
+            730
+        ],
+        "redraws": [
+            {
+                "redraw": 1,
+                "protocol": "R2",
+                "status": "done",
+                "forfeited_ticket": 144,
+                "position": 1,
+                "forfeit_seq": 46,
+                "forfeit_hash": "a52828dd1cc93fb07dbb32884193cbfc78c197056506d3bcc05c3761499417e6",
+                "eligible_count": 120,
+                "eligible_hash": "6ddd3e96976266667e9ee690d0ac39f211cc965a6f0d4306bf3e855a2ac571f4",
+                "scheduled_at": "2026-11-11T12:30:10Z",
+                "schedule_seq": 47,
+                "beacon_source": "drand-quicknet",
+                "beacon_planned_round": 33865636,
+                "beacon_round": 33865636,
+                "beacon_late": false,
+                "round_time": "2026-11-11T12:31:12Z",
+                "witnesses": [],
+                "drand_latest_round": 33865614,
+                "ms_since_latest": 394,
+                "beacon_randomness": "5334150a0fbf26e5d731f1c6ff02693ad23074f640564207aeca5a93cae9d312",
+                "beacon_signature": "8d8297a6fa2426e04feb789478db96b70a3dfdec96da0845f90971b7619aa462a76b37c7047244c200cf81ca3cf44aaa",
+                "redraw_seed": "b42261a92b0b6e791e3877552382368877c3c05c8bbb10f79dc9b7eac3218446",
+                "index": 96,
+                "winning_ticket": 4039,
+                "drawn_at": "2026-11-11T12:31:15Z"
+            }
+        ],
+        "redraw_r2_since": "2026-11-11T12:28:21Z",
+        "forfeits": [],
+        "notice": null,
+        "close_witnesses": [],
+        "drand": {
+            "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+            "base_url": "https://api.drand.sh",
+            "public_key": "83cf0f2896adee7eb8b5f01fcad3912212c437e0073e911fb90022d3e760183c8c4b450b6a0a6c3ac6a5776a2d1064510d1fec758c921cc22b0e17e63aaf4bcb5ed66304de9cf809bd274ca73bab4af5a6e9c76a4bc09e76eae8991ef5ece45a",
+            "genesis_time": 1692803367,
+            "period": 3,
+            "close_delay_seconds": 60,
+            "commit_ahead_seconds": 9
+        },
+        "engine": {
+            "version": "verity-v3.0",
+            "engine_sha256": "bba741fdda0bb9e7623c2a5b5b3af2a56120f4d881aade527428c9b826f4eaff",
+            "draw_path_sha256": "ab56f10c5907ab97ade213313de4ce0ada7efc76acd32340abaf2939ed5ea935"
+        },
+        "audit": [
+            {
+                "seq": 1,
+                "type": "competition.published",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "spec": "VERITY-3",
+                    "ticket_allocation": "random",
+                    "title": "Example cycle",
+                    "ticket_price_pence": 200,
+                    "max_tickets": 5000,
+                    "closes_at": "2026-11-11T12:29:06Z",
+                    "commitment": "c06dc408ff2d54bd579e4f419ec9ed31287b3926da30590f06c0b7385da68382",
+                    "instant_table_hash": "721a969f8705c5d6a7385ef79b201226bf13c4b10f977f4090b30ecebf699587",
+                    "beacon_planned_round": 33865614,
+                    "instant_prizes": [
+                        {
+                            "key": "p1",
+                            "name": "Instant 5",
+                            "quantity": 40
+                        },
+                        {
+                            "key": "p2",
+                            "name": "Instant 50",
+                            "quantity": 3
+                        }
+                    ],
+                    "winner_count": 3,
+                    "end_prizes": [
+                        {
+                            "position": 1,
+                            "name": "First prize",
+                            "value_pence": 100000
+                        },
+                        {
+                            "position": 2,
+                            "name": "Second prize",
+                            "value_pence": 25000
+                        },
+                        {
+                            "position": 3,
+                            "name": "Third prize",
+                            "value_pence": 5000
+                        }
+                    ]
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "4493df3882d897d893975f9872699049dc11909402137e5748e31e749f2b6acb"
+            },
+            {
+                "seq": 2,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-KWDJLCVV",
+                    "owner_tag": "07b48d07e294",
+                    "owner_hash": "b1425493608d643dbc1f5c57da3227963b66e6324b5ff0dde23bcd1c90b3a681",
+                    "tickets": [
+                        2953,
+                        4686
+                    ],
+                    "total_pence": 400,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "4493df3882d897d893975f9872699049dc11909402137e5748e31e749f2b6acb",
+                "hash": "a8cca85a2f93570db092a96f81d34ea6b0c4b3e3ecfc5491342a2196c3cd0437"
+            },
+            {
+                "seq": 3,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-DPTMAQAS",
+                    "owner_tag": "09802ca294a6",
+                    "owner_hash": "2f36461fa36f4a89e76b578e952d481fa00c57008c2e28acfb025a39346a612f",
+                    "tickets": [
+                        144,
+                        2467,
+                        2998
+                    ],
+                    "total_pence": 600,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "a8cca85a2f93570db092a96f81d34ea6b0c4b3e3ecfc5491342a2196c3cd0437",
+                "hash": "99ca8aaeb474537cbf9c065c255b1172774c32a9d58a0513827c5b443ab03ccb"
+            },
+            {
+                "seq": 4,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-ROUNXIPZ",
+                    "owner_tag": "4ef3b384bd69",
+                    "owner_hash": "a39948f94f13ed4efe046fe0255dde71f1a070058ddd38e28ea3ff3b2a884052",
+                    "tickets": [
+                        1233,
+                        3532,
+                        3565,
+                        4748
+                    ],
+                    "total_pence": 800,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "99ca8aaeb474537cbf9c065c255b1172774c32a9d58a0513827c5b443ab03ccb",
+                "hash": "4fa5c83b305380a9e1f102a26ce5406a2230bd14b5971b1ea7177670457e9fc8"
+            },
+            {
+                "seq": 5,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-VZN9IRGC",
+                    "owner_tag": "e7a7b05e57be",
+                    "owner_hash": "c56e0ac4c960bf4fc410d4929105c5a85023424a41aa2a41b79db7ffc9855801",
+                    "tickets": [
+                        750,
+                        2174,
+                        2678,
+                        3053,
+                        3304
+                    ],
+                    "total_pence": 1000,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "4fa5c83b305380a9e1f102a26ce5406a2230bd14b5971b1ea7177670457e9fc8",
+                "hash": "6ed25f599061de95c611cfdb5f4a989f6c147879e7ca1ef0e2b4ea3c871c2506"
+            },
+            {
+                "seq": 6,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-3RQEWCH7",
+                    "owner_tag": "120007007554",
+                    "owner_hash": "d2eedbfe96e200c7881ba6cf72396864248cc6fd3841eca091891445a8e6bb6e",
+                    "tickets": [
+                        3855
+                    ],
+                    "total_pence": 200,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "6ed25f599061de95c611cfdb5f4a989f6c147879e7ca1ef0e2b4ea3c871c2506",
+                "hash": "2966c7edb57418af8b488a6384e8b372d6ee7b434407123b3aaeb51cf18a3f49"
+            },
+            {
+                "seq": 7,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-WMME0RHA",
+                    "owner_tag": "5a94ce4438c8",
+                    "owner_hash": "1ba664563425142f7d241eeaebbb45d07ffc38c56b5ebfaec4b479fd4abd1e68",
+                    "tickets": [
+                        1086,
+                        3644
+                    ],
+                    "total_pence": 400,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "2966c7edb57418af8b488a6384e8b372d6ee7b434407123b3aaeb51cf18a3f49",
+                "hash": "15a11ad93895deb290fd6e8a68b87f2c8f802f5adb24c29dc4745e95da70be08"
+            },
+            {
+                "seq": 8,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-OXHTHPOZ",
+                    "owner_tag": "35abfaa09f3c",
+                    "owner_hash": "16227953726292c84a537667c5a647b3bc9384ee7f22da3f41cf870fe9530370",
+                    "tickets": [
+                        823,
+                        1178,
+                        2941
+                    ],
+                    "total_pence": 600,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "15a11ad93895deb290fd6e8a68b87f2c8f802f5adb24c29dc4745e95da70be08",
+                "hash": "33469b635b8bf0795fb2c03766039c3c881f3d3f4a219e9c8688ffd9db68734c"
+            },
+            {
+                "seq": 9,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-HPNN4JXH",
+                    "owner_tag": "ed74b6c4e8fc",
+                    "owner_hash": "d0de66cea0bf35965f87fffa69b3c025aee77252b61132dd5cdcb3e6bd7ddd8e",
+                    "tickets": [
+                        2672,
+                        2780,
+                        3724,
+                        4124
+                    ],
+                    "total_pence": 800,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "33469b635b8bf0795fb2c03766039c3c881f3d3f4a219e9c8688ffd9db68734c",
+                "hash": "f44b602266237a5a85c4fc662abc900ef7498a22778cc6406b945aba07011716"
+            },
+            {
+                "seq": 10,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-LBSS2SIL",
+                    "owner_tag": "08f5b1caa23c",
+                    "owner_hash": "6f0f2c0ec6ab76c1a2c5c42f7e894198929fea455848fed2d69cc62d871cd419",
+                    "tickets": [
+                        1818,
+                        2102,
+                        2353,
+                        4065,
+                        4927
+                    ],
+                    "total_pence": 1000,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "f44b602266237a5a85c4fc662abc900ef7498a22778cc6406b945aba07011716",
+                "hash": "54cc0646ace5d1fbb726a807dd25718a05bb6110e3ca792c984cbe6b852f1b32"
+            },
+            {
+                "seq": 11,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-QIYGA3RJ",
+                    "owner_tag": "c1353189f5d9",
+                    "owner_hash": "597177e615d234e95f21f521d5dd73b0a698959843801a4c9cb5cee6b6c2d24c",
+                    "tickets": [
+                        4165
+                    ],
+                    "total_pence": 200,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "54cc0646ace5d1fbb726a807dd25718a05bb6110e3ca792c984cbe6b852f1b32",
+                "hash": "4420b8b07ee1003bfccd6c7f91421f69c483e0c0bb2b2843c6d87f76fd3b4b26"
+            },
+            {
+                "seq": 12,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-SYZMC3ER",
+                    "owner_tag": "4726732e2a41",
+                    "owner_hash": "fbdf20d9840ba4d6339b200e9e3d2fa87f34901ab6ce58c8745d046c7fa6d616",
+                    "tickets": [
+                        1940,
+                        3164
+                    ],
+                    "total_pence": 400,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "4420b8b07ee1003bfccd6c7f91421f69c483e0c0bb2b2843c6d87f76fd3b4b26",
+                "hash": "4d43999ea6b400b7d040f6656e6d366dee9edf52de27983cef367828354d129f"
+            },
+            {
+                "seq": 13,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-IXCWBMZ5",
+                    "owner_tag": "305ac95eb2f7",
+                    "owner_hash": "5b070a68bf89b92c7632fa1c1f6494a1fd96557ba901bea1892b1516d1e65d1e",
+                    "tickets": [
+                        888,
+                        930,
+                        3136
+                    ],
+                    "total_pence": 600,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "4d43999ea6b400b7d040f6656e6d366dee9edf52de27983cef367828354d129f",
+                "hash": "0539835f8c249ef951df7a0296a5a0a92b6b26f0e90d5cab14ae38b7213dd647"
+            },
+            {
+                "seq": 14,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-VMGFA12P",
+                    "owner_tag": "f5e8187a3a14",
+                    "owner_hash": "b1425493608d643dbc1f5c57da3227963b66e6324b5ff0dde23bcd1c90b3a681",
+                    "tickets": [
+                        215,
+                        1850,
+                        3117,
+                        4532
+                    ],
+                    "total_pence": 800,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "0539835f8c249ef951df7a0296a5a0a92b6b26f0e90d5cab14ae38b7213dd647",
+                "hash": "20279351eeab8c4684a913a4c773d4da27466113edb71eca8606837f37a2efd6"
+            },
+            {
+                "seq": 15,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-VCEWLQT5",
+                    "owner_tag": "089eba083819",
+                    "owner_hash": "2f36461fa36f4a89e76b578e952d481fa00c57008c2e28acfb025a39346a612f",
+                    "tickets": [
+                        2218,
+                        2415,
+                        2995,
+                        4809,
+                        4839
+                    ],
+                    "total_pence": 1000,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "20279351eeab8c4684a913a4c773d4da27466113edb71eca8606837f37a2efd6",
+                "hash": "0e0545f19016fde14b83d418a65976844de95ab6aaced0deb6c7100e90e1d702"
+            },
+            {
+                "seq": 16,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-LVSUCTXF",
+                    "owner_tag": "fb46ee6574ba",
+                    "owner_hash": "a39948f94f13ed4efe046fe0255dde71f1a070058ddd38e28ea3ff3b2a884052",
+                    "tickets": [
+                        4661
+                    ],
+                    "total_pence": 200,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "0e0545f19016fde14b83d418a65976844de95ab6aaced0deb6c7100e90e1d702",
+                "hash": "3b25aea27ee851c599a0e0daf18764081ed73c7b57dfd8b14676cb432a69256c"
+            },
+            {
+                "seq": 17,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-C0VB2Y0B",
+                    "owner_tag": "49b9e3d0c69f",
+                    "owner_hash": "c56e0ac4c960bf4fc410d4929105c5a85023424a41aa2a41b79db7ffc9855801",
+                    "tickets": [
+                        368,
+                        3913
+                    ],
+                    "total_pence": 400,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "3b25aea27ee851c599a0e0daf18764081ed73c7b57dfd8b14676cb432a69256c",
+                "hash": "e4b59d947fa9e58b2492851bb40e9dd4894f29c07372b8c954c95075cdaf1a42"
+            },
+            {
+                "seq": 18,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-KNTWOAAI",
+                    "owner_tag": "1cb82035cbf6",
+                    "owner_hash": "d2eedbfe96e200c7881ba6cf72396864248cc6fd3841eca091891445a8e6bb6e",
+                    "tickets": [
+                        530,
+                        1716,
+                        3772
+                    ],
+                    "total_pence": 600,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "e4b59d947fa9e58b2492851bb40e9dd4894f29c07372b8c954c95075cdaf1a42",
+                "hash": "6682607465b57540357f94e8ca09425560d5672976e7b66445dc83aae7dad36d"
+            },
+            {
+                "seq": 19,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-ULDO4P50",
+                    "owner_tag": "308cf67abad3",
+                    "owner_hash": "1ba664563425142f7d241eeaebbb45d07ffc38c56b5ebfaec4b479fd4abd1e68",
+                    "tickets": [
+                        1902,
+                        2061,
+                        3730,
+                        4060
+                    ],
+                    "total_pence": 800,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "6682607465b57540357f94e8ca09425560d5672976e7b66445dc83aae7dad36d",
+                "hash": "7e65b8ba7bc7d0cc943e839511230330d1bf8cd93420ee25b5e5910517d84664"
+            },
+            {
+                "seq": 20,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-DXV2NS24",
+                    "owner_tag": "ffcef50dd94a",
+                    "owner_hash": "16227953726292c84a537667c5a647b3bc9384ee7f22da3f41cf870fe9530370",
+                    "tickets": [
+                        1195,
+                        3449,
+                        3933,
+                        4301,
+                        4329
+                    ],
+                    "total_pence": 1000,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "7e65b8ba7bc7d0cc943e839511230330d1bf8cd93420ee25b5e5910517d84664",
+                "hash": "e5ed9bcd61085c1c61367d431c6ba25c12dd69ed5bf7145f0422f09e93fdccf6"
+            },
+            {
+                "seq": 21,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-WBWWFHWH",
+                    "owner_tag": "d5d9d597381f",
+                    "owner_hash": "d0de66cea0bf35965f87fffa69b3c025aee77252b61132dd5cdcb3e6bd7ddd8e",
+                    "tickets": [
+                        1694
+                    ],
+                    "total_pence": 200,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "e5ed9bcd61085c1c61367d431c6ba25c12dd69ed5bf7145f0422f09e93fdccf6",
+                "hash": "6e9180fc6ce699650e047fbdf855dce791e9d66ae27ff171f95e3a1caa88464d"
+            },
+            {
+                "seq": 22,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-CHKZ0WOO",
+                    "owner_tag": "0d20d370092f",
+                    "owner_hash": "6f0f2c0ec6ab76c1a2c5c42f7e894198929fea455848fed2d69cc62d871cd419",
+                    "tickets": [
+                        3119,
+                        3744
+                    ],
+                    "total_pence": 400,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "6e9180fc6ce699650e047fbdf855dce791e9d66ae27ff171f95e3a1caa88464d",
+                "hash": "e7f1b17224038f0bcf2e1e2438b9e4934b793c2f2300fe17fc6cbcd4cd6dc2c4"
+            },
+            {
+                "seq": 23,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-VTRNJ5LR",
+                    "owner_tag": "52a91531b141",
+                    "owner_hash": "597177e615d234e95f21f521d5dd73b0a698959843801a4c9cb5cee6b6c2d24c",
+                    "tickets": [
+                        271,
+                        1353,
+                        2185
+                    ],
+                    "total_pence": 600,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "e7f1b17224038f0bcf2e1e2438b9e4934b793c2f2300fe17fc6cbcd4cd6dc2c4",
+                "hash": "dc777e8d8dc5192a4fe2c65789c82581b105cdc143e82793cdb55115fddb8221"
+            },
+            {
+                "seq": 24,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-9DXDWG6W",
+                    "owner_tag": "bccfb853eb92",
+                    "owner_hash": "fbdf20d9840ba4d6339b200e9e3d2fa87f34901ab6ce58c8745d046c7fa6d616",
+                    "tickets": [
+                        439,
+                        2510,
+                        2783,
+                        3734
+                    ],
+                    "total_pence": 800,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "dc777e8d8dc5192a4fe2c65789c82581b105cdc143e82793cdb55115fddb8221",
+                "hash": "5331e16d99044cffa7231f856da8d62ad8a0d90ca757cb0bab385b5caf8c0919"
+            },
+            {
+                "seq": 25,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-0TWFI8VA",
+                    "owner_tag": "0e9c9de6a799",
+                    "owner_hash": "5b070a68bf89b92c7632fa1c1f6494a1fd96557ba901bea1892b1516d1e65d1e",
+                    "tickets": [
+                        1244,
+                        1942,
+                        2524,
+                        4606,
+                        4819
+                    ],
+                    "total_pence": 1000,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "5331e16d99044cffa7231f856da8d62ad8a0d90ca757cb0bab385b5caf8c0919",
+                "hash": "8644126451f0959cebf28f46dc45fc0ae59bba9c1ad1b15e147353b1a75f5803"
+            },
+            {
+                "seq": 26,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-OFNZ36O6",
+                    "owner_tag": "2f88e2971a1f",
+                    "owner_hash": "b1425493608d643dbc1f5c57da3227963b66e6324b5ff0dde23bcd1c90b3a681",
+                    "tickets": [
+                        1428
+                    ],
+                    "total_pence": 200,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "8644126451f0959cebf28f46dc45fc0ae59bba9c1ad1b15e147353b1a75f5803",
+                "hash": "79683eacb7f3b55b8529c829e8560dd14cec269edc1968bea98fe74ca9eed8f8"
+            },
+            {
+                "seq": 27,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-B0GRGIX9",
+                    "owner_tag": "713ddcfadd58",
+                    "owner_hash": "2f36461fa36f4a89e76b578e952d481fa00c57008c2e28acfb025a39346a612f",
+                    "tickets": [
+                        3352,
+                        4502
+                    ],
+                    "total_pence": 400,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "79683eacb7f3b55b8529c829e8560dd14cec269edc1968bea98fe74ca9eed8f8",
+                "hash": "5a4baf2ed0f33bc0407b99b103ab4bb63443c21da589a09c2846d12813c399f0"
+            },
+            {
+                "seq": 28,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-V0FJTLP6",
+                    "owner_tag": "9d55930edeb5",
+                    "owner_hash": "a39948f94f13ed4efe046fe0255dde71f1a070058ddd38e28ea3ff3b2a884052",
+                    "tickets": [
+                        1853,
+                        4005,
+                        4527
+                    ],
+                    "total_pence": 600,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "5a4baf2ed0f33bc0407b99b103ab4bb63443c21da589a09c2846d12813c399f0",
+                "hash": "755b37054b23974c55d726cce28859398d03ec9add7a968f9602a69a99f201aa"
+            },
+            {
+                "seq": 29,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-IJDTOUQN",
+                    "owner_tag": "cafdfefaacf2",
+                    "owner_hash": "c56e0ac4c960bf4fc410d4929105c5a85023424a41aa2a41b79db7ffc9855801",
+                    "tickets": [
+                        978,
+                        2386,
+                        4448,
+                        4993
+                    ],
+                    "total_pence": 800,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "755b37054b23974c55d726cce28859398d03ec9add7a968f9602a69a99f201aa",
+                "hash": "586b9a68fc9de0916b0787faf6b0980235bc4ea9bfe510fd9465b3eba20a073f"
+            },
+            {
+                "seq": 30,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-HABQNPH1",
+                    "owner_tag": "4eb0eaf4dfc7",
+                    "owner_hash": "d2eedbfe96e200c7881ba6cf72396864248cc6fd3841eca091891445a8e6bb6e",
+                    "tickets": [
+                        255,
+                        562,
+                        2284,
+                        2289,
+                        3552
+                    ],
+                    "total_pence": 1000,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "586b9a68fc9de0916b0787faf6b0980235bc4ea9bfe510fd9465b3eba20a073f",
+                "hash": "2547a1a0841c418494197385141908922631808eeccef6a7f68994d1b4477e67"
+            },
+            {
+                "seq": 31,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-XTBBXCDQ",
+                    "owner_tag": "cb56d49b8f45",
+                    "owner_hash": "1ba664563425142f7d241eeaebbb45d07ffc38c56b5ebfaec4b479fd4abd1e68",
+                    "tickets": [
+                        2623
+                    ],
+                    "total_pence": 200,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "2547a1a0841c418494197385141908922631808eeccef6a7f68994d1b4477e67",
+                "hash": "0b4946941d5950da60fbfc2515e4905a9410bfb7275428b545caf893d418a757"
+            },
+            {
+                "seq": 32,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-NMBWFXOS",
+                    "owner_tag": "50b5d176d320",
+                    "owner_hash": "16227953726292c84a537667c5a647b3bc9384ee7f22da3f41cf870fe9530370",
+                    "tickets": [
+                        223,
+                        2248
+                    ],
+                    "total_pence": 400,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "0b4946941d5950da60fbfc2515e4905a9410bfb7275428b545caf893d418a757",
+                "hash": "53adb4530692d7ad6086b7d7425ad2754223181307af82358759311f0803852e"
+            },
+            {
+                "seq": 33,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-SLXEYT1C",
+                    "owner_tag": "8c474f0b8bcb",
+                    "owner_hash": "d0de66cea0bf35965f87fffa69b3c025aee77252b61132dd5cdcb3e6bd7ddd8e",
+                    "tickets": [
+                        179,
+                        770,
+                        2458
+                    ],
+                    "total_pence": 600,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "53adb4530692d7ad6086b7d7425ad2754223181307af82358759311f0803852e",
+                "hash": "a92910fee393b0e73d8e17b26d4903e1a3d3abae2dbf52914a68673ea112834f"
+            },
+            {
+                "seq": 34,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-8J2RHUYY",
+                    "owner_tag": "d4939f35b6fd",
+                    "owner_hash": "6f0f2c0ec6ab76c1a2c5c42f7e894198929fea455848fed2d69cc62d871cd419",
+                    "tickets": [
+                        3021,
+                        3580,
+                        3615,
+                        4961
+                    ],
+                    "total_pence": 800,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "a92910fee393b0e73d8e17b26d4903e1a3d3abae2dbf52914a68673ea112834f",
+                "hash": "fd11b442a1a480972c8a2592ccc1e305f0fd03cfcda92e74205e7ce4be02776e"
+            },
+            {
+                "seq": 35,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-27EAKKK6",
+                    "owner_tag": "a0b439c4c9da",
+                    "owner_hash": "597177e615d234e95f21f521d5dd73b0a698959843801a4c9cb5cee6b6c2d24c",
+                    "tickets": [
+                        203,
+                        430,
+                        3487,
+                        3807,
+                        4039
+                    ],
+                    "total_pence": 1000,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "fd11b442a1a480972c8a2592ccc1e305f0fd03cfcda92e74205e7ce4be02776e",
+                "hash": "6f4e9c3e87f009bbdd12aa1d20b6f56fefe8ccb6320f3c6b7cad82ae549690ef"
+            },
+            {
+                "seq": 36,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-QWNOPMN4",
+                    "owner_tag": "e9cba440d624",
+                    "owner_hash": "fbdf20d9840ba4d6339b200e9e3d2fa87f34901ab6ce58c8745d046c7fa6d616",
+                    "tickets": [
+                        3960
+                    ],
+                    "total_pence": 200,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "6f4e9c3e87f009bbdd12aa1d20b6f56fefe8ccb6320f3c6b7cad82ae549690ef",
+                "hash": "579744366e9c2546a7c073598c7380a6606375df8efe4f4caf5021e6e3d3c34f"
+            },
+            {
+                "seq": 37,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-AKCYJVTI",
+                    "owner_tag": "d28914979c03",
+                    "owner_hash": "5b070a68bf89b92c7632fa1c1f6494a1fd96557ba901bea1892b1516d1e65d1e",
+                    "tickets": [
+                        854,
+                        1738
+                    ],
+                    "total_pence": 400,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "579744366e9c2546a7c073598c7380a6606375df8efe4f4caf5021e6e3d3c34f",
+                "hash": "1ef7302f987236fbb44adeb7b802d2e943a4c637bc6c5de2ed5ab835fb1ed843"
+            },
+            {
+                "seq": 38,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-QPCADYYO",
+                    "owner_tag": "397b7d371242",
+                    "owner_hash": "b1425493608d643dbc1f5c57da3227963b66e6324b5ff0dde23bcd1c90b3a681",
+                    "tickets": [
+                        1858,
+                        1867,
+                        3473
+                    ],
+                    "total_pence": 600,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "1ef7302f987236fbb44adeb7b802d2e943a4c637bc6c5de2ed5ab835fb1ed843",
+                "hash": "dbc99b2474fd9182ab22a4f6b98d8c85eea339b4b7731f6b493473645c88d48b"
+            },
+            {
+                "seq": 39,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-4LGZGGKB",
+                    "owner_tag": "c22ca6d6d192",
+                    "owner_hash": "2f36461fa36f4a89e76b578e952d481fa00c57008c2e28acfb025a39346a612f",
+                    "tickets": [
+                        730,
+                        835,
+                        2326,
+                        4212
+                    ],
+                    "total_pence": 800,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "dbc99b2474fd9182ab22a4f6b98d8c85eea339b4b7731f6b493473645c88d48b",
+                "hash": "da1d704bef51029121b9b0f6b7bb1b789589d1e9fd48b5f2928ec852a2a634e0"
+            },
+            {
+                "seq": 40,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-I0BWVM1L",
+                    "owner_tag": "6c448e9c6af5",
+                    "owner_hash": "a39948f94f13ed4efe046fe0255dde71f1a070058ddd38e28ea3ff3b2a884052",
+                    "tickets": [
+                        331,
+                        2721,
+                        3402,
+                        3671,
+                        4960
+                    ],
+                    "total_pence": 1000,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "da1d704bef51029121b9b0f6b7bb1b789589d1e9fd48b5f2928ec852a2a634e0",
+                "hash": "df4206821fbec795e931f051dc3e238236273bf42c0fecc720bfb1af0c626107"
+            },
+            {
+                "seq": 41,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-FBWU2UL0",
+                    "owner_tag": "4c424143ed4d",
+                    "owner_hash": "c56e0ac4c960bf4fc410d4929105c5a85023424a41aa2a41b79db7ffc9855801",
+                    "tickets": [
+                        4108
+                    ],
+                    "total_pence": 200,
+                    "source": "paid"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "df4206821fbec795e931f051dc3e238236273bf42c0fecc720bfb1af0c626107",
+                "hash": "ac0e9018bb68d11a204885b251b4a86faca6ba7e00d60dcf7a12d2224e9e3cfd"
+            },
+            {
+                "seq": 42,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-MA5TDZR1",
+                    "owner_tag": "ca5d38b260a7",
+                    "owner_hash": "e0bc397edbcd5931253d56fcd3babdefa2ce7167e5e18945554642be38cd29d2",
+                    "tickets": [
+                        1044
+                    ],
+                    "total_pence": 0,
+                    "source": "postal"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "ac0e9018bb68d11a204885b251b4a86faca6ba7e00d60dcf7a12d2224e9e3cfd",
+                "hash": "24256208bcd09cf1bd946001ce3acba45cb3161e3f3de25047ff8675924760ab"
+            },
+            {
+                "seq": 43,
+                "type": "order.paid",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "order": "ORD-QV5UZRAA",
+                    "owner_tag": "037a7f58f30d",
+                    "owner_hash": "63e852b39a98ff1653f58299d81e80cab9a0fcc50b862a30278ff43a1920614b",
+                    "tickets": [
+                        881,
+                        2426
+                    ],
+                    "total_pence": 0,
+                    "source": "free"
+                },
+                "occurred_at": "2026-11-11T12:28:21Z",
+                "prev_hash": "24256208bcd09cf1bd946001ce3acba45cb3161e3f3de25047ff8675924760ab",
+                "hash": "682d9f19099a2b7b5150f00d27f9de58cbbc90454afe5d6aa497e6c32e9bdfef"
+            },
+            {
+                "seq": 44,
+                "type": "competition.closed",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "entries_count": 123,
+                    "entries_hash": "1a12fdb50f07872edd2106b10feae4483920d737ccf4a66e415edbe5c5e78ebe",
+                    "beacon_source": "drand-quicknet",
+                    "beacon_round": 33865614,
+                    "beacon_planned_round": 33865614,
+                    "beacon_late": false,
+                    "drand_latest_round": 33865594
+                },
+                "occurred_at": "2026-11-11T12:29:08Z",
+                "prev_hash": "682d9f19099a2b7b5150f00d27f9de58cbbc90454afe5d6aa497e6c32e9bdfef",
+                "hash": "6ef14ecd52b17a358b9376e730f1a2f974fd623f8b5bb7d05dfa7dbd5a884b9d"
+            },
+            {
+                "seq": 45,
+                "type": "draw.completed",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "spec": "VERITY-3",
+                    "beacon_source": "drand-quicknet",
+                    "beacon_round": 33865614,
+                    "beacon_randomness": "ef23c353f6b77402e99ff92ff9182e6b434cdf9cab949c8f65b75dd729df65c2",
+                    "beacon_signature": "b58695720ec8a20f0cca7bece2c3fe30d45b96d382400fb8cb3b128d65a0b83298bfce1fb49c368f1f2ae9767530e95b",
+                    "draw_seed": "eaf13b9f824671df2cb74666b7b92ff3f4c283bf5f225e66780da26e9c2ab8d3",
+                    "server_seed": "f4ef690b07b05a7ee0e3c3fcc290bcfe66d220f969ce09289890a3d157219fe9",
+                    "winning_tickets": [
+                        144,
+                        3580,
+                        730
+                    ],
+                    "engine_sha256": "bba741fdda0bb9e7623c2a5b5b3af2a56120f4d881aade527428c9b826f4eaff",
+                    "draw_path_sha256": "ab56f10c5907ab97ade213313de4ce0ada7efc76acd32340abaf2939ed5ea935"
+                },
+                "occurred_at": "2026-11-11T12:30:09Z",
+                "prev_hash": "6ef14ecd52b17a358b9376e730f1a2f974fd623f8b5bb7d05dfa7dbd5a884b9d",
+                "hash": "9596aa44c3efbb97e66173ae8c6616500d3772fd43eeff12929dd736bfa3af8b"
+            },
+            {
+                "seq": 46,
+                "type": "draw.winner_forfeited",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "redraw": 1,
+                    "forfeited_ticket": 144,
+                    "position": 1,
+                    "reason": "The winner did not complete the host's ID check",
+                    "by": "operator:1",
+                    "approved_by": "operator:2"
+                },
+                "occurred_at": "2026-11-11T12:30:10Z",
+                "prev_hash": "9596aa44c3efbb97e66173ae8c6616500d3772fd43eeff12929dd736bfa3af8b",
+                "hash": "a52828dd1cc93fb07dbb32884193cbfc78c197056506d3bcc05c3761499417e6"
+            },
+            {
+                "seq": 47,
+                "type": "draw.redraw_scheduled",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "redraw": 1,
+                    "protocol": "R2",
+                    "forfeit_seq": 46,
+                    "forfeit_hash": "a52828dd1cc93fb07dbb32884193cbfc78c197056506d3bcc05c3761499417e6",
+                    "eligible_count": 120,
+                    "eligible_hash": "6ddd3e96976266667e9ee690d0ac39f211cc965a6f0d4306bf3e855a2ac571f4",
+                    "scheduled_at": "2026-11-11T12:30:10Z",
+                    "beacon_source": "drand-quicknet",
+                    "beacon_planned_round": 33865636,
+                    "beacon_round": 33865636,
+                    "beacon_late": false,
+                    "close_delay_seconds": 60,
+                    "commit_ahead_seconds": 9,
+                    "drand_latest_round": 33865614,
+                    "ms_since_latest": 394
+                },
+                "occurred_at": "2026-11-11T12:30:10Z",
+                "prev_hash": "a52828dd1cc93fb07dbb32884193cbfc78c197056506d3bcc05c3761499417e6",
+                "hash": "cd0db02fcde4f6e88e1eabae0d5002b1bc6810ee3206353dc1601a713b637470"
+            },
+            {
+                "seq": 48,
+                "type": "draw.redrawn",
+                "payload": {
+                    "competition": "VTY-CNLVYP",
+                    "redraw": 1,
+                    "protocol": "R2",
+                    "schedule_seq": 47,
+                    "beacon_source": "drand-quicknet",
+                    "beacon_round": 33865636,
+                    "beacon_randomness": "5334150a0fbf26e5d731f1c6ff02693ad23074f640564207aeca5a93cae9d312",
+                    "beacon_signature": "8d8297a6fa2426e04feb789478db96b70a3dfdec96da0845f90971b7619aa462a76b37c7047244c200cf81ca3cf44aaa",
+                    "redraw_seed": "b42261a92b0b6e791e3877552382368877c3c05c8bbb10f79dc9b7eac3218446",
+                    "eligible_count": 120,
+                    "index": 96,
+                    "position": 1,
+                    "forfeited_ticket": 144,
+                    "winning_ticket": 4039,
+                    "engine_sha256": "bba741fdda0bb9e7623c2a5b5b3af2a56120f4d881aade527428c9b826f4eaff",
+                    "draw_path_sha256": "ab56f10c5907ab97ade213313de4ce0ada7efc76acd32340abaf2939ed5ea935"
+                },
+                "occurred_at": "2026-11-11T12:31:15Z",
+                "prev_hash": "cd0db02fcde4f6e88e1eabae0d5002b1bc6810ee3206353dc1601a713b637470",
+                "hash": "5406975369c3c0615c216d5431c93e2833e47cb7d83f9ed320cb555b3c065720"
+            }
+        ]
+    }
+}

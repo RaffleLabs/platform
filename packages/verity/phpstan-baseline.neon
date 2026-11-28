@@ -1,0 +1,373 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method RaffleLabs\\Verity\\Models\\Hunt\:\:competition\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Models/Hunt.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Models\\Hunt\:\:picks\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Models/Hunt.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Models\\HuntPick\:\:entry\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Models/HuntPick.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Models\\HuntPick\:\:hunt\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Models/HuntPick.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$excluded_numbers\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/InstantAddition.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$window_numbers\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/InstantAddition.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Models\\InstantAddition\:\:competition\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Models/InstantAddition.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Models\\InstantAddition\:\:tickets\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Models/InstantAddition.php
+
+		-
+			message: '#^Cannot access property \$key on RaffleLabs\\Verity\\Models\\InstantPrize\|null\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: src/Services/Hunts.php
+
+		-
+			message: '#^Cannot access property \$name on RaffleLabs\\Verity\\Models\\InstantPrize\|null\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: src/Services/Hunts.php
+
+		-
+			message: '#^Cannot access property \$quantity on RaffleLabs\\Verity\\Models\\InstantPrize\|null\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: src/Services/Hunts.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: src/Services/Hunts.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$beacon_randomness\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/InstantAdditions.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$beacon_round\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/Services/InstantAdditions.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$beacon_source\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/InstantAdditions.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$excluded_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/InstantAdditions.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$max_tickets\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Services/InstantAdditions.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$window_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/InstantAdditions.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 2
+			path: src/Services/InstantAdditions.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Services\\InstantAdditions\:\:issued\(\) should return list\<int\> but returns array\<int, int\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Services/InstantAdditions.php
+
+		-
+			message: '#^Offset ''meta'' on array\{key\: string, name\: string, quantity\: int, value_pence\: int\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: src/Services/InstantAdditions.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Support\\HuntMap\:\:map\(\) should return list\<int\> but returns array\<int, int\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Support/HuntMap.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{name\: string, value_pence\: int\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/Support/HuntMap.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Support\\InstantAdditionTable\:\:candidates\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/InstantAdditionTable.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Support\\InstantAdditionTable\:\:listHash\(\) has parameter \$numbers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/InstantAdditionTable.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Support\\IntegrityGuards\:\:rules\(\) should return array\<literal\-string, array\{literal\-string, literal\-string, literal\-string\|null, literal\-string\}\> but returns array\{verity_audit_no_update\: array\{''verity_audit_events'', ''BEFORE UPDATE'', null, ''audit events are…''\}, verity_audit_no_delete\: array\{''verity_audit_events'', ''BEFORE DELETE'', null, ''audit events are…''\}, verity_entries_frozen_insert\: array\{''verity_entries'', ''BEFORE INSERT'', non\-falsy\-string, ''entries are frozen…''\}, verity_entries_frozen_delete\: array\{''verity_entries'', ''BEFORE DELETE'', non\-falsy\-string, ''entries are frozen…''\}, verity_entries_frozen_update\: array\{''verity_entries'', ''BEFORE UPDATE'', non\-falsy\-string, ''entries are frozen…''\}, verity_entries_fixed\: array\{''verity_entries'', ''BEFORE UPDATE'', literal\-string&non\-falsy\-string, ''a ticket number and…''\}, verity_entries_label_once\: array\{''verity_entries'', ''BEFORE INSERT'', ''NEW\.label IS NOT…'', ''a ticket label has…''\}, verity_entries_origin_fixed\: array\{''verity_entries'', ''BEFORE UPDATE'', literal\-string&non\-falsy\-string, ''an entry\\''\\''s label…''\}, \.\.\.\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Support/IntegrityGuards.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$key\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$number\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$prize\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ticket_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$beacon_randomness\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$committed_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$excluded_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$max_tickets\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$sealed_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$table_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Invariants.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$key\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$picked_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$prize\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ticket_number\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$beacon_randomness\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$beacon_round\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$beacon_signature\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$beacon_source\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$committed_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$drand_latest_round\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$excluded_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$excluded_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$max_tickets\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$sealed_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$table_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$window_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Access to an undefined property RaffleLabs\\Verity\\Models\\InstantAddition\:\:\$window_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Method RaffleLabs\\Verity\\Support\\Verification\:\:additions\(\) should return list\<array\<string, mixed\>\> but returns array\<int, array\{addition\: int, status\: string, spec\: string, reason\: string, committed_at\: string\|null, sealed_at\: string\|null, prizes\: array\<int, array\{prize\: string, name\: string, quantity\: int, value_pence\: int\}\>, max_tickets\: int, \.\.\.\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,RaffleLabs\\Verity\\Models\\InstantAddition\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,RaffleLabs\\Verity\\Models\\InstantAddition\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:values\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: src/Support/Verification.php
+
+		-
+			message: '#^Parameter \#5 \$excluded of static method RaffleLabs\\Verity\\Support\\InstantAdditionTable\:\:table\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Verifier/RecordVerifier.php
+
+		-
+			message: '#^Parameter \#6 \$window of static method RaffleLabs\\Verity\\Support\\InstantAdditionTable\:\:table\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Verifier/RecordVerifier.php

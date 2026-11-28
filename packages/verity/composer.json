@@ -1,0 +1,73 @@
+{
+    "name": "rafflelabs/verity",
+    "description": "RaffleLabs Verity: verifiable prize-draw engine for Laravel (VERITY-1/2/3, drand quicknet with BLS verification, hash-chained audit log, redraw protocol R2).",
+    "type": "library",
+    "license": "proprietary",
+    "keywords": [
+        "laravel",
+        "draw",
+        "raffle",
+        "verifiable",
+        "drand",
+        "hmac-drbg",
+        "audit-log"
+    ],
+    "require": {
+        "php": "^8.2",
+        "ext-gmp": "*",
+        "ext-json": "*",
+        "ext-openssl": "*",
+        "guzzlehttp/guzzle": "^7.8",
+        "illuminate/console": "^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/encryption": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/mail": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.14",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.5.50"
+    },
+    "autoload": {
+        "psr-4": {
+            "RaffleLabs\\Verity\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "RaffleLabs\\Verity\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RaffleLabs\\Verity\\VerityServiceProvider"
+            ],
+            "aliases": {
+                "Verity": "RaffleLabs\\Verity\\Facades\\Verity"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:production": "phpunit -c phpunit.production.xml",
+        "stan": "phpstan analyse --memory-limit=1G",
+        "lint": "pint --test",
+        "vectors": [
+            "@php -d memory_limit=3G tools/vectors/make-verity-test-vectors.php --check",
+            "@php -d memory_limit=1G tools/vectors/make-verity-v3-vectors.php --check"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": false
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

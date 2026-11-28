@@ -19,6 +19,8 @@ class DatabaseSeeder extends Seeder
             $owner = User::firstOrCreate(['email' => 'owner@northstar.test'], ['name' => 'Sam Turner', 'password' => bcrypt('password')]);
             $op = Operator::firstOrCreate(['slug' => 'northstar'], ['name' => 'Northstar Prizes', 'status' => 'live', 'contact_email' => 'owner@northstar.test']);
             $op->users()->syncWithoutDetaching([$owner->id => ['role' => 'owner']]);
+
+            $this->call(DemoSiteSeeder::class);
         }
     }
 }

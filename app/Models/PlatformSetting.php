@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\UsesCentralConnection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
 class PlatformSetting extends Model
 {
+    use UsesCentralConnection;
+
     protected $primaryKey = 'key';
 
     public $incrementing = false;

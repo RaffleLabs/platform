@@ -42,7 +42,7 @@ export default function Overview({ counts, recent }: Props) {
                         {recent.length === 0 && <li className="text-muted-foreground p-4 text-sm">No operators yet.</li>}
                         {recent.map((o) => (
                             <li key={o.id} className="flex items-center justify-between border-t p-4 first:border-t-0">
-                                <Link href={route('admin.operators.show', o.id)} className="font-medium hover:underline">
+                                <Link href={route('admin.operators.show', o.slug)} className="font-medium hover:underline">
                                     {o.name}
                                 </Link>
                                 <StatusBadge status={o.status} />

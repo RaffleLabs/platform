@@ -1,0 +1,28 @@
+[12:28:21] Migrated: the engine tables (verity_*) and the host's own host_orders.
+[12:28:21] Published VTY-CNLVYP (VERITY-3): commitment c06dc408ff2d54bd579e4f419ec9ed31287b3926da30590f06c0b7385da68382, planned drand round 33865614, closes 2026-11-11T12:29:06+00:00.
+[12:28:21] 40 orders fulfilled, 1 postal and 2 free entries: 123 entries.
+[12:28:21] customer:1001 played 10 entries.
+[12:28:21] Waiting 46s for the closing time…
+[12:29:08] verity:process-due → Closed VTY-CNLVYP (123 entries) | VTY-CNLVYP: waiting 58s for beacon round 33865614
+[12:29:08] Closed: 123 entries, entries hash 1a12fdb50f07872edd2106b10feae4483920d737ccf4a66e415edbe5c5e78ebe, drand round 33865614.
+[12:29:08] Waiting 60s for drand round 33865614…
+[12:30:09] verity:process-due → Drew VTY-CNLVYP
+[12:30:09] Drawn on drand round 33865614 (randomness ef23c353f6b77402e99ff92ff9182e6b434cdf9cab949c8f65b75dd729df65c2); winning tickets: 144, 3580, 730.
+[12:30:10] Redraw 1 scheduled: forfeit a52828dd1cc93fb07dbb32884193cbfc78c197056506d3bcc05c3761499417e6, eligible 120, drand round 33865636.
+[12:30:10] Waiting 64s for drand round 33865636…
+[12:31:15] verity:process-due → 1 redraw(s) drawn
+[12:31:15] Redrawn: ticket 4039 on round 33865636.
+[12:31:15] host listener: closed VTY-CNLVYP: 123 entries frozen, drand round 33865614 committed
+[12:31:15] host listener: winner customer:1002: First prize (place 1)
+[12:31:15] host listener: winner customer:1009: Second prize (place 2)
+[12:31:15] host listener: winner customer:1002: Third prize (place 3)
+[12:31:15] host listener: drawn VTY-CNLVYP: seed revealed
+[12:31:15] host listener: redraw 1 scheduled on drand round 33865636
+[12:31:15] host listener: redraw winner customer:1010: First prize (place 1)
+[12:31:16] Server re-verification (DrawReverify, BLS): ok
+[12:31:17] verity:invariants: all 7 pass
+[12:31:17] Published record: example/out/VTY-CNLVYP.json
+[12:31:17] PHP verifier: ok (17 checks passed)
+[12:31:18] JavaScript verifier: verdict: ok
+[12:31:19] Python verifier: 1 verified, 0 failed, 0 not drawn (void or pending)
+[12:31:19] CYCLE OK: VTY-CNLVYP drawn on live drand round 33865614 and verified in PHP, JavaScript and Python.

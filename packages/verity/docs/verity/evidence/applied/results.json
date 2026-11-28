@@ -1,0 +1,2012 @@
+{
+ "summary": {
+  "tests_with_p": 210,
+  "below_0.01": 1,
+  "expected_below_0.01": 2.1,
+  "below_0.001": 0,
+  "expected_below_0.001": 0.21,
+  "min_p": 0.008109496519066417,
+  "second_level_ks_p": 0.26723004918391846,
+  "exact_checks_failed": 0
+ },
+ "results": [
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=100",
+   "test": "index: chi-square (100 bins, df 99)",
+   "statistic": 92.3984,
+   "p": 0.6672528023028742,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=100",
+   "test": "index: KS, randomised",
+   "statistic": 0.0008333654903737164,
+   "p": 0.4906701007018036,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=100",
+   "test": "index: first index (0) binomial, 9941 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.5565681797112976,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=100",
+   "test": "index: last index (99) binomial, 9972 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.7822527929990323,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=2",
+   "test": "index: chi-square (2 bins, df 1)",
+   "statistic": 0.3364,
+   "p": 0.5619146177971286,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=2",
+   "test": "index: KS, randomised",
+   "statistic": 0.0010861356401951072,
+   "p": 0.1886616440638108,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=2",
+   "test": "index: first index (0) binomial, 500290 hits vs 500000.0 expected",
+   "statistic": null,
+   "p": 0.5625891948169568,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=2",
+   "test": "index: last index (1) binomial, 499710 hits vs 500000.0 expected",
+   "statistic": null,
+   "p": 0.5625891948169568,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=2,140",
+   "test": "index: chi-square (2140 bins, df 2139)",
+   "statistic": 2147.1954800000003,
+   "p": 0.44617515396777707,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=2,140",
+   "test": "index: KS, randomised",
+   "statistic": 0.000982138880691763,
+   "p": 0.2894522375871428,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=2,140",
+   "test": "index: first index (0) binomial, 454 hits vs 467.3 expected",
+   "statistic": null,
+   "p": 0.5629395357037883,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=2,140",
+   "test": "index: last index (2139) binomial, 495 hits vs 467.3 expected",
+   "statistic": null,
+   "p": 0.20311238033914825,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=65,537",
+   "test": "index: chi-square (1000 bins, df 999)",
+   "statistic": 949.4976131864801,
+   "p": 0.8667853282870639,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=65,537",
+   "test": "index: KS, randomised",
+   "statistic": 0.0007515818559254983,
+   "p": 0.6242243216072558,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=65,537",
+   "test": "index: first index (0) binomial, 13 hits vs 15.3 expected",
+   "statistic": null,
+   "p": 0.69983495493231,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=65,537",
+   "test": "index: last index (65536) binomial, 6 hits vs 15.3 expected",
+   "statistic": null,
+   "p": 0.014060764890440423,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=7",
+   "test": "index: chi-square (7 bins, df 6)",
+   "statistic": 2.4670159999999997,
+   "p": 0.8721406830627443,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=7",
+   "test": "index: KS, randomised",
+   "statistic": 0.00045907791439292467,
+   "p": 0.9842738759606666,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=7",
+   "test": "index: first index (0) binomial, 143125 hits vs 142857.1 expected",
+   "statistic": null,
+   "p": 0.44375147810761,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=7",
+   "test": "index: last index (6) binomial, 143042 hits vs 142857.1 expected",
+   "statistic": null,
+   "p": 0.5970264288421834,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=999,999",
+   "test": "index: chi-square (1000 bins, df 999)",
+   "statistic": 905.6389352020001,
+   "p": 0.9839228288688597,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=999,999",
+   "test": "index: KS, randomised",
+   "statistic": 0.00048503611668249125,
+   "p": 0.9726287130145472,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=999,999",
+   "test": "index: first index (0) binomial, 0 hits vs 1.0 expected",
+   "statistic": null,
+   "p": 0.6321203748889135,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-1 N=999,999",
+   "test": "index: last index (999998) binomial, 1 hits vs 1.0 expected",
+   "statistic": null,
+   "p": 1.0,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=1",
+   "test": "index: always 0 (N = 1, no randomness used)",
+   "statistic": null,
+   "p": null,
+   "samples": 2000000,
+   "note": "PASS"
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=100",
+   "test": "index: chi-square (100 bins, df 99)",
+   "statistic": 81.4221,
+   "p": 0.9003853993800204,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=100",
+   "test": "index: KS, randomised",
+   "statistic": 0.000727785092208888,
+   "p": 0.2398461216065363,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=100",
+   "test": "index: first index (0) binomial, 20331 hits vs 20000.0 expected",
+   "statistic": null,
+   "p": 0.018835544290538093,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=100",
+   "test": "index: last index (99) binomial, 19822 hits vs 20000.0 expected",
+   "statistic": null,
+   "p": 0.20714951197352469,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=100",
+   "test": "Simple Discard: discards per pick geometric (keep prob. 0.7812)",
+   "statistic": 2.9476156180258224,
+   "p": 0.5666297298365093,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=1,113",
+   "test": "index: chi-square (1113 bins, df 1112)",
+   "statistic": 1091.83834,
+   "p": 0.6612859717054669,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=1,113",
+   "test": "index: KS, randomised",
+   "statistic": 0.0008781915812121621,
+   "p": 0.09140859369288101,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=1,113",
+   "test": "index: first index (0) binomial, 1783 hits vs 1796.9 expected",
+   "statistic": null,
+   "p": 0.7589762607572905,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=1,113",
+   "test": "index: last index (1112) binomial, 1823 hits vs 1796.9 expected",
+   "statistic": null,
+   "p": 0.539445038750403,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=1,113",
+   "test": "Simple Discard: discards per pick geometric (keep prob. 0.5435)",
+   "statistic": 2.1158174317868754,
+   "p": 0.7144670240209161,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2",
+   "test": "index: chi-square (2 bins, df 1)",
+   "statistic": 0.028322,
+   "p": 0.8663540282274785,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2",
+   "test": "index: KS, randomised",
+   "statistic": 0.0006674048299748492,
+   "p": 0.33494458954239015,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2",
+   "test": "index: first index (0) binomial, 999881 hits vs 1000000.0 expected",
+   "statistic": null,
+   "p": 0.8669103230174322,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2",
+   "test": "index: last index (1) binomial, 1000119 hits vs 1000000.0 expected",
+   "statistic": null,
+   "p": 0.8669103230174322,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2",
+   "test": "Simple Discard: N is a power of two, so nothing is ever discarded",
+   "statistic": null,
+   "p": null,
+   "samples": 2000000,
+   "note": "PASS"
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2,140",
+   "test": "index: chi-square (2140 bins, df 2139)",
+   "statistic": 2039.31888,
+   "p": 0.9379919145992514,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2,140",
+   "test": "index: KS, randomised",
+   "statistic": 0.0007477542876007659,
+   "p": 0.21328728737223956,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2,140",
+   "test": "index: first index (0) binomial, 936 hits vs 934.6 expected",
+   "statistic": null,
+   "p": 0.9608539872762618,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2,140",
+   "test": "index: last index (2139) binomial, 952 hits vs 934.6 expected",
+   "statistic": null,
+   "p": 0.5669006813403843,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=2,140",
+   "test": "Simple Discard: discards per pick geometric (keep prob. 0.5225)",
+   "statistic": 4.4118324666259126,
+   "p": 0.3531302508365149,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=3",
+   "test": "index: chi-square (3 bins, df 2)",
+   "statistic": 0.42242500000000005,
+   "p": 0.8096020081739491,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=3",
+   "test": "index: KS, randomised",
+   "statistic": 0.0005914919118846784,
+   "p": 0.48587682188945625,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=3",
+   "test": "index: first index (0) binomial, 666915 hits vs 666666.7 expected",
+   "statistic": null,
+   "p": 0.7098928534084918,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=3",
+   "test": "index: last index (2) binomial, 666235 hits vs 666666.7 expected",
+   "statistic": null,
+   "p": 0.5174702637966957,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=3",
+   "test": "Simple Discard: discards per pick geometric (keep prob. 0.7500)",
+   "statistic": 1.3119340000000002,
+   "p": 0.8593475230885124,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=65,537",
+   "test": "index: chi-square (1000 bins, df 999)",
+   "statistic": 951.3372336503496,
+   "p": 0.8574146557473551,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=65,537",
+   "test": "index: KS, randomised",
+   "statistic": 0.0008014806389984308,
+   "p": 0.1529995233223479,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=65,537",
+   "test": "index: first index (0) binomial, 35 hits vs 30.5 expected",
+   "statistic": null,
+   "p": 0.4140013189912982,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=65,537",
+   "test": "index: last index (65536) binomial, 28 hits vs 30.5 expected",
+   "statistic": null,
+   "p": 0.7175143731482032,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=65,537",
+   "test": "Simple Discard: discards per pick geometric (keep prob. 0.5000)",
+   "statistic": 3.3886909055064867,
+   "p": 0.4950036451182863,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=7",
+   "test": "index: chi-square (7 bins, df 6)",
+   "statistic": 5.351876,
+   "p": 0.499537083193179,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=7",
+   "test": "index: KS, randomised",
+   "statistic": 0.000530703596381632,
+   "p": 0.6260795585318747,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=7",
+   "test": "index: first index (0) binomial, 285491 hits vs 285714.3 expected",
+   "statistic": null,
+   "p": 0.6529905326203485,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=7",
+   "test": "index: last index (6) binomial, 286001 hits vs 285714.3 expected",
+   "statistic": null,
+   "p": 0.5619495665667864,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=7",
+   "test": "Simple Discard: discards per pick geometric (keep prob. 0.8750)",
+   "statistic": 2.7630651428571427,
+   "p": 0.5982249929455874,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=999,999",
+   "test": "index: chi-square (1000 bins, df 999)",
+   "statistic": 900.1083186115,
+   "p": 0.988543458187158,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=999,999",
+   "test": "index: KS, randomised",
+   "statistic": 0.00035331742786304243,
+   "p": 0.9640831720628815,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=999,999",
+   "test": "index: first index (0) binomial, 4 hits vs 2.0 expected",
+   "statistic": null,
+   "p": 0.14287681017247814,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=999,999",
+   "test": "index: last index (999998) binomial, 0 hits vs 2.0 expected",
+   "statistic": null,
+   "p": 0.27821168740321855,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: single winner",
+   "case": "VERITY-2 N=999,999",
+   "test": "Simple Discard: discards per pick geometric (keep prob. 0.9537)",
+   "statistic": 6.159215245621897,
+   "p": 0.1875693172484354,
+   "samples": 2000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "no entry drawn twice in a draw",
+   "statistic": null,
+   "p": null,
+   "samples": 500000,
+   "note": "PASS"
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 1 marginal: chi-square (100 bins, df 99)",
+   "statistic": 131.3544,
+   "p": 0.016416801125503144,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 1 marginal: KS, randomised",
+   "statistic": 0.0014517555133463644,
+   "p": 0.24239029721473704,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 1 marginal: first index (0) binomial, 5088 hits vs 5000.0 expected",
+   "statistic": null,
+   "p": 0.21100955571403684,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 1 marginal: last index (99) binomial, 4922 hits vs 5000.0 expected",
+   "statistic": null,
+   "p": 0.2706577861776115,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 2 marginal: chi-square (100 bins, df 99)",
+   "statistic": 74.66839999999999,
+   "p": 0.9676242450922038,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 2 marginal: KS, randomised",
+   "statistic": 0.0007061176704914462,
+   "p": 0.9642412138013259,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 2 marginal: first index (0) binomial, 5043 hits vs 5000.0 expected",
+   "statistic": null,
+   "p": 0.5410767756301007,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 2 marginal: last index (99) binomial, 5094 hits vs 5000.0 expected",
+   "statistic": null,
+   "p": 0.1815251674497334,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 3 marginal: chi-square (100 bins, df 99)",
+   "statistic": 101.32880000000002,
+   "p": 0.4162371789406655,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 3 marginal: KS, randomised",
+   "statistic": 0.002127029498633415,
+   "p": 0.021654805919555032,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 3 marginal: first index (0) binomial, 4935 hits vs 5000.0 expected",
+   "statistic": null,
+   "p": 0.35926399742055315,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winner 3 marginal: last index (99) binomial, 4943 hits vs 5000.0 expected",
+   "statistic": null,
+   "p": 0.42194100353654224,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "redraw 1: uniform over the 99 entries not yet drawn (df 98)",
+   "statistic": 76.36201600000003,
+   "p": 0.9482479651555374,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "redraw 2: uniform over the 98 entries not yet drawn (df 97)",
+   "statistic": 89.60097599999999,
+   "p": 0.6904626961082961,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winners 1 and 2 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 414.26584600000007,
+   "p": 0.28869840719213385,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winners 1 and 3 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 429.81597400000004,
+   "p": 0.1384200522794962,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=100 k=3",
+   "test": "winners 2 and 3 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 357.78040599999997,
+   "p": 0.9317374387181919,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "no entry drawn twice in a draw",
+   "statistic": null,
+   "p": null,
+   "samples": 500000,
+   "note": "PASS"
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 1 marginal: chi-square (7 bins, df 6)",
+   "statistic": 6.06334,
+   "p": 0.41613225766467316,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 1 marginal: KS, randomised",
+   "statistic": 0.001010059284956344,
+   "p": 0.6870562624794319,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 1 marginal: first index (0) binomial, 71800 hits vs 71428.6 expected",
+   "statistic": null,
+   "p": 0.13325258186895123,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 1 marginal: last index (6) binomial, 71550 hits vs 71428.6 expected",
+   "statistic": null,
+   "p": 0.623400660601128,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 2 marginal: chi-square (7 bins, df 6)",
+   "statistic": 7.279855999999998,
+   "p": 0.2957399264978244,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 2 marginal: KS, randomised",
+   "statistic": 0.001608656043871698,
+   "p": 0.15014952905338141,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 2 marginal: first index (0) binomial, 71189 hits vs 71428.6 expected",
+   "statistic": null,
+   "p": 0.33409045706443286,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 2 marginal: last index (6) binomial, 71558 hits vs 71428.6 expected",
+   "statistic": null,
+   "p": 0.6007181360583134,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 3 marginal: chi-square (7 bins, df 6)",
+   "statistic": 5.407607999999999,
+   "p": 0.49269310762711893,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 3 marginal: KS, randomised",
+   "statistic": 0.0011963972926978261,
+   "p": 0.47108547098366693,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 3 marginal: first index (0) binomial, 71345 hits vs 71428.6 expected",
+   "statistic": null,
+   "p": 0.7372928280689178,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winner 3 marginal: last index (6) binomial, 71410 hits vs 71428.6 expected",
+   "statistic": null,
+   "p": 0.9420081440017212,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "redraw 1: uniform over the 6 entries not yet drawn (df 5)",
+   "statistic": 4.784584000000001,
+   "p": 0.44273155254957375,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "redraw 2: uniform over the 5 entries not yet drawn (df 4)",
+   "statistic": 2.5581400000000003,
+   "p": 0.6342560542753148,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winners 1 and 2 jointly uniform over distinct pairs (7x7 bins)",
+   "statistic": 28.547367999999995,
+   "p": 0.9292319607844689,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winners 1 and 3 jointly uniform over distinct pairs (7x7 bins)",
+   "statistic": 37.220368,
+   "p": 0.6393302158498468,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "winners 2 and 3 jointly uniform over distinct pairs (7x7 bins)",
+   "statistic": 39.068368,
+   "p": 0.5567605384331931,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-1 N=7 k=3",
+   "test": "all 210 ordered winner triples equally likely",
+   "statistic": 220.72576000000004,
+   "p": 0.27572011860899387,
+   "samples": 500000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "no entry drawn twice in a draw",
+   "statistic": null,
+   "p": null,
+   "samples": 1000000,
+   "note": "PASS"
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 1 marginal: chi-square (100 bins, df 99)",
+   "statistic": 97.3654,
+   "p": 0.5276426558703993,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 1 marginal: KS, randomised",
+   "statistic": 0.000687219407338624,
+   "p": 0.7321187264415415,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 1 marginal: first index (0) binomial, 10071 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.4754852179343686,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 1 marginal: last index (99) binomial, 9869 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.1896601372473239,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 2 marginal: chi-square (100 bins, df 99)",
+   "statistic": 88.39060000000003,
+   "p": 0.7687977851112617,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 2 marginal: KS, randomised",
+   "statistic": 0.0007156528123383188,
+   "p": 0.6847649169676779,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 2 marginal: first index (0) binomial, 10115 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.24776219383007725,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 2 marginal: last index (99) binomial, 9926 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.4600871902186836,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 3 marginal: chi-square (100 bins, df 99)",
+   "statistic": 100.67060000000001,
+   "p": 0.4343154882685387,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 3 marginal: KS, randomised",
+   "statistic": 0.0006674955168770591,
+   "p": 0.7641699259335986,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 3 marginal: first index (0) binomial, 9928 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.47238596763127016,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 3 marginal: last index (99) binomial, 10013 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.8960474696979838,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 4 marginal: chi-square (100 bins, df 99)",
+   "statistic": 87.76700000000001,
+   "p": 0.7831259440063123,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 4 marginal: KS, randomised",
+   "statistic": 0.0008877440042988072,
+   "p": 0.4096373967140118,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 4 marginal: first index (0) binomial, 10159 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.11003985512476663,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 4 marginal: last index (99) binomial, 10091 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.3604059488085285,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 5 marginal: chi-square (100 bins, df 99)",
+   "statistic": 131.9114,
+   "p": 0.015121091663174555,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 5 marginal: KS, randomised",
+   "statistic": 0.0010689052378615171,
+   "p": 0.20316549261760886,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 5 marginal: first index (0) binomial, 9895 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.2935942305546322,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winner 5 marginal: last index (99) binomial, 9979 hits vs 10000.0 expected",
+   "statistic": null,
+   "p": 0.8367659269797594,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "redraw 1: uniform over the 99 entries not yet drawn (df 98)",
+   "statistic": 90.710036,
+   "p": 0.6866122657740068,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "redraw 2: uniform over the 98 entries not yet drawn (df 97)",
+   "statistic": 90.09996,
+   "p": 0.6770539891175589,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "redraw 3: uniform over the 97 entries not yet drawn (df 96)",
+   "statistic": 90.033216,
+   "p": 0.6522806894135728,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "redraw 4: uniform over the 96 entries not yet drawn (df 95)",
+   "statistic": 112.098176,
+   "p": 0.11110560762824458,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 1 and 2 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 353.136266,
+   "p": 0.9521896513641711,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 1 and 3 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 392.075738,
+   "p": 0.5881979179555524,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 1 and 4 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 360.597896,
+   "p": 0.9164927024444081,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 1 and 5 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 372.783014,
+   "p": 0.8226419121627205,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 2 and 3 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 412.468451,
+   "p": 0.3102811756694574,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 2 and 4 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 418.46696,
+   "p": 0.24142307417654116,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 2 and 5 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 399.603698,
+   "p": 0.48206978668770367,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 3 and 4 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 402.04781,
+   "p": 0.4478064061750611,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 3 and 5 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 375.44076800000005,
+   "p": 0.7959582823263541,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=100 k=5",
+   "test": "winners 4 and 5 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 376.289693,
+   "p": 0.7869839432494419,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "no entry drawn twice in a draw",
+   "statistic": null,
+   "p": null,
+   "samples": 1000000,
+   "note": "PASS"
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 1 marginal: chi-square (1113 bins, df 1112)",
+   "statistic": 1133.40509,
+   "p": 0.32092150700496774,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 1 marginal: KS, randomised",
+   "statistic": 0.000955565849883766,
+   "p": 0.32049862236325477,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 1 marginal: first index (0) binomial, 907 hits vs 898.5 expected",
+   "statistic": null,
+   "p": 0.7638887465617843,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 1 marginal: last index (1112) binomial, 936 hits vs 898.5 expected",
+   "statistic": null,
+   "p": 0.21066740996946376,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 2 marginal: chi-square (1113 bins, df 1112)",
+   "statistic": 1130.974298,
+   "p": 0.3393653149707313,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 2 marginal: KS, randomised",
+   "statistic": 0.0008899699436805131,
+   "p": 0.40649246846727727,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 2 marginal: first index (0) binomial, 884 hits vs 898.5 expected",
+   "statistic": null,
+   "p": 0.6403172044868514,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 2 marginal: last index (1112) binomial, 888 hits vs 898.5 expected",
+   "statistic": null,
+   "p": 0.7511616719459808,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 3 marginal: chi-square (1113 bins, df 1112)",
+   "statistic": 1098.908768,
+   "p": 0.6043187831326007,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 3 marginal: KS, randomised",
+   "statistic": 0.0008838212023398739,
+   "p": 0.4152144742941065,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 3 marginal: first index (0) binomial, 933 hits vs 898.5 expected",
+   "statistic": null,
+   "p": 0.24948529302130884,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winner 3 marginal: last index (1112) binomial, 882 hits vs 898.5 expected",
+   "statistic": null,
+   "p": 0.5933347107457432,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "redraw 1: uniform over the 1,112 entries not yet drawn (df 1111)",
+   "statistic": 1140.303136,
+   "p": 0.264224864935585,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "redraw 2: uniform over the 1,111 entries not yet drawn (df 1110)",
+   "statistic": 1094.509426,
+   "p": 0.6240536689041188,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winners 1 and 2 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 450.4095481950801,
+   "p": 0.03832436023330068,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winners 1 and 3 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 354.48416684875826,
+   "p": 0.9468182104762727,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=1,113 k=3",
+   "test": "winners 2 and 3 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 397.9418266473855,
+   "p": 0.5055388539919062,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "no entry drawn twice in a draw",
+   "statistic": null,
+   "p": null,
+   "samples": 1000000,
+   "note": "PASS"
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 1 marginal: chi-square (1000 bins, df 999)",
+   "statistic": 949.8246871188812,
+   "p": 0.8651501390023733,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 1 marginal: KS, randomised",
+   "statistic": 0.0014381687258907538,
+   "p": 0.031921509566186446,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 1 marginal: first index (0) binomial, 15 hits vs 15.3 expected",
+   "statistic": null,
+   "p": 1.0,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 1 marginal: last index (65536) binomial, 21 hits vs 15.3 expected",
+   "statistic": null,
+   "p": 0.15614313958197878,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 2 marginal: chi-square (1000 bins, df 999)",
+   "statistic": 915.0937435244755,
+   "p": 0.9724068471646509,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 2 marginal: KS, randomised",
+   "statistic": 0.0006655994343621741,
+   "p": 0.7672024580853396,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 2 marginal: first index (0) binomial, 13 hits vs 15.3 expected",
+   "statistic": null,
+   "p": 0.69983495493231,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 2 marginal: last index (65536) binomial, 12 hits vs 15.3 expected",
+   "statistic": null,
+   "p": 0.5201542069489347,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 3 marginal: chi-square (1000 bins, df 999)",
+   "statistic": 959.7817739419579,
+   "p": 0.8089876881207165,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 3 marginal: KS, randomised",
+   "statistic": 0.0007925469652015904,
+   "p": 0.5560418985471945,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 3 marginal: first index (0) binomial, 13 hits vs 15.3 expected",
+   "statistic": null,
+   "p": 0.69983495493231,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winner 3 marginal: last index (65536) binomial, 12 hits vs 15.3 expected",
+   "statistic": null,
+   "p": 0.5201542069489347,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "redraw 1: uniform over the 65,536 entries not yet drawn (df 999)",
+   "statistic": 920.9935838582751,
+   "p": 0.9622772069469872,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "redraw 2: uniform over the 65,535 entries not yet drawn (df 999)",
+   "statistic": 961.0084048111889,
+   "p": 0.8012235477649053,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winners 1 and 2 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 363.73817698009304,
+   "p": 0.8967532030974278,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winners 1 and 3 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 406.29594331206675,
+   "p": 0.38963027503727027,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=65,537 k=3",
+   "test": "winners 2 and 3 jointly uniform over distinct pairs (20x20 bins)",
+   "statistic": 390.6462616574406,
+   "p": 0.608020894011174,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "no entry drawn twice in a draw",
+   "statistic": null,
+   "p": null,
+   "samples": 1000000,
+   "note": "PASS"
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 1 marginal: chi-square (7 bins, df 6)",
+   "statistic": 8.71068,
+   "p": 0.1905148759817388,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 1 marginal: KS, randomised",
+   "statistic": 0.0007561581737114409,
+   "p": 0.6165299591230475,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 1 marginal: first index (0) binomial, 143019 hits vs 142857.1 expected",
+   "statistic": null,
+   "p": 0.6433976877200989,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 1 marginal: last index (6) binomial, 143376 hits vs 142857.1 expected",
+   "statistic": null,
+   "p": 0.13841001988355364,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 2 marginal: chi-square (7 bins, df 6)",
+   "statistic": 2.9146239999999994,
+   "p": 0.8194836528979375,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 2 marginal: KS, randomised",
+   "statistic": 0.0009476790401469204,
+   "p": 0.33013772485750104,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 2 marginal: first index (0) binomial, 142547 hits vs 142857.1 expected",
+   "statistic": null,
+   "p": 0.3764424425169892,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 2 marginal: last index (6) binomial, 142996 hits vs 142857.1 expected",
+   "statistic": null,
+   "p": 0.6912011427418041,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 3 marginal: chi-square (7 bins, df 6)",
+   "statistic": 6.511671999999999,
+   "p": 0.3683729355156209,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 3 marginal: KS, randomised",
+   "statistic": 0.0007387380680210498,
+   "p": 0.6458668350303524,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 3 marginal: first index (0) binomial, 143206 hits vs 142857.1 expected",
+   "statistic": null,
+   "p": 0.3185945006744306,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winner 3 marginal: last index (6) binomial, 142663 hits vs 142857.1 expected",
+   "statistic": null,
+   "p": 0.5802823041883476,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "redraw 1: uniform over the 6 entries not yet drawn (df 5)",
+   "statistic": 2.07626,
+   "p": 0.8384955908022373,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "redraw 2: uniform over the 5 entries not yet drawn (df 4)",
+   "statistic": 13.22828,
+   "p": 0.010212600734235546,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winners 1 and 2 jointly uniform over distinct pairs (7x7 bins)",
+   "statistic": 46.928468,
+   "p": 0.2424588395900306,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winners 1 and 3 jointly uniform over distinct pairs (7x7 bins)",
+   "statistic": 51.844148,
+   "p": 0.11940680004618102,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "winners 2 and 3 jointly uniform over distinct pairs (7x7 bins)",
+   "statistic": 48.610651999999995,
+   "p": 0.19322344826688911,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Main draw: several winners and redraws",
+   "case": "VERITY-2 N=7 k=3",
+   "test": "all 210 ordered winner triples equally likely",
+   "statistic": 232.31504000000004,
+   "p": 0.12863748918259324,
+   "samples": 1000000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape a (1000 tickets, 100 prizes)",
+   "test": "tier P1 (x1): every ticket equally likely (df 999)",
+   "statistic": 940.0,
+   "p": 0.9085483271438409,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape a (1000 tickets, 100 prizes)",
+   "test": "tier P2 (x4): every ticket equally likely (df 999)",
+   "statistic": 1109.6322289156626,
+   "p": 0.008109496519066417,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape a (1000 tickets, 100 prizes)",
+   "test": "tier P3 (x20): every ticket equally likely (df 999)",
+   "statistic": 998.6727765306123,
+   "p": 0.4969703400307297,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape a (1000 tickets, 100 prizes)",
+   "test": "tier P4 (x75): every ticket equally likely (df 999)",
+   "statistic": 1013.7608640000001,
+   "p": 0.3656064462532811,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape a (1000 tickets, 100 prizes)",
+   "test": "any prize: every ticket equally likely (df 999)",
+   "statistic": 983.4746520000001,
+   "p": 0.6308902464305144,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape a (1000 tickets, 100 prizes)",
+   "test": "clustering: runs of prize/no prize vs exact distribution (mean 180.97, expected 181.00)",
+   "statistic": 33.83746135073237,
+   "p": 0.7429020755079055,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape b (50 tickets, 50 prizes)",
+   "test": "tier A (x5): every ticket equally likely (df 49)",
+   "statistic": 54.790711111111115,
+   "p": 0.26429912336926764,
+   "samples": 200000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape b (50 tickets, 50 prizes)",
+   "test": "tier B (x15): every ticket equally likely (df 49)",
+   "statistic": 51.560179999999995,
+   "p": 0.3739662551401887,
+   "samples": 200000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape b (50 tickets, 50 prizes)",
+   "test": "tier C (x30): every ticket equally likely (df 49)",
+   "statistic": 68.41751583333334,
+   "p": 0.034764471392776,
+   "samples": 200000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-1 shape b (50 tickets, 50 prizes)",
+   "test": "full table: tier x ticket contingency (df 98)",
+   "statistic": 112.77077233333333,
+   "p": 0.1460921368129169,
+   "samples": 200000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape a (1000 tickets, 100 prizes)",
+   "test": "tier P1 (x1): every ticket equally likely (df 999)",
+   "statistic": 963.18,
+   "p": 0.787037235841479,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape a (1000 tickets, 100 prizes)",
+   "test": "tier P2 (x4): every ticket equally likely (df 999)",
+   "statistic": 957.0540361445783,
+   "p": 0.8255967437040832,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape a (1000 tickets, 100 prizes)",
+   "test": "tier P3 (x20): every ticket equally likely (df 999)",
+   "statistic": 1006.3609989795917,
+   "p": 0.42889711561323335,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape a (1000 tickets, 100 prizes)",
+   "test": "tier P4 (x75): every ticket equally likely (df 999)",
+   "statistic": 965.029824,
+   "p": 0.7745175733191205,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape a (1000 tickets, 100 prizes)",
+   "test": "any prize: every ticket equally likely (df 999)",
+   "statistic": 1012.968018,
+   "p": 0.37223335866881596,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape a (1000 tickets, 100 prizes)",
+   "test": "clustering: runs of prize/no prize vs exact distribution (mean 181.00, expected 181.00)",
+   "statistic": 44.27406618372167,
+   "p": 0.2960459101008854,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape b (50 tickets, 50 prizes)",
+   "test": "tier A (x5): every ticket equally likely (df 49)",
+   "statistic": 70.17159333333332,
+   "p": 0.025237610377450863,
+   "samples": 200000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape b (50 tickets, 50 prizes)",
+   "test": "tier B (x15): every ticket equally likely (df 49)",
+   "statistic": 46.982413333333334,
+   "p": 0.5552876036504566,
+   "samples": 200000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape b (50 tickets, 50 prizes)",
+   "test": "tier C (x30): every ticket equally likely (df 49)",
+   "statistic": 50.99670916666667,
+   "p": 0.3950405471686348,
+   "samples": 200000,
+   "note": ""
+  },
+  {
+   "group": "Instant-win tables",
+   "case": "VERITY-2 shape b (50 tickets, 50 prizes)",
+   "test": "full table: tier x ticket contingency (df 98)",
+   "statistic": 116.44080699999999,
+   "p": 0.0986038398931033,
+   "samples": 200000,
+   "note": ""
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "dense: 1000 numbers, 800 sold, 10 per purchase",
+   "test": "sold numbers never picked",
+   "statistic": null,
+   "p": null,
+   "samples": 50000,
+   "note": "PASS"
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "dense: 1000 numbers, 800 sold, 10 per purchase",
+   "test": "every unsold number equally likely (df 199)",
+   "statistic": 194.89180210526317,
+   "p": 0.569018895812831,
+   "samples": 50000,
+   "note": ""
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "sets-dense: 12 numbers, 4 sold, 3 per purchase",
+   "test": "sold numbers never picked",
+   "statistic": null,
+   "p": null,
+   "samples": 100000,
+   "note": "PASS"
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "sets-dense: 12 numbers, 4 sold, 3 per purchase",
+   "test": "every unsold number equally likely (df 7)",
+   "statistic": 6.566784,
+   "p": 0.47533350098083793,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "sets-dense: 12 numbers, 4 sold, 3 per purchase",
+   "test": "every set of 3 unsold numbers equally likely (56 sets, df 55)",
+   "statistic": 46.6656,
+   "p": 0.780624918227443,
+   "samples": 100000,
+   "note": ""
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "sets-sparse: 40 numbers, 8 sold, 3 per purchase",
+   "test": "sold numbers never picked",
+   "statistic": null,
+   "p": null,
+   "samples": 300000,
+   "note": "PASS"
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "sets-sparse: 40 numbers, 8 sold, 3 per purchase",
+   "test": "every unsold number equally likely (df 31)",
+   "statistic": 22.663285210727967,
+   "p": 0.8610874172251255,
+   "samples": 300000,
+   "note": ""
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "sets-sparse: 40 numbers, 8 sold, 3 per purchase",
+   "test": "every set of 3 unsold numbers equally likely (4,960 sets, df 4959)",
+   "statistic": 4975.387733333333,
+   "p": 0.4320863796198898,
+   "samples": 300000,
+   "note": ""
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "sparse: 1000 numbers, 300 sold, 5 per purchase",
+   "test": "sold numbers never picked",
+   "statistic": null,
+   "p": null,
+   "samples": 200000,
+   "note": "PASS"
+  },
+  {
+   "group": "Ticket allocation (CheckoutService::pickNumbers)",
+   "case": "sparse: 1000 numbers, 300 sold, 5 per purchase",
+   "test": "every unsold number equally likely (df 699)",
+   "statistic": 652.2132647482015,
+   "p": 0.8966067970415167,
+   "samples": 200000,
+   "note": ""
+  }
+ ]
+}

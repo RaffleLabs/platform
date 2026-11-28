@@ -1,0 +1,19 @@
+{
+    "preset": "laravel",
+    "notPath": [
+        "src/Engine/AuditChain.php",
+        "src/Engine/Drand.php",
+        "src/Engine/DrawEngine.php",
+        "src/Engine/EntrySnapshot.php",
+        "src/Engine/HmacDrbg.php",
+        "src/Engine/InstantWinAllocator.php",
+        "src/Engine/Picker.php",
+        "src/Engine/RedrawR2.php",
+        "src/Engine/Sampler.php",
+        "src/Engine/Specs.php",
+        "src/Engine/Verity.php",
+        "src/Engine/VerityException.php",
+        "src/Engine/VerityThree.php",
+        "src/Engine/VerityTwo.php"
+    ]
+}

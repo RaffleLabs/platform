@@ -1,0 +1,110 @@
+{
+    "competition": {
+        "ref": "VTY-FIX-VOID",
+        "slug": "fixture-void-kevn",
+        "title": "Fixture void",
+        "status": "void",
+        "ticket_price_pence": 0,
+        "winner_count": 1,
+        "closes_at": "2024-02-13T05:52:04Z",
+        "drawn_at": null,
+        "end_prizes": [
+            {
+                "position": 1,
+                "name": "P",
+                "value_pence": 0
+            }
+        ],
+        "minimum": null,
+        "max_tickets": 10,
+        "tickets_sold": 0
+    },
+    "verity": {
+        "spec": "VERITY-3",
+        "ticket_allocation": "random",
+        "commitment": "4106712125d97953a1d23093f2aa265e6942a40933bfdba6e058b990df7bbebf",
+        "instant_table_hash": null,
+        "entries_hash": null,
+        "entries_count": 0,
+        "closed_at": "2024-02-13T05:52:44Z",
+        "closed_late_seconds": null,
+        "beacon_source": null,
+        "beacon_planned_round": 5000074,
+        "beacon_round": null,
+        "beacon_late": false,
+        "drand_latest_round": null,
+        "beacon_randomness": null,
+        "beacon_signature": null,
+        "draw_seed": null,
+        "revealed_seed": null,
+        "winner_count": 1,
+        "min_entries": null
+    },
+    "entries": null,
+    "carried_in": [],
+    "carried_to": null,
+    "instant_prizes": [],
+    "instant_table": null,
+    "instant_additions": [],
+    "winning_tickets": [],
+    "redraws": [],
+    "redraw_r2_since": "2026-11-23T11:24:49Z",
+    "forfeits": [],
+    "notice": null,
+    "close_witnesses": [],
+    "drand": {
+        "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+        "base_url": "https://api.drand.sh",
+        "public_key": "83cf0f2896adee7eb8b5f01fcad3912212c437e0073e911fb90022d3e760183c8c4b450b6a0a6c3ac6a5776a2d1064510d1fec758c921cc22b0e17e63aaf4bcb5ed66304de9cf809bd274ca73bab4af5a6e9c76a4bc09e76eae8991ef5ece45a",
+        "genesis_time": 1692803367,
+        "period": 3,
+        "close_delay_seconds": 60,
+        "commit_ahead_seconds": 9
+    },
+    "engine": {
+        "version": "verity-v3.2.0",
+        "engine_sha256": "bba741fdda0bb9e7623c2a5b5b3af2a56120f4d881aade527428c9b826f4eaff",
+        "draw_path_sha256": "e4f39ebc0402aa881f18e0f652690d28420b5925638a77b7c37abd8bbcd0bfda"
+    },
+    "audit": [
+        {
+            "seq": 221,
+            "type": "competition.published",
+            "payload": {
+                "competition": "VTY-FIX-VOID",
+                "spec": "VERITY-3",
+                "ticket_allocation": "random",
+                "title": "Fixture void",
+                "ticket_price_pence": 0,
+                "max_tickets": 10,
+                "closes_at": "2024-02-13T05:52:04Z",
+                "commitment": "4106712125d97953a1d23093f2aa265e6942a40933bfdba6e058b990df7bbebf",
+                "instant_table_hash": null,
+                "beacon_planned_round": 5000074,
+                "instant_prizes": [],
+                "winner_count": 1,
+                "end_prizes": [
+                    {
+                        "position": 1,
+                        "name": "P",
+                        "value_pence": 0
+                    }
+                ]
+            },
+            "occurred_at": "2024-02-13T05:51:04Z",
+            "prev_hash": "3bde0d4dd90515c1895e8fadeab165e7289f4fc6d2378cbece691d7161e65d6f",
+            "hash": "ca5acb96315cb21d95a83f19fbcf2ed9a5b680298a289b1fb8d230ccb44eb748"
+        },
+        {
+            "seq": 222,
+            "type": "competition.void",
+            "payload": {
+                "competition": "VTY-FIX-VOID",
+                "reason": "no entries"
+            },
+            "occurred_at": "2024-02-13T05:52:44Z",
+            "prev_hash": "ca5acb96315cb21d95a83f19fbcf2ed9a5b680298a289b1fb8d230ccb44eb748",
+            "hash": "5ba169e621aac6562caf4a6d8f06f6b6866a0ba747f60da79255e0e2c539fa39"
+        }
+    ]
+}

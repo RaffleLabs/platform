@@ -1,0 +1,3705 @@
+{
+    "title": "Verity VERITY-3 test vectors",
+    "spec_document": "docs/verity/VERITY-1-SPEC.md (part C, sections 13 to 15)",
+    "generated_by": "backend/tests/make-verity-v3-vectors.php (from the PHP engine, App\\Verity\\VerityThree)",
+    "format": {
+        "note": "Every case is VERITY-3. The VERITY-1 and VERITY-2 cases are in test-vectors.json, which is frozen. A missing origin means the entry is the draw's own (origin = competition_ref, from = \"-\").",
+        "entries_hash": "entries_hash = SHA-256(\"VERITY-3|entries|{ref}\\n\" + \"{ticket}|{owner}|{origin}|{from}\" lines, ascending ticket, joined by \"\\n\"). expected.canonical lists [ticket, owner, origin, from]. expected.error = true: the implementation must refuse the input.",
+        "entries_generator": "Entry i (0-based, i < count): ticket = ticket_start + i * ticket_step, owner = owner_tag(\"ORD-\" + (i mod owner_mod)). With carried: entry i with i mod carried.every == 0 has origin = carried.origin and from = carried.from_ref + \":\" + (carried.from_ticket_start + floor(i / carried.every)).",
+        "draw": "The VERITY-3 main draw (VERITY-2's construction with the label VERITY-3): compare commitment, entries_hash, draw_seed, winning_tickets (in position order) and winning_index (index into the sorted list).",
+        "redraw": "winning_tickets: the draw with winner_count winners; redraw_ticket: position winner_count + 1 of the draw with winner_count + 1 winners.",
+        "instant_table": "Rows [ticket, prize, slot] sorted by ticket, and the table hash (VERITY-3 labels; max_tickets in the hash).",
+        "carry": "A carry-over (spec \u00a713.4): entries_hash and entries_count of the list; carries_previous = whether the entries whose from starts with \"{previous.competition_ref}:\" are exactly the previous list, ticket for ticket, with the same owner and origin (null for the first list of a chain)."
+    },
+    "cases": [
+        {
+            "id": "001-entries-hash-empty",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-EMPTY",
+            "entries": [],
+            "expected": {
+                "entries_hash": "66b88f7a873dcb7aca5c5f7b5f4d697ea9a88b88ae52f7182a92661bfdf1ccd4",
+                "canonical": []
+            }
+        },
+        {
+            "id": "002-entries-hash-own",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-OWN",
+            "entries": [
+                {
+                    "ticket": 3,
+                    "owner": "aa01"
+                },
+                {
+                    "ticket": 1,
+                    "owner": "bb02"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "aa01"
+                }
+            ],
+            "expected": {
+                "entries_hash": "6f97b222866e56908a0e961758129bb4ae83db0ea723642be4024eece8ee7227",
+                "canonical": [
+                    [
+                        1,
+                        "bb02",
+                        "VTY3-OWN",
+                        "-"
+                    ],
+                    [
+                        2,
+                        "aa01",
+                        "VTY3-OWN",
+                        "-"
+                    ],
+                    [
+                        3,
+                        "aa01",
+                        "VTY3-OWN",
+                        "-"
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "003-entries-hash-carried",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "RR-2702-1",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "c0ffee000001",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:1"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "c0ffee000002",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:1"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "c0ffee000001"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "c0ffee000003",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:2"
+                }
+            ],
+            "expected": {
+                "entries_hash": "43ee766e58f5850467f61c0b0aa4ec77514a43676af7a420c9759bacc5e8bbc0",
+                "canonical": [
+                    [
+                        1,
+                        "c0ffee000001",
+                        "RR-2612-1",
+                        "RR-2612-1:1"
+                    ],
+                    [
+                        2,
+                        "c0ffee000002",
+                        "RR-2701-1",
+                        "RR-2701-1:1"
+                    ],
+                    [
+                        3,
+                        "c0ffee000001",
+                        "RR-2702-1",
+                        "-"
+                    ],
+                    [
+                        4,
+                        "c0ffee000003",
+                        "RR-2612-1",
+                        "RR-2701-1:2"
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "004-draw-one-entry",
+            "kind": "draw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-C4D525",
+            "server_seed": "dd3420b99ae96827e0ed3f202247f1137d2f1ade5531c4da9b96686f6c1398a5",
+            "beacon_randomness": "47fe1b2db310219dc4a5fed9676ec9c88ce11bfd68cc96a13bffbfd6f2012dd6",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 1,
+                "ticket_start": 2,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "296d00578aed8ac5432405ef7735f5409d28c851aa7887981fbcaabf48e1772c",
+                "entries_hash": "1125e54e68c4d005237985eee0f9bbae3c22a61384172cbaa148644a0556891a",
+                "draw_seed": "1238b1108fe0f18856009774758925cbaf5a6f2e2205210c1b82d47d4a660de5",
+                "winning_tickets": [
+                    2
+                ],
+                "winning_index": [
+                    0
+                ]
+            }
+        },
+        {
+            "id": "005-draw-two-entries-two-winners",
+            "kind": "draw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-FDF1EF",
+            "server_seed": "a29537d3a9d9f61ba5d36f28685b64126276cbba60ee1e740497ead0fbc10b37",
+            "beacon_randomness": "4fdf0958d86bfe39cc267aed1f3c81c1baed3f6de0f0376c3bdb70267564b4e8",
+            "winner_count": 2,
+            "entries_generator": {
+                "count": 2,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "399567288634f17a46ce090111d225d1cc6416fd388fc70afabe35db852d4018",
+                "entries_hash": "f31066610985ec8a28a771b92646e7c455553ce8f25847cc5e1bc92267a52638",
+                "draw_seed": "0e9ea0fefe30346fcb40719111a9892db83e00b32e7ef4835adecb3f80505dd4",
+                "winning_tickets": [
+                    3,
+                    6
+                ],
+                "winning_index": [
+                    0,
+                    1
+                ]
+            }
+        },
+        {
+            "id": "006-draw-seven",
+            "kind": "draw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-BB3AEC",
+            "server_seed": "7ce0cd624d9a16cee0894bc4cffdca4559b4abbd77b5749beaf0216607542dfa",
+            "beacon_randomness": "02973625842556e1eba9a141d3a6626dbf39b0753ca947d0d42a515991836d8a",
+            "winner_count": 3,
+            "entries_generator": {
+                "count": 7,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "62b0a7f0e4459c5261ea7dcf847d866768324279e4fcdfe45007b9650651e227",
+                "entries_hash": "622013e87465e458d705090f2fe9c39bea0e469b6ed30f45f63c6278a3343d14",
+                "draw_seed": "ee9f00f655a95aaca116b9137ab2fdefa1c428d63a35413f7a0e4e89564d505d",
+                "winning_tickets": [
+                    15,
+                    21,
+                    3
+                ],
+                "winning_index": [
+                    4,
+                    6,
+                    0
+                ]
+            }
+        },
+        {
+            "id": "007-draw-hundred",
+            "kind": "draw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-34B569",
+            "server_seed": "454048e885b7a77bff27c952600cb5492a54e7eed562d62f7774e956f07f0e01",
+            "beacon_randomness": "7f58ea3f8002a2886560a5e0e3431e1af801d690b614e814ed736bb439cec315",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 100,
+                "ticket_start": 1,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "73e5e3c67e001fd68e2a13b2c25cbadea8b34d2f872c65394b971ff20694db73",
+                "entries_hash": "30b7744bc120715bf948d14f2d4a68ec3fbee7fa80c4843daa0366240ecad713",
+                "draw_seed": "0f18e9f33cd5194c81f353f3a7089aabf2cdb1fd167988255e10586adb3a37e7",
+                "winning_tickets": [
+                    286
+                ],
+                "winning_index": [
+                    95
+                ]
+            }
+        },
+        {
+            "id": "008-draw-n-1113",
+            "kind": "draw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-5FA3F4",
+            "server_seed": "2c3c5dff88e4ed2a66f73ebe11b646b9503f0dc91fc49719fa6b89c1bb019221",
+            "beacon_randomness": "977dad231449d8559061c9b7801db7e54fa03aefcc97fd74278266bf00f6f7c7",
+            "winner_count": 3,
+            "entries_generator": {
+                "count": 1113,
+                "ticket_start": 4,
+                "ticket_step": 3,
+                "owner_mod": 97
+            },
+            "expected": {
+                "commitment": "52d8c8e476176c2baf7ed67bb3a8d5b157e77b3943f2162974a751399f690f21",
+                "entries_hash": "402b057e17696fd22429b65f120b30a75ca29067c440137b4f253181912d2af0",
+                "draw_seed": "4cba4f0f7db0411528ee37318abb67486fc6886ca7583ca3027487e482bf8935",
+                "winning_tickets": [
+                    1345,
+                    847,
+                    1000
+                ],
+                "winning_index": [
+                    447,
+                    281,
+                    332
+                ]
+            }
+        },
+        {
+            "id": "009-draw-n-2140-carried",
+            "kind": "draw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-410418",
+            "server_seed": "54640267e7324c43e81373032b972c803a35baada699a914de4bdf80be76ec98",
+            "beacon_randomness": "946ec77d77ff5b84b49b7f0093b45a6b91520f3a62407f9c60d3c306553296b1",
+            "winner_count": 5,
+            "entries_generator": {
+                "count": 2140,
+                "ticket_start": 1,
+                "ticket_step": 3,
+                "owner_mod": 97,
+                "carried": {
+                    "every": 3,
+                    "origin": "VTY3-ORIGIN",
+                    "from_ref": "VTY3-PREV",
+                    "from_ticket_start": 1
+                }
+            },
+            "expected": {
+                "commitment": "f6ad3d5ebd402f694d7b388e4a23a8c13238789b1197bbdc5220deb05c558966",
+                "entries_hash": "63a66c0701143448fe878bd0f15f025f40068e537b919e7b51872e00aed0d5eb",
+                "draw_seed": "e53f93cd652e31b45c0d77e67bd2d9990b3b6f0dbed7cd6b164cce9e055ecae8",
+                "winning_tickets": [
+                    5464,
+                    3091,
+                    2917,
+                    2029,
+                    5281
+                ],
+                "winning_index": [
+                    1821,
+                    1030,
+                    972,
+                    676,
+                    1760
+                ]
+            }
+        },
+        {
+            "id": "010-draw-n-65537-carried",
+            "kind": "draw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-1464DD",
+            "server_seed": "b17d148e6b11253d00f22bdd7753cbd30c67eff0c3ed21f0731063b75f8c8cf8",
+            "beacon_randomness": "9ececdb22a3693d77aa5f596c0c4ad075893ab0ffd00e6b12b622268579a38b0",
+            "winner_count": 2,
+            "entries_generator": {
+                "count": 65537,
+                "ticket_start": 3,
+                "ticket_step": 3,
+                "owner_mod": 97,
+                "carried": {
+                    "every": 2,
+                    "origin": "VTY3-ORIGIN",
+                    "from_ref": "VTY3-PREV",
+                    "from_ticket_start": 1
+                }
+            },
+            "expected": {
+                "commitment": "4e8d7a6e9bd80e21032152f422fdf39d4af1359aaadfe00860c9be842e8c33eb",
+                "entries_hash": "e611536b260e3904bff3645839f6352611f34f65779b080bd5190321d7141107",
+                "draw_seed": "e1c673c4eb891d449bdab3cc55cd9410267e024af4fd3c74eed3e320379b0914",
+                "winning_tickets": [
+                    186876,
+                    157503
+                ],
+                "winning_index": [
+                    62291,
+                    52500
+                ]
+            }
+        },
+        {
+            "id": "011-draw-all-win-carried",
+            "kind": "draw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-5A6225",
+            "server_seed": "b788783205a6151314b6ae5f6a6675cb906b3ba36ce58096646b257bab4cd896",
+            "beacon_randomness": "1aeeb64941e588f1166176cf9cd915acb4bb3798e489324a8148de0344b67428",
+            "winner_count": 40,
+            "entries_generator": {
+                "count": 40,
+                "ticket_start": 1,
+                "ticket_step": 3,
+                "owner_mod": 97,
+                "carried": {
+                    "every": 4,
+                    "origin": "VTY3-ORIGIN",
+                    "from_ref": "VTY3-PREV",
+                    "from_ticket_start": 1
+                }
+            },
+            "expected": {
+                "commitment": "2eec7d4d0839fd9bd57aed69176da2ad5a331d664d1d58e74056e697f6682255",
+                "entries_hash": "2b03711440a52cf3e748d6f20bc43093f2d6ef6ae28b94785eb040f7568c442e",
+                "draw_seed": "01d656660ff9f251fe1284e92a1b10072bd2af75ce816d1a2b49a808de22d677",
+                "winning_tickets": [
+                    58,
+                    82,
+                    67,
+                    109,
+                    43,
+                    37,
+                    1,
+                    79,
+                    64,
+                    76,
+                    118,
+                    4,
+                    103,
+                    55,
+                    19,
+                    46,
+                    85,
+                    88,
+                    91,
+                    40,
+                    49,
+                    25,
+                    10,
+                    115,
+                    52,
+                    13,
+                    94,
+                    22,
+                    34,
+                    31,
+                    100,
+                    73,
+                    70,
+                    16,
+                    7,
+                    106,
+                    112,
+                    28,
+                    61,
+                    97
+                ],
+                "winning_index": [
+                    19,
+                    27,
+                    22,
+                    36,
+                    14,
+                    12,
+                    0,
+                    26,
+                    21,
+                    25,
+                    39,
+                    1,
+                    34,
+                    18,
+                    6,
+                    15,
+                    28,
+                    29,
+                    30,
+                    13,
+                    16,
+                    8,
+                    3,
+                    38,
+                    17,
+                    4,
+                    31,
+                    7,
+                    11,
+                    10,
+                    33,
+                    24,
+                    23,
+                    5,
+                    2,
+                    35,
+                    37,
+                    9,
+                    20,
+                    32
+                ]
+            }
+        },
+        {
+            "id": "012-redraw-small",
+            "kind": "redraw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-0DCA1F",
+            "server_seed": "3c17353c0522f1a6ac0c6d6023c45ca510a8b6799b86aae30dacb78d7e7cac6e",
+            "beacon_randomness": "5e56d31445aa36e03c31c990db3f587a29fe2af194750999d31c3db23adb1ec0",
+            "winner_count": 2,
+            "entries_generator": {
+                "count": 10,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 13
+            },
+            "expected": {
+                "winning_tickets": [
+                    4,
+                    3
+                ],
+                "redraw_ticket": 9,
+                "draw_seed": "1633fcec11b230fbcaabc233bf619b36c26fc2b3ace5edbe2507fb8445197808"
+            }
+        },
+        {
+            "id": "013-redraw-large",
+            "kind": "redraw",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-VEC-BF4F4A",
+            "server_seed": "f0505c05bde5656eb25a3d9daa0c79585cb17105f46c7216ffc638d18b108a1e",
+            "beacon_randomness": "6c0d398cc674a664e0fcf66fedf1aa83c590a3a506c5bf24205780eb3c462596",
+            "winner_count": 1,
+            "entries_generator": {
+                "count": 5000,
+                "ticket_start": 1,
+                "ticket_step": 1,
+                "owner_mod": 13
+            },
+            "expected": {
+                "winning_tickets": [
+                    2603
+                ],
+                "redraw_ticket": 1361,
+                "draw_seed": "716ccf9ea7c7df8793911852b8b3e2456f372607a28278ebe418dbc14f564c12"
+            }
+        },
+        {
+            "id": "014-instant-tiny",
+            "kind": "instant_table",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-IW-D60CAD",
+            "server_seed": "f268af1478fbdbf80a7dd51ec0b6eb083f3c2d69e4e168239458ffd7b6b8d73d",
+            "max_tickets": 10,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 1
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        6,
+                        "p1",
+                        1
+                    ]
+                ],
+                "instant_table_hash": "d69fd6a154f44640a2810b66381d324dcbb96bd94e34761f7bc63b10a6b46fb0"
+            }
+        },
+        {
+            "id": "015-instant-every-ticket",
+            "kind": "instant_table",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-IW-1FC2AC",
+            "server_seed": "d22fb8baf7b8cb88f1cef157aec99765a8e8103f14b00e108491517265207c17",
+            "max_tickets": 20,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 5
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 15
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        1,
+                        "p2",
+                        6
+                    ],
+                    [
+                        2,
+                        "p1",
+                        1
+                    ],
+                    [
+                        3,
+                        "p2",
+                        13
+                    ],
+                    [
+                        4,
+                        "p2",
+                        10
+                    ],
+                    [
+                        5,
+                        "p2",
+                        17
+                    ],
+                    [
+                        6,
+                        "p2",
+                        14
+                    ],
+                    [
+                        7,
+                        "p2",
+                        16
+                    ],
+                    [
+                        8,
+                        "p1",
+                        4
+                    ],
+                    [
+                        9,
+                        "p2",
+                        19
+                    ],
+                    [
+                        10,
+                        "p2",
+                        12
+                    ],
+                    [
+                        11,
+                        "p2",
+                        11
+                    ],
+                    [
+                        12,
+                        "p2",
+                        8
+                    ],
+                    [
+                        13,
+                        "p1",
+                        3
+                    ],
+                    [
+                        14,
+                        "p2",
+                        20
+                    ],
+                    [
+                        15,
+                        "p2",
+                        7
+                    ],
+                    [
+                        16,
+                        "p2",
+                        18
+                    ],
+                    [
+                        17,
+                        "p2",
+                        15
+                    ],
+                    [
+                        18,
+                        "p1",
+                        5
+                    ],
+                    [
+                        19,
+                        "p2",
+                        9
+                    ],
+                    [
+                        20,
+                        "p1",
+                        2
+                    ]
+                ],
+                "instant_table_hash": "66a7e8c51781b02835aba679c5469afd29cdfada02d998539545d3db113ec83a"
+            }
+        },
+        {
+            "id": "016-instant-christmas-tree",
+            "kind": "instant_table",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-IW-FB43F4",
+            "server_seed": "13351ad9be2e5f33553ec3f3ec42230d4417bedbf5302823bc50b35002f987ca",
+            "max_tickets": 2000,
+            "prizes": [
+                {
+                    "prize": "c100",
+                    "quantity": 1
+                },
+                {
+                    "prize": "c50",
+                    "quantity": 2
+                },
+                {
+                    "prize": "c20",
+                    "quantity": 5
+                },
+                {
+                    "prize": "c10",
+                    "quantity": 20
+                },
+                {
+                    "prize": "c5",
+                    "quantity": 40
+                },
+                {
+                    "prize": "c2",
+                    "quantity": 100
+                },
+                {
+                    "prize": "c1",
+                    "quantity": 100
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        1,
+                        "c2",
+                        79
+                    ],
+                    [
+                        15,
+                        "c2",
+                        140
+                    ],
+                    [
+                        16,
+                        "c5",
+                        67
+                    ],
+                    [
+                        20,
+                        "c1",
+                        260
+                    ],
+                    [
+                        24,
+                        "c2",
+                        142
+                    ],
+                    [
+                        27,
+                        "c1",
+                        173
+                    ],
+                    [
+                        44,
+                        "c2",
+                        73
+                    ],
+                    [
+                        53,
+                        "c2",
+                        70
+                    ],
+                    [
+                        55,
+                        "c1",
+                        211
+                    ],
+                    [
+                        56,
+                        "c2",
+                        166
+                    ],
+                    [
+                        71,
+                        "c2",
+                        117
+                    ],
+                    [
+                        82,
+                        "c2",
+                        128
+                    ],
+                    [
+                        97,
+                        "c10",
+                        18
+                    ],
+                    [
+                        108,
+                        "c1",
+                        224
+                    ],
+                    [
+                        112,
+                        "c1",
+                        204
+                    ],
+                    [
+                        113,
+                        "c2",
+                        143
+                    ],
+                    [
+                        116,
+                        "c1",
+                        203
+                    ],
+                    [
+                        121,
+                        "c1",
+                        219
+                    ],
+                    [
+                        124,
+                        "c5",
+                        35
+                    ],
+                    [
+                        128,
+                        "c5",
+                        42
+                    ],
+                    [
+                        132,
+                        "c1",
+                        195
+                    ],
+                    [
+                        133,
+                        "c2",
+                        96
+                    ],
+                    [
+                        138,
+                        "c2",
+                        89
+                    ],
+                    [
+                        148,
+                        "c5",
+                        44
+                    ],
+                    [
+                        152,
+                        "c1",
+                        242
+                    ],
+                    [
+                        177,
+                        "c2",
+                        120
+                    ],
+                    [
+                        182,
+                        "c1",
+                        229
+                    ],
+                    [
+                        185,
+                        "c2",
+                        123
+                    ],
+                    [
+                        196,
+                        "c2",
+                        111
+                    ],
+                    [
+                        204,
+                        "c1",
+                        179
+                    ],
+                    [
+                        205,
+                        "c2",
+                        98
+                    ],
+                    [
+                        207,
+                        "c1",
+                        262
+                    ],
+                    [
+                        210,
+                        "c1",
+                        208
+                    ],
+                    [
+                        216,
+                        "c2",
+                        129
+                    ],
+                    [
+                        217,
+                        "c2",
+                        155
+                    ],
+                    [
+                        227,
+                        "c2",
+                        133
+                    ],
+                    [
+                        233,
+                        "c1",
+                        228
+                    ],
+                    [
+                        234,
+                        "c1",
+                        181
+                    ],
+                    [
+                        241,
+                        "c10",
+                        22
+                    ],
+                    [
+                        243,
+                        "c10",
+                        24
+                    ],
+                    [
+                        245,
+                        "c1",
+                        249
+                    ],
+                    [
+                        252,
+                        "c5",
+                        63
+                    ],
+                    [
+                        263,
+                        "c2",
+                        90
+                    ],
+                    [
+                        270,
+                        "c1",
+                        197
+                    ],
+                    [
+                        273,
+                        "c5",
+                        51
+                    ],
+                    [
+                        274,
+                        "c1",
+                        233
+                    ],
+                    [
+                        280,
+                        "c2",
+                        72
+                    ],
+                    [
+                        285,
+                        "c2",
+                        106
+                    ],
+                    [
+                        289,
+                        "c2",
+                        118
+                    ],
+                    [
+                        291,
+                        "c1",
+                        196
+                    ],
+                    [
+                        295,
+                        "c1",
+                        248
+                    ],
+                    [
+                        316,
+                        "c5",
+                        66
+                    ],
+                    [
+                        318,
+                        "c1",
+                        234
+                    ],
+                    [
+                        322,
+                        "c10",
+                        23
+                    ],
+                    [
+                        329,
+                        "c1",
+                        264
+                    ],
+                    [
+                        339,
+                        "c5",
+                        52
+                    ],
+                    [
+                        344,
+                        "c2",
+                        127
+                    ],
+                    [
+                        359,
+                        "c1",
+                        252
+                    ],
+                    [
+                        361,
+                        "c2",
+                        162
+                    ],
+                    [
+                        367,
+                        "c2",
+                        149
+                    ],
+                    [
+                        372,
+                        "c2",
+                        107
+                    ],
+                    [
+                        379,
+                        "c2",
+                        91
+                    ],
+                    [
+                        383,
+                        "c1",
+                        254
+                    ],
+                    [
+                        402,
+                        "c1",
+                        232
+                    ],
+                    [
+                        422,
+                        "c1",
+                        192
+                    ],
+                    [
+                        423,
+                        "c1",
+                        214
+                    ],
+                    [
+                        435,
+                        "c5",
+                        38
+                    ],
+                    [
+                        439,
+                        "c2",
+                        139
+                    ],
+                    [
+                        448,
+                        "c5",
+                        54
+                    ],
+                    [
+                        449,
+                        "c2",
+                        97
+                    ],
+                    [
+                        451,
+                        "c2",
+                        165
+                    ],
+                    [
+                        463,
+                        "c5",
+                        49
+                    ],
+                    [
+                        474,
+                        "c2",
+                        101
+                    ],
+                    [
+                        479,
+                        "c2",
+                        114
+                    ],
+                    [
+                        480,
+                        "c20",
+                        8
+                    ],
+                    [
+                        483,
+                        "c1",
+                        240
+                    ],
+                    [
+                        485,
+                        "c2",
+                        164
+                    ],
+                    [
+                        486,
+                        "c2",
+                        132
+                    ],
+                    [
+                        497,
+                        "c2",
+                        92
+                    ],
+                    [
+                        508,
+                        "c2",
+                        100
+                    ],
+                    [
+                        518,
+                        "c2",
+                        154
+                    ],
+                    [
+                        526,
+                        "c1",
+                        218
+                    ],
+                    [
+                        531,
+                        "c2",
+                        144
+                    ],
+                    [
+                        534,
+                        "c2",
+                        99
+                    ],
+                    [
+                        536,
+                        "c2",
+                        112
+                    ],
+                    [
+                        552,
+                        "c1",
+                        222
+                    ],
+                    [
+                        580,
+                        "c1",
+                        239
+                    ],
+                    [
+                        599,
+                        "c5",
+                        64
+                    ],
+                    [
+                        601,
+                        "c2",
+                        147
+                    ],
+                    [
+                        624,
+                        "c2",
+                        130
+                    ],
+                    [
+                        634,
+                        "c2",
+                        83
+                    ],
+                    [
+                        635,
+                        "c1",
+                        170
+                    ],
+                    [
+                        639,
+                        "c2",
+                        69
+                    ],
+                    [
+                        667,
+                        "c1",
+                        187
+                    ],
+                    [
+                        708,
+                        "c2",
+                        102
+                    ],
+                    [
+                        711,
+                        "c2",
+                        93
+                    ],
+                    [
+                        716,
+                        "c1",
+                        217
+                    ],
+                    [
+                        723,
+                        "c5",
+                        58
+                    ],
+                    [
+                        725,
+                        "c2",
+                        94
+                    ],
+                    [
+                        737,
+                        "c5",
+                        43
+                    ],
+                    [
+                        739,
+                        "c10",
+                        11
+                    ],
+                    [
+                        743,
+                        "c1",
+                        266
+                    ],
+                    [
+                        751,
+                        "c1",
+                        176
+                    ],
+                    [
+                        759,
+                        "c1",
+                        193
+                    ],
+                    [
+                        762,
+                        "c5",
+                        36
+                    ],
+                    [
+                        768,
+                        "c2",
+                        105
+                    ],
+                    [
+                        769,
+                        "c10",
+                        28
+                    ],
+                    [
+                        790,
+                        "c1",
+                        235
+                    ],
+                    [
+                        791,
+                        "c1",
+                        258
+                    ],
+                    [
+                        794,
+                        "c1",
+                        186
+                    ],
+                    [
+                        797,
+                        "c10",
+                        15
+                    ],
+                    [
+                        820,
+                        "c5",
+                        60
+                    ],
+                    [
+                        824,
+                        "c1",
+                        210
+                    ],
+                    [
+                        826,
+                        "c2",
+                        77
+                    ],
+                    [
+                        834,
+                        "c1",
+                        227
+                    ],
+                    [
+                        845,
+                        "c1",
+                        226
+                    ],
+                    [
+                        857,
+                        "c1",
+                        206
+                    ],
+                    [
+                        869,
+                        "c5",
+                        30
+                    ],
+                    [
+                        873,
+                        "c2",
+                        87
+                    ],
+                    [
+                        890,
+                        "c2",
+                        109
+                    ],
+                    [
+                        900,
+                        "c10",
+                        17
+                    ],
+                    [
+                        902,
+                        "c2",
+                        84
+                    ],
+                    [
+                        903,
+                        "c2",
+                        159
+                    ],
+                    [
+                        909,
+                        "c1",
+                        221
+                    ],
+                    [
+                        913,
+                        "c1",
+                        238
+                    ],
+                    [
+                        925,
+                        "c2",
+                        135
+                    ],
+                    [
+                        929,
+                        "c2",
+                        134
+                    ],
+                    [
+                        955,
+                        "c5",
+                        53
+                    ],
+                    [
+                        974,
+                        "c2",
+                        124
+                    ],
+                    [
+                        977,
+                        "c2",
+                        150
+                    ],
+                    [
+                        979,
+                        "c2",
+                        86
+                    ],
+                    [
+                        1007,
+                        "c1",
+                        246
+                    ],
+                    [
+                        1013,
+                        "c1",
+                        205
+                    ],
+                    [
+                        1020,
+                        "c1",
+                        250
+                    ],
+                    [
+                        1023,
+                        "c2",
+                        145
+                    ],
+                    [
+                        1028,
+                        "c5",
+                        50
+                    ],
+                    [
+                        1032,
+                        "c1",
+                        200
+                    ],
+                    [
+                        1038,
+                        "c1",
+                        185
+                    ],
+                    [
+                        1051,
+                        "c2",
+                        157
+                    ],
+                    [
+                        1052,
+                        "c1",
+                        265
+                    ],
+                    [
+                        1057,
+                        "c1",
+                        255
+                    ],
+                    [
+                        1084,
+                        "c5",
+                        68
+                    ],
+                    [
+                        1086,
+                        "c1",
+                        230
+                    ],
+                    [
+                        1103,
+                        "c10",
+                        9
+                    ],
+                    [
+                        1112,
+                        "c2",
+                        153
+                    ],
+                    [
+                        1115,
+                        "c10",
+                        26
+                    ],
+                    [
+                        1117,
+                        "c1",
+                        188
+                    ],
+                    [
+                        1120,
+                        "c5",
+                        29
+                    ],
+                    [
+                        1125,
+                        "c2",
+                        156
+                    ],
+                    [
+                        1134,
+                        "c5",
+                        40
+                    ],
+                    [
+                        1136,
+                        "c1",
+                        209
+                    ],
+                    [
+                        1142,
+                        "c2",
+                        146
+                    ],
+                    [
+                        1148,
+                        "c2",
+                        95
+                    ],
+                    [
+                        1149,
+                        "c2",
+                        115
+                    ],
+                    [
+                        1157,
+                        "c2",
+                        163
+                    ],
+                    [
+                        1159,
+                        "c5",
+                        61
+                    ],
+                    [
+                        1160,
+                        "c5",
+                        47
+                    ],
+                    [
+                        1171,
+                        "c10",
+                        19
+                    ],
+                    [
+                        1173,
+                        "c2",
+                        121
+                    ],
+                    [
+                        1182,
+                        "c2",
+                        141
+                    ],
+                    [
+                        1187,
+                        "c10",
+                        21
+                    ],
+                    [
+                        1188,
+                        "c10",
+                        12
+                    ],
+                    [
+                        1190,
+                        "c2",
+                        168
+                    ],
+                    [
+                        1191,
+                        "c2",
+                        116
+                    ],
+                    [
+                        1206,
+                        "c2",
+                        78
+                    ],
+                    [
+                        1210,
+                        "c10",
+                        25
+                    ],
+                    [
+                        1213,
+                        "c1",
+                        183
+                    ],
+                    [
+                        1215,
+                        "c2",
+                        110
+                    ],
+                    [
+                        1216,
+                        "c2",
+                        126
+                    ],
+                    [
+                        1221,
+                        "c1",
+                        184
+                    ],
+                    [
+                        1222,
+                        "c2",
+                        113
+                    ],
+                    [
+                        1224,
+                        "c1",
+                        216
+                    ],
+                    [
+                        1226,
+                        "c1",
+                        263
+                    ],
+                    [
+                        1228,
+                        "c1",
+                        231
+                    ],
+                    [
+                        1231,
+                        "c1",
+                        241
+                    ],
+                    [
+                        1233,
+                        "c1",
+                        190
+                    ],
+                    [
+                        1241,
+                        "c1",
+                        201
+                    ],
+                    [
+                        1244,
+                        "c1",
+                        267
+                    ],
+                    [
+                        1248,
+                        "c1",
+                        237
+                    ],
+                    [
+                        1257,
+                        "c1",
+                        207
+                    ],
+                    [
+                        1268,
+                        "c1",
+                        172
+                    ],
+                    [
+                        1269,
+                        "c2",
+                        136
+                    ],
+                    [
+                        1271,
+                        "c2",
+                        82
+                    ],
+                    [
+                        1273,
+                        "c1",
+                        251
+                    ],
+                    [
+                        1274,
+                        "c2",
+                        74
+                    ],
+                    [
+                        1284,
+                        "c1",
+                        268
+                    ],
+                    [
+                        1296,
+                        "c1",
+                        257
+                    ],
+                    [
+                        1321,
+                        "c5",
+                        57
+                    ],
+                    [
+                        1325,
+                        "c5",
+                        33
+                    ],
+                    [
+                        1336,
+                        "c2",
+                        76
+                    ],
+                    [
+                        1345,
+                        "c1",
+                        256
+                    ],
+                    [
+                        1358,
+                        "c5",
+                        32
+                    ],
+                    [
+                        1363,
+                        "c2",
+                        81
+                    ],
+                    [
+                        1367,
+                        "c2",
+                        160
+                    ],
+                    [
+                        1369,
+                        "c5",
+                        48
+                    ],
+                    [
+                        1374,
+                        "c2",
+                        152
+                    ],
+                    [
+                        1377,
+                        "c5",
+                        62
+                    ],
+                    [
+                        1390,
+                        "c5",
+                        37
+                    ],
+                    [
+                        1403,
+                        "c1",
+                        175
+                    ],
+                    [
+                        1416,
+                        "c2",
+                        103
+                    ],
+                    [
+                        1423,
+                        "c2",
+                        151
+                    ],
+                    [
+                        1425,
+                        "c1",
+                        180
+                    ],
+                    [
+                        1442,
+                        "c2",
+                        88
+                    ],
+                    [
+                        1458,
+                        "c1",
+                        169
+                    ],
+                    [
+                        1460,
+                        "c10",
+                        10
+                    ],
+                    [
+                        1468,
+                        "c1",
+                        177
+                    ],
+                    [
+                        1480,
+                        "c5",
+                        55
+                    ],
+                    [
+                        1484,
+                        "c1",
+                        215
+                    ],
+                    [
+                        1491,
+                        "c1",
+                        202
+                    ],
+                    [
+                        1493,
+                        "c1",
+                        191
+                    ],
+                    [
+                        1500,
+                        "c5",
+                        41
+                    ],
+                    [
+                        1511,
+                        "c5",
+                        59
+                    ],
+                    [
+                        1515,
+                        "c1",
+                        223
+                    ],
+                    [
+                        1528,
+                        "c2",
+                        104
+                    ],
+                    [
+                        1529,
+                        "c20",
+                        4
+                    ],
+                    [
+                        1530,
+                        "c1",
+                        247
+                    ],
+                    [
+                        1533,
+                        "c10",
+                        13
+                    ],
+                    [
+                        1536,
+                        "c10",
+                        20
+                    ],
+                    [
+                        1556,
+                        "c5",
+                        31
+                    ],
+                    [
+                        1557,
+                        "c1",
+                        245
+                    ],
+                    [
+                        1558,
+                        "c1",
+                        213
+                    ],
+                    [
+                        1561,
+                        "c2",
+                        125
+                    ],
+                    [
+                        1563,
+                        "c1",
+                        198
+                    ],
+                    [
+                        1564,
+                        "c1",
+                        225
+                    ],
+                    [
+                        1595,
+                        "c10",
+                        27
+                    ],
+                    [
+                        1596,
+                        "c1",
+                        174
+                    ],
+                    [
+                        1602,
+                        "c2",
+                        85
+                    ],
+                    [
+                        1605,
+                        "c1",
+                        189
+                    ],
+                    [
+                        1614,
+                        "c1",
+                        253
+                    ],
+                    [
+                        1627,
+                        "c1",
+                        178
+                    ],
+                    [
+                        1631,
+                        "c2",
+                        131
+                    ],
+                    [
+                        1665,
+                        "c20",
+                        5
+                    ],
+                    [
+                        1681,
+                        "c5",
+                        39
+                    ],
+                    [
+                        1697,
+                        "c1",
+                        194
+                    ],
+                    [
+                        1703,
+                        "c1",
+                        171
+                    ],
+                    [
+                        1707,
+                        "c2",
+                        71
+                    ],
+                    [
+                        1737,
+                        "c50",
+                        3
+                    ],
+                    [
+                        1738,
+                        "c5",
+                        45
+                    ],
+                    [
+                        1758,
+                        "c1",
+                        182
+                    ],
+                    [
+                        1763,
+                        "c1",
+                        261
+                    ],
+                    [
+                        1766,
+                        "c5",
+                        65
+                    ],
+                    [
+                        1777,
+                        "c10",
+                        14
+                    ],
+                    [
+                        1794,
+                        "c1",
+                        244
+                    ],
+                    [
+                        1800,
+                        "c2",
+                        138
+                    ],
+                    [
+                        1805,
+                        "c50",
+                        2
+                    ],
+                    [
+                        1822,
+                        "c2",
+                        148
+                    ],
+                    [
+                        1825,
+                        "c2",
+                        161
+                    ],
+                    [
+                        1827,
+                        "c1",
+                        236
+                    ],
+                    [
+                        1834,
+                        "c2",
+                        167
+                    ],
+                    [
+                        1835,
+                        "c5",
+                        46
+                    ],
+                    [
+                        1842,
+                        "c20",
+                        6
+                    ],
+                    [
+                        1850,
+                        "c1",
+                        243
+                    ],
+                    [
+                        1861,
+                        "c10",
+                        16
+                    ],
+                    [
+                        1869,
+                        "c2",
+                        137
+                    ],
+                    [
+                        1880,
+                        "c2",
+                        158
+                    ],
+                    [
+                        1892,
+                        "c1",
+                        199
+                    ],
+                    [
+                        1896,
+                        "c1",
+                        212
+                    ],
+                    [
+                        1902,
+                        "c2",
+                        80
+                    ],
+                    [
+                        1911,
+                        "c2",
+                        75
+                    ],
+                    [
+                        1932,
+                        "c1",
+                        259
+                    ],
+                    [
+                        1939,
+                        "c1",
+                        220
+                    ],
+                    [
+                        1940,
+                        "c2",
+                        122
+                    ],
+                    [
+                        1943,
+                        "c5",
+                        34
+                    ],
+                    [
+                        1944,
+                        "c5",
+                        56
+                    ],
+                    [
+                        1961,
+                        "c2",
+                        119
+                    ],
+                    [
+                        1977,
+                        "c2",
+                        108
+                    ],
+                    [
+                        1978,
+                        "c20",
+                        7
+                    ],
+                    [
+                        1983,
+                        "c100",
+                        1
+                    ]
+                ],
+                "instant_table_hash": "087eb973ccb600a7a6653a399383fea84ba007c93538858c7e6279a2921bb79f"
+            }
+        },
+        {
+            "id": "017-instant-zero-quantity-tier",
+            "kind": "instant_table",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-IW-A1EB22",
+            "server_seed": "12d766dbcf63ed0e83a53a67c1c0af2e819e6ba44920f558b31be59c2a027213",
+            "max_tickets": 500,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 0
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 4
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        53,
+                        "p2",
+                        2
+                    ],
+                    [
+                        374,
+                        "p2",
+                        1
+                    ],
+                    [
+                        389,
+                        "p2",
+                        4
+                    ],
+                    [
+                        408,
+                        "p2",
+                        3
+                    ]
+                ],
+                "instant_table_hash": "e658c19f9f9cce951046715f34743cbc4add60808a97eabfd394fed375264e76"
+            }
+        },
+        {
+            "id": "018-instant-million",
+            "kind": "instant_table",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-IW-BAFD00",
+            "server_seed": "5b1966c3c302baf07336c520a8536b6ca0e004a19f9b8e79357762b1362063da",
+            "max_tickets": 999999,
+            "prizes": [
+                {
+                    "prize": "p1",
+                    "quantity": 3
+                },
+                {
+                    "prize": "p2",
+                    "quantity": 50
+                }
+            ],
+            "expected": {
+                "table": [
+                    [
+                        6605,
+                        "p2",
+                        4
+                    ],
+                    [
+                        17920,
+                        "p2",
+                        40
+                    ],
+                    [
+                        19347,
+                        "p2",
+                        38
+                    ],
+                    [
+                        37200,
+                        "p2",
+                        9
+                    ],
+                    [
+                        38110,
+                        "p2",
+                        37
+                    ],
+                    [
+                        38916,
+                        "p2",
+                        6
+                    ],
+                    [
+                        39288,
+                        "p2",
+                        30
+                    ],
+                    [
+                        65415,
+                        "p2",
+                        10
+                    ],
+                    [
+                        96995,
+                        "p2",
+                        46
+                    ],
+                    [
+                        125831,
+                        "p2",
+                        14
+                    ],
+                    [
+                        166187,
+                        "p2",
+                        5
+                    ],
+                    [
+                        175462,
+                        "p2",
+                        19
+                    ],
+                    [
+                        177034,
+                        "p1",
+                        1
+                    ],
+                    [
+                        190662,
+                        "p2",
+                        45
+                    ],
+                    [
+                        209994,
+                        "p2",
+                        36
+                    ],
+                    [
+                        215834,
+                        "p1",
+                        3
+                    ],
+                    [
+                        220321,
+                        "p2",
+                        17
+                    ],
+                    [
+                        230350,
+                        "p2",
+                        32
+                    ],
+                    [
+                        259473,
+                        "p2",
+                        20
+                    ],
+                    [
+                        263015,
+                        "p2",
+                        13
+                    ],
+                    [
+                        318155,
+                        "p2",
+                        21
+                    ],
+                    [
+                        359568,
+                        "p2",
+                        47
+                    ],
+                    [
+                        360042,
+                        "p2",
+                        27
+                    ],
+                    [
+                        366970,
+                        "p2",
+                        50
+                    ],
+                    [
+                        371094,
+                        "p2",
+                        22
+                    ],
+                    [
+                        377665,
+                        "p2",
+                        11
+                    ],
+                    [
+                        409483,
+                        "p2",
+                        29
+                    ],
+                    [
+                        460449,
+                        "p2",
+                        7
+                    ],
+                    [
+                        463856,
+                        "p2",
+                        35
+                    ],
+                    [
+                        472453,
+                        "p2",
+                        25
+                    ],
+                    [
+                        500670,
+                        "p2",
+                        53
+                    ],
+                    [
+                        502993,
+                        "p2",
+                        8
+                    ],
+                    [
+                        520802,
+                        "p1",
+                        2
+                    ],
+                    [
+                        609939,
+                        "p2",
+                        39
+                    ],
+                    [
+                        641133,
+                        "p2",
+                        34
+                    ],
+                    [
+                        767250,
+                        "p2",
+                        41
+                    ],
+                    [
+                        769046,
+                        "p2",
+                        49
+                    ],
+                    [
+                        770945,
+                        "p2",
+                        15
+                    ],
+                    [
+                        771312,
+                        "p2",
+                        43
+                    ],
+                    [
+                        773637,
+                        "p2",
+                        28
+                    ],
+                    [
+                        797147,
+                        "p2",
+                        16
+                    ],
+                    [
+                        806363,
+                        "p2",
+                        26
+                    ],
+                    [
+                        810675,
+                        "p2",
+                        48
+                    ],
+                    [
+                        819040,
+                        "p2",
+                        51
+                    ],
+                    [
+                        849738,
+                        "p2",
+                        44
+                    ],
+                    [
+                        853754,
+                        "p2",
+                        52
+                    ],
+                    [
+                        887684,
+                        "p2",
+                        12
+                    ],
+                    [
+                        894688,
+                        "p2",
+                        31
+                    ],
+                    [
+                        909542,
+                        "p2",
+                        18
+                    ],
+                    [
+                        910229,
+                        "p2",
+                        24
+                    ],
+                    [
+                        934349,
+                        "p2",
+                        23
+                    ],
+                    [
+                        981893,
+                        "p2",
+                        42
+                    ],
+                    [
+                        988517,
+                        "p2",
+                        33
+                    ]
+                ],
+                "instant_table_hash": "2b32c146144013be29da71140767899507b9208b023288040f47dd77476e309d"
+            }
+        },
+        {
+            "id": "019-carry-chain-RR-2612-1",
+            "kind": "carry",
+            "spec": "VERITY-3",
+            "competition_ref": "RR-2612-1",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1338271cfe72"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "53186239bdb2"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "c84e7bacaa6d"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "a6aa42160e38"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "b472194550c9"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "1338271cfe72"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "53186239bdb2"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "c84e7bacaa6d"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "a6aa42160e38"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "b472194550c9"
+                },
+                {
+                    "ticket": 11,
+                    "owner": "1338271cfe72"
+                },
+                {
+                    "ticket": 12,
+                    "owner": "53186239bdb2"
+                }
+            ],
+            "previous": null,
+            "expected": {
+                "entries_hash": "26858475fa140e5ae2aa4424db5bee16bdff372294a72cebb43879e4e93da77c",
+                "entries_count": 12,
+                "carries_previous": null
+            }
+        },
+        {
+            "id": "020-carry-chain-RR-2701-1",
+            "kind": "carry",
+            "spec": "VERITY-3",
+            "competition_ref": "RR-2701-1",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:1"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:2"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:3"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:4"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:5"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:6"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:7"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:8"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:9"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:10"
+                },
+                {
+                    "ticket": 11,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:11"
+                },
+                {
+                    "ticket": 12,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:12"
+                },
+                {
+                    "ticket": 13,
+                    "owner": "b5652e9ecea8"
+                },
+                {
+                    "ticket": 14,
+                    "owner": "208bab741c33"
+                },
+                {
+                    "ticket": 15,
+                    "owner": "8eabf6fa807f"
+                },
+                {
+                    "ticket": 16,
+                    "owner": "7cbe9fc01a63"
+                },
+                {
+                    "ticket": 17,
+                    "owner": "b5652e9ecea8"
+                },
+                {
+                    "ticket": 18,
+                    "owner": "208bab741c33"
+                },
+                {
+                    "ticket": 19,
+                    "owner": "8eabf6fa807f"
+                },
+                {
+                    "ticket": 20,
+                    "owner": "7cbe9fc01a63"
+                }
+            ],
+            "previous": {
+                "competition_ref": "RR-2612-1",
+                "entries": [
+                    {
+                        "ticket": 1,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 2,
+                        "owner": "53186239bdb2"
+                    },
+                    {
+                        "ticket": 3,
+                        "owner": "c84e7bacaa6d"
+                    },
+                    {
+                        "ticket": 4,
+                        "owner": "a6aa42160e38"
+                    },
+                    {
+                        "ticket": 5,
+                        "owner": "b472194550c9"
+                    },
+                    {
+                        "ticket": 6,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 7,
+                        "owner": "53186239bdb2"
+                    },
+                    {
+                        "ticket": 8,
+                        "owner": "c84e7bacaa6d"
+                    },
+                    {
+                        "ticket": 9,
+                        "owner": "a6aa42160e38"
+                    },
+                    {
+                        "ticket": 10,
+                        "owner": "b472194550c9"
+                    },
+                    {
+                        "ticket": 11,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 12,
+                        "owner": "53186239bdb2"
+                    }
+                ]
+            },
+            "expected": {
+                "entries_hash": "1bc9f4239c096970d532b3b141359275b100d06a52a0f444b32b692a2d345edc",
+                "entries_count": 20,
+                "carries_previous": true
+            }
+        },
+        {
+            "id": "021-carry-chain-RR-2702-1",
+            "kind": "carry",
+            "spec": "VERITY-3",
+            "competition_ref": "RR-2702-1",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:1"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:2"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:3"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:4"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:5"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:6"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:7"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:8"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:9"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:10"
+                },
+                {
+                    "ticket": 11,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:11"
+                },
+                {
+                    "ticket": 12,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:12"
+                },
+                {
+                    "ticket": 13,
+                    "owner": "b5652e9ecea8",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:13"
+                },
+                {
+                    "ticket": 14,
+                    "owner": "208bab741c33",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:14"
+                },
+                {
+                    "ticket": 15,
+                    "owner": "8eabf6fa807f",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:15"
+                },
+                {
+                    "ticket": 16,
+                    "owner": "7cbe9fc01a63",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:16"
+                },
+                {
+                    "ticket": 17,
+                    "owner": "b5652e9ecea8",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:17"
+                },
+                {
+                    "ticket": 18,
+                    "owner": "208bab741c33",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:18"
+                },
+                {
+                    "ticket": 19,
+                    "owner": "8eabf6fa807f",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:19"
+                },
+                {
+                    "ticket": 20,
+                    "owner": "7cbe9fc01a63",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:20"
+                },
+                {
+                    "ticket": 21,
+                    "owner": "0f8d7ac081ec"
+                },
+                {
+                    "ticket": 22,
+                    "owner": "33069e66f7c1"
+                },
+                {
+                    "ticket": 23,
+                    "owner": "4ce42032a8a4"
+                },
+                {
+                    "ticket": 24,
+                    "owner": "0f8d7ac081ec"
+                },
+                {
+                    "ticket": 25,
+                    "owner": "33069e66f7c1"
+                },
+                {
+                    "ticket": 26,
+                    "owner": "4ce42032a8a4"
+                },
+                {
+                    "ticket": 27,
+                    "owner": "0f8d7ac081ec"
+                },
+                {
+                    "ticket": 28,
+                    "owner": "33069e66f7c1"
+                },
+                {
+                    "ticket": 29,
+                    "owner": "4ce42032a8a4"
+                },
+                {
+                    "ticket": 30,
+                    "owner": "0f8d7ac081ec"
+                }
+            ],
+            "previous": {
+                "competition_ref": "RR-2701-1",
+                "entries": [
+                    {
+                        "ticket": 1,
+                        "owner": "1338271cfe72",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:1"
+                    },
+                    {
+                        "ticket": 2,
+                        "owner": "53186239bdb2",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:2"
+                    },
+                    {
+                        "ticket": 3,
+                        "owner": "c84e7bacaa6d",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:3"
+                    },
+                    {
+                        "ticket": 4,
+                        "owner": "a6aa42160e38",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:4"
+                    },
+                    {
+                        "ticket": 5,
+                        "owner": "b472194550c9",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:5"
+                    },
+                    {
+                        "ticket": 6,
+                        "owner": "1338271cfe72",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:6"
+                    },
+                    {
+                        "ticket": 7,
+                        "owner": "53186239bdb2",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:7"
+                    },
+                    {
+                        "ticket": 8,
+                        "owner": "c84e7bacaa6d",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:8"
+                    },
+                    {
+                        "ticket": 9,
+                        "owner": "a6aa42160e38",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:9"
+                    },
+                    {
+                        "ticket": 10,
+                        "owner": "b472194550c9",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:10"
+                    },
+                    {
+                        "ticket": 11,
+                        "owner": "1338271cfe72",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:11"
+                    },
+                    {
+                        "ticket": 12,
+                        "owner": "53186239bdb2",
+                        "origin": "RR-2612-1",
+                        "from": "RR-2612-1:12"
+                    },
+                    {
+                        "ticket": 13,
+                        "owner": "b5652e9ecea8"
+                    },
+                    {
+                        "ticket": 14,
+                        "owner": "208bab741c33"
+                    },
+                    {
+                        "ticket": 15,
+                        "owner": "8eabf6fa807f"
+                    },
+                    {
+                        "ticket": 16,
+                        "owner": "7cbe9fc01a63"
+                    },
+                    {
+                        "ticket": 17,
+                        "owner": "b5652e9ecea8"
+                    },
+                    {
+                        "ticket": 18,
+                        "owner": "208bab741c33"
+                    },
+                    {
+                        "ticket": 19,
+                        "owner": "8eabf6fa807f"
+                    },
+                    {
+                        "ticket": 20,
+                        "owner": "7cbe9fc01a63"
+                    }
+                ]
+            },
+            "expected": {
+                "entries_hash": "35f2d1e39fb8ca205253e7e6bee1facb9af3a0db83369ce6caa34e87771c8cfc",
+                "entries_count": 30,
+                "carries_previous": true
+            }
+        },
+        {
+            "id": "022-draw-carried-twice",
+            "kind": "draw",
+            "spec": "VERITY-3",
+            "competition_ref": "RR-2702-1",
+            "server_seed": "c31076a9d3ce73912ef17077481143e05137a846473c66536ec57337fcc9c328",
+            "beacon_randomness": "56a58c05e97fe12f7390e91ac3d126db44ef10160deb7d73b4ef568afadb19a5",
+            "winner_count": 3,
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:1"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:2"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:3"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:4"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:5"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:6"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:7"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:8"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:9"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:10"
+                },
+                {
+                    "ticket": 11,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:11"
+                },
+                {
+                    "ticket": 12,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2701-1:12"
+                },
+                {
+                    "ticket": 13,
+                    "owner": "b5652e9ecea8",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:13"
+                },
+                {
+                    "ticket": 14,
+                    "owner": "208bab741c33",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:14"
+                },
+                {
+                    "ticket": 15,
+                    "owner": "8eabf6fa807f",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:15"
+                },
+                {
+                    "ticket": 16,
+                    "owner": "7cbe9fc01a63",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:16"
+                },
+                {
+                    "ticket": 17,
+                    "owner": "b5652e9ecea8",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:17"
+                },
+                {
+                    "ticket": 18,
+                    "owner": "208bab741c33",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:18"
+                },
+                {
+                    "ticket": 19,
+                    "owner": "8eabf6fa807f",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:19"
+                },
+                {
+                    "ticket": 20,
+                    "owner": "7cbe9fc01a63",
+                    "origin": "RR-2701-1",
+                    "from": "RR-2701-1:20"
+                },
+                {
+                    "ticket": 21,
+                    "owner": "0f8d7ac081ec"
+                },
+                {
+                    "ticket": 22,
+                    "owner": "33069e66f7c1"
+                },
+                {
+                    "ticket": 23,
+                    "owner": "4ce42032a8a4"
+                },
+                {
+                    "ticket": 24,
+                    "owner": "0f8d7ac081ec"
+                },
+                {
+                    "ticket": 25,
+                    "owner": "33069e66f7c1"
+                },
+                {
+                    "ticket": 26,
+                    "owner": "4ce42032a8a4"
+                },
+                {
+                    "ticket": 27,
+                    "owner": "0f8d7ac081ec"
+                },
+                {
+                    "ticket": 28,
+                    "owner": "33069e66f7c1"
+                },
+                {
+                    "ticket": 29,
+                    "owner": "4ce42032a8a4"
+                },
+                {
+                    "ticket": 30,
+                    "owner": "0f8d7ac081ec"
+                }
+            ],
+            "expected": {
+                "commitment": "62ce4a3ae32e5766f5a8cc5375236cc0a93cdea696925c50b80732cf4a0cbda6",
+                "entries_hash": "35f2d1e39fb8ca205253e7e6bee1facb9af3a0db83369ce6caa34e87771c8cfc",
+                "draw_seed": "5ab03319de0dd11c278b5f1b840847e732a23bc88502aa060929c29b622e904d",
+                "winning_tickets": [
+                    1,
+                    26,
+                    25
+                ],
+                "winning_index": [
+                    0,
+                    25,
+                    24
+                ]
+            }
+        },
+        {
+            "id": "023-carry-dropped",
+            "kind": "carry",
+            "spec": "VERITY-3",
+            "competition_ref": "RR-2701-1",
+            "entries": [
+                {
+                    "ticket": 2,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:2"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:3"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:4"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:5"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:6"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:7"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:8"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:9"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:10"
+                },
+                {
+                    "ticket": 11,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:11"
+                },
+                {
+                    "ticket": 12,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:12"
+                },
+                {
+                    "ticket": 13,
+                    "owner": "b5652e9ecea8"
+                },
+                {
+                    "ticket": 14,
+                    "owner": "208bab741c33"
+                },
+                {
+                    "ticket": 15,
+                    "owner": "8eabf6fa807f"
+                },
+                {
+                    "ticket": 16,
+                    "owner": "7cbe9fc01a63"
+                },
+                {
+                    "ticket": 17,
+                    "owner": "b5652e9ecea8"
+                },
+                {
+                    "ticket": 18,
+                    "owner": "208bab741c33"
+                },
+                {
+                    "ticket": 19,
+                    "owner": "8eabf6fa807f"
+                },
+                {
+                    "ticket": 20,
+                    "owner": "7cbe9fc01a63"
+                }
+            ],
+            "previous": {
+                "competition_ref": "RR-2612-1",
+                "entries": [
+                    {
+                        "ticket": 1,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 2,
+                        "owner": "53186239bdb2"
+                    },
+                    {
+                        "ticket": 3,
+                        "owner": "c84e7bacaa6d"
+                    },
+                    {
+                        "ticket": 4,
+                        "owner": "a6aa42160e38"
+                    },
+                    {
+                        "ticket": 5,
+                        "owner": "b472194550c9"
+                    },
+                    {
+                        "ticket": 6,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 7,
+                        "owner": "53186239bdb2"
+                    },
+                    {
+                        "ticket": 8,
+                        "owner": "c84e7bacaa6d"
+                    },
+                    {
+                        "ticket": 9,
+                        "owner": "a6aa42160e38"
+                    },
+                    {
+                        "ticket": 10,
+                        "owner": "b472194550c9"
+                    },
+                    {
+                        "ticket": 11,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 12,
+                        "owner": "53186239bdb2"
+                    }
+                ]
+            },
+            "expected": {
+                "entries_hash": "d2636236a2e7a7eac9ddeb66a1594e556862c075b7038f119d473455264caa55",
+                "entries_count": 19,
+                "carries_previous": false
+            }
+        },
+        {
+            "id": "024-carry-owner-swapped",
+            "kind": "carry",
+            "spec": "VERITY-3",
+            "competition_ref": "RR-2701-1",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "deadbeef0000",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:1"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:2"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:3"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:4"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:5"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:6"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:7"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:8"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:9"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:10"
+                },
+                {
+                    "ticket": 11,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:11"
+                },
+                {
+                    "ticket": 12,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:12"
+                },
+                {
+                    "ticket": 13,
+                    "owner": "b5652e9ecea8"
+                },
+                {
+                    "ticket": 14,
+                    "owner": "208bab741c33"
+                },
+                {
+                    "ticket": 15,
+                    "owner": "8eabf6fa807f"
+                },
+                {
+                    "ticket": 16,
+                    "owner": "7cbe9fc01a63"
+                },
+                {
+                    "ticket": 17,
+                    "owner": "b5652e9ecea8"
+                },
+                {
+                    "ticket": 18,
+                    "owner": "208bab741c33"
+                },
+                {
+                    "ticket": 19,
+                    "owner": "8eabf6fa807f"
+                },
+                {
+                    "ticket": 20,
+                    "owner": "7cbe9fc01a63"
+                }
+            ],
+            "previous": {
+                "competition_ref": "RR-2612-1",
+                "entries": [
+                    {
+                        "ticket": 1,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 2,
+                        "owner": "53186239bdb2"
+                    },
+                    {
+                        "ticket": 3,
+                        "owner": "c84e7bacaa6d"
+                    },
+                    {
+                        "ticket": 4,
+                        "owner": "a6aa42160e38"
+                    },
+                    {
+                        "ticket": 5,
+                        "owner": "b472194550c9"
+                    },
+                    {
+                        "ticket": 6,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 7,
+                        "owner": "53186239bdb2"
+                    },
+                    {
+                        "ticket": 8,
+                        "owner": "c84e7bacaa6d"
+                    },
+                    {
+                        "ticket": 9,
+                        "owner": "a6aa42160e38"
+                    },
+                    {
+                        "ticket": 10,
+                        "owner": "b472194550c9"
+                    },
+                    {
+                        "ticket": 11,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 12,
+                        "owner": "53186239bdb2"
+                    }
+                ]
+            },
+            "expected": {
+                "entries_hash": "1307d867693fa45f4e34f14ba0e63134c02c3eeb1c33951ef7f4d3eda01586ad",
+                "entries_count": 20,
+                "carries_previous": false
+            }
+        },
+        {
+            "id": "025-carry-carried-twice",
+            "kind": "carry",
+            "spec": "VERITY-3",
+            "competition_ref": "RR-2701-1",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:1"
+                },
+                {
+                    "ticket": 2,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:2"
+                },
+                {
+                    "ticket": 3,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:3"
+                },
+                {
+                    "ticket": 4,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:4"
+                },
+                {
+                    "ticket": 5,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:5"
+                },
+                {
+                    "ticket": 6,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:6"
+                },
+                {
+                    "ticket": 7,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:7"
+                },
+                {
+                    "ticket": 8,
+                    "owner": "c84e7bacaa6d",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:8"
+                },
+                {
+                    "ticket": 9,
+                    "owner": "a6aa42160e38",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:9"
+                },
+                {
+                    "ticket": 10,
+                    "owner": "b472194550c9",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:10"
+                },
+                {
+                    "ticket": 11,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:11"
+                },
+                {
+                    "ticket": 12,
+                    "owner": "53186239bdb2",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:12"
+                },
+                {
+                    "ticket": 13,
+                    "owner": "b5652e9ecea8"
+                },
+                {
+                    "ticket": 14,
+                    "owner": "208bab741c33"
+                },
+                {
+                    "ticket": 15,
+                    "owner": "8eabf6fa807f"
+                },
+                {
+                    "ticket": 16,
+                    "owner": "7cbe9fc01a63"
+                },
+                {
+                    "ticket": 17,
+                    "owner": "b5652e9ecea8"
+                },
+                {
+                    "ticket": 18,
+                    "owner": "208bab741c33"
+                },
+                {
+                    "ticket": 19,
+                    "owner": "8eabf6fa807f"
+                },
+                {
+                    "ticket": 20,
+                    "owner": "7cbe9fc01a63"
+                },
+                {
+                    "ticket": 21,
+                    "owner": "1338271cfe72",
+                    "origin": "RR-2612-1",
+                    "from": "RR-2612-1:1"
+                }
+            ],
+            "previous": {
+                "competition_ref": "RR-2612-1",
+                "entries": [
+                    {
+                        "ticket": 1,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 2,
+                        "owner": "53186239bdb2"
+                    },
+                    {
+                        "ticket": 3,
+                        "owner": "c84e7bacaa6d"
+                    },
+                    {
+                        "ticket": 4,
+                        "owner": "a6aa42160e38"
+                    },
+                    {
+                        "ticket": 5,
+                        "owner": "b472194550c9"
+                    },
+                    {
+                        "ticket": 6,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 7,
+                        "owner": "53186239bdb2"
+                    },
+                    {
+                        "ticket": 8,
+                        "owner": "c84e7bacaa6d"
+                    },
+                    {
+                        "ticket": 9,
+                        "owner": "a6aa42160e38"
+                    },
+                    {
+                        "ticket": 10,
+                        "owner": "b472194550c9"
+                    },
+                    {
+                        "ticket": 11,
+                        "owner": "1338271cfe72"
+                    },
+                    {
+                        "ticket": 12,
+                        "owner": "53186239bdb2"
+                    }
+                ]
+            },
+            "expected": {
+                "entries_hash": "3ae8ac0014f78a0b5da24bbbb03131f95486387c1ed573ee5bf370c65968382d",
+                "entries_count": 21,
+                "carries_previous": false
+            }
+        },
+        {
+            "id": "026-error-own-entry-with-other-origin",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-ERR",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab",
+                    "origin": "VTY3-X",
+                    "from": "-"
+                }
+            ],
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "027-error-carried-from-itself",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-ERR",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab",
+                    "origin": "VTY3-PREV",
+                    "from": "VTY3-ERR:1"
+                }
+            ],
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "028-error-carried-with-own-origin",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-ERR",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab",
+                    "origin": "VTY3-ERR",
+                    "from": "VTY3-PREV:1"
+                }
+            ],
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "029-error-from-without-ticket",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-ERR",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab",
+                    "origin": "VTY3-PREV",
+                    "from": "VTY3-PREV"
+                }
+            ],
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "030-error-from-ticket-zero",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-ERR",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab",
+                    "origin": "VTY3-PREV",
+                    "from": "VTY3-PREV:0"
+                }
+            ],
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "031-error-origin-with-pipe",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-ERR",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab",
+                    "origin": "VTY3|X",
+                    "from": "VTY3-PREV:1"
+                }
+            ],
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "032-error-duplicate-ticket",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-ERR",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "ab"
+                },
+                {
+                    "ticket": 1,
+                    "owner": "cd"
+                }
+            ],
+            "expected": {
+                "error": true
+            }
+        },
+        {
+            "id": "033-error-uppercase-owner",
+            "kind": "entries_hash",
+            "spec": "VERITY-3",
+            "competition_ref": "VTY3-ERR",
+            "entries": [
+                {
+                    "ticket": 1,
+                    "owner": "AB"
+                }
+            ],
+            "expected": {
+                "error": true
+            }
+        }
+    ]
+}

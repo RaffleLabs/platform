@@ -1,0 +1,4462 @@
+{
+ "title": "Redraw protocol R2: independent known-answer cases (clean-room Python verifier)",
+ "spec_document": "docs/verity/VERITY-1-SPEC.md, section 5.6",
+ "generated_by": "tools/verity-verify-py/tests/make_r2_independent.py (the clean-room Python verifier only)",
+ "format": {
+  "inputs": "Every seed, hash and beacon is SHA-256(\"r2-independent|\" + label). draw_seed is the draw_seed of a real main draw of the version in competition_spec; won (W) is what that draw and the earlier redraws picked, in win order; forfeited_ticket is informational (it is in W).",
+  "redraw_r2": "Inputs competition_ref, draw_seed, n, forfeit_hash, entries (or entries_generator, as in test-vectors.json), won, beacon_randomness. Expected eligible_count (M), eligible_hash, redraw_seed, index (into R, the eligible list in ticket order), counter (discarded attempts of below(M)), ticket (R[index]). expected.error = true: the input must be refused.",
+  "redraw_round": "Inputs scheduled_at (Unix seconds), close_delay_seconds, commit_ahead_seconds and, optionally, drand_latest_round with seconds_since_latest (a number, may be fractional) or ms_since_latest (integer ms, s = ms / 1000). Expected beacon_planned_round, beacon_round, beacon_late."
+ },
+ "cases": [
+  {
+   "id": "r2-v2-small-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-B14229",
+   "draw_seed": "1ea11ecaa818ffac49d4e22a286065ae20b5fab31ffc466d830ba1a805f3d932",
+   "n": 1,
+   "forfeit_hash": "19b40283a06340b731bea2cb0852bc09c8e2f352bc674c12d3cc27d4abc30f48",
+   "forfeited_ticket": 4,
+   "won": [
+    4,
+    3
+   ],
+   "beacon_randomness": "ffeb8299275dfd1153e088676ad030c7c9d4e5066a0b6bb855a3481da23e5eb3",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "04adda3cab90"
+    },
+    {
+     "ticket": 2,
+     "owner": "04adda3cab90"
+    },
+    {
+     "ticket": 3,
+     "owner": "d6903ec77717"
+    },
+    {
+     "ticket": 4,
+     "owner": "04adda3cab90"
+    },
+    {
+     "ticket": 5,
+     "owner": "a587fdb23cb2"
+    },
+    {
+     "ticket": 6,
+     "owner": "c5524282e082"
+    },
+    {
+     "ticket": 7,
+     "owner": "c5524282e082"
+    },
+    {
+     "ticket": 8,
+     "owner": "d6903ec77717"
+    },
+    {
+     "ticket": 9,
+     "owner": "a587fdb23cb2"
+    },
+    {
+     "ticket": 10,
+     "owner": "d6903ec77717"
+    }
+   ],
+   "expected": {
+    "eligible_count": 8,
+    "eligible_hash": "fd7a68092811ff98b7ffd1822b2d706f6b4c2171f165eeffa5ef69e7ea704404",
+    "redraw_seed": "280154a5722897b685006424444df1339aa8b9d1ad9f90077ab1f7bff79e7922",
+    "index": 3,
+    "counter": 0,
+    "ticket": 6
+   }
+  },
+  {
+   "id": "r2-v2-small-n2",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-B14229",
+   "draw_seed": "1ea11ecaa818ffac49d4e22a286065ae20b5fab31ffc466d830ba1a805f3d932",
+   "n": 2,
+   "forfeit_hash": "952def823191eaa35fe708f681408257f3903bc600ea6c25e9070b244fabf09e",
+   "forfeited_ticket": 6,
+   "won": [
+    4,
+    3,
+    6
+   ],
+   "beacon_randomness": "bd9373195b0085758ec613a92e0609c0324b6630b64c94ca66bf20de6cd9833e",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "04adda3cab90"
+    },
+    {
+     "ticket": 2,
+     "owner": "04adda3cab90"
+    },
+    {
+     "ticket": 3,
+     "owner": "d6903ec77717"
+    },
+    {
+     "ticket": 4,
+     "owner": "04adda3cab90"
+    },
+    {
+     "ticket": 5,
+     "owner": "a587fdb23cb2"
+    },
+    {
+     "ticket": 6,
+     "owner": "c5524282e082"
+    },
+    {
+     "ticket": 7,
+     "owner": "c5524282e082"
+    },
+    {
+     "ticket": 8,
+     "owner": "d6903ec77717"
+    },
+    {
+     "ticket": 9,
+     "owner": "a587fdb23cb2"
+    },
+    {
+     "ticket": 10,
+     "owner": "d6903ec77717"
+    }
+   ],
+   "expected": {
+    "eligible_count": 7,
+    "eligible_hash": "bdb2ce0670dc6868a435eda95692428ef6b05d744c23cc8986021008389b38c9",
+    "redraw_seed": "fd04e9d5113a51d393af8ed34bdd00e6d7191c9b180f29f9a8b90da2961d9b3d",
+    "index": 4,
+    "counter": 0,
+    "ticket": 8
+   }
+  },
+  {
+   "id": "r2-v2-small-n3",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-B14229",
+   "draw_seed": "1ea11ecaa818ffac49d4e22a286065ae20b5fab31ffc466d830ba1a805f3d932",
+   "n": 3,
+   "forfeit_hash": "940844a5e03c9527d407a74b664c02d8f734126bee4052509c1a527c6df5f58a",
+   "forfeited_ticket": 3,
+   "won": [
+    4,
+    3,
+    6,
+    8
+   ],
+   "beacon_randomness": "f5b584efa12092e708869c7d79d4d3ce1a062547cb948299b71f3a60f7055b7f",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "04adda3cab90"
+    },
+    {
+     "ticket": 2,
+     "owner": "04adda3cab90"
+    },
+    {
+     "ticket": 3,
+     "owner": "d6903ec77717"
+    },
+    {
+     "ticket": 4,
+     "owner": "04adda3cab90"
+    },
+    {
+     "ticket": 5,
+     "owner": "a587fdb23cb2"
+    },
+    {
+     "ticket": 6,
+     "owner": "c5524282e082"
+    },
+    {
+     "ticket": 7,
+     "owner": "c5524282e082"
+    },
+    {
+     "ticket": 8,
+     "owner": "d6903ec77717"
+    },
+    {
+     "ticket": 9,
+     "owner": "a587fdb23cb2"
+    },
+    {
+     "ticket": 10,
+     "owner": "d6903ec77717"
+    }
+   ],
+   "expected": {
+    "eligible_count": 6,
+    "eligible_hash": "58f204b1a3034edcec5127ab6d7d89270736b67dfd2d7b3749048228b7111d76",
+    "redraw_seed": "cba65e88173e9a946bdf6577d63a502beaa2aa58a4253ad52a2e39a237168d73",
+    "index": 1,
+    "counter": 0,
+    "ticket": 2
+   }
+  },
+  {
+   "id": "r2-v1-small-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-1",
+   "competition_ref": "VTY-R2I-B63857",
+   "draw_seed": "244a8fd4c7eb67f0fa2c8d05c74a43c3ba21329f69178e6d3e2eb1793cf1615f",
+   "n": 1,
+   "forfeit_hash": "70a6086c1b11a2f0f25395b6137179f9cc66f68f0b58b3e2443244a875c891f8",
+   "forfeited_ticket": 9,
+   "won": [
+    9
+   ],
+   "beacon_randomness": "97d1d6dd13e2a1ec947af90927a3a62c940bfffb5e75f60383a6895523eae9c3",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 2,
+     "owner": "c7b917b30854"
+    },
+    {
+     "ticket": 3,
+     "owner": "1b561e26e98b"
+    },
+    {
+     "ticket": 4,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 5,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 6,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 7,
+     "owner": "c7b917b30854"
+    },
+    {
+     "ticket": 8,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 9,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 10,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 11,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 12,
+     "owner": "4b261ad1a596"
+    }
+   ],
+   "expected": {
+    "eligible_count": 11,
+    "eligible_hash": "92c7044a9d99067485fbaba01ce5d9f4fb583f58137b9188fa1e8c5beba62e3f",
+    "redraw_seed": "a64933ed029c72ca8a5de6a36b5cdf8acaa77b4cc6511e3b303a7d22ef926d08",
+    "index": 0,
+    "counter": 3,
+    "ticket": 1
+   }
+  },
+  {
+   "id": "r2-v1-small-n2",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-1",
+   "competition_ref": "VTY-R2I-B63857",
+   "draw_seed": "244a8fd4c7eb67f0fa2c8d05c74a43c3ba21329f69178e6d3e2eb1793cf1615f",
+   "n": 2,
+   "forfeit_hash": "c08cd55576821cb778e52a68fc61f3d8d08f48da01d7374f4e9c390c59566d49",
+   "forfeited_ticket": 1,
+   "won": [
+    9,
+    1
+   ],
+   "beacon_randomness": "1ef48757ef8fb78692a85f7a2e4913e5876c1533fbe6524a42131732fe483ef1",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 2,
+     "owner": "c7b917b30854"
+    },
+    {
+     "ticket": 3,
+     "owner": "1b561e26e98b"
+    },
+    {
+     "ticket": 4,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 5,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 6,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 7,
+     "owner": "c7b917b30854"
+    },
+    {
+     "ticket": 8,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 9,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 10,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 11,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 12,
+     "owner": "4b261ad1a596"
+    }
+   ],
+   "expected": {
+    "eligible_count": 10,
+    "eligible_hash": "051dd3da24e82f858e3c8659fc7b75ea5b5896233e242d166831baaf846318c4",
+    "redraw_seed": "2d9356e50a96fa7cc4673e94c2b5d2b5a15c529048d28b36cebb336acc1ef79d",
+    "index": 7,
+    "counter": 0,
+    "ticket": 10
+   }
+  },
+  {
+   "id": "r2-v1-small-n3",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-1",
+   "competition_ref": "VTY-R2I-B63857",
+   "draw_seed": "244a8fd4c7eb67f0fa2c8d05c74a43c3ba21329f69178e6d3e2eb1793cf1615f",
+   "n": 3,
+   "forfeit_hash": "0750cbd2ed9728e74fdd4a6e2ec99a77d653e49ad27870c01588ee7336ab7eb3",
+   "forfeited_ticket": 10,
+   "won": [
+    9,
+    1,
+    10
+   ],
+   "beacon_randomness": "561893ba76c50bb7e7c76e852077c44ae9e7023448bd20af03054664db2cbd99",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 2,
+     "owner": "c7b917b30854"
+    },
+    {
+     "ticket": 3,
+     "owner": "1b561e26e98b"
+    },
+    {
+     "ticket": 4,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 5,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 6,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 7,
+     "owner": "c7b917b30854"
+    },
+    {
+     "ticket": 8,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 9,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 10,
+     "owner": "a644f22de5d1"
+    },
+    {
+     "ticket": 11,
+     "owner": "4273bd540c9a"
+    },
+    {
+     "ticket": 12,
+     "owner": "4b261ad1a596"
+    }
+   ],
+   "expected": {
+    "eligible_count": 9,
+    "eligible_hash": "45169b2a0ddca743937711cddd11f84ba8f29ae0290e35169a93571cfffdf66d",
+    "redraw_seed": "000e80a734fed84067cd3d24d9905fa2770f0227ef8cae894392b231f98756f0",
+    "index": 6,
+    "counter": 0,
+    "ticket": 8
+   }
+  },
+  {
+   "id": "r2-v2-re-forfeit-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-5F5C39",
+   "draw_seed": "bb18a90c1586407ab7b5aa886b6e1e20fc5e5a56ac058231c3683fda707bee2c",
+   "n": 1,
+   "forfeit_hash": "d5c6d78a54a5436c19458dbe8a32e67dcfffe36dacfac015fdfadaf044abab91",
+   "forfeited_ticket": 4,
+   "won": [
+    4
+   ],
+   "beacon_randomness": "912970b8278fe21d1f87ddf6673b32ff7322d808ecc4cbbe9191f3198af9bba2",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "ca53a2202c7d"
+    },
+    {
+     "ticket": 2,
+     "owner": "c1e4cae894d1"
+    },
+    {
+     "ticket": 3,
+     "owner": "ca53a2202c7d"
+    },
+    {
+     "ticket": 4,
+     "owner": "ca53a2202c7d"
+    },
+    {
+     "ticket": 5,
+     "owner": "ec16df01005b"
+    },
+    {
+     "ticket": 6,
+     "owner": "ca53a2202c7d"
+    },
+    {
+     "ticket": 7,
+     "owner": "f6dde8c9746d"
+    },
+    {
+     "ticket": 8,
+     "owner": "612e3ba230be"
+    },
+    {
+     "ticket": 9,
+     "owner": "ec16df01005b"
+    }
+   ],
+   "expected": {
+    "eligible_count": 8,
+    "eligible_hash": "91183f5c07cd1d59a4225b1a26bb2cab01542fd3a0388a05b8e92b680ca4d608",
+    "redraw_seed": "7a3060035a9015626b770fb1db122a811b9558329fcd578366f9277362268d2a",
+    "index": 3,
+    "counter": 0,
+    "ticket": 5
+   }
+  },
+  {
+   "id": "r2-v2-re-forfeit-n2",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-5F5C39",
+   "draw_seed": "bb18a90c1586407ab7b5aa886b6e1e20fc5e5a56ac058231c3683fda707bee2c",
+   "n": 2,
+   "forfeit_hash": "348d7d47f7fc0448028c166c3d5c7d425ad65b9277f5aeb54b933d783fdf39a9",
+   "forfeited_ticket": 5,
+   "won": [
+    4,
+    5
+   ],
+   "beacon_randomness": "622c8b7c7b249e50e4d60aa59d31865fb8b63f65faf920d0ffb1bb774326b773",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "ca53a2202c7d"
+    },
+    {
+     "ticket": 2,
+     "owner": "c1e4cae894d1"
+    },
+    {
+     "ticket": 3,
+     "owner": "ca53a2202c7d"
+    },
+    {
+     "ticket": 4,
+     "owner": "ca53a2202c7d"
+    },
+    {
+     "ticket": 5,
+     "owner": "ec16df01005b"
+    },
+    {
+     "ticket": 6,
+     "owner": "ca53a2202c7d"
+    },
+    {
+     "ticket": 7,
+     "owner": "f6dde8c9746d"
+    },
+    {
+     "ticket": 8,
+     "owner": "612e3ba230be"
+    },
+    {
+     "ticket": 9,
+     "owner": "ec16df01005b"
+    }
+   ],
+   "expected": {
+    "eligible_count": 7,
+    "eligible_hash": "991593b0c2aae96b52faa424bc0c2fa022f4f8fa9b8d2a35683718fc7a81cd60",
+    "redraw_seed": "285008b725be77eb851c828896cd6e62a6f45e31543053109cc5b77395b9f889",
+    "index": 0,
+    "counter": 0,
+    "ticket": 1
+   }
+  },
+  {
+   "id": "r2-v2-m1-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-05983C",
+   "draw_seed": "785bfbd4da10e1ceef7c686714651938ba009f5983c5536330c72553965f6918",
+   "n": 1,
+   "forfeit_hash": "5afc3ed8c9858eaf1bc76d847a5136e27ee2e4564cfa6ea74a7037ece2f8c5c2",
+   "forfeited_ticket": 3,
+   "won": [
+    3,
+    2
+   ],
+   "beacon_randomness": "d7c37dc8940c537285f18de7ed2286a5347fd02a70dcc804f1121685350acdb6",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "c303a64ac9ad"
+    },
+    {
+     "ticket": 2,
+     "owner": "dadb675ee36f"
+    },
+    {
+     "ticket": 3,
+     "owner": "dadb675ee36f"
+    }
+   ],
+   "expected": {
+    "eligible_count": 1,
+    "eligible_hash": "9d785613514d0aafea76bbae087cb1bc6829b2950b82ce1e358bffb585812b5b",
+    "redraw_seed": "9c41122bec301ed9c90ee88762188189f35fbccb8dd84be56bedb09e65453152",
+    "index": 0,
+    "counter": 0,
+    "ticket": 1
+   }
+  },
+  {
+   "id": "r2-v1-m2-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-1",
+   "competition_ref": "VTY-R2I-F4D06C",
+   "draw_seed": "5a05aaf46bdb104928381ab613751c985a2b397b433acdc0275efac289de9ead",
+   "n": 1,
+   "forfeit_hash": "d28c6b1dc1b20c2e183a3e1d8bb2089541745f0acc89488befc7679e03d1d79f",
+   "forfeited_ticket": 2,
+   "won": [
+    2,
+    4
+   ],
+   "beacon_randomness": "dc2167f6ecf51fd5f0e25a1bf873c7936605c5e05906fbfaadff112a4235a335",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "2b26384306b9"
+    },
+    {
+     "ticket": 2,
+     "owner": "74b2bd7bc0c6"
+    },
+    {
+     "ticket": 3,
+     "owner": "b17c33ae384a"
+    },
+    {
+     "ticket": 4,
+     "owner": "74b2bd7bc0c6"
+    }
+   ],
+   "expected": {
+    "eligible_count": 2,
+    "eligible_hash": "d63fae7803c622aeed9c82aaeed87e920275018fbdc204ed6c28a779b26e9493",
+    "redraw_seed": "5a4f0c7d212cda74fc0a10ec1112c57aed882f10463144a913b3621b0ee5b285",
+    "index": 1,
+    "counter": 0,
+    "ticket": 3
+   }
+  },
+  {
+   "id": "r2-v2-m2-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-915DB7",
+   "draw_seed": "b069f84f134466026eba1144b2dd2869bc2033171d88020a0babbe5a334e8e62",
+   "n": 1,
+   "forfeit_hash": "dd4643f7c06ac626be677e3e79f98609eed58f503fe8c9e9a7099b2809c4829a",
+   "forfeited_ticket": 1,
+   "won": [
+    1
+   ],
+   "beacon_randomness": "eb974e9c3f2ae099c1463046f69e14d1e08e5d1693ca8e1ef66ba5a54861c103",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "4651c128e9fa"
+    },
+    {
+     "ticket": 2,
+     "owner": "620d8c15fae8"
+    },
+    {
+     "ticket": 3,
+     "owner": "530daeac45f4"
+    }
+   ],
+   "expected": {
+    "eligible_count": 2,
+    "eligible_hash": "f83be22ea6a7bf1a222d4eb1afa62bf9d800ecbd1580ebcb83b301f7c02e1d60",
+    "redraw_seed": "57f52da28d940059d1c60f6d22a96963440fe73ec59c3e0ef4b46969e23f7084",
+    "index": 1,
+    "counter": 0,
+    "ticket": 3
+   }
+  },
+  {
+   "id": "r2-v2-m5-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-001313",
+   "draw_seed": "e95cdaa19a3d5fbc5ba6af3634bf8af98c7ccde1d2f4c656cac13949cd1d0034",
+   "n": 1,
+   "forfeit_hash": "2a8bdf33a3a3c5b19e7a57e92d92752d3f34219779e90cb3b620b73593a40d75",
+   "forfeited_ticket": 6,
+   "won": [
+    6
+   ],
+   "beacon_randomness": "4ec0b8b4768443cc7fdb1e21f02cf7211ab0834176a1965800753ba3881df7f0",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "e67eee7e4d33"
+    },
+    {
+     "ticket": 2,
+     "owner": "e67eee7e4d33"
+    },
+    {
+     "ticket": 3,
+     "owner": "e67eee7e4d33"
+    },
+    {
+     "ticket": 4,
+     "owner": "a8106a23adac"
+    },
+    {
+     "ticket": 5,
+     "owner": "930c2a93cc13"
+    },
+    {
+     "ticket": 6,
+     "owner": "930c2a93cc13"
+    }
+   ],
+   "expected": {
+    "eligible_count": 5,
+    "eligible_hash": "2efcbc94393bc4b5a78fd729af4163ca153118cb1655383dc41dc7e849422d3e",
+    "redraw_seed": "9413279df7d7f9c2c4f39b05b354d10e61bb6ea4c7f4ffb5b78dd2ae69c236c5",
+    "index": 3,
+    "counter": 0,
+    "ticket": 4
+   }
+  },
+  {
+   "id": "r2-v1-m7-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-1",
+   "competition_ref": "VTY-R2I-69D582",
+   "draw_seed": "b0b7ecca33c355fb0fe502a9b5904a9239edc5226f1eeeba0e6e64ae4d1ae9f2",
+   "n": 1,
+   "forfeit_hash": "1e271df953d44a11ca6d8927b9af88ba48baea6900b5f925e29509e2ecde0452",
+   "forfeited_ticket": 1,
+   "won": [
+    1
+   ],
+   "beacon_randomness": "0821fe7f0a9e6b27718ca128624b3e28832f577c23b3a15407bf60c5c457ba5d",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "c6fd7fe5a3ca"
+    },
+    {
+     "ticket": 2,
+     "owner": "32f241cf7c05"
+    },
+    {
+     "ticket": 3,
+     "owner": "2ea5440608d2"
+    },
+    {
+     "ticket": 4,
+     "owner": "2ea5440608d2"
+    },
+    {
+     "ticket": 5,
+     "owner": "32f241cf7c05"
+    },
+    {
+     "ticket": 6,
+     "owner": "e270ac78f663"
+    },
+    {
+     "ticket": 7,
+     "owner": "39544fb37dc7"
+    },
+    {
+     "ticket": 8,
+     "owner": "c6fd7fe5a3ca"
+    }
+   ],
+   "expected": {
+    "eligible_count": 7,
+    "eligible_hash": "8d3f0e2a20f9dfb1284e744824d12514249f07b97dbaf2e7fed22e70cb01ff3a",
+    "redraw_seed": "bd201fafd6caaf8cd7591d4861eb92ba4b0249bf77cee83820ab62a05adee6df",
+    "index": 4,
+    "counter": 0,
+    "ticket": 6
+   }
+  },
+  {
+   "id": "r2-v2-m257-discard-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-A2BB7F",
+   "draw_seed": "b9d60fbaf5f670d11a3ca11d37884b036f5fd8d80ee55c3a278feca88a6144ad",
+   "n": 1,
+   "forfeit_hash": "24aeb1a05f4a530ea582df443363c3f22e3e2fcfe06616833ce80bd560d548f2",
+   "forfeited_ticket": 68,
+   "won": [
+    68
+   ],
+   "beacon_randomness": "e4d3479da0bf1111917e49495af4bf8aac78820b735af9b531b414eb923c30cc",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 2,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 3,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 4,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 5,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 6,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 7,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 8,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 9,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 10,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 11,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 12,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 13,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 14,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 15,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 16,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 17,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 18,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 19,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 20,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 21,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 22,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 23,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 24,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 25,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 26,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 27,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 28,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 29,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 30,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 31,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 32,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 33,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 34,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 35,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 36,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 37,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 38,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 39,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 40,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 41,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 42,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 43,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 44,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 45,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 46,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 47,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 48,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 49,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 50,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 51,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 52,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 53,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 54,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 55,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 56,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 57,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 58,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 59,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 60,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 61,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 62,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 63,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 64,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 65,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 66,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 67,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 68,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 69,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 70,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 71,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 72,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 73,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 74,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 75,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 76,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 77,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 78,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 79,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 80,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 81,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 82,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 83,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 84,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 85,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 86,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 87,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 88,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 89,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 90,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 91,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 92,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 93,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 94,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 95,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 96,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 97,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 98,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 99,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 100,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 101,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 102,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 103,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 104,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 105,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 106,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 107,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 108,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 109,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 110,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 111,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 112,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 113,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 114,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 115,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 116,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 117,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 118,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 119,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 120,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 121,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 122,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 123,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 124,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 125,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 126,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 127,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 128,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 129,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 130,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 131,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 132,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 133,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 134,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 135,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 136,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 137,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 138,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 139,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 140,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 141,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 142,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 143,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 144,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 145,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 146,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 147,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 148,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 149,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 150,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 151,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 152,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 153,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 154,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 155,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 156,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 157,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 158,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 159,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 160,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 161,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 162,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 163,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 164,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 165,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 166,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 167,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 168,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 169,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 170,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 171,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 172,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 173,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 174,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 175,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 176,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 177,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 178,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 179,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 180,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 181,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 182,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 183,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 184,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 185,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 186,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 187,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 188,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 189,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 190,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 191,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 192,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 193,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 194,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 195,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 196,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 197,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 198,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 199,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 200,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 201,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 202,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 203,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 204,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 205,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 206,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 207,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 208,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 209,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 210,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 211,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 212,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 213,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 214,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 215,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 216,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 217,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 218,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 219,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 220,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 221,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 222,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 223,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 224,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 225,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 226,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 227,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 228,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 229,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 230,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 231,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 232,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 233,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 234,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 235,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 236,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 237,
+     "owner": "8f9e32957d28"
+    },
+    {
+     "ticket": 238,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 239,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 240,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 241,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 242,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 243,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 244,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 245,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 246,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 247,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 248,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 249,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 250,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 251,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 252,
+     "owner": "9edb88c6572e"
+    },
+    {
+     "ticket": 253,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 254,
+     "owner": "1922c7f5c650"
+    },
+    {
+     "ticket": 255,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 256,
+     "owner": "08a149e5a7f3"
+    },
+    {
+     "ticket": 257,
+     "owner": "09de680a4464"
+    },
+    {
+     "ticket": 258,
+     "owner": "08a149e5a7f3"
+    }
+   ],
+   "expected": {
+    "eligible_count": 257,
+    "eligible_hash": "8b496ca4a5960505fcd18125a0d2bf3942fae41ce61dd4b137c5059a9010ceef",
+    "redraw_seed": "d626e32394c7df9c5905b56642cc9bb5f841a07e550807a4dbda4ff96c906742",
+    "index": 192,
+    "counter": 3,
+    "ticket": 194
+   }
+  },
+  {
+   "id": "r2-v2-m5-discard2-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-A735E6",
+   "draw_seed": "8ea14f3321e2927ea0de242cf073130ea127e76bb6946d92f4ef1c05e1ae86d2",
+   "n": 1,
+   "forfeit_hash": "e12e0887b400a1eed4d6174526bbcfe942589e5891a4e5c009bf29e2b05cf5c8",
+   "forfeited_ticket": 3,
+   "won": [
+    3
+   ],
+   "beacon_randomness": "e29903270cafd2e0047fc4d63fd3ad297591094d636a0a3331717292bac93fae",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "5797605c3849"
+    },
+    {
+     "ticket": 2,
+     "owner": "cd075bb3cd05"
+    },
+    {
+     "ticket": 3,
+     "owner": "5797605c3849"
+    },
+    {
+     "ticket": 4,
+     "owner": "5797605c3849"
+    },
+    {
+     "ticket": 5,
+     "owner": "5797605c3849"
+    },
+    {
+     "ticket": 6,
+     "owner": "5a98372d0fd4"
+    }
+   ],
+   "expected": {
+    "eligible_count": 5,
+    "eligible_hash": "460f8c6444af06e62de5efd475a362658dcfefb6e5c59e03b9bed9ac1456edbc",
+    "redraw_seed": "11a3b86d017f00ad20211274cc97e7291f84a099321ac18e6c7f1ea8d4ebaa38",
+    "index": 2,
+    "counter": 3,
+    "ticket": 4
+   }
+  },
+  {
+   "id": "r2-v2-m256-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-41DDD9",
+   "draw_seed": "ca1ed19e07aed2a0a1bdfd7f38a24483e5d69917a3f2d79d73be9948d89a9a74",
+   "n": 1,
+   "forfeit_hash": "f194dd1b15a27843b30a467aafec2e2e8e53ce25e8dd61bb2d69ec9b7a82fccb",
+   "forfeited_ticket": 98,
+   "won": [
+    211,
+    98
+   ],
+   "beacon_randomness": "d576c26b770e0e2f243db80d938b95e954e2f918ce1d0614f262f181a71fdca6",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 2,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 3,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 4,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 5,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 6,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 7,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 8,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 9,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 10,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 11,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 12,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 13,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 14,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 15,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 16,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 17,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 18,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 19,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 20,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 21,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 22,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 23,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 24,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 25,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 26,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 27,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 28,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 29,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 30,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 31,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 32,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 33,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 34,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 35,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 36,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 37,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 38,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 39,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 40,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 41,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 42,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 43,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 44,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 45,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 46,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 47,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 48,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 49,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 50,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 51,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 52,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 53,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 54,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 55,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 56,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 57,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 58,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 59,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 60,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 61,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 62,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 63,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 64,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 65,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 66,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 67,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 68,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 69,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 70,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 71,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 72,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 73,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 74,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 75,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 76,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 77,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 78,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 79,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 80,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 81,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 82,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 83,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 84,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 85,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 86,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 87,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 88,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 89,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 90,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 91,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 92,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 93,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 94,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 95,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 96,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 97,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 98,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 99,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 100,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 101,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 102,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 103,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 104,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 105,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 106,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 107,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 108,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 109,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 110,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 111,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 112,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 113,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 114,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 115,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 116,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 117,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 118,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 119,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 120,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 121,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 122,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 123,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 124,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 125,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 126,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 127,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 128,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 129,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 130,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 131,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 132,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 133,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 134,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 135,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 136,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 137,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 138,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 139,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 140,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 141,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 142,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 143,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 144,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 145,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 146,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 147,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 148,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 149,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 150,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 151,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 152,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 153,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 154,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 155,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 156,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 157,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 158,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 159,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 160,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 161,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 162,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 163,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 164,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 165,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 166,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 167,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 168,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 169,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 170,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 171,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 172,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 173,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 174,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 175,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 176,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 177,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 178,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 179,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 180,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 181,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 182,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 183,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 184,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 185,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 186,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 187,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 188,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 189,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 190,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 191,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 192,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 193,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 194,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 195,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 196,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 197,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 198,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 199,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 200,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 201,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 202,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 203,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 204,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 205,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 206,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 207,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 208,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 209,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 210,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 211,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 212,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 213,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 214,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 215,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 216,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 217,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 218,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 219,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 220,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 221,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 222,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 223,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 224,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 225,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 226,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 227,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 228,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 229,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 230,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 231,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 232,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 233,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 234,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 235,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 236,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 237,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 238,
+     "owner": "13ee67b3d3cd"
+    },
+    {
+     "ticket": 239,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 240,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 241,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 242,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 243,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 244,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 245,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 246,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 247,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 248,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 249,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 250,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 251,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 252,
+     "owner": "18b5ad860209"
+    },
+    {
+     "ticket": 253,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 254,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 255,
+     "owner": "bf53f9872f33"
+    },
+    {
+     "ticket": 256,
+     "owner": "4a0f198c9533"
+    },
+    {
+     "ticket": 257,
+     "owner": "419c8d895a02"
+    },
+    {
+     "ticket": 258,
+     "owner": "13ee67b3d3cd"
+    }
+   ],
+   "expected": {
+    "eligible_count": 256,
+    "eligible_hash": "97a11720d3c5f10bbb7b1838989a858b64119820770593dc873e55d5b4f30237",
+    "redraw_seed": "beadd3c25d5f4dcd8f681a8b82e8b597dca209d68b54d60eb09fc500d5bef22e",
+    "index": 236,
+    "counter": 0,
+    "ticket": 239
+   }
+  },
+  {
+   "id": "r2-v1-m257-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-1",
+   "competition_ref": "VTY-R2I-786AC8",
+   "draw_seed": "dead67aade3fc3b4a0995be1cb578f7ed73416239f260acb076738045760356b",
+   "n": 1,
+   "forfeit_hash": "73f48ef0b1f900bcad2c6df901eb42c84b8db547b3285b4e25678757c4d85517",
+   "forfeited_ticket": 152,
+   "won": [
+    152
+   ],
+   "beacon_randomness": "7b215fded45365952084a053a53400f873c8b7c2ef6956b7e502f948cf341ae0",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 2,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 3,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 4,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 5,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 6,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 7,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 8,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 9,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 10,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 11,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 12,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 13,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 14,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 15,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 16,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 17,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 18,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 19,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 20,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 21,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 22,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 23,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 24,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 25,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 26,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 27,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 28,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 29,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 30,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 31,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 32,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 33,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 34,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 35,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 36,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 37,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 38,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 39,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 40,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 41,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 42,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 43,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 44,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 45,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 46,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 47,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 48,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 49,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 50,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 51,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 52,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 53,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 54,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 55,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 56,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 57,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 58,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 59,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 60,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 61,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 62,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 63,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 64,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 65,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 66,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 67,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 68,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 69,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 70,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 71,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 72,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 73,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 74,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 75,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 76,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 77,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 78,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 79,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 80,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 81,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 82,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 83,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 84,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 85,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 86,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 87,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 88,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 89,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 90,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 91,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 92,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 93,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 94,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 95,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 96,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 97,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 98,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 99,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 100,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 101,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 102,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 103,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 104,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 105,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 106,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 107,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 108,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 109,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 110,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 111,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 112,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 113,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 114,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 115,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 116,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 117,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 118,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 119,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 120,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 121,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 122,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 123,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 124,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 125,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 126,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 127,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 128,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 129,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 130,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 131,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 132,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 133,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 134,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 135,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 136,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 137,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 138,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 139,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 140,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 141,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 142,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 143,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 144,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 145,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 146,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 147,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 148,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 149,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 150,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 151,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 152,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 153,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 154,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 155,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 156,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 157,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 158,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 159,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 160,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 161,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 162,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 163,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 164,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 165,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 166,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 167,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 168,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 169,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 170,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 171,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 172,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 173,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 174,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 175,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 176,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 177,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 178,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 179,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 180,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 181,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 182,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 183,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 184,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 185,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 186,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 187,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 188,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 189,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 190,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 191,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 192,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 193,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 194,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 195,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 196,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 197,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 198,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 199,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 200,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 201,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 202,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 203,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 204,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 205,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 206,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 207,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 208,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 209,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 210,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 211,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 212,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 213,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 214,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 215,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 216,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 217,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 218,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 219,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 220,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 221,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 222,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 223,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 224,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 225,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 226,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 227,
+     "owner": "c5fdcc6998ed"
+    },
+    {
+     "ticket": 228,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 229,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 230,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 231,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 232,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 233,
+     "owner": "e894fd68422c"
+    },
+    {
+     "ticket": 234,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 235,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 236,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 237,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 238,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 239,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 240,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 241,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 242,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 243,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 244,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 245,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 246,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 247,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 248,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 249,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 250,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 251,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 252,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 253,
+     "owner": "c5e37fa8b26e"
+    },
+    {
+     "ticket": 254,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 255,
+     "owner": "c662ffa41b6a"
+    },
+    {
+     "ticket": 256,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 257,
+     "owner": "ba6b0ea306ea"
+    },
+    {
+     "ticket": 258,
+     "owner": "c5fdcc6998ed"
+    }
+   ],
+   "expected": {
+    "eligible_count": 257,
+    "eligible_hash": "f32250f57956605fae52c7b3574cb3dda26c8a7383a5300f138f2b26d402ffb3",
+    "redraw_seed": "fcda82d79e4c8fe1af5c32c9588a06375f3217fc2c4eb3d82348892779661ec5",
+    "index": 139,
+    "counter": 0,
+    "ticket": 140
+   }
+  },
+  {
+   "id": "r2-v2-m65536-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-01D9F4",
+   "draw_seed": "87e7405579b1533df13707d5c3ff614eb6db77446e4b61dbed11973dc168ff90",
+   "n": 1,
+   "forfeit_hash": "64d5851efeafe5ecf12029ac5bd29928aafab3f2dd823c285e8f527b15956bf9",
+   "forfeited_ticket": 65506,
+   "won": [
+    65506
+   ],
+   "beacon_randomness": "173536f06e762f84127465b43825aa793c9ce7d388a52c9814466e612e8a2479",
+   "entries_generator": {
+    "count": 65537,
+    "ticket_start": 1,
+    "ticket_step": 1,
+    "owner_mod": 97
+   },
+   "expected": {
+    "eligible_count": 65536,
+    "eligible_hash": "2513435c580c74e590c6219df247ed82729cff11a1bb919620ccfdc1cf1f7f7b",
+    "redraw_seed": "9bda115e6e911a1b60fc497df4612bdd930b072908a78b4c44f34b7c7050a492",
+    "index": 47549,
+    "counter": 0,
+    "ticket": 47550
+   }
+  },
+  {
+   "id": "r2-v2-m65537-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-F6DB06",
+   "draw_seed": "bc8f54eccb423d5902d63da08b88de40e47a046827311c9ab0cac22c9d350c5f",
+   "n": 1,
+   "forfeit_hash": "ac5a57ede9e88f46208c3899758d6f7e11a821eba5059de1cf8b07678f15ab45",
+   "forfeited_ticket": 24050,
+   "won": [
+    24050
+   ],
+   "beacon_randomness": "2732fef3ee1ea4c358a4d639a1bef938d643c4e1cdca1fcb415bddae68c6d5ab",
+   "entries_generator": {
+    "count": 65538,
+    "ticket_start": 1,
+    "ticket_step": 1,
+    "owner_mod": 97
+   },
+   "expected": {
+    "eligible_count": 65537,
+    "eligible_hash": "7e7be9fd08c385d690e7d1970c09eab81118007a3a2534680893f43904c5d578",
+    "redraw_seed": "cd9068da8bbc1040b929c265c3d768fa59f80359fbccca6a60c908e94f74df1b",
+    "index": 822,
+    "counter": 2,
+    "ticket": 823
+   }
+  },
+  {
+   "id": "r2-v2-sparse-1000-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-FF9373",
+   "draw_seed": "c6414bef8d26960902337b298c034351887da01217a3bd5059c4bcc0f0b1d1ec",
+   "n": 1,
+   "forfeit_hash": "50abc072cd851d1c53719bcd38bd8eba207ac2b610c40c417b66a0df87ced659",
+   "forfeited_ticket": 3282,
+   "won": [
+    5291,
+    3282,
+    7734
+   ],
+   "beacon_randomness": "287fea3670178f7a0f85f51f2c261dbd39f44f01c584dfce19aefe65240bc6fc",
+   "entries_generator": {
+    "count": 1000,
+    "ticket_start": 1000,
+    "ticket_step": 7,
+    "owner_mod": 13
+   },
+   "expected": {
+    "eligible_count": 997,
+    "eligible_hash": "0205699490afce384952077e74982269ee7248875dcb538a6048ae45ecc86a5f",
+    "redraw_seed": "1965cc33225aed5ebdd115117ccf6b9a3b784961dd08f1b4622c7281dbe16647",
+    "index": 881,
+    "counter": 0,
+    "ticket": 7181
+   }
+  },
+  {
+   "id": "r2-v2-sparse-1000-n2",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-FF9373",
+   "draw_seed": "c6414bef8d26960902337b298c034351887da01217a3bd5059c4bcc0f0b1d1ec",
+   "n": 2,
+   "forfeit_hash": "5631eb4ff6bf73e08bd80c5bce7bd986abf3f809ba5baf9b774e01a22d6d86ae",
+   "forfeited_ticket": 7181,
+   "won": [
+    5291,
+    3282,
+    7734,
+    7181
+   ],
+   "beacon_randomness": "13ec40df3d261c368e140012a94e6d8d746ee97b73bdd85e7265c364ec755a5d",
+   "entries_generator": {
+    "count": 1000,
+    "ticket_start": 1000,
+    "ticket_step": 7,
+    "owner_mod": 13
+   },
+   "expected": {
+    "eligible_count": 996,
+    "eligible_hash": "701b137a9f33df4c5863d9b58e5099c0fcaacddf36e42f5786caf0dc6894c84a",
+    "redraw_seed": "3a4ea3cb90c55bae54b279b1d0908818d712fc3ceead8f0597a94e979a403c5b",
+    "index": 823,
+    "counter": 1,
+    "ticket": 6775
+   }
+  },
+  {
+   "id": "r2-v2-999998-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-FDD424",
+   "draw_seed": "7e650f7e3e9e96d5762bc0957fab1f3617a2c5674da142c38008d4c27be05302",
+   "n": 1,
+   "forfeit_hash": "1ea7814e7c35be1815023e7c6c90adbaf26dc558de8c09cdeb847740b2bfb28f",
+   "forfeited_ticket": 602391,
+   "won": [
+    602391
+   ],
+   "beacon_randomness": "4582637bc7d4ada40eaa2702a870fa0b50072d2b3b12ce7d6018170cd71155e6",
+   "entries_generator": {
+    "count": 999999,
+    "ticket_start": 1,
+    "ticket_step": 1,
+    "owner_mod": 1009
+   },
+   "expected": {
+    "eligible_count": 999998,
+    "eligible_hash": "fe94ecf166389e482e4b41fcad3e41c8c9b5ddf032446c0bfb324f3a234b551b",
+    "redraw_seed": "0c6297f5be094a0ff868f3f9b1d5ed63f001cb871902f93d093ff0b83b719cb9",
+    "index": 756350,
+    "counter": 0,
+    "ticket": 756352
+   }
+  },
+  {
+   "id": "r2-v1-999998-n1",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-1",
+   "competition_ref": "VTY-R2I-A71112",
+   "draw_seed": "00893a69cedcbf1efc105a55891f9de37e9b904a2a009844607ce49c65b75443",
+   "n": 1,
+   "forfeit_hash": "6ebaf86e40eef2100d27db6ab8e32d7f8151e20faa438c0a777257436c36f1a5",
+   "forfeited_ticket": 78015,
+   "won": [
+    78015
+   ],
+   "beacon_randomness": "620877b6a5542a67c3f5599bcfda5e10c9035ce032ce663026898fb2e2fd6a37",
+   "entries_generator": {
+    "count": 999999,
+    "ticket_start": 1,
+    "ticket_step": 1,
+    "owner_mod": 1009
+   },
+   "expected": {
+    "eligible_count": 999998,
+    "eligible_hash": "b8072e5778391f41f380052faffb4686a1e78eb7d9752bb51149979c7f3e34da",
+    "redraw_seed": "2e26ad0237b47bd9b08172a85aed7cb5646e9fd13c19a9b9542031f6403f7cf8",
+    "index": 21554,
+    "counter": 0,
+    "ticket": 21555
+   }
+  },
+  {
+   "id": "r2-error-m0",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-515DBB",
+   "draw_seed": "4eb22311f0a8137779afdcbd6b13f66a1d075d5752868d72740e86089f0a4876",
+   "n": 1,
+   "forfeit_hash": "4fa0dca4df6e21f54025ab6094b4db00bd977c0db85025ecd6aec1e8bc873287",
+   "forfeited_ticket": 2,
+   "won": [
+    1,
+    2,
+    3
+   ],
+   "beacon_randomness": "61e4ee1a710fa0bed99850b3ce2e1c63206e75801b9fa82a92973ef8dcc20310",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "ae28f9ea415c"
+    },
+    {
+     "ticket": 2,
+     "owner": "b446f11add74"
+    },
+    {
+     "ticket": 3,
+     "owner": "b9a4ffa73364"
+    }
+   ],
+   "expected": {
+    "error": true,
+    "note": "M = 0: no redraw is scheduled (5.6.1)"
+   }
+  },
+  {
+   "id": "r2-error-uppercase-forfeit-hash",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-515DBB",
+   "draw_seed": "4eb22311f0a8137779afdcbd6b13f66a1d075d5752868d72740e86089f0a4876",
+   "n": 1,
+   "forfeit_hash": "4FA0DCA4DF6E21F54025AB6094B4DB00BD977C0DB85025ECD6AEC1E8BC873287",
+   "forfeited_ticket": 2,
+   "won": [
+    2,
+    1
+   ],
+   "beacon_randomness": "61e4ee1a710fa0bed99850b3ce2e1c63206e75801b9fa82a92973ef8dcc20310",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "ae28f9ea415c"
+    },
+    {
+     "ticket": 2,
+     "owner": "b446f11add74"
+    },
+    {
+     "ticket": 3,
+     "owner": "b9a4ffa73364"
+    }
+   ],
+   "expected": {
+    "error": true,
+    "note": "forfeit_hash must be lowercase hex"
+   }
+  },
+  {
+   "id": "r2-error-n0",
+   "kind": "redraw_r2",
+   "competition_spec": "VERITY-2",
+   "competition_ref": "VTY-R2I-515DBB",
+   "draw_seed": "4eb22311f0a8137779afdcbd6b13f66a1d075d5752868d72740e86089f0a4876",
+   "n": 0,
+   "forfeit_hash": "4fa0dca4df6e21f54025ab6094b4db00bd977c0db85025ecd6aec1e8bc873287",
+   "forfeited_ticket": 2,
+   "won": [
+    2,
+    1
+   ],
+   "beacon_randomness": "61e4ee1a710fa0bed99850b3ce2e1c63206e75801b9fa82a92973ef8dcc20310",
+   "entries": [
+    {
+     "ticket": 1,
+     "owner": "ae28f9ea415c"
+    },
+    {
+     "ticket": 2,
+     "owner": "b446f11add74"
+    },
+    {
+     "ticket": 3,
+     "owner": "b9a4ffa73364"
+    }
+   ],
+   "expected": {
+    "error": true,
+    "note": "redraws are numbered from 1"
+   }
+  },
+  {
+   "id": "rr-on-time",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065566,
+    "beacon_late": false,
+    "note": "no drand read: the planned round"
+   }
+  },
+  {
+   "id": "rr-on-time-latest-read",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065545,
+   "seconds_since_latest": 0,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065566,
+    "beacon_late": false,
+    "note": "drand read, its clock agrees with the server's"
+   }
+  },
+  {
+   "id": "rr-late",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065571,
+   "seconds_since_latest": 2,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065576,
+    "beacon_late": true,
+    "note": "server clock about 75 s behind drand: late, L + 1 + ceil(11/3)"
+   }
+  },
+  {
+   "id": "rr-boundary-equal",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065562,
+   "seconds_since_latest": 0,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065566,
+    "beacon_late": false,
+    "note": "L + 1 + ceil(9/3) == planned: not late"
+   }
+  },
+  {
+   "id": "rr-boundary-one-over",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065563,
+   "seconds_since_latest": 0,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065567,
+    "beacon_late": true,
+    "note": "L + 1 + ceil(9/3) == planned + 1: late by one round"
+   }
+  },
+  {
+   "id": "rr-ceil-s1",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065562,
+   "seconds_since_latest": 1,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065567,
+    "beacon_late": true,
+    "note": "ceil((9 + 1) / 3) = 4: late by one round"
+   }
+  },
+  {
+   "id": "rr-s-large",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065556,
+   "seconds_since_latest": 30,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065570,
+    "beacon_late": true,
+    "note": "s = 30: ceil(39 / 3) = 13"
+   }
+  },
+  {
+   "id": "rr-on-round-time",
+   "kind": "redraw_round",
+   "scheduled_at": 1794999999,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "expected": {
+    "beacon_planned_round": 34065565,
+    "beacon_round": 34065565,
+    "beacon_late": false,
+    "note": "scheduled_at exactly on a round time"
+   }
+  },
+  {
+   "id": "rr-one-after-round-time",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000000,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065566,
+    "beacon_late": false,
+    "note": "one second after a round time"
+   }
+  },
+  {
+   "id": "rr-other-delays",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 120,
+   "commit_ahead_seconds": 3,
+   "drand_latest_round": 34065576,
+   "seconds_since_latest": 4,
+   "expected": {
+    "beacon_planned_round": 34065586,
+    "beacon_round": 34065586,
+    "beacon_late": false,
+    "note": "close delay 120, AHEAD 3"
+   }
+  },
+  {
+   "id": "rr-s-fractional",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065562,
+   "seconds_since_latest": 7.25,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065569,
+    "beacon_late": true,
+    "note": "s = 7.25: L + 1 + ceil(16.25 / 3) = L + 7"
+   }
+  },
+  {
+   "id": "rr-s-fraction-on-boundary",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065561,
+   "seconds_since_latest": 3.0,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065566,
+    "beacon_late": false,
+    "note": "s = 3.0: ceil(12 / 3) = 4 exactly: not late"
+   }
+  },
+  {
+   "id": "rr-ms-1",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065562,
+   "ms_since_latest": 1,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065567,
+    "beacon_late": true,
+    "note": "ms_since_latest 1: s = 0.001, ceil(9.001 / 3) = 4: late by one"
+   }
+  },
+  {
+   "id": "rr-ms-3000",
+   "kind": "redraw_round",
+   "scheduled_at": 1795000001,
+   "close_delay_seconds": 60,
+   "commit_ahead_seconds": 9,
+   "drand_latest_round": 34065561,
+   "ms_since_latest": 3000,
+   "expected": {
+    "beacon_planned_round": 34065566,
+    "beacon_round": 34065566,
+    "beacon_late": false,
+    "note": "ms_since_latest 3000: s = 3, ceil(12 / 3) = 4: not late"
+   }
+  }
+ ]
+}

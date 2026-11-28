@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Console\Scheduling\Schedule;
+use RaffleLabs\Verity\Facades\Verity;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Verity's scheduled commands (close, draw, redraw, audit-chain checks, anchors), each run for every
+// operator in turn (App\Tenancy\VerityPlatform). verity:process-due must run every minute.
+Verity::schedule(app(Schedule::class));
