@@ -30,7 +30,7 @@ class SiteController extends Controller
                 ->filter(fn (Competition $c) => in_array($c->status(), ['live', 'sold_out'], true))
                 ->sortBy('closes_at')->take(5)
                 ->map(fn (Competition $c) => CompetitionPresenter::row($c))->values(),
-            'siteUrl' => 'https://'.$operator->primaryHost(),
+            'siteUrl' => rtrim($operator->url(), '/'),
             'sales' => [
                 'today_pence' => (int) Order::where('status', 'fulfilled')->where('created_at', '>=', now()->startOfDay())->sum('subtotal_pence'),
                 'week_pence' => (int) Order::where('status', 'fulfilled')->where('created_at', '>=', now()->subDays(7))->sum('subtotal_pence'),

@@ -14,7 +14,7 @@ class OperatorDomain extends Model
 
     protected function casts(): array
     {
-        return ['is_primary' => 'boolean', 'verified_at' => 'datetime'];
+        return ['is_primary' => 'boolean', 'verified_at' => 'datetime', 'last_checked_at' => 'datetime'];
     }
 
     public function operator(): BelongsTo

@@ -48,11 +48,52 @@ final class Theme
     /** @param array<string, mixed> $values */
     private function __construct(private array $values) {}
 
-    public static function for(Operator $operator): self
+    /** The look only (never text), so a preview link can't put words on someone's site. */
+    public const VISUAL = ['brand', 'background', 'cards', 'text', 'muted', 'heading_style', 'body_font', 'corners', 'pill_buttons', 'glow'];
+
+    public static function for(Operator $operator, ?array $preview = null): self
     {
         $saved = array_intersect_key((array) ($operator->theme ?? []), self::DEFAULTS);
+        $values = array_merge(self::DEFAULTS, array_filter($saved, fn ($v) => $v !== null));
+        if ($preview) {
+            $values = array_merge($values, self::sanitise(array_intersect_key($preview, array_flip(self::VISUAL))));
+        }
 
-        return new self(array_merge(self::DEFAULTS, array_filter($saved, fn ($v) => $v !== null && $v !== '')));
+        return new self($values);
+    }
+
+    /**
+     * Keeps only valid theme values (colours as #hex, known options).
+     *
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     */
+    public static function sanitise(array $input): array
+    {
+        $out = [];
+        foreach (['brand', 'background', 'cards', 'text', 'muted'] as $k) {
+            if (isset($input[$k]) && self::isColour($input[$k])) {
+                $out[$k] = strtolower($input[$k]);
+            }
+        }
+        foreach (['heading_style' => self::HEADINGS, 'body_font' => self::BODY_FONTS, 'corners' => self::CORNERS] as $k => $options) {
+            if (isset($input[$k]) && is_string($input[$k]) && isset($options[$input[$k]])) {
+                $out[$k] = $input[$k];
+            }
+        }
+        foreach (['pill_buttons', 'glow'] as $k) {
+            if (array_key_exists($k, $input)) {
+                $out[$k] = filter_var($input[$k], FILTER_VALIDATE_BOOLEAN);
+            }
+        }
+
+        return $out;
+    }
+
+    /** @return array<string, mixed> */
+    public function all(): array
+    {
+        return $this->values;
     }
 
     public function get(string $key): mixed

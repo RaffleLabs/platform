@@ -68,6 +68,14 @@ class Operator extends Model
         return $this->domains()->whereNotNull('verified_at')->orderByDesc('is_primary')->value('host') ?? $this->freeHost();
     }
 
+    /** A link to the operator's site: url('/competitions/x'). */
+    public function url(string $path = ''): string
+    {
+        $port = config('platform.site_port');
+
+        return config('platform.site_scheme', 'https').'://'.$this->primaryHost().($port ? ':'.$port : '').'/'.ltrim($path, '/');
+    }
+
     public function hasDatabase(): bool
     {
         return $this->database_provisioned_at !== null;

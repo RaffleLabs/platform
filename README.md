@@ -50,6 +50,7 @@ After pulling new operator migrations run `php artisan operators:migrate`.
 - `VERITY_BEACON=drand`, plus `VERITY_SEED_KEY`, `VERITY_OWNER_PEPPER` (back both up offline), `VERITY_ALERT_EMAILS`, `VERITY_ANCHOR_EMAILS`, `VERITY_TSA_URL`.
 - `php artisan schedule:run` every minute and a queue worker (live draws).
 - Deploys run `php artisan migrate --force && php artisan operators:migrate`.
+- Operators' sites: point `*.rafflelabs.co.uk` and `sites.rafflelabs.co.uk` at the web server, and set `PLATFORM_SITE_IPS` to its public IPv4 address(es). Certificates for custom domains are issued on demand (e.g. Caddy `on_demand_tls` with `ask https://app.rafflelabs.co.uk/tls/allowed`), which only says yes to connected domains.
 
 ## Tests
 
@@ -63,6 +64,6 @@ npx tsc --noEmit && npm run lint
 1. **Foundations**: multi-tenant operators, roles, super-admin, editable plans/packages/add-ons, audit log
 2. **Competitions and Verity draws**: operator databases, competition admin, publishing, live and scheduled draws, winners
 3. **Storefront and checkout**: themed operator sites, customer accounts, basket, test checkout and Cashflows, instant-win reveals, site credit, emails, verification and live draw pages
-4. Sign-up and site builder
+4. **Sign-up and site builder**: self-serve sign-up with plan choice, go-live checklist, design editor with live preview, site details and legal pages, categories, team, custom domains, per-order fee ledger
 5. Growth features
 6. Marketing site on the existing rafflelabs.co.uk URLs (SEO kept)

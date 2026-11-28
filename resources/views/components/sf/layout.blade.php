@@ -18,10 +18,11 @@
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $description ?? $theme->get('tagline') }}">
     <meta name="theme-color" content="{{ $theme->get('background') }}">
+    @if ($operator->status !== 'live' || $previewing)<meta name="robots" content="noindex, nofollow">@endif
     <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:site_name" content="{{ $operator->name }}">
     <meta property="og:type" content="website">
-    <link rel="canonical" href="{{ 'https://'.$operator->primaryHost().'/'.ltrim(request()->path(), '/') }}">
+    <link rel="canonical" href="{{ $operator->url(request()->path() === '/' ? '' : request()->path()) }}">
     <link rel="icon" href="{{ $theme->logoUrl() ?? '/favicon.svg' }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +33,11 @@
 <body>
 <div class="sf" style="{{ $theme->cssVariables() }}">
     <a href="#main" class="sr-only">Skip to content</a>
+    @if ($previewing)
+        <div class="announce" style="background:#111;color:#fff">Design preview</div>
+    @elseif ($operator->status === 'onboarding')
+        <div class="announce" style="background:#111;color:#fff">Preview: this site isn’t live yet.</div>
+    @endif
     @if ($operator->payment_provider === 'test')
         <div class="announce" style="background:#f59e0b;color:#111">Test mode: payments are simulated and no money is taken.</div>
     @elseif ($theme->get('announcement'))
@@ -107,7 +113,7 @@
                 <div><b>Legal</b><ul><li><a class="mu" href="{{ url('/terms') }}">Terms &amp; conditions</a></li><li><a class="mu" href="{{ url('/privacy') }}">Privacy policy</a></li><li><a class="mu" href="{{ url('/responsible-play') }}">Responsible play</a></li></ul></div>
             </div>
             <div class="footer-base mu">
-                <span>© {{ now()->year }} {{ $operator->name }}@if ($operator->company_number) · Company no. {{ $operator->company_number }}@endif</span>
+                <span>© {{ now()->year }} {{ $operator->legal_name ?? $operator->name }}@if ($operator->company_number) · Company no. {{ $operator->company_number }}@endif @if ($operator->postal_address) · {{ preg_replace('/\s*\R\s*/', ', ', trim($operator->postal_address)) }}@endif</span>
                 <span>Powered by <a href="https://rafflelabs.co.uk" style="color:var(--tx);font-weight:700">RaffleLabs</a></span>
             </div>
         </div>

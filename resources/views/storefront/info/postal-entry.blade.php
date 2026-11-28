@@ -6,6 +6,11 @@
         <li>your email address and phone number</li>
         <li>the email address of your account on this site, if you have one</li>
     </ul>
-    <p>Send it by first or second class post to the postal address in our <a class="link" href="{{ url('/terms') }}">terms and conditions</a>@if ($operator->contact_email), or email <a class="link" href="mailto:{{ $operator->contact_email }}">{{ $operator->contact_email }}</a> for it @endif.</p>
+    @if ($operator->postal_address)
+        <p>Send it by first or second class post to:</p>
+        <p style="padding:14px 18px;border-radius:var(--rs);background:var(--b1);font-weight:600">{{ $operator->legal_name ?? $operator->name }}<br>{!! nl2br(e($operator->postal_address)) !!}</p>
+    @else
+        <p>Send it by first or second class post to our postal address. @if ($operator->contact_email) You can get it by emailing <a class="link" href="mailto:{{ $operator->contact_email }}">{{ $operator->contact_email }}</a>. @endif</p>
+    @endif
     <p>It must arrive before the competition closes. Each valid postal entry gets one ticket, entered into the same draw as paid tickets. Entries that are incomplete, illegible or arrive late can’t be accepted.</p>
 </x-sf.info>

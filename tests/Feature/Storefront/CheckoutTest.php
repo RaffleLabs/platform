@@ -5,6 +5,8 @@ namespace Tests\Feature\Storefront;
 use App\Customers\Wallet;
 use App\Mail\OrderConfirmed;
 use App\Mail\PrizeWon;
+use App\Models\Plan;
+use App\Models\PlatformFee;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
 use App\Models\Tenant\Winner;
@@ -50,6 +52,7 @@ class CheckoutTest extends StorefrontTestCase
             $this->assertCount(3, Verity::entriesFor($c->verity_ref, $customer->ownerRef()));
         });
         $this->get($this->url("/orders/{$order->reference}"))->assertOk()->assertSee('You’re in!');
+        $this->assertSame(0, PlatformFee::count()); // test checkout orders aren't billed
         Mail::assertSent(OrderConfirmed::class, fn ($m) => $m->hasTo('alex@example.com') && $m->from[0]['name'] === 'Northstar Prizes' && $m->replyTo[0]['address'] === 'hello@northstar.test');
 
         // The email lists the ticket numbers.
@@ -169,7 +172,8 @@ class CheckoutTest extends StorefrontTestCase
 
     public function test_cashflows_payments_are_confirmed_with_cashflows_not_the_redirect(): void
     {
-        $this->operator->forceFill(['payment_provider' => 'cashflows', 'payment_settings' => ['configuration_id' => 'CFG1', 'api_key' => 'secret', 'environment' => 'integration']])->save();
+        $plan = Plan::create(['key' => 'growth', 'name' => 'Growth', 'per_order_fee_pence' => 5]);
+        $this->operator->forceFill(['plan_id' => $plan->id, 'payment_provider' => 'cashflows', 'payment_settings' => ['configuration_id' => 'CFG1', 'api_key' => 'secret', 'environment' => 'integration']])->save();
         $base = CashflowsGateway::HOSTS['integration'];
         Http::fake([
             "{$base}/payment-jobs" => Http::response(['data' => ['reference' => 'JOB1', 'payments' => [['reference' => 'PAY1']]], 'links' => ['action' => ['url' => 'https://secure-int.cashflows.com/hpp/JOB1']]], 201),
@@ -199,6 +203,10 @@ class CheckoutTest extends StorefrontTestCase
             $this->assertSame('fulfilled', $order->refresh()->status);
             $this->assertCount(2, Verity::entriesFor($c->verity_ref, $customer->ownerRef()));
         });
+
+        // RaffleLabs' per-order fee is recorded for billing (the plan's fee: 5p here).
+        $fee = PlatformFee::sole();
+        $this->assertSame([$this->operator->id, $order->reference, 398, 5], [$fee->operator_id, $fee->order_reference, $fee->order_total_pence, $fee->fee_pence]);
     }
 
     public function test_a_paid_amount_that_does_not_match_is_never_fulfilled(): void

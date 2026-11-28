@@ -17,7 +17,7 @@ class ResolveOperatorFromHost
     {
         $operator = $this->resolver->resolve($request->getHost());
         abort_if($operator === null, 404);
-        abort_if($operator->status === 'suspended', 503);
+        abort_if(in_array($operator->status, ['suspended', 'paused'], true), 503);
         abort_unless($operator->hasDatabase(), 503);
 
         $this->database->enter($operator);
