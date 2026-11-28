@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
 use App\Orders\ConfirmPayment;
+use App\Orders\DiscountCalculator;
 use App\Orders\FulfilOrder;
 use App\Orders\ReleaseOrder;
 use App\Orders\StartCheckout;
@@ -24,7 +25,7 @@ class CheckoutController extends Controller
 {
     public function __construct(private CurrentOperator $current) {}
 
-    public function show(Request $request, Basket $basket): View|RedirectResponse
+    public function show(Request $request, Basket $basket, DiscountCalculator $discounts): View|RedirectResponse
     {
         $lines = $basket->lines();
         if ($lines->isEmpty()) {
@@ -32,9 +33,17 @@ class CheckoutController extends Controller
         }
         /** @var Customer $customer */
         $customer = $request->user('customer');
+        [$code, $discount, $discountError] = BasketController::discount($basket, $discounts, $lines, $customer);
+        if ($discountError !== null) {
+            $basket->setDiscountCode(null);
+
+            return to_route('store.basket')->withErrors(['discount' => $discountError.' It’s been removed from your basket.']);
+        }
 
         return view('storefront.checkout', [
             'lines' => $lines,
+            'code' => $code,
+            'discount' => $discount,
             'subtotal' => (int) $lines->sum('total_pence'),
             'credit' => $customer->credit_pence,
             'testMode' => $this->current->get()->payment_provider === 'test',

@@ -4,18 +4,70 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
 use App\Models\Tenant\Competition;
+use App\Models\Tenant\Customer;
+use App\Models\Tenant\DiscountCode;
+use App\Orders\DiscountCalculator;
 use App\Storefront\Basket;
 use App\Storefront\Listing;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class BasketController extends Controller
 {
-    public function show(Basket $basket): View
+    public function show(Request $request, Basket $basket, DiscountCalculator $discounts): View
     {
-        return view('storefront.basket', ['lines' => $basket->lines(), 'subtotal' => $basket->subtotal()]);
+        $lines = $basket->lines();
+        [$code, $discount, $discountError] = $this->discount($basket, $discounts, $lines, $request->user('customer'));
+
+        return view('storefront.basket', [
+            'lines' => $lines,
+            'subtotal' => (int) $lines->sum('total_pence'),
+            'saving' => (int) $lines->sum('full_price_pence') - (int) $lines->sum('total_pence'),
+            'code' => $code,
+            'discount' => $discount,
+            'discountError' => $discountError,
+        ]);
+    }
+
+    public function applyDiscount(Request $request, Basket $basket, DiscountCalculator $discounts): RedirectResponse
+    {
+        $request->validate(['code' => ['required', 'string', 'max:40']]);
+        $code = $discounts->find($request->string('code'));
+        if ($code === null) {
+            throw ValidationException::withMessages(['discount' => 'We don’t recognise that code.']);
+        }
+        $discounts->amount($code, $basket->lines(), $request->user('customer')); // throws with the reason
+        $basket->setDiscountCode($code->code);
+
+        return to_route('store.basket')->with('status', "Code {$code->code} applied: {$code->label()}.");
+    }
+
+    public function removeDiscount(Basket $basket): RedirectResponse
+    {
+        $basket->setDiscountCode(null);
+
+        return to_route('store.basket');
+    }
+
+    /**
+     * The code in the basket, what it takes off, and why not if it no longer applies.
+     *
+     * @return array{0:?DiscountCode, 1:int, 2:?string}
+     */
+    public static function discount(Basket $basket, DiscountCalculator $discounts, Collection $lines, ?Customer $customer): array
+    {
+        $code = $discounts->find($basket->discountCode());
+        if ($code === null) {
+            return [null, 0, null];
+        }
+        try {
+            return [$code, $discounts->amount($code, $lines, $customer), null];
+        } catch (ValidationException $e) {
+            return [$code, 0, $e->errors()['discount'][0] ?? 'That code can’t be used.'];
+        }
     }
 
     public function add(Request $request, Basket $basket): RedirectResponse

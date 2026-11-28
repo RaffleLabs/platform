@@ -3,6 +3,7 @@
 namespace App\Storefront;
 
 use App\Models\Tenant\Competition;
+use App\Orders\TicketPricing;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Support\Collection;
 
@@ -43,7 +44,17 @@ class Basket
 
     public function clear(): void
     {
-        $this->session->forget(self::KEY);
+        $this->session->forget([self::KEY, 'basket_discount']);
+    }
+
+    public function discountCode(): ?string
+    {
+        return $this->session->get('basket_discount');
+    }
+
+    public function setDiscountCode(?string $code): void
+    {
+        $code === null ? $this->session->forget('basket_discount') : $this->session->put('basket_discount', $code);
     }
 
     public function count(): int
@@ -54,7 +65,7 @@ class Basket
     /**
      * The basket with its competitions, dropping any that are no longer on sale.
      *
-     * @return Collection<int, array{competition:Competition, quantity:int, numbers:list<int>, total_pence:int}>
+     * @return Collection<int, array{competition:Competition, quantity:int, numbers:list<int>, unit_price_pence:int, total_pence:int, full_price_pence:int}>
      */
     public function lines(): Collection
     {
@@ -70,7 +81,9 @@ class Basket
                 'competition' => $competitions[$id],
                 'quantity' => (int) $line['quantity'],
                 'numbers' => $line['numbers'] ?? [],
-                'total_pence' => (int) $line['quantity'] * $competitions[$id]->ticket_price_pence,
+                'unit_price_pence' => TicketPricing::unitPence($competitions[$id]),
+                'total_pence' => TicketPricing::linePence($competitions[$id], (int) $line['quantity']),
+                'full_price_pence' => (int) $line['quantity'] * $competitions[$id]->ticket_price_pence,
             ])->values();
     }
 

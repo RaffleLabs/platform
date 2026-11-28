@@ -47,6 +47,9 @@ class Competition extends Model
             'max_tickets' => 'integer',
             'max_per_person' => 'integer',
             'cash_alternative_pence' => 'integer',
+            'sale_price_pence' => 'integer',
+            'sale_ends_at' => 'datetime',
+            'bundles' => 'array',
         ];
     }
 

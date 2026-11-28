@@ -3,14 +3,17 @@
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\OperatorController;
 use App\Http\Controllers\Admin\OverviewController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Operator\CategoryController;
 use App\Http\Controllers\Operator\CompetitionController;
 use App\Http\Controllers\Operator\CustomerController;
 use App\Http\Controllers\Operator\DesignController;
 use App\Http\Controllers\Operator\DomainController;
 use App\Http\Controllers\Operator\LiveDrawStatusController;
+use App\Http\Controllers\Operator\OfferController;
 use App\Http\Controllers\Operator\OrderController as OperatorOrderController;
 use App\Http\Controllers\Operator\PaymentSettingsController;
+use App\Http\Controllers\Operator\ReportController;
 use App\Http\Controllers\Operator\SetupController;
 use App\Http\Controllers\Operator\SiteController;
 use App\Http\Controllers\Operator\SiteDetailsController;
@@ -26,6 +29,7 @@ use App\Http\Controllers\Storefront\DrawController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\PageController;
 use App\Http\Controllers\TlsController;
+use App\Http\Middleware\CaptureReferral;
 use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use Illuminate\Support\Facades\Route;
@@ -65,6 +69,8 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::put('catalog/addons/{addon}', [CatalogController::class, 'updateAddon'])->name('catalog.addons.update');
             Route::post('catalog/addons', [CatalogController::class, 'storeAddon'])->name('catalog.addons.store');
             Route::put('catalog/settings', [CatalogController::class, 'updateSettings'])->name('catalog.settings.update');
+            Route::get('reports', [AdminReportController::class, 'index'])->name('reports');
+            Route::get('reports/fees.csv', [AdminReportController::class, 'export'])->name('reports.export');
             Route::get('operators', [OperatorController::class, 'index'])->name('operators.index');
             Route::post('operators', [OperatorController::class, 'store'])->name('operators.store');
             Route::get('operators/{operator}', [OperatorController::class, 'show'])->name('operators.show');
@@ -111,6 +117,12 @@ Route::domain(config('platform.app_host'))->group(function () {
 
             Route::middleware('operator.admin:admin')->group(function () {
                 Route::post('setup/go-live', [SetupController::class, 'goLive'])->name('setup.go-live');
+                Route::get('offers', [OfferController::class, 'index'])->name('offers');
+                Route::post('offers/codes', [OfferController::class, 'store'])->name('offers.store');
+                Route::post('offers/codes/{code}/toggle', [OfferController::class, 'toggle'])->name('offers.toggle');
+                Route::delete('offers/codes/{code}', [OfferController::class, 'destroy'])->name('offers.destroy');
+                Route::put('offers/referrals', [OfferController::class, 'referrals'])->name('offers.referrals');
+                Route::get('reports', [ReportController::class, 'index'])->name('reports');
                 Route::get('design', [DesignController::class, 'edit'])->name('design');
                 Route::post('design', [DesignController::class, 'update']); // POST: may carry a logo
                 Route::get('settings/site', [SiteDetailsController::class, 'edit'])->name('settings.site');
@@ -140,7 +152,7 @@ Route::domain(config('platform.marketing_host'))->group(function () {
 });
 
 // Every operator's storefront: any other host ({slug}.root domain or a verified custom domain).
-Route::middleware(ResolveOperatorFromHost::class)->name('store.')->group(function () {
+Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->name('store.')->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('competitions', [PageController::class, 'competitions'])->name('competitions');
     Route::get('competitions/{competition:slug}', [PageController::class, 'competition'])->name('competition');
@@ -154,6 +166,8 @@ Route::middleware(ResolveOperatorFromHost::class)->name('store.')->group(functio
 
     Route::get('basket', [BasketController::class, 'show'])->name('basket');
     Route::post('basket', [BasketController::class, 'add'])->name('basket.add');
+    Route::post('basket/discount', [BasketController::class, 'applyDiscount'])->middleware('throttle:20,1')->name('basket.discount');
+    Route::delete('basket/discount', [BasketController::class, 'removeDiscount'])->name('basket.discount.remove');
     Route::post('basket/{competition}', [BasketController::class, 'update'])->whereNumber('competition')->name('basket.update');
     Route::delete('basket/{competition}', [BasketController::class, 'remove'])->whereNumber('competition')->name('basket.remove');
 
@@ -185,5 +199,8 @@ Route::middleware(ResolveOperatorFromHost::class)->name('store.')->group(functio
         Route::get('account/wallet', [AccountController::class, 'wallet'])->name('account.wallet');
         Route::get('account/details', [AccountController::class, 'details'])->name('account.details');
         Route::put('account/details', [AccountController::class, 'updateDetails']);
+        Route::get('account/limits', [AccountController::class, 'limits'])->name('account.limits');
+        Route::put('account/limits', [AccountController::class, 'updateLimit']);
+        Route::post('account/break', [AccountController::class, 'takeABreak'])->name('account.break');
     });
 });

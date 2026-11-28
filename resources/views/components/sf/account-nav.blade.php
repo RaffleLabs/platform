@@ -1,5 +1,8 @@
 @props(['active'])
 <div class="page-head stack" style="--gap:16px">
+    @if ($customer->isTakingABreak())
+        <div class="notice">You’re taking a break until {{ \App\Support\LocalTime::human($customer->excluded_until) }}.</div>
+    @endif
     <div class="row between wrap">
         <div class="stack" style="--gap:4px"><span class="lab">My account</span><h1 class="hf page-title">Hi {{ $customer->first_name }}</h1></div>
         <div class="card" style="padding:12px 16px"><span class="mu" style="font-size:12px">Site credit</span><br><b class="hf bc" style="font-size:22px">{{ \App\Pricing\Money::format($customer->credit_pence) }}</b></div>
@@ -9,6 +12,7 @@
         <a href="{{ url('/account/orders') }}" @class(['on' => $active === 'orders'])>Orders</a>
         <a href="{{ url('/account/wallet') }}" @class(['on' => $active === 'wallet'])>Credit</a>
         <a href="{{ url('/account/details') }}" @class(['on' => $active === 'details'])>Details</a>
+        <a href="{{ url('/account/limits') }}" @class(['on' => $active === 'limits'])>Limits &amp; breaks</a>
         <form method="POST" action="{{ url('/logout') }}" style="display:contents">@csrf<button>Sign out</button></form>
     </nav>
 </div>

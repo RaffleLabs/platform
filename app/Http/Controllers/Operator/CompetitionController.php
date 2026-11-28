@@ -183,6 +183,11 @@ class CompetitionController extends Controller
             'ticket_allocation' => ['nullable', Rule::in(Competition::ALLOCATIONS)],
             'cash_alternative' => ['nullable', new Pounds],
             'is_featured' => ['boolean'],
+            'sale_price' => ['nullable', new Pounds(100_000)],
+            'sale_ends_at' => ['nullable', 'date'],
+            'bundles' => ['array', 'max:6'],
+            'bundles.*.quantity' => ['required', 'integer', 'min:2', 'max:5000'],
+            'bundles.*.price' => ['required', new Pounds(10_000_000)],
             'image' => ['nullable', 'image', 'max:5120'],
             'prizes' => ['array', 'max:200'],
             'prizes.*.id' => ['nullable', 'integer'],
@@ -195,6 +200,16 @@ class CompetitionController extends Controller
             'prizes.*.name.required' => 'Every prize needs a name.',
             'prizes.*.quantity.min' => 'Each prize needs a quantity of at least 1.',
         ]);
+        $price = $published ? $competition->ticket_price_pence : (Money::parse($data['ticket_price'] ?? null) ?? 0);
+        $sale = Money::parse($data['sale_price'] ?? null);
+        if ($sale !== null && $sale >= $price) {
+            throw ValidationException::withMessages(['sale_price' => 'A sale price has to be lower than the ticket price.']);
+        }
+        foreach ($data['bundles'] ?? [] as $i => $b) {
+            if (Money::parse($b['price']) >= (int) $b['quantity'] * ($sale ?? $price)) {
+                throw ValidationException::withMessages(["bundles.{$i}.price" => 'A bundle has to cost less than buying the tickets one by one.']);
+            }
+        }
         $closes = LocalTime::fromInput($data['closes_at'] ?? null);
         $opens = LocalTime::fromInput($data['opens_at'] ?? null);
         if (! $published && $opens && $closes && $opens->gte($closes)) {
@@ -221,6 +236,10 @@ class CompetitionController extends Controller
             'ticket_allocation' => $data['ticket_allocation'] ?? 'random',
             'cash_alternative_pence' => Money::parse($data['cash_alternative'] ?? null),
             'is_featured' => (bool) ($data['is_featured'] ?? false),
+            'sale_price_pence' => Money::parse($data['sale_price'] ?? null),
+            'sale_ends_at' => LocalTime::fromInput($data['sale_ends_at'] ?? null),
+            'bundles' => collect($data['bundles'] ?? [])->map(fn ($b) => ['quantity' => (int) $b['quantity'], 'price_pence' => Money::parse($b['price'])])
+                ->sortBy('quantity')->values()->all() ?: null,
         ];
     }
 

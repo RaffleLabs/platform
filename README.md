@@ -65,5 +65,5 @@ npx tsc --noEmit && npm run lint
 2. **Competitions and Verity draws**: operator databases, competition admin, publishing, live and scheduled draws, winners
 3. **Storefront and checkout**: themed operator sites, customer accounts, basket, test checkout and Cashflows, instant-win reveals, site credit, emails, verification and live draw pages
 4. **Sign-up and site builder**: self-serve sign-up with plan choice, go-live checklist, design editor with live preview, site details and legal pages, categories, team, custom domains, per-order fee ledger
-5. Growth features
+5. **Growth and reporting**: discount codes, sale prices and multi-buy bundles, refer a friend, customer spending limits and breaks, operator sales reports, platform fee reports
 6. Marketing site on the existing rafflelabs.co.uk URLs (SEO kept)

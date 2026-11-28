@@ -5,6 +5,7 @@ namespace App\Storefront;
 use App\Competitions\CompetitionPresenter;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\CompetitionPrize;
+use App\Orders\TicketPricing;
 use App\Pricing\Money;
 use Illuminate\Support\Collection;
 
@@ -39,9 +40,26 @@ final class Listing
         return $this->status() === 'live';
     }
 
+    public function unitPence(): int
+    {
+        return TicketPricing::unitPence($this->competition);
+    }
+
     public function price(): string
     {
-        return $this->competition->ticket_price_pence === 0 ? 'FREE' : Money::format($this->competition->ticket_price_pence);
+        return $this->unitPence() === 0 ? 'FREE' : Money::format($this->unitPence());
+    }
+
+    /** The published price, shown crossed out while a sale runs. */
+    public function wasPrice(): ?string
+    {
+        return TicketPricing::onSale($this->competition) ? Money::format($this->competition->ticket_price_pence) : null;
+    }
+
+    /** @return list<array{quantity:int, price_pence:int}> */
+    public function bundles(): array
+    {
+        return TicketPricing::bundles($this->competition);
     }
 
     public function sold(): int
@@ -87,6 +105,16 @@ final class Listing
     /** Quick-pick buttons: sensible bundles under the per-person limit. */
     public function quickPicks(): array
     {
-        return array_values(array_filter([5, 10, 25, 50], fn ($n) => $n <= $this->maxPerOrder())) ?: [1];
+        $bundleSizes = array_column($this->bundles(), 'quantity');
+        $picks = array_values(array_unique([...$bundleSizes, 5, 10, 25, 50]));
+        sort($picks);
+
+        return array_slice(array_values(array_filter($picks, fn ($n) => $n <= $this->maxPerOrder())), 0, 4) ?: [1];
+    }
+
+    /** Prices for 1 … max tickets aren't sent; the page asks for bundle maths only for quick picks. @return array<int, int> */
+    public function quickPickPrices(): array
+    {
+        return collect($this->quickPicks())->mapWithKeys(fn ($n) => [$n => TicketPricing::linePence($this->competition, $n)])->all();
     }
 }

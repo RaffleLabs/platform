@@ -63,6 +63,7 @@ class AuthController extends Controller
             'terms.accepted' => 'Please accept the terms to create an account.',
         ]);
 
+        $referrer = ($ref = $request->session()->get('referral')) ? Customer::where('referral_code', $ref)->first() : null;
         $customer = Customer::create([
             'first_name' => $data['first_name'],
             'last_name' => $data['last_name'],
@@ -71,7 +72,9 @@ class AuthController extends Controller
             'date_of_birth' => $data['date_of_birth'],
             'password' => $data['password'],
             'marketing_opt_in' => (bool) ($data['marketing_opt_in'] ?? false),
+            'referred_by_id' => $referrer?->id,
         ]);
+        $request->session()->forget('referral');
         Auth::guard('customer')->login($customer, true);
         $request->session()->regenerate();
 
