@@ -38,7 +38,7 @@ class DemoSiteSeeder extends Seeder
                     'is_featured' => $featured, 'description' => "Win the {$title}. Every entry is a fair chance, drawn by Verity.",
                 ]);
                 foreach ($prizes as $i => [$kind, $name, $value, $qty]) {
-                    $c->prizes()->create(['kind' => $kind, 'name' => $name, 'value_pence' => $value, 'quantity' => $qty, 'position' => $i]);
+                    $c->prizes()->create(['kind' => $kind, 'prize_type' => str_contains($name, 'credit') ? 'credit' : 'item', 'name' => $name, 'value_pence' => $value, 'quantity' => $qty, 'position' => $i]);
                 }
                 app(PublishCompetition::class)($c);
             }

@@ -7,7 +7,9 @@ use App\Tenancy\CentralMigrator;
 use App\Tenancy\CurrentOperator;
 use App\Tenancy\OperatorDatabase;
 use App\Tenancy\VerityPlatform;
+use App\View\StorefrontComposer;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use RaffleLabs\Verity\Events\InstantWinRevealed;
 use RaffleLabs\Verity\Events\PrizeForfeited;
@@ -31,5 +33,7 @@ class AppServiceProvider extends ServiceProvider
         VerityPlatform::register();
 
         Event::listen([WinnerDrawn::class, InstantWinRevealed::class, PrizeForfeited::class], RecordVerityWinner::class);
+
+        View::composer(['storefront.*', 'components.sf.*'], StorefrontComposer::class);
     }
 }

@@ -19,9 +19,11 @@ class Operator extends Model
 
     protected $guarded = ['id'];
 
+    protected $hidden = ['payment_settings'];
+
     protected function casts(): array
     {
-        return ['theme' => 'array', 'went_live_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
+        return ['theme' => 'array', 'payment_settings' => 'encrypted:array', 'went_live_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
     }
 
     /** URLs use the slug: /sites/northstar, /admin/operators/northstar. */

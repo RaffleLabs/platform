@@ -38,6 +38,7 @@ php artisan schedule:work    # in another terminal: closes and draws competition
 Point `app.rafflelabs.test`, `rafflelabs.test` and `*.rafflelabs.test` at 127.0.0.1 (Herd/Valet do this for you). The local seed creates:
 
 - `admin@rafflelabs.test` / `password`: RaffleLabs super-admin
+- Storefront: `http://northstar.rafflelabs.test` (sign up as a customer; the site uses the test checkout)
 - `owner@northstar.test` / `password`: owner of the demo operator at `northstar.rafflelabs.test`, with four live demo competitions (admin at `/sites/northstar`)
 
 After pulling new operator migrations run `php artisan operators:migrate`.
@@ -61,7 +62,7 @@ npx tsc --noEmit && npm run lint
 
 1. **Foundations**: multi-tenant operators, roles, super-admin, editable plans/packages/add-ons, audit log
 2. **Competitions and Verity draws**: operator databases, competition admin, publishing, live and scheduled draws, winners
-3. Storefront and checkout
+3. **Storefront and checkout**: themed operator sites, customer accounts, basket, test checkout and Cashflows, instant-win reveals, site credit, emails, verification and live draw pages
 4. Sign-up and site builder
 5. Growth features
 6. Marketing site on the existing rafflelabs.co.uk URLs (SEO kept)

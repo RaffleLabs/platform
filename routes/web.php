@@ -4,11 +4,20 @@ use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\OperatorController;
 use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Operator\CompetitionController;
+use App\Http\Controllers\Operator\CustomerController;
 use App\Http\Controllers\Operator\LiveDrawStatusController;
+use App\Http\Controllers\Operator\OrderController as OperatorOrderController;
+use App\Http\Controllers\Operator\PaymentSettingsController;
 use App\Http\Controllers\Operator\SiteController;
 use App\Http\Controllers\Operator\WinnerController;
 use App\Http\Controllers\PricingController;
-use App\Http\Controllers\StorefrontController;
+use App\Http\Controllers\Storefront\AccountController;
+use App\Http\Controllers\Storefront\AuthController;
+use App\Http\Controllers\Storefront\BasketController;
+use App\Http\Controllers\Storefront\CheckoutController;
+use App\Http\Controllers\Storefront\DrawController;
+use App\Http\Controllers\Storefront\OrderController;
+use App\Http\Controllers\Storefront\PageController;
 use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use Illuminate\Support\Facades\Route;
@@ -66,6 +75,18 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('competitions/{competition}/extend', [CompetitionController::class, 'extend'])->name('competitions.extend');
             });
 
+            Route::get('orders', [OperatorOrderController::class, 'index'])->name('orders.index');
+            Route::get('orders/{order}', [OperatorOrderController::class, 'show'])->name('orders.show');
+            Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
+            Route::get('customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
+
+            Route::middleware('operator.admin:admin')->group(function () {
+                Route::post('customers/{customer}/credit', [CustomerController::class, 'adjustCredit'])->name('customers.credit');
+                Route::get('customers-marketing.csv', [CustomerController::class, 'exportMarketing'])->name('customers.export');
+                Route::get('settings/payments', [PaymentSettingsController::class, 'edit'])->name('settings.payments');
+                Route::put('settings/payments', [PaymentSettingsController::class, 'update']);
+            });
+
             Route::get('winners', [WinnerController::class, 'index'])->name('winners.index');
             Route::put('winners/{winner}', [WinnerController::class, 'update'])->name('winners.update');
         });
@@ -79,6 +100,51 @@ Route::domain(config('platform.marketing_host'))->group(function () {
     Route::get('api/pricing', PricingController::class)->name('pricing.api');
 });
 
-Route::middleware(ResolveOperatorFromHost::class)->group(function () {
-    Route::get('/', [StorefrontController::class, 'home'])->name('storefront.home');
+// Every operator's storefront: any other host ({slug}.root domain or a verified custom domain).
+Route::middleware(ResolveOperatorFromHost::class)->name('store.')->group(function () {
+    Route::get('/', [PageController::class, 'home'])->name('home');
+    Route::get('competitions', [PageController::class, 'competitions'])->name('competitions');
+    Route::get('competitions/{competition:slug}', [PageController::class, 'competition'])->name('competition');
+    Route::get('winners', [PageController::class, 'winners'])->name('winners');
+    Route::get('results', [PageController::class, 'results'])->name('results');
+    Route::get('verify/{ref}', [DrawController::class, 'verify'])->where('ref', '[A-Za-z0-9-]+')->name('verify');
+    Route::get('verify/{ref}/record.json', [DrawController::class, 'verification'])->where('ref', '[A-Za-z0-9-]+')->middleware('throttle:60,1')->name('verify.record');
+    Route::get('draws/{ref}/live', [DrawController::class, 'live'])->where('ref', '[A-Za-z0-9-]+')->name('draw.live');
+    Route::get('draws/{ref}/status', [DrawController::class, 'status'])->where('ref', '[A-Za-z0-9-]+')->middleware('throttle:120,1')->name('draw.status');
+    Route::get('{page}', [PageController::class, 'info'])->whereIn('page', ['how-it-works', 'faq', 'postal-entry', 'terms', 'privacy', 'responsible-play'])->name('info');
+
+    Route::get('basket', [BasketController::class, 'show'])->name('basket');
+    Route::post('basket', [BasketController::class, 'add'])->name('basket.add');
+    Route::post('basket/{competition}', [BasketController::class, 'update'])->whereNumber('competition')->name('basket.update');
+    Route::delete('basket/{competition}', [BasketController::class, 'remove'])->whereNumber('competition')->name('basket.remove');
+
+    // Cashflows' status notifications (no CSRF: see bootstrap/app.php). Only a prompt to check the payment.
+    Route::post('payments/cashflows', [CheckoutController::class, 'cashflowsWebhook'])->middleware('throttle:120,1')->name('payments.cashflows');
+
+    Route::middleware('guest:customer')->group(function () {
+        Route::get('login', [AuthController::class, 'showLogin'])->name('login');
+        Route::post('login', [AuthController::class, 'login']);
+        Route::get('register', [AuthController::class, 'showRegister'])->name('register');
+        Route::post('register', [AuthController::class, 'register'])->middleware('throttle:10,1');
+        Route::get('forgot-password', [AuthController::class, 'showForgot'])->name('password.request');
+        Route::post('forgot-password', [AuthController::class, 'sendReset'])->middleware('throttle:5,1')->name('password.email');
+        Route::get('reset-password/{token}', [AuthController::class, 'showReset'])->name('password.reset');
+        Route::post('reset-password', [AuthController::class, 'reset'])->name('password.store');
+    });
+
+    Route::middleware('auth:customer')->group(function () {
+        Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('checkout', [CheckoutController::class, 'show'])->name('checkout');
+        Route::post('checkout', [CheckoutController::class, 'start'])->middleware('throttle:20,1')->name('checkout.start');
+        Route::get('checkout/return/{order}', [CheckoutController::class, 'return'])->name('checkout.return');
+        Route::get('checkout/test-payment/{order}', [CheckoutController::class, 'testPayment'])->name('checkout.test');
+        Route::post('checkout/test-payment/{order}', [CheckoutController::class, 'completeTestPayment']);
+        Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+        Route::post('orders/{order}/reveal', [OrderController::class, 'reveal'])->middleware('throttle:30,1')->name('orders.reveal');
+        Route::get('account', [AccountController::class, 'tickets'])->name('account');
+        Route::get('account/orders', [AccountController::class, 'orders'])->name('account.orders');
+        Route::get('account/wallet', [AccountController::class, 'wallet'])->name('account.wallet');
+        Route::get('account/details', [AccountController::class, 'details'])->name('account.details');
+        Route::put('account/details', [AccountController::class, 'updateDetails']);
+    });
 });

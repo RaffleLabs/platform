@@ -11,9 +11,12 @@ class CompetitionPrize extends Model
 
     public const INSTANT = 'instant';
 
+    /** item: goods · cash: paid by the operator · credit: added to the winner's wallet straight away */
+    public const TYPES = ['item', 'cash', 'credit'];
+
     protected $guarded = ['id'];
 
-    protected $attributes = ['value_pence' => 0, 'quantity' => 1, 'position' => 0];
+    protected $attributes = ['value_pence' => 0, 'quantity' => 1, 'position' => 0, 'prize_type' => 'item'];
 
     protected function casts(): array
     {
