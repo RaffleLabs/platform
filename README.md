@@ -1,3 +1,54 @@
 # RaffleLabs Platform
 
-Pay-monthly competition websites by RaffleLabs.
+Pay-monthly competition websites for UK prize-competition operators, plus the done-for-you builds RaffleLabs sells upfront. One Laravel app serves:
+
+| Host | What it is |
+| --- | --- |
+| `app.rafflelabs.co.uk` | Operator dashboard, sign-up, and the RaffleLabs super-admin (`/admin`) |
+| `rafflelabs.co.uk` | Marketing site (phase 6) and the public pricing feed at `/api/pricing` |
+| `{slug}.rafflelabs.co.uk` or the operator's own domain | That operator's storefront |
+
+## Stack
+
+Laravel 12 · Inertia 2 + React 19 + TypeScript · Tailwind 4 · shadcn/ui. Storefronts and the marketing site render on the server for SEO. Draws run on [Verity](https://github.com/RaffleLabs/Verity) (phase 2).
+
+## Changing prices
+
+Every price lives in the database, not in code. Sign in as a platform admin and open **Plans & add-ons** (`/admin/catalog`) to:
+
+- set monthly plan prices and per-order fees
+- edit done-for-you package prices, "was" prices, hosting and what's included
+- edit or add add-ons (one-off or monthly, optional "From")
+- switch whether prices include VAT
+
+Leave a price blank if it isn't decided yet: the site shows "Price coming soon", "Let's talk" or "Quoted" instead. Every change is logged with who made it and the old and new values. The pricing page, sign-up and billing all read from the same catalogue.
+
+## Local setup
+
+```bash
+composer install && npm install
+cp .env.example .env && php artisan key:generate
+touch database/database.sqlite && php artisan migrate --seed
+composer dev
+```
+
+Point `app.rafflelabs.test`, `rafflelabs.test` and `*.rafflelabs.test` at 127.0.0.1 (Herd/Valet do this for you). The local seed creates:
+
+- `admin@rafflelabs.test` / `password`: RaffleLabs super-admin
+- `owner@northstar.test` / `password`: owner of the demo operator at `northstar.rafflelabs.test`
+
+## Tests
+
+```bash
+php artisan test
+npx tsc --noEmit && npm run lint
+```
+
+## Build plan
+
+1. **Foundations** (this): multi-tenant operators, roles, super-admin, editable plans/packages/add-ons, audit log
+2. Competitions and Verity draws
+3. Storefront and checkout
+4. Sign-up and site builder
+5. Growth features
+6. Marketing site on the existing rafflelabs.co.uk URLs (SEO kept)
