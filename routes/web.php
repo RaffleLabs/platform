@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\CatalogController;
+use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\OperatorController;
 use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Admin\ReportController as AdminReportController;
+use App\Http\Controllers\MarketingController;
 use App\Http\Controllers\Operator\CategoryController;
 use App\Http\Controllers\Operator\CompetitionController;
 use App\Http\Controllers\Operator\CustomerController;
@@ -28,9 +30,11 @@ use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\DrawController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\PageController;
+use App\Http\Controllers\Storefront\SeoController;
 use App\Http\Controllers\TlsController;
 use App\Http\Middleware\CaptureReferral;
 use App\Http\Middleware\EnsurePlatformAdmin;
+use App\Http\Middleware\MarketingTrailingSlash;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -50,6 +54,9 @@ Route::domain(config('platform.app_host'))->group(function () {
     Route::get('get-started', [SignupController::class, 'show'])->name('signup');
     Route::get('get-started/address', [SignupController::class, 'address'])->middleware('throttle:60,1')->name('signup.address');
     Route::post('get-started', [SignupController::class, 'store'])->middleware('throttle:10,1')->name('signup.store');
+
+    // The dashboard is private: keep it out of search engines.
+    Route::get('robots.txt', fn () => response("User-agent: *\nDisallow: /\n", 200, ['Content-Type' => 'text/plain']))->name('app.robots');
 
     // The web server asks this before issuing a certificate for a custom domain (on-demand TLS).
     Route::get('tls/allowed', TlsController::class)->name('tls.allowed');
@@ -71,6 +78,8 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::put('catalog/settings', [CatalogController::class, 'updateSettings'])->name('catalog.settings.update');
             Route::get('reports', [AdminReportController::class, 'index'])->name('reports');
             Route::get('reports/fees.csv', [AdminReportController::class, 'export'])->name('reports.export');
+            Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
+            Route::put('enquiries/{enquiry}', [EnquiryController::class, 'update'])->name('enquiries.update');
             Route::get('operators', [OperatorController::class, 'index'])->name('operators.index');
             Route::post('operators', [OperatorController::class, 'store'])->name('operators.store');
             Route::get('operators/{operator}', [OperatorController::class, 'show'])->name('operators.show');
@@ -147,13 +156,32 @@ Route::domain(config('platform.app_host'))->group(function () {
     require __DIR__.'/auth.php';
 });
 
-Route::domain(config('platform.marketing_host'))->group(function () {
-    Route::get('api/pricing', PricingController::class)->name('pricing.api');
-});
+// rafflelabs.co.uk (and www.): the marketing site. Every page keeps its existing URL, with its trailing slash.
+foreach ([config('platform.marketing_host'), 'www.'.config('platform.marketing_host')] as $i => $marketingHost) {
+    Route::domain($marketingHost)->middleware(MarketingTrailingSlash::class)->name($i ? 'www.' : '')->group(function () use ($i) {
+        if ($i) {
+            // One canonical host: www redirects to the bare domain.
+            Route::get('{any?}', fn (?string $any = null) => redirect('https://'.config('platform.marketing_host').'/'.($any ? trim($any, '/').'/' : ''), 301))->where('any', '.*');
+
+            return;
+        }
+        Route::get('api/pricing', PricingController::class)->name('pricing.api');
+        Route::get('sitemap.xml', [MarketingController::class, 'sitemap'])->name('marketing.sitemap');
+        Route::get('robots.txt', [MarketingController::class, 'robots'])->name('marketing.robots');
+        Route::get('llms.txt', [MarketingController::class, 'llms'])->name('marketing.llms');
+        Route::post('enquiries', [MarketingController::class, 'enquire'])->middleware('throttle:10,1')->name('marketing.enquire');
+        Route::get('portfolio/{slug}', [MarketingController::class, 'caseStudy'])->where('slug', '[a-z0-9-]+')->name('marketing.case-study');
+        foreach (array_keys(MarketingController::PAGES) as $page) {
+            Route::get($page === '/' ? '/' : trim($page, '/'), [MarketingController::class, 'page'])->name('marketing.'.(trim($page, '/') ?: 'home'));
+        }
+    });
+}
 
 // Every operator's storefront: any other host ({slug}.root domain or a verified custom domain).
 Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->name('store.')->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
+    Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
+    Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
     Route::get('competitions', [PageController::class, 'competitions'])->name('competitions');
     Route::get('competitions/{competition:slug}', [PageController::class, 'competition'])->name('competition');
     Route::get('winners', [PageController::class, 'winners'])->name('winners');

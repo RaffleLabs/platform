@@ -1,0 +1,19 @@
+<x-mk.layout :title="$study['name'].' - Competition Website Portfolio | RaffleLabs'"
+    :description="$study['name'].': '.$study['summary']" :path="$path" :breadcrumbs="[['Portfolio', '/portfolio/'], [$study['name'], $path]]">
+    <x-mk.page-hero eyebrow="Case study" :title="$study['name']" :lead="$study['summary']">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">@foreach ($study['services'] as $s)<span class="pill">{{ $s }}</span>@endforeach</div>
+        @if ($study['url'])<p style="margin-top:18px"><a class="link" href="{{ $study['url'] }}" rel="noopener" target="_blank">Visit {{ $study['name'] }} →</a></p>@endif
+    </x-mk.page-hero>
+    <section class="s" style="padding-top:36px"><div class="w"><x-mk.shot :slug="$slug" :name="$study['name']" /></div></section>
+    <section class="s">
+        <div class="w">
+            <div class="sh"><h2 class="d">More of our work</h2></div>
+            <div class="g3">
+                @foreach (collect($content->get('portfolio'))->except($slug)->take(3) as $other => $p)
+                    <a href="/portfolio/{{ $other }}/" class="cd pad tile"><h3 style="margin-top:0">{{ $p['name'] }}</h3><p class="mu">{{ $p['summary'] }}</p><p class="link" style="margin-top:10px;font-size:14px">{{ $p['name'] }} case study →</p></a>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    <x-mk.cta :title="'Want a site like '.$study['name'].'?'" />
+</x-mk.layout>

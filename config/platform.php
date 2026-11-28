@@ -7,6 +7,9 @@ return [
     'marketing_host' => env('PLATFORM_MARKETING_HOST', 'rafflelabs.test'),
     'currency' => 'GBP',
 
+    // Where rafflelabs.co.uk's contact, demo, payments, licensing and funding forms are emailed.
+    'enquiries_to' => env('PLATFORM_ENQUIRIES_TO', 'info@rafflelabs.co.uk'),
+
     // How operators' sites are addressed in links and emails (http and a port only for local development).
     'site_scheme' => env('PLATFORM_SITE_SCHEME', 'https'),
     'site_port' => env('PLATFORM_SITE_PORT'),

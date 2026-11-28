@@ -1,0 +1,17 @@
+<x-mk.layout title="Prize Competition Website Portfolio | RaffleLabs"
+    description="Competition websites RaffleLabs has launched for UK operators, from first-time founders to sites moving from another developer."
+    :path="$path" :breadcrumbs="[['Portfolio', '/portfolio/']]">
+    <x-mk.page-hero eyebrow="Portfolio" title="Competition sites we’ve launched" lead="Prize competition websites we’ve designed, built and launched, and still look after." />
+    <section class="s" style="padding-top:40px">
+        <div class="w g3">
+            @foreach ($content->get('portfolio') as $slug => $p)
+                <a href="/portfolio/{{ $slug }}/" class="cd tile" style="overflow:hidden">
+                    <x-mk.shot :slug="$slug" :name="$p['name']" />
+                    <div class="pad"><h2 class="d" style="font-size:20px;font-weight:700">{{ $p['name'] }}</h2><p class="mu" style="margin-top:6px">{{ $p['summary'] }}</p>
+                        <p class="link" style="margin-top:12px;font-size:14px">{{ $p['name'] }} case study →</p></div>
+                </a>
+            @endforeach
+        </div>
+    </section>
+    <x-mk.cta title="Want a competition site like these?" />
+</x-mk.layout>
