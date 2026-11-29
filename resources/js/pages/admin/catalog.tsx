@@ -45,7 +45,7 @@ function Money({
     hint?: string;
 }) {
     return (
-        <div className="grid gap-1.5">
+        <div className="grid content-start gap-1.5">
             <Label htmlFor={id}>{label}</Label>
             <div className="relative">
                 <span className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm">£</span>
@@ -68,7 +68,7 @@ function Active({ id, checked, onChange }: { id: string; checked: boolean; onCha
 
 function Lines({ id, label, value, onChange }: { id: string; label: string; value: string[]; onChange: (v: string[]) => void }) {
     return (
-        <div className="grid gap-1.5">
+        <div className="grid content-start gap-1.5">
             <Label htmlFor={id}>{label}</Label>
             <textarea
                 id={id}
@@ -97,7 +97,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         form.put(route('admin.catalog.plans.update', plan.id), { preserveScroll: true });
     };
     return (
-        <form onSubmit={submit} className="bg-card grid gap-4 rounded-xl border p-5">
+        <form onSubmit={submit} className="panel grid gap-4 p-5">
             <div className="flex items-center justify-between">
                 <Input
                     aria-label="Plan name"
@@ -147,7 +147,7 @@ function PackageCard({ pkg }: { pkg: Package }) {
         form.put(route('admin.catalog.packages.update', pkg.id), { preserveScroll: true });
     };
     return (
-        <form onSubmit={submit} className="bg-card grid gap-4 rounded-xl border p-5">
+        <form onSubmit={submit} className="panel grid gap-4 p-5">
             <div className="flex items-center justify-between">
                 <Input
                     aria-label="Package name"
@@ -212,7 +212,7 @@ function AddonRow({ addon }: { addon: Addon }) {
             onSubmit={submit}
             className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto_auto_auto_auto] items-end gap-3 border-t py-3 first:border-t-0"
         >
-            <div className="grid gap-1.5">
+            <div className="grid content-start gap-1.5">
                 <Label htmlFor={`addon-${addon.id}-name`}>Add-on</Label>
                 <Input id={`addon-${addon.id}-name`} value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
             </div>
@@ -223,11 +223,11 @@ function AddonRow({ addon }: { addon: Addon }) {
                 onChange={(v) => form.setData('price', v)}
                 error={form.errors.price}
             />
-            <div className="grid gap-1.5">
+            <div className="grid content-start gap-1.5">
                 <Label htmlFor={`addon-${addon.id}-billing`}>Charged</Label>
                 <select
                     id={`addon-${addon.id}-billing`}
-                    className="border-input bg-background h-9 rounded-md border px-2 text-sm"
+                    className="field h-9 w-auto pr-8 text-[13px]"
                     value={form.data.billing}
                     onChange={(e) => form.setData('billing', e.target.value as Addon['billing'])}
                 >
@@ -260,12 +260,12 @@ function NewAddon() {
     };
     return (
         <form onSubmit={submit} className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)_auto] items-end gap-3 border-t pt-4">
-            <div className="grid gap-1.5">
+            <div className="grid content-start gap-1.5">
                 <Label htmlFor="new-addon-key">Code</Label>
                 <Input id="new-addon-key" placeholder="sms_pack" value={form.data.key} onChange={(e) => form.setData('key', e.target.value)} />
                 <InputError message={form.errors.key} />
             </div>
-            <div className="grid gap-1.5">
+            <div className="grid content-start gap-1.5">
                 <Label htmlFor="new-addon-name">Name</Label>
                 <Input id="new-addon-name" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
                 <InputError message={form.errors.name} />
@@ -302,10 +302,10 @@ export default function Catalog({ plans, packages, addons, settings, history }: 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Plans & add-ons" />
-            <div className="flex flex-col gap-8 p-6">
+            <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-7 pb-16 md:px-7">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl font-semibold">Plans &amp; add-ons</h1>
+                        <h1 className="font-display text-[26px] leading-8 font-bold">Plans &amp; add-ons</h1>
                         <p className="text-muted-foreground text-sm">
                             Every price on RaffleLabs. Changes show on the pricing page, sign-up and billing straight away. Leave a price blank if it
                             isn’t decided yet.
@@ -333,7 +333,7 @@ export default function Catalog({ plans, packages, addons, settings, history }: 
                     </div>
                 </section>
 
-                <section className="bg-card grid gap-1 rounded-xl border p-5">
+                <section className="panel grid gap-1 p-5">
                     <h2 className="mb-2 font-semibold">Add-ons</h2>
                     {addons.map((a) => (
                         <AddonRow key={a.id} addon={a} />
@@ -341,7 +341,7 @@ export default function Catalog({ plans, packages, addons, settings, history }: 
                     <NewAddon />
                 </section>
 
-                <section className="bg-card rounded-xl border p-5">
+                <section className="panel p-5">
                     <h2 className="mb-3 font-semibold">Recent price changes</h2>
                     {history.length === 0 && <p className="text-muted-foreground text-sm">No changes yet.</p>}
                     <ul className="grid gap-2 text-sm">

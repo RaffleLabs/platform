@@ -19,9 +19,11 @@ class Operator extends Model
 
     protected $guarded = ['id'];
 
+    protected $hidden = ['payment_settings'];
+
     protected function casts(): array
     {
-        return ['theme' => 'array', 'went_live_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
+        return ['theme' => 'array', 'payment_settings' => 'encrypted:array', 'went_live_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
     }
 
     /** URLs use the slug: /sites/northstar, /admin/operators/northstar. */
@@ -64,6 +66,14 @@ class Operator extends Model
     public function primaryHost(): string
     {
         return $this->domains()->whereNotNull('verified_at')->orderByDesc('is_primary')->value('host') ?? $this->freeHost();
+    }
+
+    /** A link to the operator's site: url('/competitions/x'). */
+    public function url(string $path = ''): string
+    {
+        $port = config('platform.site_port');
+
+        return config('platform.site_scheme', 'https').'://'.$this->primaryHost().($port ? ':'.$port : '').'/'.ltrim($path, '/');
     }
 
     public function hasDatabase(): bool

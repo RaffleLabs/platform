@@ -38,6 +38,8 @@ php artisan schedule:work    # in another terminal: closes and draws competition
 Point `app.rafflelabs.test`, `rafflelabs.test` and `*.rafflelabs.test` at 127.0.0.1 (Herd/Valet do this for you). The local seed creates:
 
 - `admin@rafflelabs.test` / `password`: RaffleLabs super-admin
+- Storefront: `http://northstar.rafflelabs.test` (sign up as a customer; the site uses the test checkout)
+- Marketing site: `http://rafflelabs.test` (every page lives at a URL ending in `/`, as on the old site)
 - `owner@northstar.test` / `password`: owner of the demo operator at `northstar.rafflelabs.test`, with four live demo competitions (admin at `/sites/northstar`)
 
 After pulling new operator migrations run `php artisan operators:migrate`.
@@ -49,6 +51,8 @@ After pulling new operator migrations run `php artisan operators:migrate`.
 - `VERITY_BEACON=drand`, plus `VERITY_SEED_KEY`, `VERITY_OWNER_PEPPER` (back both up offline), `VERITY_ALERT_EMAILS`, `VERITY_ANCHOR_EMAILS`, `VERITY_TSA_URL`.
 - `php artisan schedule:run` every minute and a queue worker (live draws).
 - Deploys run `php artisan migrate --force && php artisan operators:migrate`.
+- Marketing: point `rafflelabs.co.uk` and `www.rafflelabs.co.uk` at the app (set `PLATFORM_MARKETING_HOST=rafflelabs.co.uk`) and set `PLATFORM_ENQUIRIES_TO`. Remove the old site's `.htaccess` trailing-slash rules; Laravel handles them.
+- Operators' sites: point `*.rafflelabs.co.uk` and `sites.rafflelabs.co.uk` at the web server, and set `PLATFORM_SITE_IPS` to its public IPv4 address(es). Certificates for custom domains are issued on demand (e.g. Caddy `on_demand_tls` with `ask https://app.rafflelabs.co.uk/tls/allowed`), which only says yes to connected domains.
 
 ## Tests
 
@@ -61,7 +65,11 @@ npx tsc --noEmit && npm run lint
 
 1. **Foundations**: multi-tenant operators, roles, super-admin, editable plans/packages/add-ons, audit log
 2. **Competitions and Verity draws**: operator databases, competition admin, publishing, live and scheduled draws, winners
-3. Storefront and checkout
-4. Sign-up and site builder
-5. Growth features
-6. Marketing site on the existing rafflelabs.co.uk URLs (SEO kept)
+3. **Storefront and checkout**: themed operator sites, customer accounts, basket, test checkout and Cashflows, instant-win reveals, site credit, emails, verification and live draw pages
+4. **Sign-up and site builder**: self-serve sign-up with plan choice, go-live checklist, design editor with live preview, site details and legal pages, categories, team, custom domains, per-order fee ledger
+5. **Growth and reporting**: discount codes, sale prices and multi-buy bundles, refer a friend, customer spending limits and breaks, operator sales reports, platform fee reports
+6. **Marketing site**: rafflelabs.co.uk rebuilt on the same URLs, title phrases and H1s (trailing `/` kept, `www` and bare URLs 301), both pricing tabs in the HTML, FAQ and Organization/Offer schema, sitemap, robots (AI crawlers welcome), `llms.txt`, enquiry forms into Admin → Enquiries, new pages for the platform, Verity and moving from RaffleX; operators' sites get their own robots and sitemap
+
+## Marketing site content
+
+Copy lives in `resources/content/marketing.php` (company details, FAQs, features, games, portfolio). Prices are never typed there: pages read the catalogue, so changing a package in Admin → Plans & add-ons updates the site, its schema and `llms.txt`. Portfolio screenshots go in `public/images/portfolio/{slug}.jpg`.

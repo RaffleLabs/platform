@@ -48,8 +48,8 @@ final class CompetitionPresenter
             'commitment' => $v?->commitment,
             'beacon_round' => $v?->beacon_round ? (int) $v->beacon_round : null,
             'drawn_at' => LocalTime::iso($v?->drawn_at),
-            'site_url' => $c->isPublished() ? 'https://'.$operator->primaryHost().'/competitions/'.$c->slug : null,
-            'verify_url' => $c->isPublished() ? 'https://'.$operator->primaryHost().'/verify/'.$c->verity_ref : null,
+            'site_url' => $c->isPublished() ? $operator->url('/competitions/'.$c->slug) : null,
+            'verify_url' => $c->isPublished() ? $operator->url('/verify/'.$c->verity_ref) : null,
             'prizes' => $c->prizes->map(fn (CompetitionPrize $p) => [
                 'id' => $p->id, 'kind' => $p->kind, 'name' => $p->name, 'value_pence' => $p->value_pence, 'quantity' => $p->quantity,
             ])->values(),
@@ -77,10 +77,13 @@ final class CompetitionPresenter
             'ticket_allocation' => $c->ticket_allocation,
             'cash_alternative' => self::pounds($c->cash_alternative_pence),
             'is_featured' => $c->is_featured,
+            'sale_price' => self::pounds($c->sale_price_pence),
+            'sale_ends_at' => LocalTime::toInput($c->sale_ends_at) ?? '',
+            'bundles' => collect($c->bundles ?? [])->map(fn ($b) => ['quantity' => $b['quantity'], 'price' => self::pounds($b['price_pence'])])->values(),
             'image_url' => self::imageUrl($c->image_path),
             'prizes' => $c->prizes->map(fn (CompetitionPrize $p) => [
                 'id' => $p->id, 'kind' => $p->kind, 'name' => $p->name, 'description' => $p->description ?? '',
-                'value' => self::pounds($p->value_pence), 'quantity' => $p->quantity,
+                'value' => self::pounds($p->value_pence), 'quantity' => $p->quantity, 'prize_type' => $p->prize_type ?? 'item',
             ])->values(),
         ];
     }

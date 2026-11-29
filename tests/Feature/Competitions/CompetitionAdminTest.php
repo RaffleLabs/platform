@@ -236,4 +236,71 @@ class CompetitionAdminTest extends TestCase
             ->assertSessionHasNoErrors();
         $this->assertSame('paid', $this->inOperator($this->operator, fn () => $winner->refresh()->claim_status));
     }
+
+    public function test_the_list_is_split_into_stages_with_counts(): void
+    {
+        $draft = $this->createDraft();
+        $live = $this->createDraft(['title' => 'Rolex Submariner']);
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$live->id}/publish"))->assertSessionHasNoErrors();
+
+        $this->actingAs($this->owner)->get($this->url('/competitions'))->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('operator/competitions/index')
+                ->where('tab', 'live')->where('counts.live', 1)->where('counts.draft', 1)
+                ->has('competitions', 1)->where('competitions.0.title', 'Rolex Submariner')->where('competitions.0.turnover_pence', 0));
+
+        $this->actingAs($this->owner)->get($this->url('/competitions?status=draft'))
+            ->assertInertia(fn (Assert $page) => $page->where('tab', 'draft')->where('competitions.0.id', $draft->id));
+
+        $this->actingAs($this->owner)->get($this->url('/competitions?tab=live&q=nothing'))
+            ->assertInertia(fn (Assert $page) => $page->has('competitions', 0)->where('search', 'nothing'));
+    }
+
+    public function test_the_builder_can_save_and_publish_in_one_go(): void
+    {
+        $this->actingAs($this->owner)->post($this->url('/competitions'), $this->draft(['publish_now' => true]))->assertSessionHasNoErrors()->assertRedirect();
+
+        $c = $this->inOperator($this->operator, fn () => Competition::latest('id')->firstOrFail());
+        $this->assertTrue($c->isPublished());
+        $this->assertSame('live', $this->inOperator($this->operator, fn () => $c->fresh()->status()));
+    }
+
+    public function test_publishing_an_unready_draft_keeps_it_saved_and_says_why(): void
+    {
+        $this->actingAs($this->owner)->post($this->url('/competitions'), $this->draft(['publish_now' => true, 'ticket_allocation' => 'sequential']))
+            ->assertRedirect()->assertSessionHasErrors();
+
+        $c = $this->inOperator($this->operator, fn () => Competition::latest('id')->firstOrFail());
+        $this->assertFalse($c->isPublished());
+    }
+
+    public function test_staff_cannot_publish_from_the_builder(): void
+    {
+        $staff = User::factory()->create();
+        $this->operator->users()->attach($staff->id, ['role' => 'staff']);
+
+        $this->actingAs($staff)->post($this->url('/competitions'), $this->draft(['publish_now' => true]))->assertForbidden();
+        $this->assertSame(0, $this->inOperator($this->operator, fn () => Competition::count()));
+    }
+
+    public function test_instant_wins_keep_their_type(): void
+    {
+        $c = $this->createDraft(['prizes' => [
+            ['kind' => 'end', 'name' => 'Audi RS3', 'value' => '45000', 'quantity' => 1],
+            ['kind' => 'instant', 'name' => '£50 cash', 'value' => '50', 'quantity' => 5, 'prize_type' => 'cash'],
+            ['kind' => 'instant', 'name' => '£10 credit', 'value' => '10', 'quantity' => 20, 'prize_type' => 'credit'],
+        ]]);
+
+        $this->assertSame(['item', 'cash', 'credit'], $c->prizes->sortBy('position')->pluck('prize_type')->all());
+        $this->actingAs($this->owner)->get($this->url("/competitions/{$c->id}/edit"))
+            ->assertInertia(fn (Assert $page) => $page->where('competition.prizes.1.prize_type', 'cash'));
+    }
+
+    public function test_the_competition_page_shows_its_takings(): void
+    {
+        $c = $this->createDraft();
+
+        $this->actingAs($this->owner)->get($this->url("/competitions/{$c->id}"))->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('operator/competitions/show')
+                ->where('stats.turnover_pence', 0)->where('stats.entrants', 0)->where('liveScreenUrl', null));
+    }
 }

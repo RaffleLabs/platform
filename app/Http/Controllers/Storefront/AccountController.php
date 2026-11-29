@@ -1,0 +1,141 @@
+<?php
+
+namespace App\Http\Controllers\Storefront;
+
+use App\Http\Controllers\Controller;
+use App\Models\Tenant\Competition;
+use App\Models\Tenant\Customer;
+use App\Models\Tenant\OrderLine;
+use App\Models\Tenant\Winner;
+use App\Pricing\Money;
+use App\Rules\Pounds;
+use App\Support\LocalTime;
+use App\Tenancy\CurrentOperator;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+use RaffleLabs\Verity\Facades\Verity;
+
+class AccountController extends Controller
+{
+    /** My tickets: every competition entered, with its ticket numbers and instant-win results. */
+    public function tickets(Request $request): View
+    {
+        $customer = $this->customer($request);
+        $competitionIds = OrderLine::whereHas('order', fn ($q) => $q->where('customer_id', $customer->id))
+            ->where('status', 'entered')->distinct()->pluck('competition_id');
+        $competitions = Competition::with('verity')->whereIn('id', $competitionIds)->get()
+            ->sortByDesc(fn (Competition $c) => $c->closes_at)->values();
+
+        return view('storefront.account.tickets', [
+            'customer' => $customer,
+            'entries' => $competitions->map(fn (Competition $c) => [
+                'competition' => $c,
+                'tickets' => collect(Verity::entriesFor($c->verity_ref, $customer->ownerRef())),
+            ]),
+            'wins' => Winner::with('competition:id,title,slug')->where('customer_id', $customer->id)->latest('won_at')->get(),
+        ]);
+    }
+
+    public function orders(Request $request): View
+    {
+        return view('storefront.account.orders', [
+            'orders' => $this->customer($request)->orders()->with('lines.competition:id,title')->paginate(20),
+        ]);
+    }
+
+    public function wallet(Request $request): View
+    {
+        $customer = $this->customer($request);
+
+        return view('storefront.account.wallet', [
+            'customer' => $customer,
+            'transactions' => $customer->creditTransactions()->paginate(30),
+        ]);
+    }
+
+    public function details(Request $request): View
+    {
+        return view('storefront.account.details', ['customer' => $this->customer($request)]);
+    }
+
+    public function updateDetails(Request $request): RedirectResponse
+    {
+        $customer = $this->customer($request);
+        $data = $request->validate([
+            'first_name' => ['required', 'string', 'max:60'],
+            'last_name' => ['required', 'string', 'max:60'],
+            'email' => ['required', 'email:rfc', 'max:255', Rule::unique('customers', 'email')->ignore($customer->id)],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'marketing_opt_in' => ['boolean'],
+        ]);
+        $customer->update($data + ['marketing_opt_in' => $request->boolean('marketing_opt_in')]);
+
+        return back()->with('status', 'Details saved.');
+    }
+
+    /** Responsible play: a monthly spending limit (lowering is instant, raising waits 24 hours) and breaks. */
+    public function limits(Request $request): View
+    {
+        $customer = $this->applyPendingLimit($this->customer($request));
+
+        return view('storefront.account.limits', [
+            'customer' => $customer,
+            'spent' => $customer->spentThisMonth(),
+            'referralUrl' => $this->operatorRewardsReferrals() ? url('/register?ref='.$customer->referral_code) : null,
+        ]);
+    }
+
+    public function updateLimit(Request $request): RedirectResponse
+    {
+        $customer = $this->applyPendingLimit($this->customer($request));
+        $data = $request->validate(['limit' => ['nullable', new Pounds(100_000_00)]]);
+        $new = Money::parse($data['limit'] ?? null);
+        $current = $customer->monthly_limit_pence;
+
+        // Tighter takes effect now; looser (or removing it) only after a 24-hour cooling-off period.
+        if ($new !== null && ($current === null || $new <= $current)) {
+            $customer->forceFill(['monthly_limit_pence' => $new, 'pending_limit_pence' => null, 'limit_change_after' => null])->save();
+
+            return back()->with('status', 'Your monthly limit is now '.Money::format($new).'.');
+        }
+        $customer->forceFill(['pending_limit_pence' => $new, 'limit_change_after' => now()->addDay()])->save();
+
+        return back()->with('status', 'Your new limit starts in 24 hours, on '.LocalTime::human(now()->addDay()).'.');
+    }
+
+    public function takeABreak(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['period' => ['required', Rule::in(['1d', '7d', '30d', '6m'])]]);
+        $until = match ($data['period']) {
+            '1d' => now()->addDay(), '7d' => now()->addDays(7), '30d' => now()->addDays(30), '6m' => now()->addMonths(6),
+        };
+        $customer = $this->customer($request);
+        // A break can be made longer but never shorter.
+        if (! $customer->isTakingABreak() || $until->gt($customer->excluded_until)) {
+            $customer->forceFill(['excluded_until' => $until])->save();
+        }
+
+        return back()->with('status', 'You’re taking a break until '.LocalTime::human($customer->excluded_until).'. You won’t be able to enter until then.');
+    }
+
+    private function applyPendingLimit(Customer $customer): Customer
+    {
+        if ($customer->limit_change_after !== null && $customer->limit_change_after->isPast()) {
+            $customer->forceFill(['monthly_limit_pence' => $customer->pending_limit_pence, 'pending_limit_pence' => null, 'limit_change_after' => null])->save();
+        }
+
+        return $customer;
+    }
+
+    private function operatorRewardsReferrals(): bool
+    {
+        return (int) (app(CurrentOperator::class)->get()?->referral_reward_pence ?? 0) > 0;
+    }
+
+    private function customer(Request $request): Customer
+    {
+        return $request->user('customer');
+    }
+}

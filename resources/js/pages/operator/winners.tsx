@@ -1,3 +1,4 @@
+import { Thumb } from '@/components/dash/thumb';
 import { Flash } from '@/components/flash';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,31 +35,36 @@ function WinnerRowForm({ w, base }: { w: WinnerRow; base: string }) {
     };
     const forfeited = w.claim_status === 'forfeited';
     return (
-        <tr className="border-t align-top">
-            <td className="p-3">
-                <div className="font-medium">{w.prize_name}</div>
-                <div className="text-muted-foreground text-xs">
-                    {w.competition ? (
-                        <Link href={`${base}/competitions/${w.competition.id}`} className="hover:underline">
-                            {w.competition.title}
-                        </Link>
-                    ) : null}{' '}
-                    · {w.kind === 'instant' ? 'Instant win' : `Prize ${w.position}`} · {formatPence(w.prize_value_pence, '—')}
+        <tr className="align-top">
+            <td>
+                <div className="flex items-center gap-3">
+                    <Thumb url={null} title={w.prize_name} className="size-9" />
+                    <div className="min-w-0">
+                        <div className="font-medium">{w.prize_name}</div>
+                        <div className="text-muted-foreground text-xs">
+                            {w.competition ? (
+                                <Link href={`${base}/competitions/${w.competition.id}`} className="hover:underline">
+                                    {w.competition.title}
+                                </Link>
+                            ) : null}{' '}
+                            · {w.kind === 'instant' ? 'Instant win' : `Prize ${w.position}`} · {formatPence(w.prize_value_pence, '—')}
+                        </div>
+                    </div>
                 </div>
             </td>
-            <td className="p-3 tabular-nums">#{w.ticket_number}</td>
-            <td className="text-muted-foreground p-3 text-xs">
+            <td className="font-mono tabular-nums">#{w.ticket_number}</td>
+            <td className="text-muted-foreground text-xs">
                 <div>{w.owner_ref}</div>
                 <div>{formatDateTime(w.won_at)}</div>
             </td>
-            <td className="p-3" colSpan={forfeited ? 2 : 1}>
+            <td className="" colSpan={forfeited ? 2 : 1}>
                 {forfeited ? (
                     <span className="text-muted-foreground">Forfeited</span>
                 ) : (
                     <form onSubmit={submit} className="flex flex-wrap items-center gap-2">
                         <select
                             aria-label="Claim status"
-                            className="border-input bg-background h-9 rounded-md border px-2 text-sm"
+                            className="field h-9 w-auto pr-8 text-[13px]"
                             value={form.data.claim_status}
                             onChange={(e) => form.setData('claim_status', e.target.value as 'unclaimed' | 'claimed' | 'paid')}
                         >
@@ -94,31 +100,28 @@ export default function Winners({ winners, filters }: { winners: Paginated<Winne
             ]}
         >
             <Head title="Winners" />
-            <div className="flex flex-col gap-6 p-6">
-                <h1 className="text-2xl font-semibold">Winners</h1>
+            <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
+                <h1 className="font-display text-[26px] leading-8 font-bold">Winners</h1>
                 <Flash />
-                <nav className="flex flex-wrap gap-2" aria-label="Filter winners">
+                <nav className="seg w-fit max-w-full overflow-x-auto" aria-label="Filter winners">
                     {statuses.map(([value, label]) => (
                         <Link
                             key={value}
                             href={`${base}/winners${value ? `?claim_status=${value}` : ''}`}
-                            className={cn(
-                                'rounded-full border px-3 py-1 text-sm',
-                                filters.claim_status === value ? 'bg-foreground text-background border-foreground' : 'hover:bg-muted',
-                            )}
+                            className={cn('whitespace-nowrap', filters.claim_status === value && 'on')}
                         >
                             {label}
                         </Link>
                     ))}
                 </nav>
-                <div className="bg-card overflow-x-auto rounded-xl border">
-                    <table className="w-full text-sm">
-                        <thead className="text-muted-foreground text-left">
+                <div className="panel overflow-x-auto">
+                    <table className="tbl w-full">
+                        <thead>
                             <tr>
-                                <th className="p-3 font-medium">Prize</th>
-                                <th className="p-3 font-medium">Ticket</th>
-                                <th className="p-3 font-medium">Entrant</th>
-                                <th className="p-3 font-medium">Claim</th>
+                                <th>Prize</th>
+                                <th>Ticket</th>
+                                <th>Entrant</th>
+                                <th>Claim</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -136,17 +139,13 @@ export default function Winners({ winners, filters }: { winners: Paginated<Winne
                     </table>
                 </div>
                 {winners.links.length > 3 && (
-                    <nav className="flex flex-wrap gap-1">
+                    <nav className="seg w-fit max-w-full overflow-x-auto" aria-label="Pages">
                         {winners.links.map((l, i) => (
                             <Link
                                 key={i}
                                 href={l.url ?? '#'}
                                 preserveScroll
-                                className={cn(
-                                    'rounded-md border px-3 py-1 text-sm',
-                                    l.active && 'bg-primary text-primary-foreground',
-                                    !l.url && 'pointer-events-none opacity-50',
-                                )}
+                                className={cn('whitespace-nowrap', l.active && 'on', !l.url && 'pointer-events-none opacity-40')}
                                 dangerouslySetInnerHTML={{ __html: l.label }}
                             />
                         ))}

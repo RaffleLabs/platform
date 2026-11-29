@@ -100,6 +100,9 @@ export interface Site {
     role: 'owner' | 'admin' | 'staff' | 'rafflelabs' | null;
     canPublish: boolean;
     url: string;
+    plan: string | null;
+    colour: string;
+    counts: { winners: number };
 }
 
 export type CompetitionStatus = 'draft' | 'scheduled' | 'live' | 'sold_out' | 'paused' | 'closed' | 'drawn' | 'carried' | 'void';

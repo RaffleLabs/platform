@@ -9,6 +9,7 @@ use App\Models\Operator;
 use App\Models\Tenant\Category;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\CompetitionPrize;
+use App\Models\Tenant\OrderLine;
 use App\Pricing\Money;
 use App\Rules\Pounds;
 use App\Support\LocalTime;
@@ -26,19 +27,64 @@ use RaffleLabs\Verity\Facades\Verity;
 
 class CompetitionController extends Controller
 {
+    /** Stages the list is split into (AdminCompetitions), and the competition statuses in each. */
+    public const TABS = [
+        'live' => ['live', 'sold_out', 'paused'],
+        'scheduled' => ['scheduled'],
+        'draft' => ['draft'],
+        'to_draw' => ['closed', 'drawing'],
+        'ended' => ['drawn', 'carried', 'void'],
+    ];
+
     public function index(Request $request, Operator $operator): Response
     {
-        $filter = $request->string('status')->toString();
-        $competitions = Competition::with('verity', 'category')
-            ->when($request->boolean('archived'), fn ($q) => $q->whereNotNull('archived_at'), fn ($q) => $q->whereNull('archived_at'))
-            ->orderByRaw('verity_ref is null desc')->orderByDesc('closes_at')
-            ->get()
-            ->map(fn (Competition $c) => CompetitionPresenter::row($c))
-            ->when($filter !== '', fn ($rows) => $rows->where('status', $filter)->values());
+        $all = Competition::with('verity', 'category')->withCount(['prizes as instant_count' => fn ($q) => $q->where('kind', 'instant')])->get();
+        $turnover = OrderLine::where('status', 'entered')->selectRaw('competition_id, SUM(total_pence) as t')->groupBy('competition_id')->pluck('t', 'competition_id');
+
+        $tabOf = function (Competition $c): string {
+            if ($c->archived_at !== null) {
+                return 'archived';
+            }
+            $status = $c->status();
+            foreach (self::TABS as $tab => $statuses) {
+                if (in_array($status, $statuses, true)) {
+                    return $tab;
+                }
+            }
+
+            return 'ended';
+        };
+        $grouped = $all->groupBy($tabOf);
+        $counts = collect(array_keys(self::TABS + ['archived' => []]))->mapWithKeys(fn ($t) => [$t => $grouped->get($t, collect())->count()]);
+
+        // Old links used ?status=…; send them to the matching tab.
+        $legacy = ['live' => 'live', 'sold_out' => 'live', 'draft' => 'draft', 'scheduled' => 'scheduled', 'closed' => 'to_draw', 'drawn' => 'ended'];
+        $tab = $request->string('tab')->toString() ?: ($legacy[$request->string('status')->toString()] ?? null) ?: ($request->boolean('archived') ? 'archived' : null);
+        if (! $counts->has($tab)) {
+            $tab = $counts['live'] > 0 ? 'live' : ($counts->filter()->keys()->first() ?? 'live');
+        }
+        $search = trim($request->string('q')->toString());
+
+        $rows = $grouped->get($tab, collect())
+            ->when($search !== '', fn ($c) => $c->filter(fn (Competition $x) => Str::contains(Str::lower($x->title.' '.$x->verity_ref), Str::lower($search))))
+            ->sortBy(fn (Competition $c) => match ($tab) {
+                'live', 'scheduled', 'to_draw' => $c->closes_at?->timestamp ?? PHP_INT_MAX,
+                default => -($c->updated_at?->timestamp ?? 0),
+            })
+            ->map(fn (Competition $c) => CompetitionPresenter::row($c) + [
+                'turnover_pence' => (int) ($turnover[$c->id] ?? 0),
+                'instant_count' => (int) $c->instant_count,
+                'slug' => $c->slug,
+                'draw_mode' => $c->draw_mode,
+                'opens_at' => LocalTime::iso($c->opens_at),
+            ])
+            ->values();
 
         return Inertia::render('operator/competitions/index', [
-            'competitions' => $competitions,
-            'filters' => ['status' => $filter, 'archived' => $request->boolean('archived')],
+            'competitions' => $rows,
+            'tab' => $tab,
+            'counts' => $counts,
+            'search' => $search,
         ]);
     }
 
@@ -50,8 +96,9 @@ class CompetitionController extends Controller
         ]);
     }
 
-    public function store(Request $request, Operator $operator): RedirectResponse
+    public function store(Request $request, Operator $operator, PublishCompetition $publish): RedirectResponse
     {
+        $this->authorisePublishIfAsked($request, $operator);
         $data = $this->validated($request, null);
         $competition = DB::transaction(function () use ($data, $request, $operator) {
             $competition = Competition::create($this->fields($data) + ['slug' => $this->uniqueSlug($data['title'])]);
@@ -61,15 +108,51 @@ class CompetitionController extends Controller
             return $competition;
         });
 
-        return to_route('operator.competitions.show', [$operator, $competition])->with('success', 'Draft saved. Publish it when you’re ready.');
+        return $this->publishIfAsked($request, $operator, $competition, $publish)
+            ?? to_route('operator.competitions.show', [$operator, $competition])->with('success', 'Draft saved. Publish it when you’re ready.');
+    }
+
+    /** Only owners and admins publish; checked before anything is saved. */
+    private function authorisePublishIfAsked(Request $request, Operator $operator): void
+    {
+        if ($request->boolean('publish_now')) {
+            $user = $request->user();
+            abort_unless($user->isPlatformAdmin() || in_array($user->roleAt($operator), ['owner', 'admin'], true), 403);
+        }
+    }
+
+    /** The builder's Publish button saves the draft, then publishes it. If it can't be published yet, the draft stays saved. */
+    private function publishIfAsked(Request $request, Operator $operator, Competition $competition, PublishCompetition $publish): ?RedirectResponse
+    {
+        if (! $request->boolean('publish_now') || $competition->isPublished()) {
+            return null;
+        }
+        try {
+            $publish($competition);
+        } catch (ValidationException $e) {
+            return to_route('operator.competitions.edit', [$operator, $competition])->withErrors($e->errors())
+                ->with('success', 'Draft saved, but it can’t be published yet.');
+        }
+
+        return to_route('operator.competitions.show', [$operator, $competition])->with('success', $competition->opens_at?->isFuture()
+            ? 'Published. It goes on sale '.LocalTime::human($competition->opens_at).'.'
+            : 'Published and on sale. The draw is now locked in.');
     }
 
     public function show(Operator $operator, Competition $competition): Response
     {
         $competition->load('verity', 'prizes', 'winners', 'category');
 
+        $lines = OrderLine::where('order_lines.competition_id', $competition->id)->where('order_lines.status', 'entered');
+
         return Inertia::render('operator/competitions/show', [
             'competition' => CompetitionPresenter::detail($competition, $operator),
+            'stats' => [
+                'turnover_pence' => (int) (clone $lines)->sum('order_lines.total_pence'),
+                'orders' => (clone $lines)->distinct()->count('order_lines.order_id'),
+                'entrants' => (int) (clone $lines)->join('orders', 'orders.id', '=', 'order_lines.order_id')->distinct()->count('orders.customer_id'),
+            ],
+            'liveScreenUrl' => $competition->isPublished() ? $operator->url('/draws/'.$competition->verity_ref.'/live') : null,
         ]);
     }
 
@@ -83,8 +166,9 @@ class CompetitionController extends Controller
         ]);
     }
 
-    public function update(Request $request, Operator $operator, Competition $competition): RedirectResponse
+    public function update(Request $request, Operator $operator, Competition $competition, PublishCompetition $publish): RedirectResponse
     {
+        $this->authorisePublishIfAsked($request, $operator);
         $data = $this->validated($request, $competition);
         DB::transaction(function () use ($data, $competition, $request, $operator) {
             $fields = $this->fields($data);
@@ -99,7 +183,8 @@ class CompetitionController extends Controller
             $this->storeImage($request, $operator, $competition);
         });
 
-        return to_route('operator.competitions.show', [$operator, $competition])->with('success', 'Saved.');
+        return $this->publishIfAsked($request, $operator, $competition->refresh(), $publish)
+            ?? to_route('operator.competitions.show', [$operator, $competition])->with('success', 'Saved.');
     }
 
     public function publish(Operator $operator, Competition $competition, PublishCompetition $publish): RedirectResponse
@@ -183,6 +268,11 @@ class CompetitionController extends Controller
             'ticket_allocation' => ['nullable', Rule::in(Competition::ALLOCATIONS)],
             'cash_alternative' => ['nullable', new Pounds],
             'is_featured' => ['boolean'],
+            'sale_price' => ['nullable', new Pounds(100_000)],
+            'sale_ends_at' => ['nullable', 'date'],
+            'bundles' => ['array', 'max:6'],
+            'bundles.*.quantity' => ['required', 'integer', 'min:2', 'max:5000'],
+            'bundles.*.price' => ['required', new Pounds(10_000_000)],
             'image' => ['nullable', 'image', 'max:5120'],
             'prizes' => ['array', 'max:200'],
             'prizes.*.id' => ['nullable', 'integer'],
@@ -191,10 +281,22 @@ class CompetitionController extends Controller
             'prizes.*.description' => ['nullable', 'string', 'max:2000'],
             'prizes.*.value' => ['nullable', new Pounds],
             'prizes.*.quantity' => ['required', 'integer', 'min:1', 'max:1000000'],
+            'prizes.*.prize_type' => ['nullable', Rule::in(['item', 'cash', 'credit'])],
+            'publish_now' => ['boolean'],
         ], [
             'prizes.*.name.required' => 'Every prize needs a name.',
             'prizes.*.quantity.min' => 'Each prize needs a quantity of at least 1.',
         ]);
+        $price = $published ? $competition->ticket_price_pence : (Money::parse($data['ticket_price'] ?? null) ?? 0);
+        $sale = Money::parse($data['sale_price'] ?? null);
+        if ($sale !== null && $sale >= $price) {
+            throw ValidationException::withMessages(['sale_price' => 'A sale price has to be lower than the ticket price.']);
+        }
+        foreach ($data['bundles'] ?? [] as $i => $b) {
+            if (Money::parse($b['price']) >= (int) $b['quantity'] * ($sale ?? $price)) {
+                throw ValidationException::withMessages(["bundles.{$i}.price" => 'A bundle has to cost less than buying the tickets one by one.']);
+            }
+        }
         $closes = LocalTime::fromInput($data['closes_at'] ?? null);
         $opens = LocalTime::fromInput($data['opens_at'] ?? null);
         if (! $published && $opens && $closes && $opens->gte($closes)) {
@@ -221,6 +323,10 @@ class CompetitionController extends Controller
             'ticket_allocation' => $data['ticket_allocation'] ?? 'random',
             'cash_alternative_pence' => Money::parse($data['cash_alternative'] ?? null),
             'is_featured' => (bool) ($data['is_featured'] ?? false),
+            'sale_price_pence' => Money::parse($data['sale_price'] ?? null),
+            'sale_ends_at' => LocalTime::fromInput($data['sale_ends_at'] ?? null),
+            'bundles' => collect($data['bundles'] ?? [])->map(fn ($b) => ['quantity' => (int) $b['quantity'], 'price_pence' => Money::parse($b['price'])])
+                ->sortBy('quantity')->values()->all() ?: null,
         ];
     }
 
@@ -235,6 +341,7 @@ class CompetitionController extends Controller
                 'description' => $p['description'] ?? null,
                 'value_pence' => Money::parse($p['value'] ?? null) ?? 0,
                 'quantity' => (int) $p['quantity'],
+                'prize_type' => $p['prize_type'] ?? 'item',
                 'position' => $i,
             ];
             $prize = ! empty($p['id']) ? $competition->prizes()->whereKey($p['id'])->first() : null;

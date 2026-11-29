@@ -2,33 +2,24 @@
 
 namespace App\Http\Controllers\Operator;
 
-use App\Competitions\CompetitionPresenter;
 use App\Http\Controllers\Controller;
 use App\Models\Operator;
-use App\Models\Tenant\Competition;
-use App\Models\Tenant\Winner;
+use App\Operators\Dashboard;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class SiteController extends Controller
 {
-    public function show(Operator $operator): Response
+    public function show(Request $request, Operator $operator): Response
     {
-        $competitions = Competition::with('verity')->whereNull('archived_at')->get();
-        $byStatus = $competitions->groupBy(fn (Competition $c) => $c->status());
-
         return Inertia::render('operator/overview', [
-            'counts' => [
-                'live' => $byStatus->get('live', collect())->count() + $byStatus->get('sold_out', collect())->count(),
-                'drafts' => $byStatus->get('draft', collect())->count(),
-                'awaiting_draw' => $byStatus->get('closed', collect())->count(),
-                'unclaimed' => Winner::where('claim_status', 'unclaimed')->count(),
-            ],
-            'closingSoon' => $competitions
-                ->filter(fn (Competition $c) => in_array($c->status(), ['live', 'sold_out'], true))
-                ->sortBy('closes_at')->take(5)
-                ->map(fn (Competition $c) => CompetitionPresenter::row($c))->values(),
-            'siteUrl' => 'https://'.$operator->primaryHost(),
+            'dashboard' => (new Dashboard($operator))->toArray(),
+            'firstName' => Str::before((string) $request->user()->name, ' '),
+            'siteUrl' => rtrim($operator->url(), '/'),
+            'testMode' => $operator->payment_provider === 'test',
+            'isLive' => $operator->status === 'live',
         ]);
     }
 }

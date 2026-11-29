@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Tenant\Winner;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
@@ -44,8 +45,8 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
-                'user' => $request->user(),
-                'isPlatformAdmin' => (bool) $request->user()?->isPlatformAdmin(),
+                'user' => $request->user('web'),
+                'isPlatformAdmin' => (bool) $request->user('web')?->isPlatformAdmin(),
             ],
             'flash' => ['success' => fn () => $request->session()->get('success')],
             // The operator whose admin this is (/sites/{operator}/…), and the user's other sites for the switcher.
@@ -54,19 +55,25 @@ class HandleInertiaRequests extends Middleware
                 if ($operator === null || ! $request->routeIs('operator.*')) {
                     return null;
                 }
-                $role = $request->user()?->roleAt($operator);
+                $role = $request->user('web')?->roleAt($operator);
 
                 return [
                     'id' => $operator->id,
                     'slug' => $operator->slug,
                     'name' => $operator->name,
                     'status' => $operator->status,
-                    'role' => $role ?? ($request->user()?->isPlatformAdmin() ? 'rafflelabs' : null),
-                    'canPublish' => in_array($role, ['owner', 'admin'], true) || (bool) $request->user()?->isPlatformAdmin(),
-                    'url' => 'https://'.$operator->primaryHost(),
+                    'role' => $role ?? ($request->user('web')?->isPlatformAdmin() ? 'rafflelabs' : null),
+                    'canPublish' => in_array($role, ['owner', 'admin'], true) || (bool) $request->user('web')?->isPlatformAdmin(),
+                    'url' => rtrim($operator->url(), '/'),
+                    'plan' => $operator->billing_model === 'done_for_you' ? $operator->package?->name : $operator->plan?->name,
+                    'colour' => $operator->theme['brand'] ?? '#7c5cff',
+                    // Counts for the sidebar badges: things waiting on the operator.
+                    'counts' => [
+                        'winners' => Winner::whereIn('claim_status', ['unclaimed', 'claimed'])->count(),
+                    ],
                 ];
             },
-            'sites' => fn () => $request->user()?->operators()->orderBy('name')->get(['operators.id', 'operators.slug', 'operators.name'])
+            'sites' => fn () => $request->user('web')?->operators()->orderBy('name')->get(['operators.id', 'operators.slug', 'operators.name'])
                 ->map(fn ($o) => $o->only('id', 'slug', 'name'))->values() ?? [],
         ]);
     }
