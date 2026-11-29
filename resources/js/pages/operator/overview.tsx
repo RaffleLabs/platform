@@ -1,5 +1,6 @@
 import { AreaChart, CountUp, Sparkline } from '@/components/dash/charts';
 import { EmptyState, Page, PageHeader, Panel } from '@/components/dash/page';
+import { hash, Thumb } from '@/components/dash/thumb';
 import { Flash } from '@/components/flash';
 import AppLayout from '@/layouts/app-layout';
 import { formatPence } from '@/lib/money';
@@ -320,28 +321,4 @@ export default function Overview({ dashboard, firstName, siteUrl, testMode, isLi
             </Page>
         </AppLayout>
     );
-}
-
-function Thumb({ url, title }: { url: string | null; title: string }) {
-    if (url) {
-        return <img src={url} alt="" className="size-10 flex-none rounded-lg object-cover" />;
-    }
-    const hue = hash(title) % 360;
-
-    return (
-        <span
-            aria-hidden="true"
-            className="size-10 flex-none rounded-lg"
-            style={{ background: `linear-gradient(135deg, hsl(${hue} 70% 45%), hsl(${(hue + 40) % 360} 60% 12%) 70%)` }}
-        />
-    );
-}
-
-function hash(s: string): number {
-    let h = 0;
-    for (let i = 0; i < s.length; i++) {
-        h = (h * 31 + s.charCodeAt(i)) >>> 0;
-    }
-
-    return h;
 }

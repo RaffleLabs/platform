@@ -181,7 +181,7 @@ final class Dashboard
                 'kind' => 'draw',
                 'title' => $toDraw->count() === 1 ? '1 competition to draw' : $toDraw->count().' competitions to draw',
                 'detail' => $toDraw->take(2)->pluck('title')->implode(', '),
-                'href' => $toDraw->count() === 1 ? "{$base}/competitions/{$toDraw->first()->id}" : "{$base}/competitions?status=closed",
+                'href' => $toDraw->count() === 1 ? "{$base}/competitions/{$toDraw->first()->id}" : "{$base}/competitions?tab=to_draw",
             ];
         }
 

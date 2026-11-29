@@ -83,7 +83,7 @@ final class CompetitionPresenter
             'image_url' => self::imageUrl($c->image_path),
             'prizes' => $c->prizes->map(fn (CompetitionPrize $p) => [
                 'id' => $p->id, 'kind' => $p->kind, 'name' => $p->name, 'description' => $p->description ?? '',
-                'value' => self::pounds($p->value_pence), 'quantity' => $p->quantity,
+                'value' => self::pounds($p->value_pence), 'quantity' => $p->quantity, 'prize_type' => $p->prize_type ?? 'item',
             ])->values(),
         ];
     }
