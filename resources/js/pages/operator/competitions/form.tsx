@@ -35,6 +35,9 @@ interface CompetitionForm {
     ticket_allocation: 'random' | 'sequential' | 'chosen';
     cash_alternative: string;
     is_featured: boolean;
+    sale_price: string;
+    sale_ends_at: string;
+    bundles: { quantity: number | string; price: string }[];
     image_url: string | null;
     prizes: PrizeInput[];
 }
@@ -87,6 +90,9 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
         ticket_allocation: competition?.ticket_allocation ?? 'random',
         cash_alternative: competition?.cash_alternative ?? '',
         is_featured: competition?.is_featured ?? false,
+        sale_price: competition?.sale_price ?? '',
+        sale_ends_at: competition?.sale_ends_at ?? '',
+        bundles: competition?.bundles ?? ([] as { quantity: number | string; price: string }[]),
         image: null as File | null,
         prizes: competition?.prizes ?? ([{ kind: 'end', name: '', description: '', value: '', quantity: 1 }] as PrizeInput[]),
     });
@@ -279,6 +285,101 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                 />
                             </div>
                         </Field>
+                    </div>
+                </Section>
+
+                <Section
+                    title="Offers"
+                    description="Make tickets cheaper for a while, or reward bigger orders. You can change these at any time, even after publishing."
+                >
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <Field label="Sale price" htmlFor="sale_price" hint="Blank for no sale." error={err.sale_price}>
+                            <div className="relative">
+                                <span className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm">£</span>
+                                <Input
+                                    id="sale_price"
+                                    inputMode="decimal"
+                                    className="pl-7"
+                                    value={data.sale_price}
+                                    onChange={(e) => setData('sale_price', e.target.value)}
+                                />
+                            </div>
+                        </Field>
+                        <Field label="Sale ends" htmlFor="sale_ends_at" hint="Blank to run until you remove it." error={err.sale_ends_at}>
+                            <Input
+                                id="sale_ends_at"
+                                type="datetime-local"
+                                value={data.sale_ends_at}
+                                onChange={(e) => setData('sale_ends_at', e.target.value)}
+                            />
+                        </Field>
+                    </div>
+                    <div className="grid gap-2">
+                        <Label>Multi-buy bundles</Label>
+                        {data.bundles.map((b, i) => (
+                            <div key={i} className="flex items-end gap-2">
+                                <Field label="Tickets" htmlFor={`bundle-${i}-q`} error={err[`bundles.${i}.quantity`]}>
+                                    <Input
+                                        id={`bundle-${i}-q`}
+                                        type="number"
+                                        min={2}
+                                        className="w-24"
+                                        value={b.quantity}
+                                        onChange={(e) =>
+                                            setData(
+                                                'bundles',
+                                                data.bundles.map((x, j) => (j === i ? { ...x, quantity: e.target.value } : x)),
+                                            )
+                                        }
+                                    />
+                                </Field>
+                                <Field label="For" htmlFor={`bundle-${i}-p`} error={err[`bundles.${i}.price`]}>
+                                    <div className="relative">
+                                        <span className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm">
+                                            £
+                                        </span>
+                                        <Input
+                                            id={`bundle-${i}-p`}
+                                            inputMode="decimal"
+                                            className="w-28 pl-7"
+                                            value={b.price}
+                                            onChange={(e) =>
+                                                setData(
+                                                    'bundles',
+                                                    data.bundles.map((x, j) => (j === i ? { ...x, price: e.target.value } : x)),
+                                                )
+                                            }
+                                        />
+                                    </div>
+                                </Field>
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon"
+                                    aria-label="Remove bundle"
+                                    onClick={() =>
+                                        setData(
+                                            'bundles',
+                                            data.bundles.filter((_, j) => j !== i),
+                                        )
+                                    }
+                                >
+                                    <Trash2 />
+                                </Button>
+                            </div>
+                        ))}
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            className="justify-self-start"
+                            onClick={() => setData('bundles', [...data.bundles, { quantity: 10, price: '' }])}
+                        >
+                            <Plus /> Add a bundle
+                        </Button>
+                        <p className="text-muted-foreground text-xs">
+                            For example 10 tickets for £8. Customers always get the cheapest mix of bundles and single tickets.
+                        </p>
                     </div>
                 </Section>
 

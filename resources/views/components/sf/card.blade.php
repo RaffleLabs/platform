@@ -18,6 +18,12 @@
             @if ($listing->instantWinCount())
                 <span class="tag tag-tint"><x-sf.icon name="bolt" :size="12" />{{ number_format($listing->instantWinCount()) }} instant wins</span>
             @endif
+            @if ($listing->wasPrice())
+                <span class="tag tag-brand">Sale</span>
+            @endif
+            @if ($listing->bundles())
+                <span class="tag tag-tint">Multi-buy</span>
+            @endif
             @if ($c->draw_mode === 'live')
                 <span class="tag tag-tint"><span class="dot"></span>Live draw</span>
             @endif
@@ -31,7 +37,7 @@
     </div>
     <div class="perf" style="margin:0 8px"></div>
     <div class="foot">
-        <span><span class="hf bc price">{{ $listing->price() }}</span>@if ($c->ticket_price_pence)<span class="mu" style="font-size:11px"> / entry</span>@endif</span>
+        <span>@if ($listing->wasPrice())<s class="mu" style="font-size:12px;margin-right:4px">{{ $listing->wasPrice() }}</s>@endif<span class="hf bc price">{{ $listing->price() }}</span>@if ($listing->unitPence())<span class="mu" style="font-size:11px"> / entry</span>@endif</span>
         <span class="btn btn-sm">{{ $listing->status() === 'sold_out' ? 'View' : 'Enter' }}</span>
     </div>
 </a>

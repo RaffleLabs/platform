@@ -77,6 +77,9 @@ final class CompetitionPresenter
             'ticket_allocation' => $c->ticket_allocation,
             'cash_alternative' => self::pounds($c->cash_alternative_pence),
             'is_featured' => $c->is_featured,
+            'sale_price' => self::pounds($c->sale_price_pence),
+            'sale_ends_at' => LocalTime::toInput($c->sale_ends_at) ?? '',
+            'bundles' => collect($c->bundles ?? [])->map(fn ($b) => ['quantity' => $b['quantity'], 'price' => self::pounds($b['price_pence'])])->values(),
             'image_url' => self::imageUrl($c->image_path),
             'prizes' => $c->prizes->map(fn (CompetitionPrize $p) => [
                 'id' => $p->id, 'kind' => $p->kind, 'name' => $p->name, 'description' => $p->description ?? '',

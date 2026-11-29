@@ -42,6 +42,8 @@ class DemoSiteSeeder extends Seeder
                 }
                 app(PublishCompetition::class)($c);
             }
+            Competition::where('slug', 'rolex-submariner')->update(['bundles' => [['quantity' => 10, 'price_pence' => 1500], ['quantity' => 25, 'price_pence' => 3500]]]);
+            Competition::where('slug', '5000-tax-free-cash')->update(['sale_price_pence' => 79, 'sale_ends_at' => now()->addDays(2)]);
             Competition::create(['title' => 'Draft: Tesla Model 3', 'slug' => 'tesla-model-3', 'category_id' => $cats['Cars']->id]);
         });
     }

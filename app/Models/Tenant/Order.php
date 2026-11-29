@@ -14,13 +14,14 @@ class Order extends Model
 {
     protected $guarded = ['id'];
 
-    protected $attributes = ['status' => 'pending', 'credit_applied_pence' => 0];
+    protected $attributes = ['status' => 'pending', 'credit_applied_pence' => 0, 'discount_pence' => 0];
 
     protected function casts(): array
     {
         return [
             'subtotal_pence' => 'integer',
             'credit_applied_pence' => 'integer',
+            'discount_pence' => 'integer',
             'total_pence' => 'integer',
             'paid_at' => 'datetime',
             'fulfilled_at' => 'datetime',
@@ -35,6 +36,11 @@ class Order extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function discountCode(): BelongsTo
+    {
+        return $this->belongsTo(DiscountCode::class);
     }
 
     public function lines(): HasMany

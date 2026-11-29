@@ -36,11 +36,22 @@ function quantityPickers() {
         const input = root.querySelector<HTMLInputElement>('input[name="quantity"]')!;
         const max = Number(input.max) || 1;
         const price = Number(root.dataset.price ?? 0);
+        const bundles: { quantity: number; price_pence: number }[] = JSON.parse(root.dataset.bundles || '[]');
+        // Cheapest mix of bundles and single tickets (the server prices the basket the same way).
+        const cost = (n: number) => {
+            const best = [0];
+            for (let i = 1; i <= n; i++) {
+                let c = best[i - 1] + price;
+                for (const b of bundles) if (b.quantity <= i) c = Math.min(c, best[i - b.quantity] + b.price_pence);
+                best[i] = c;
+            }
+            return best[n];
+        };
         const total = root.querySelector('[data-total]');
         const quick = root.querySelectorAll<HTMLButtonElement>('[data-quick]');
         const set = (n: number) => {
             input.value = String(Math.min(max, Math.max(1, Math.round(n) || 1)));
-            if (total) total.textContent = pence(Number(input.value) * price);
+            if (total) total.textContent = pence(cost(Number(input.value)));
             quick.forEach((b) => b.classList.toggle('on', Number(b.dataset.quick) === Number(input.value)));
             root.dispatchEvent(new CustomEvent('qty', { detail: Number(input.value) }));
         };

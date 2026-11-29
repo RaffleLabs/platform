@@ -4,6 +4,8 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, Sid
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import {
+    BadgePercent,
+    BarChart3,
     Building2,
     CreditCard,
     ExternalLink,
@@ -29,6 +31,7 @@ const mainNavItems: NavItem[] = [{ title: 'Your sites', url: '/dashboard', icon:
 const adminNavItems: NavItem[] = [
     { title: 'Overview', url: '/admin', icon: ShieldCheck, exact: true },
     { title: 'Operators', url: '/admin/operators', icon: Building2 },
+    { title: 'Reports', url: '/admin/reports', icon: BarChart3 },
     { title: 'Plans & add-ons', url: '/admin/catalog', icon: Receipt },
 ];
 
@@ -42,6 +45,12 @@ export function AppSidebar() {
               { title: 'Orders', url: `/sites/${site.slug}/orders`, icon: ShoppingBag },
               { title: 'Customers', url: `/sites/${site.slug}/customers`, icon: Users },
               { title: 'Winners', url: `/sites/${site.slug}/winners`, icon: Trophy },
+              ...(site.canPublish
+                  ? [
+                        { title: 'Offers', url: `/sites/${site.slug}/offers`, icon: BadgePercent },
+                        { title: 'Reports', url: `/sites/${site.slug}/reports`, icon: BarChart3 },
+                    ]
+                  : []),
           ]
         : [];
     const siteSettings: NavItem[] = site

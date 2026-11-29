@@ -89,7 +89,7 @@
                         <form method="POST" action="{{ url('/basket') }}" class="stack" style="--gap:16px">
                             @csrf
                             <input type="hidden" name="competition" value="{{ $c->id }}">
-                            <div class="stack" style="--gap:10px" data-qty data-price="{{ $c->ticket_price_pence }}">
+                            <div class="stack" style="--gap:10px" data-qty data-price="{{ $listing->unitPence() }}" data-bundles='@json($listing->bundles())'>
                                 <label for="quantity" style="font-weight:700;font-size:13px">How many tickets?</label>
                                 <div class="qty">
                                     <button type="button" data-step="-1" aria-label="One fewer">−</button>
@@ -97,8 +97,14 @@
                                     <button type="button" data-step="1" aria-label="One more">+</button>
                                 </div>
                                 <div class="quick">
-                                    @foreach ($listing->quickPicks() as $n)<button type="button" data-quick="{{ $n }}">{{ $n }}</button>@endforeach
+                                    @foreach ($listing->quickPickPrices() as $n => $p)<button type="button" data-quick="{{ $n }}">{{ $n }}@if ($p < $n * $listing->unitPence())<span style="display:block;font-size:10px;font-weight:600" class="bc">{{ \App\Pricing\Money::format($p) }}</span>@endif</button>@endforeach
                                 </div>
+                                @if ($listing->wasPrice() || $listing->bundles())
+                                    <div class="row wrap" style="--gap:6px">
+                                        @if ($listing->wasPrice())<span class="tag tag-brand">Sale: {{ $listing->price() }} each, was {{ $listing->wasPrice() }}@if ($c->sale_ends_at) · ends {{ \App\Support\LocalTime::human($c->sale_ends_at) }}@endif</span>@endif
+                                        @foreach ($listing->bundles() as $b)<span class="tag tag-tint">{{ $b['quantity'] }} for {{ \App\Pricing\Money::format($b['price_pence']) }}</span>@endforeach
+                                    </div>
+                                @endif
                                 <div class="row between"><span class="mu">Total</span><span class="hf bc" style="font-size:26px" data-total>{{ $listing->price() }}</span></div>
                                 @error('quantity')<p class="error">{{ $message }}</p>@enderror
                             </div>

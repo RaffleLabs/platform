@@ -5,6 +5,9 @@ namespace App\Orders;
 use App\Customers\Wallet;
 use App\Mail\OrderConfirmed;
 use App\Models\PlatformFee;
+use App\Models\Tenant\CreditTransaction;
+use App\Models\Tenant\DiscountCode;
+use App\Models\Tenant\DiscountRedemption;
 use App\Models\Tenant\Order;
 use App\Storefront\Mailer;
 use App\Tenancy\CurrentOperator;
@@ -53,6 +56,12 @@ class FulfilOrder
                     $refund += $line->total_pence;
                 }
             }
+            if ($order->discount_code_id) {
+                DiscountRedemption::firstOrCreate(['order_id' => $order->id], [
+                    'discount_code_id' => $order->discount_code_id, 'customer_id' => $order->customer_id, 'amount_pence' => $order->discount_pence,
+                ]);
+                DiscountCode::whereKey($order->discount_code_id)->increment('uses');
+            }
             if ($refund > 0) {
                 $this->wallet->credit($order->customer, $refund, 'refund', $order->reference, 'Tickets that couldn’t be entered');
             }
@@ -67,12 +76,28 @@ class FulfilOrder
 
         if ($fulfilled !== null) {
             $this->recordPlatformFee($fulfilled);
+            $this->rewardReferrer($fulfilled);
             $this->mailer->send($fulfilled->customer->email, new OrderConfirmed($fulfilled->load('lines.competition')));
 
             return $fulfilled;
         }
 
         return $order->refresh();
+    }
+
+    /** Refer a friend: the referrer gets site credit when their friend's first order completes. */
+    private function rewardReferrer(Order $order): void
+    {
+        $reward = (int) (app(CurrentOperator::class)->get()?->referral_reward_pence ?? 0);
+        $customer = $order->customer;
+        if ($reward <= 0 || ! $customer->referred_by_id || $order->gateway === 'test') {
+            return;
+        }
+        $first = ! Order::where('customer_id', $customer->id)->where('status', 'fulfilled')->whereKeyNot($order->id)->exists();
+        $reference = 'referral:'.$customer->id;
+        if ($first && ($referrer = $customer->referredBy) && ! CreditTransaction::where('reference', $reference)->exists()) {
+            $this->wallet->credit($referrer, $reward, 'referral', $reference, 'Your friend '.$customer->first_name.' joined');
+        }
     }
 
     /** RaffleLabs' per-order fee (the operator's plan or package), for monthly billing. Not for test orders. */
