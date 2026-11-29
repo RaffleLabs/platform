@@ -6,8 +6,8 @@ import AppLayout from '@/layouts/app-layout';
 import { cn } from '@/lib/utils';
 import { type SharedData } from '@/types';
 import { Head, useForm, usePage } from '@inertiajs/react';
-import { Monitor, RotateCcw, Smartphone } from 'lucide-react';
-import { type FormEvent, useEffect, useMemo, useState } from 'react';
+import { ImageUp, Monitor, RotateCcw, Smartphone } from 'lucide-react';
+import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 type Theme = {
     brand: string;
@@ -71,6 +71,30 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
     const base = `/sites/${site.slug}`;
     const form = useForm({ ...theme, logo: null as File | null, remove_logo: false as boolean });
     const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
+    const [dragging, setDragging] = useState(false);
+    const [localLogo, setLocalLogo] = useState<string | null>(null);
+    const [frameKey, setFrameKey] = useState(0);
+    const frame = useRef<HTMLIFrameElement>(null);
+    const shownLogo = form.data.remove_logo ? null : (localLogo ?? logoUrl);
+    const pickLogo = (file: File) => {
+        form.setData((d) => ({ ...d, logo: file, remove_logo: false }));
+        const reader = new FileReader();
+        reader.onload = () => setLocalLogo(typeof reader.result === 'string' ? reader.result : null);
+        reader.readAsDataURL(file);
+    };
+    // Show a picked (not yet saved) logo in the preview straight away.
+    const sendLogo = useCallback(() => {
+        if (localLogo) frame.current?.contentWindow?.postMessage({ type: 'rl-preview-logo', src: localLogo }, '*');
+    }, [localLogo]);
+    useEffect(() => {
+        sendLogo();
+        const onMessage = (e: MessageEvent) => {
+            if ((e.data as { type?: string })?.type === 'rl-preview-ready') sendLogo();
+        };
+        window.addEventListener('message', onMessage);
+
+        return () => window.removeEventListener('message', onMessage);
+    }, [sendLogo]);
     const visual = useMemo(() => {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { logo, remove_logo, ...rest } = form.data;
@@ -95,6 +119,9 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
                 const saved = { ...form.data, logo: null, remove_logo: false };
                 form.setDefaults(saved);
                 form.setData(saved);
+                setLocalLogo(null);
+                // Reload the preview so it shows what is now saved (a new logo included).
+                setFrameKey((k) => k + 1);
             },
         });
     };
@@ -115,6 +142,76 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
                         <Button disabled={form.processing || !form.isDirty}>Save</Button>
                     </div>
                     <Flash />
+                    <section className="panel grid gap-4 p-4">
+                        <div>
+                            <h2 className="font-semibold">Logo</h2>
+                            <p className="text-muted-foreground mt-1 text-xs">Shown in your site’s header and footer, and as the browser tab icon.</p>
+                        </div>
+                        <label
+                            className={cn(
+                                'group relative grid cursor-pointer place-items-center gap-2 rounded-xl border border-dashed p-5 text-center transition-colors',
+                                dragging ? 'border-primary bg-primary/5' : 'hover:border-primary/60 border-white/15 hover:bg-white/[.02]',
+                            )}
+                            onDragOver={(e) => {
+                                e.preventDefault();
+                                setDragging(true);
+                            }}
+                            onDragLeave={() => setDragging(false)}
+                            onDrop={(e) => {
+                                e.preventDefault();
+                                setDragging(false);
+                                const file = e.dataTransfer.files?.[0];
+                                if (file) pickLogo(file);
+                            }}
+                        >
+                            {shownLogo ? (
+                                <span className="grid h-24 w-full place-items-center rounded-lg bg-[repeating-conic-gradient(#ffffff0d_0%_25%,transparent_0%_50%)] bg-[length:16px_16px] p-3">
+                                    <img src={shownLogo} alt="Your logo" className="max-h-full max-w-full object-contain" />
+                                </span>
+                            ) : (
+                                <span className="bg-primary/10 text-primary grid size-12 place-items-center rounded-xl transition-transform group-hover:scale-105">
+                                    <ImageUp className="size-5" />
+                                </span>
+                            )}
+                            <span className="text-sm font-semibold">{shownLogo ? 'Drop a new file or click to replace' : 'Upload your logo'}</span>
+                            <span className="text-muted-foreground text-xs">
+                                PNG, SVG, WebP or JPG, up to 2 MB. A wide logo on a transparent background looks best.
+                            </span>
+                            <input
+                                type="file"
+                                className="sr-only"
+                                accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                aria-label="Upload a logo"
+                                onChange={(e) => {
+                                    const file = e.target.files?.[0];
+                                    if (file) pickLogo(file);
+                                    e.target.value = '';
+                                }}
+                            />
+                        </label>
+                        {form.data.logo && <p className="text-xs text-[#fbbf24]">New logo picked: save to put it on your site.</p>}
+                        {(logoUrl || form.data.logo) && !form.data.remove_logo && (
+                            <button
+                                type="button"
+                                className="btn btn-sm w-fit"
+                                onClick={() => {
+                                    form.setData((d) => ({ ...d, logo: null, remove_logo: !!logoUrl }));
+                                    setLocalLogo(null);
+                                }}
+                            >
+                                Remove logo
+                            </button>
+                        )}
+                        {form.data.remove_logo && (
+                            <p className="text-muted-foreground text-xs">
+                                Your logo will be removed when you save.{' '}
+                                <button type="button" className="text-primary hover:underline" onClick={() => form.setData('remove_logo', false)}>
+                                    Undo
+                                </button>
+                            </p>
+                        )}
+                        <InputError message={form.errors.logo} />
+                    </section>
                     <section className="panel grid gap-3 p-4">
                         <h2 className="font-semibold">Brand colour</h2>
                         <p className="text-muted-foreground text-xs">Buttons, prices, frames and glow all use this one colour.</p>
@@ -189,29 +286,7 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
                             Glow on buttons and featured cards
                         </label>
                     </section>
-                    <section className="panel grid gap-3 p-4">
-                        <h2 className="font-semibold">Logo</h2>
-                        {logoUrl && !form.data.remove_logo && <img src={logoUrl} alt="Your logo" className="max-h-12 w-auto self-start" />}
-                        <input
-                            type="file"
-                            accept="image/png,image/jpeg,image/webp,image/svg+xml"
-                            aria-label="Upload a logo"
-                            onChange={(e) => form.setData('logo', e.target.files?.[0] ?? null)}
-                        />
-                        <p className="text-muted-foreground text-xs">PNG, JPG, WebP or SVG up to 2 MB. Shown at about 42px high.</p>
-                        {logoUrl && (
-                            <label className="flex items-center gap-2 text-sm">
-                                <input
-                                    type="checkbox"
-                                    className="size-4"
-                                    checked={form.data.remove_logo}
-                                    onChange={(e) => form.setData('remove_logo', e.target.checked)}
-                                />
-                                Remove logo
-                            </label>
-                        )}
-                        <InputError message={form.errors.logo} />
-                    </section>
+
                     <button
                         type="button"
                         className="text-muted-foreground flex items-center gap-1 justify-self-start text-sm hover:underline"
@@ -247,6 +322,8 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
                     </div>
                     <div className="bg-muted flex justify-center overflow-hidden rounded-xl border p-3">
                         <iframe
+                            key={frameKey}
+                            ref={frame}
                             title="Site preview"
                             src={previewSrc}
                             className={cn('h-[78vh] rounded-lg border bg-white transition-all', device === 'desktop' ? 'w-full' : 'w-[390px]')}
