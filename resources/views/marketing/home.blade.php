@@ -8,14 +8,42 @@
             <span class="pill">Prize competition &amp; raffle websites · built in the UK</span>
             <h1 class="d">Experts in raffle web design <span class="lime">&amp; development.</span></h1>
             <p class="lead mu">Prize competition websites, payment gateways, META RMG licensing and funding, as ready-made packages or fully bespoke builds. Or build your own on our pay-monthly platform.</p>
-            <div class="ctas"><a href="/book-a-demo/" class="btn btn-lime btn-lg">Book a live demo</a><a href="#packages" class="btn btn-lg">View our packages</a></div>
+            <div class="ctas"><a href="/book-a-demo/" class="btn btn-lime btn-lg btn-shine">Book a live demo</a><a href="#packages" class="btn btn-lg">View our packages</a></div>
+            <div class="dash" aria-hidden="true" data-in>
+                <div class="dash-bar"><i></i><i></i><i></i><span>app.rafflelabs.co.uk</span></div>
+                <div class="dash-body">
+                    <nav class="dash-nav">
+                        @foreach (['Dashboard', 'Competitions', 'Orders', 'Customers', 'Winners', 'Promotions', 'Website'] as $i => $n)<span @class(['on' => $i === 0])><b></b>{{ $n }}</span>@endforeach
+                    </nav>
+                    <div class="dash-main">
+                        <div class="dash-kpis">
+                            @foreach ([['Sales today', 841200, '+22%', true], ['Entries', 5640, '+18%', false], ['Instant wins paid', 123000, '64 winners', true]] as [$l, $v, $n, $money])
+                                <div class="dash-kpi"><span>{{ $l }}</span><b data-count="{{ $v }}" data-money="{{ $money ? 1 : 0 }}">{{ $money ? '£'.number_format($v / 100) : number_format($v) }}</b><em>{{ $n }}</em></div>
+                            @endforeach
+                        </div>
+                        <div class="dash-chart">
+                            <svg viewBox="0 0 600 180" preserveAspectRatio="none">
+                                <defs><linearGradient id="dg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b4f03c" stop-opacity=".32"/><stop offset="1" stop-color="#b4f03c" stop-opacity="0"/></linearGradient></defs>
+                                <path class="dash-area" d="M0 140 L50 128 L100 132 L150 112 L200 116 L250 96 L300 102 L350 80 L400 76 L450 84 L500 58 L550 50 L600 32 L600 180 L0 180Z" fill="url(#dg)"/>
+                                <path class="dash-line" pathLength="1" d="M0 140 L50 128 L100 132 L150 112 L200 116 L250 96 L300 102 L350 80 L400 76 L450 84 L500 58 L550 50 L600 32" fill="none" stroke="#b4f03c" stroke-width="2.5" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="dash-dot"></span>
+                        </div>
+                        <div class="dash-feed">
+                            <span><i></i>Amy W. won <b>£50 cash</b> · instant win</span>
+                            <span><i></i>Order #10422 · 25 tickets · £12.25</span>
+                            <span><i></i>Draw verified · Cash Vault · ticket #41,207</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <section class="s" style="padding-top:56px">
         <div class="w" style="text-align:center">
             <p class="su" style="font-size:13px;margin-bottom:16px">Trusted by UK competition operators</p>
-            <div class="clients">@foreach ($content->get('portfolio') as $slug => $p)<a href="/portfolio/{{ $slug }}/">{{ $p['name'] }}</a>@endforeach</div>
+            <div class="marquee"><div class="clients marquee-track">@foreach ([1, 2] as $copy)@foreach ($content->get('portfolio') as $slug => $p)<a href="/portfolio/{{ $slug }}/" @if ($copy === 2) aria-hidden="true" tabindex="-1" @endif>{{ $p['name'] }}</a>@endforeach @endforeach</div></div>
         </div>
     </section>
 
@@ -29,7 +57,8 @@
                     ['META RMG Licensing', 'Get approved to run paid ads for your competitions on Facebook and Instagram.', '/licensing/'],
                     ['Funding', 'Funding for bigger prizes and growth, repaid as a share of your card sales.', '/funding/'],
                 ] as [$t, $d, $href])
-                    <a href="{{ $href }}" class="cd pad tile"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><h3>{{ $t }}</h3><p class="mu">{{ $d }}</p><p class="link" style="margin-top:10px;font-size:14px">Learn more →</p></a>
+                    @php($ico = ['/features/' => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>', '/payment-gateway/' => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', '/licensing/' => '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>', '/funding/' => '<path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/>'][$href])
+                    <a href="{{ $href }}" class="cd pad tile"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $ico !!}</svg></span><h3>{{ $t }}</h3><p class="mu">{{ $d }}</p><p class="link" style="margin-top:10px;font-size:14px">Learn more →</p></a>
                 @endforeach
             </div>
         </div>
@@ -55,7 +84,7 @@
     <section class="s">
         <div class="w">
             <div class="sh"><span class="pill">Mini games</span><h2 class="d">Make every instant win a game</h2><p class="mu">Eight ways to reveal an instant win, styled to your brand and built for mobile.</p></div>
-            <div class="g4">@foreach (array_slice($content->get('games'), 1, 4) as [$id, $name, $desc])<a href="/mini-games/#{{ $id }}" class="cd pad tile"><div class="shot" style="aspect-ratio:16/9;font-size:16px">{{ $name }}</div><h3>{{ $name }}</h3><p class="mu">{{ $desc }}</p></a>@endforeach</div>
+            <div class="g4">@foreach (array_slice($content->get('games'), 1, 4) as [$id, $name, $desc])<a href="/mini-games/#{{ $id }}" class="cd pad tile"><x-mk.game :id="$id" ratio="16/9" /><h3>{{ $name }}</h3><p class="mu">{{ $desc }}</p></a>@endforeach</div>
             <p style="text-align:center;margin-top:18px"><a href="/mini-games/" class="link">See all 8 games →</a></p>
         </div>
     </section>

@@ -15,7 +15,7 @@
     <section class="s" id="mini-games" style="scroll-margin-top:70px">
         <div class="w">
             <div class="sh"><h2 class="d">Eight ways to reveal an instant win</h2></div>
-            <div class="g4">@foreach ($content->get('games') as [$id, $name, $desc])<div id="{{ $id }}" class="cd pad tile" style="scroll-margin-top:90px"><div class="shot" style="aspect-ratio:16/10;font-size:16px">{{ $name }}</div><h3>{{ $name }}</h3><p class="mu">{{ $desc }}</p></div>@endforeach</div>
+            <div class="g4">@foreach ($content->get('games') as [$id, $name, $desc])<div id="{{ $id }}" class="cd pad tile" style="scroll-margin-top:90px"><x-mk.game :id="$id" /><h3>{{ $name }}</h3><p class="mu">{{ $desc }}</p></div>@endforeach</div>
             <div class="cd pad" style="margin-top:16px"><h3 style="font-size:17px;font-weight:700">Want a game that’s all yours?</h3><p class="mu" style="margin-top:6px">We design custom games around your competitions and your audience. Book a demo and we’ll send you a private link to try every game.</p></div>
         </div>
     </section>

@@ -47,6 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(window.mkReady)return;document.querySelectorAll('[data-in]').forEach(function(e){e.classList.add('in')})},2500)</script>
     @vite(['resources/css/marketing.css', 'resources/js/marketing.ts'])
     <script type="application/ld+json">{!! \App\Marketing\MarketingContent::jsonLd($graph) !!}</script>
 </head>
@@ -54,7 +55,7 @@
 <a href="#main" class="sr-only">Skip to content</a>
 <header class="top">
     <div class="w">
-        <a href="/" class="logo" aria-label="RaffleLabs home"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 7a2 2 0 0 0-2 2v4a3 3 0 0 1 0 6v4a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2v-4a3 3 0 0 1 0-6V9a2 2 0 0 0-2-2H5Zm15 3.5a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1Zm0 5a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1Zm0 5a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1Z"/></svg></span><span class="d">RaffleLabs</span></a>
+        <a href="/" class="logo" aria-label="RaffleLabs home"><img src="/images/rafflelabs-logo-white.svg" alt="RaffleLabs" width="120" height="22"></a>
         <nav aria-label="Main">
             <ul class="menu">
                 @foreach ($menus as $label => $items)
@@ -89,7 +90,7 @@
     <div class="w">
         <div class="foot-cols">
             <div style="grid-column:span 1">
-                <a href="/" class="logo"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 7a2 2 0 0 0-2 2v4a3 3 0 0 1 0 6v4a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2v-4a3 3 0 0 1 0-6V9a2 2 0 0 0-2-2H5Zm15 3.5a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1Zm0 5a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1Zm0 5a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1Z"/></svg></span><span class="d">RaffleLabs</span></a>
+                <a href="/" class="logo" aria-label="RaffleLabs home"><img src="/images/rafflelabs-logo-white.svg" alt="RaffleLabs" width="120" height="22"></a>
                 <p class="mu" style="margin-top:12px;max-width:280px">{{ $company['definition'] }}</p>
             </div>
             <div><h2>Services</h2><ul>
