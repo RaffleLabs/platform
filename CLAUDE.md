@@ -13,6 +13,13 @@
 - Entries only ever go in via `Verity::addEntries` after a confirmed payment, inside the order's transaction (INTEGRATION.md §8). Show instant-win outcomes only after `Verity::play*` returns them.
 - Winners reach the operator's `winners` table through `App\Listeners\RecordVerityWinner`.
 
+## Storefront and payments
+- Storefronts are server-rendered Blade (`resources/views/storefront`, components in `resources/views/components/sf`) with one stylesheet (`resources/css/storefront.css`) and a small script (`resources/js/storefront.ts`). The operator's look comes from CSS variables set by `App\Storefront\Theme`.
+- Customers sign in with the `customer` guard (their accounts are in the operator's database). Owner reference for Verity: `customer:{id}` (`Customer::ownerRef()`).
+- Orders: `StartCheckout` (checks Verity availability, reserves credit) → gateway `start()` → `ConfirmPayment` (server-side check) → `FulfilOrder` (Verity entries in the same transaction) or `ReleaseOrder`. Never fulfil from a browser redirect.
+- Gateways implement `App\Payments\Gateway`: `test` (the built-in test checkout) and `cashflows`. Site credit only moves through `App\Customers\Wallet`.
+- Customer emails go through `App\Storefront\Mailer` (from the operator's name, after commit, never breaking an order).
+
 ## Conventions
 - **Money is integer pence.** `null` means "not decided yet" and must render as "Price coming soon", "Let’s talk" or "Quoted", never £0. Format with `App\Pricing\Money` (PHP) or `resources/js/lib/money.ts` (TS). Validate typed pounds with `App\Rules\Pounds`.
 - **Times are stored in UTC** (`APP_TIMEZONE=UTC`) and entered and shown in UK time: `App\Support\LocalTime` (PHP), `resources/js/lib/format.ts` (TS).

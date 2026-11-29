@@ -3,7 +3,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { Building2, ExternalLink, Gauge, LayoutGrid, Receipt, ShieldCheck, Ticket, Trophy } from 'lucide-react';
+import { Building2, CreditCard, ExternalLink, Gauge, LayoutGrid, Receipt, ShieldCheck, ShoppingBag, Ticket, Trophy, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [{ title: 'Your sites', url: '/dashboard', icon: LayoutGrid }];
@@ -20,7 +20,10 @@ export function AppSidebar() {
         ? [
               { title: 'Overview', url: `/sites/${site.slug}`, icon: Gauge, exact: true },
               { title: 'Competitions', url: `/sites/${site.slug}/competitions`, icon: Ticket },
+              { title: 'Orders', url: `/sites/${site.slug}/orders`, icon: ShoppingBag },
+              { title: 'Customers', url: `/sites/${site.slug}/customers`, icon: Users },
               { title: 'Winners', url: `/sites/${site.slug}/winners`, icon: Trophy },
+              ...(site.canPublish ? [{ title: 'Payments', url: `/sites/${site.slug}/settings/payments`, icon: CreditCard }] : []),
           ]
         : [];
     return (
