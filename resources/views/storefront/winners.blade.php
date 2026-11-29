@@ -41,7 +41,7 @@
                         <div data-in style="--d:{{ min($i, 7) * 0.05 }}s" data-kinds="all {{ $w->kind }}">
                             <article class="card win-card">
                                 <div class="win-top" style="--h:{{ crc32($w->prize_name) % 360 }}">
-                                    @if ($w->competition?->image_path)<img src="{{ \Illuminate\Support\Facades\Storage::url($w->competition->image_path) }}" alt="" loading="lazy">@endif
+                                    @if ($w->competition?->image_path)<img src="{{ \App\Competitions\CompetitionPresenter::imageUrl($w->competition->image_path) }}" alt="" loading="lazy">@endif
                                     <span class="win-badge"><x-sf.icon name="trophy" :size="22" /></span>
                                     <span class="tag tag-dark">{{ $w->kind === 'instant' ? 'Instant win' : 'Main draw' }}</span>
                                 </div>

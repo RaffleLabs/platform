@@ -45,6 +45,18 @@ return [
             'throw' => false,
         ],
 
+        // Operators' images in production: Bunny Storage, served through a Bunny pull zone (CDN).
+        // Set PLATFORM_MEDIA_DISK=bunny to use it.
+        'bunny' => [
+            'driver' => 'bunny',
+            'storage_zone' => env('BUNNY_STORAGE_ZONE'),
+            'api_key' => env('BUNNY_STORAGE_API_KEY'),
+            'region' => env('BUNNY_STORAGE_REGION', 'uk'),
+            'pull_zone_url' => env('BUNNY_PULL_ZONE_URL'),
+            'root' => env('BUNNY_STORAGE_ROOT', ''),
+            'throw' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

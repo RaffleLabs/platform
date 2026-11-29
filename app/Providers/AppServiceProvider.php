@@ -13,9 +13,15 @@ use App\Tenancy\OperatorDatabase;
 use App\Tenancy\VerityPlatform;
 use App\View\MarketingComposer;
 use App\View\StorefrontComposer;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use League\Flysystem\Filesystem;
+use PlatformCommunity\Flysystem\BunnyCDN\BunnyCDNAdapter;
+use PlatformCommunity\Flysystem\BunnyCDN\BunnyCDNClient;
+use PlatformCommunity\Flysystem\BunnyCDN\BunnyCDNRegion;
 use RaffleLabs\Verity\Events\InstantWinRevealed;
 use RaffleLabs\Verity\Events\PrizeForfeited;
 use RaffleLabs\Verity\Events\WinnerDrawn;
@@ -41,6 +47,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         VerityPlatform::register();
+
+        // Bunny Storage for operators' images (config/filesystems.php, disk "bunny").
+        Storage::extend('bunny', function ($app, array $config) {
+            $adapter = new BunnyCDNAdapter(
+                new BunnyCDNClient((string) $config['storage_zone'], (string) $config['api_key'], (string) ($config['region'] ?: BunnyCDNRegion::DEFAULT)),
+                (string) ($config['pull_zone_url'] ?? ''),
+                (string) ($config['root'] ?? ''),
+            );
+
+            return new FilesystemAdapter(new Filesystem($adapter, $config), $adapter, $config);
+        });
 
         Event::listen([WinnerDrawn::class, InstantWinRevealed::class, PrizeForfeited::class], RecordVerityWinner::class);
 
