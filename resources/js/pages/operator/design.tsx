@@ -166,7 +166,7 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
                         >
                             {shownLogo ? (
                                 <span className="grid h-24 w-full place-items-center rounded-lg bg-[repeating-conic-gradient(#ffffff0d_0%_25%,transparent_0%_50%)] bg-[length:16px_16px] p-3">
-                                    <img src={shownLogo} alt="Your logo" className="max-h-full max-w-full object-contain" />
+                                    <img src={shownLogo} alt="Your logo" className="h-[72px] w-auto max-w-full object-contain" />
                                 </span>
                             ) : (
                                 <span className="bg-primary/10 text-primary grid size-12 place-items-center rounded-xl transition-transform group-hover:scale-105">
