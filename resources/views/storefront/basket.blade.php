@@ -16,7 +16,7 @@
                     @foreach ($lines as $line)
                         @php($c = $line['competition'])
                         <div class="card line">
-                            <a href="{{ url('/competitions/'.$c->slug) }}" class="thumb">@if ($c->image_path)<img src="{{ \App\Competitions\CompetitionPresenter::imageUrl($c->image_path) }}" alt="">@endif</a>
+                            <a href="{{ url('/competitions/'.$c->slug) }}" class="thumb">@if ($c->image_path)<img src="{{ \App\Competitions\CompetitionPresenter::imageUrl($c->image_path) }}" alt="">@else<x-sf.art :listing="new \App\Storefront\Listing($c)" size="sm" />@endif</a>
                             <div class="stack" style="--gap:6px;min-width:0">
                                 <a href="{{ url('/competitions/'.$c->slug) }}" class="hf" style="font-size:15px">{{ $c->title }}</a>
                                 <span class="mu" style="font-size:13px">{{ $M::format($line['unit_price_pence']) }} each @if ($line['numbers']) · numbers {{ implode(', ', $line['numbers']) }} @endif</span>

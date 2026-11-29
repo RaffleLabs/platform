@@ -82,9 +82,16 @@ class PageController extends Controller
 
     public function winners(): View
     {
+        $won = Winner::where('claim_status', '!=', 'forfeited');
+
         return view('storefront.winners', [
-            'winners' => Winner::with('competition:id,title,slug,image_path')->where('claim_status', '!=', 'forfeited')
-                ->latest('won_at')->paginate(30),
+            'winners' => (clone $won)->with('competition:id,title,slug,image_path,verity_ref')->latest('won_at')->paginate(30),
+            'stats' => [
+                'paid' => (int) (clone $won)->sum('prize_value_pence'),
+                'winners' => (clone $won)->count(),
+                'draws' => (clone $won)->where('kind', 'end')->count(),
+                'instant' => (clone $won)->where('kind', 'instant')->count(),
+            ],
         ]);
     }
 

@@ -3,9 +3,11 @@
     <div class="w">
         <div class="page-head stack" style="--gap:8px">
             @if ($order->status === 'fulfilled')
-                <span class="lab">Order {{ $order->reference }}</span>
-                <h1 class="hf page-title">You’re in!</h1>
-                <p class="mu">We’ve emailed your tickets to {{ $customer->email }}.</p>
+                <div class="done-head">
+                    <span class="done-check" aria-hidden="true"><x-sf.icon name="check" :size="30" /></span>
+                    <h1 class="hf page-title">You’re in! <span class="bc">Order {{ $order->reference }}</span></h1>
+                    <p class="mu">{{ $lines->sum(fn ($i) => $i['line']->quantity) }} tickets. A copy is on its way to {{ $customer->email }}.</p>
+                </div>
             @elseif ($order->isPending())
                 <span class="lab">Order {{ $order->reference }}</span>
                 <h1 class="hf page-title">Confirming your payment…</h1>
@@ -31,15 +33,22 @@
                         @elseif ($item['entries']->isNotEmpty())
                             @if ($item['hasInstant'] && $item['unrevealed'] > 0)
                                 <div class="stack" style="--gap:14px" data-reveal="{{ url('/orders/'.$order->reference.'/reveal') }}">
-                                    <div class="row between wrap"><b>Reveal your instant wins</b><button type="button" class="btn" data-reveal-all>Reveal all</button></div>
+                                    <div class="stack" style="--gap:2px"><span class="lab">Instant win reveal</span><b class="hf" style="font-size:18px">Reveal your tickets</b></div>
                                     <div class="reveal-grid">
                                         @foreach ($item['entries'] as $e)
                                             @if (! $e['revealed'])
-                                                <div class="scratch" data-ticket="{{ $e['ticket'] }}"><div class="result"></div><div class="cover"><span class="hf">#{{ $e['ticket'] }}</span></div></div>
+                                                <div class="scratch" data-ticket="{{ $e['ticket'] }}"><div class="result"></div><div class="cover"><span class="mono">#{{ $e['ticket'] }}</span><b class="hf">?</b></div></div>
                                             @endif
                                         @endforeach
                                     </div>
-                                    <p class="mu" data-reveal-summary role="status"></p>
+                                    <div class="row between wrap">
+                                        <p data-reveal-summary role="status">{{ $item['unrevealed'] }} {{ $item['unrevealed'] === 1 ? 'ticket' : 'tickets' }} to reveal</p>
+                                        <div class="row" style="--gap:8px">
+                                            @if ($item['unrevealed'] > 5)<button type="button" class="ghost" data-reveal-next="5">Reveal next 5</button>@endif
+                                            <button type="button" class="btn" data-reveal-all>Reveal all</button>
+                                        </div>
+                                    </div>
+                                    <p class="mu" style="font-size:12px">Results were fixed when you paid. The reveal just shows them.</p>
                                 </div>
                             @endif
                             <div class="tickets" aria-label="Your ticket numbers">

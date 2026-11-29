@@ -12,7 +12,7 @@
                 @endif
                 @foreach ($lines as $line)
                     <div class="card line">
-                        <span class="thumb">@if ($line['competition']->image_path)<img src="{{ \App\Competitions\CompetitionPresenter::imageUrl($line['competition']->image_path) }}" alt="">@endif</span>
+                        <span class="thumb">@if ($line['competition']->image_path)<img src="{{ \App\Competitions\CompetitionPresenter::imageUrl($line['competition']->image_path) }}" alt="">@else<x-sf.art :listing="new \App\Storefront\Listing($line['competition'])" size="sm" />@endif</span>
                         <div class="stack" style="--gap:4px;min-width:0"><b>{{ $line['competition']->title }}</b><span class="mu" style="font-size:13px">{{ $line['quantity'] }} {{ $line['quantity'] === 1 ? 'ticket' : 'tickets' }}@if ($line['total_pence'] < $line['full_price_pence']) · <s>{{ $M::format($line['full_price_pence']) }}</s>@endif</span></div>
                         <b>{{ $M::format($line['total_pence']) }}</b>
                     </div>
