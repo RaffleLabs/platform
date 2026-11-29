@@ -11,7 +11,7 @@
         'url' => $site.'/',
         'email' => $company['email'],
         'description' => $company['definition'],
-        'logo' => $site.'/logo.svg',
+        'logo' => $site.'/images/rafflelabs-logo.png',
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => '75 Pinders Road', 'addressLocality' => 'Hastings', 'postalCode' => 'TN35 5HE', 'addressCountry' => 'GB'],
         'identifier' => ['@type' => 'PropertyValue', 'propertyID' => 'Companies House', 'value' => $company['company_number']],
         'areaServed' => 'GB',

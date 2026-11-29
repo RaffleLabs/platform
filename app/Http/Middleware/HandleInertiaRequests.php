@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Tenant\Winner;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
@@ -64,6 +65,12 @@ class HandleInertiaRequests extends Middleware
                     'role' => $role ?? ($request->user('web')?->isPlatformAdmin() ? 'rafflelabs' : null),
                     'canPublish' => in_array($role, ['owner', 'admin'], true) || (bool) $request->user('web')?->isPlatformAdmin(),
                     'url' => rtrim($operator->url(), '/'),
+                    'plan' => $operator->billing_model === 'done_for_you' ? $operator->package?->name : $operator->plan?->name,
+                    'colour' => $operator->theme['brand'] ?? '#7c5cff',
+                    // Counts for the sidebar badges: things waiting on the operator.
+                    'counts' => [
+                        'winners' => Winner::whereIn('claim_status', ['unclaimed', 'claimed'])->count(),
+                    ],
                 ];
             },
             'sites' => fn () => $request->user('web')?->operators()->orderBy('name')->get(['operators.id', 'operators.slug', 'operators.name'])
