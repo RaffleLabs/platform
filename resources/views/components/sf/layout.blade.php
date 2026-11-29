@@ -33,7 +33,7 @@
     {{ $head ?? '' }}
 </head>
 <body>
-<div class="sf" style="{{ $theme->cssVariables() }}">
+<div class="sf" style="{{ $theme->cssVariables() }}" @if ($previewing) data-preview-from="{{ config('platform.app_host') }}" data-site-name="{{ $operator->name }}" @endif>
     <a href="#main" class="sr-only">Skip to content</a>
     @if ($previewing)
         <div class="announce" style="background:#111;color:#fff">Design preview</div>
@@ -100,7 +100,13 @@
             </div>
             <div class="footer-cols">
                 <div class="stack" style="--gap:12px">
-                    <a href="{{ url('/') }}" class="brand"><span class="brand-mark"><x-sf.icon name="ticket" :size="18" :stroke="1.8" /></span><span class="hf brand-name">{{ $operator->name }}</span></a>
+                    <a href="{{ url('/') }}" class="brand">
+                    @if ($theme->logoUrl())
+                        <img src="{{ $theme->logoUrl() }}" alt="{{ $operator->name }}">
+                    @else
+                        <span class="brand-mark"><x-sf.icon name="ticket" :size="18" :stroke="1.8" /></span><span class="hf brand-name">{{ $operator->name }}</span>
+                    @endif
+                </a>
                     <p class="mu" style="max-width:280px">{{ $theme->get('tagline') }}</p>
                     @if ($socials = array_filter((array) $theme->get('socials')))
                         <div class="row" style="--gap:8px">

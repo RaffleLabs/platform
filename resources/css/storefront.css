@@ -407,8 +407,17 @@ button {
     text-overflow: ellipsis;
 }
 .brand img {
-    max-height: 42px;
+    display: block;
+    height: 40px;
+    max-width: 170px;
     width: auto;
+    object-fit: contain;
+}
+@media (min-width: 900px) {
+    .brand img {
+        height: 50px;
+        max-width: 220px;
+    }
 }
 .sf-nav {
     display: none;

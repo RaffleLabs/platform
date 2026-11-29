@@ -34,7 +34,7 @@ export default function Setup({ steps, status, siteUrl }: { steps: Step[]; statu
                     <h1 className="font-display text-[26px] leading-8 font-bold">{status === 'live' ? 'Your site is live' : 'Set up your site'}</h1>
                     <p className="text-muted-foreground text-sm">
                         {done} of {steps.length} done.{' '}
-                        <a href={siteUrl} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+                        <a href={siteUrl} target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">
                             Preview your site
                         </a>
                     </p>

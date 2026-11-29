@@ -352,7 +352,36 @@ function stickyHeader() {
     window.addEventListener('scroll', update, { passive: true });
 }
 
+/**
+ * The website builder's preview: the dashboard sends a logo the operator has picked but not saved yet, and every
+ * logo on the page shows it. Only messages from the dashboard are accepted, and only on a preview page.
+ */
+function previewLogo() {
+    const root = document.querySelector<HTMLElement>('[data-preview-from]');
+    if (!root) return;
+    const allowed = root.dataset.previewFrom ?? '';
+    window.addEventListener('message', (e: MessageEvent) => {
+        let host = '';
+        try {
+            host = new URL(e.origin).hostname;
+        } catch {
+            return;
+        }
+        const data = e.data as { type?: string; src?: string | null };
+        if (host !== allowed || data?.type !== 'rl-preview-logo') return;
+        const src = typeof data.src === 'string' && /^(data:image\/|blob:|https?:)/.test(data.src) ? data.src : null;
+        document.querySelectorAll<HTMLAnchorElement>('a.brand').forEach((brand) => {
+            if (src) {
+                brand.replaceChildren(Object.assign(document.createElement('img'), { src, alt: root.dataset.siteName ?? '' }));
+            }
+        });
+    });
+    // Tell the dashboard the page is ready to receive the logo.
+    window.parent?.postMessage({ type: 'rl-preview-ready' }, '*');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    previewLogo();
     entrances();
     filters();
     search();

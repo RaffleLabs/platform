@@ -211,6 +211,10 @@ class CompetitionController extends Controller
         $data = $request->validate(['reason' => ['required', 'string', 'min:15', 'max:300']], [
             'reason.min' => 'Give a reason of at least 15 characters. It is shown publicly on the verification page.',
         ]);
+        // Nobody has entered, so there is nothing to draw: Verity cancels (voids) it instead, with the same public reason.
+        if (Verity::void($competition->verity_ref, $data['reason'])) {
+            return back()->with('success', 'Cancelled. Nobody had entered, so there is nothing to draw or refund.');
+        }
         $this->verity(fn () => Verity::close($competition->verity_ref, $data['reason']));
 
         return back()->with('success', 'Closed. It is drawn automatically on the committed drand round.');

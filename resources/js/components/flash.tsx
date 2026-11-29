@@ -7,12 +7,15 @@ export function Flash() {
     return (
         <>
             {flash?.success && (
-                <div role="status" className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm">
+                <div
+                    role="status"
+                    className="rise rounded-[10px] border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-100"
+                >
                     {flash.success}
                 </div>
             )}
             {errors?.competition && (
-                <div role="alert" className="border-destructive/30 bg-destructive/10 text-destructive rounded-lg border px-4 py-2 text-sm">
+                <div role="alert" className="rise rounded-[10px] border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">
                     {errors.competition}
                 </div>
             )}

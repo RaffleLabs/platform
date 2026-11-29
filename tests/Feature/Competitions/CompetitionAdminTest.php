@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Support\LocalTime;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Validation\ValidationException;
 use Inertia\Testing\AssertableInertia as Assert;
 use RaffleLabs\Verity\Facades\Verity;
 use RaffleLabs\Verity\Models\Competition as VerityCompetition;
@@ -134,6 +135,37 @@ class CompetitionAdminTest extends TestCase
         $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/publish"))
             ->assertSessionHasErrors(['prizes', 'closes_at']);
         $this->assertNull($this->inOperator($this->operator, fn () => $c->refresh()->verity_ref));
+    }
+
+    public function test_cash_and_credit_prizes_need_a_value_to_publish(): void
+    {
+        $this->inOperator($this->operator, function () {
+            $c = Competition::create(['title' => 'Credit', 'slug' => 'credit', 'ticket_price_pence' => 99, 'max_tickets' => 100, 'closes_at' => now()->addDay()]);
+            $c->prizes()->create(['kind' => 'instant', 'name' => '£5 credit', 'prize_type' => 'credit', 'value_pence' => 0, 'quantity' => 5]);
+            try {
+                app(PublishCompetition::class)($c);
+                $this->fail('A £0 credit prize was published.');
+            } catch (ValidationException $e) {
+                $this->assertArrayHasKey('prizes', $e->errors());
+            }
+            $this->assertNull($c->refresh()->verity_ref);
+        });
+    }
+
+    public function test_closing_early_with_no_entries_cancels_it_and_with_entries_closes_it(): void
+    {
+        $empty = $this->createDraft();
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$empty->id}/publish"));
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$empty->id}/close"), ['reason' => 'Prize no longer available'])
+            ->assertSessionHasNoErrors()->assertSessionHas('success', fn ($m) => str_contains($m, 'Cancelled'));
+        $this->assertSame('void', $this->inOperator($this->operator, fn () => $empty->refresh()->status()));
+
+        $sold = $this->createDraft(['title' => 'Second', 'slug' => 'second']);
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$sold->id}/publish"));
+        $this->inOperator($this->operator, fn () => Verity::addEntries($sold->refresh()->verity_ref, 'customer:1', 2));
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$sold->id}/close"), ['reason' => 'Closing early for the stream'])
+            ->assertSessionHasNoErrors()->assertSessionHas('success', fn ($m) => str_contains($m, 'Closed'));
+        $this->assertSame('closed', $this->inOperator($this->operator, fn () => $sold->refresh()->status()));
     }
 
     public function test_instant_wins_need_random_ticket_numbers(): void

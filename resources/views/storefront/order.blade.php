@@ -5,7 +5,8 @@
             @if ($order->status === 'fulfilled')
                 <div class="done-head">
                     <span class="done-check" aria-hidden="true"><x-sf.icon name="check" :size="30" /></span>
-                    <h1 class="hf page-title">You’re in! <span class="bc">Order {{ $order->reference }}</span></h1>
+                    <h1 class="hf page-title">You’re in!</h1>
+                    <span class="tag tag-tint mono" style="white-space:nowrap">Order {{ $order->reference }}</span>
                     <p class="mu">{{ $lines->sum(fn ($i) => $i['line']->quantity) }} tickets. A copy is on its way to {{ $customer->email }}.</p>
                 </div>
             @elseif ($order->isPending())
