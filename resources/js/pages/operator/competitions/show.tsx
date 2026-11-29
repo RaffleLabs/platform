@@ -1,8 +1,9 @@
 import { CompetitionStatusBadge } from '@/components/competition-status';
+import { CountUp } from '@/components/dash/charts';
+import { Field } from '@/components/dash/fields';
+import { Page, Panel } from '@/components/dash/page';
+import { Thumb } from '@/components/dash/thumb';
 import { Flash } from '@/components/flash';
-import InputError from '@/components/input-error';
-import { SoldProgress } from '@/components/progress-bar';
-import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogClose,
@@ -13,21 +14,26 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { formatDateTime } from '@/lib/format';
 import { formatPence } from '@/lib/money';
+import { cn } from '@/lib/utils';
 import { type CompetitionDetail, type SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { ExternalLink, Pencil, Radio, ShieldCheck } from 'lucide-react';
-import { type FormEvent, useEffect, useState } from 'react';
+import { Check, Copy, ExternalLink, Eye, EyeOff, Pencil, Play, Radio, ShieldCheck, Trash2, Trophy, Zap } from 'lucide-react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 interface LiveStatus {
     status: string;
     seconds_to_round: number | null;
     drawn: boolean;
     winners: { position: number; ticket: number; owner_ref: string; prize: string }[];
+}
+
+interface Props {
+    competition: CompetitionDetail;
+    stats: { turnover_pence: number; orders: number; entrants: number };
+    liveScreenUrl: string | null;
 }
 
 function ReasonDialog({
@@ -49,47 +55,54 @@ function ReasonDialog({
         e.preventDefault();
         form.post(action, { preserveScroll: true, onSuccess: () => setOpen(false) });
     };
+
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <Button variant="outline">{trigger}</Button>
+                <button type="button" className="btn">
+                    {trigger}
+                </button>
             </DialogTrigger>
             <DialogContent>
                 <form onSubmit={submit} className="grid gap-4">
                     <DialogHeader>
-                        <DialogTitle>{title}</DialogTitle>
-                        <DialogDescription>{description}</DialogDescription>
+                        <DialogTitle className="font-display text-lg">{title}</DialogTitle>
+                        <DialogDescription className="text-muted-foreground text-[13px]">{description}</DialogDescription>
                     </DialogHeader>
                     {withDate && (
-                        <div className="grid gap-1.5">
-                            <Label htmlFor="new-closes-at">New closing time (UK)</Label>
-                            <Input
+                        <Field label="New closing time (UK)" htmlFor="new-closes-at" error={form.errors.closes_at}>
+                            <input
                                 id="new-closes-at"
                                 type="datetime-local"
+                                className="field [color-scheme:dark]"
                                 value={form.data.closes_at}
                                 onChange={(e) => form.setData('closes_at', e.target.value)}
                             />
-                            <InputError message={form.errors.closes_at} />
-                        </div>
+                        </Field>
                     )}
-                    <div className="grid gap-1.5">
-                        <Label htmlFor="reason">Public reason</Label>
+                    <Field
+                        label="Public reason"
+                        htmlFor="reason"
+                        error={form.errors.reason}
+                        hint="Shown on the verification page. At least 15 characters."
+                    >
                         <textarea
                             id="reason"
                             rows={3}
-                            className="border-input bg-background rounded-md border px-3 py-2 text-sm"
+                            className="field"
                             value={form.data.reason}
                             onChange={(e) => form.setData('reason', e.target.value)}
                         />
-                        <InputError message={form.errors.reason} />
-                    </div>
-                    <DialogFooter>
+                    </Field>
+                    <DialogFooter className="gap-2">
                         <DialogClose asChild>
-                            <Button type="button" variant="ghost">
+                            <button type="button" className="btn btn-ghost">
                                 Cancel
-                            </Button>
+                            </button>
                         </DialogClose>
-                        <Button disabled={form.processing}>{trigger}</Button>
+                        <button className="btn btn-primary" disabled={form.processing}>
+                            {trigger}
+                        </button>
                     </DialogFooter>
                 </form>
             </DialogContent>
@@ -97,70 +110,264 @@ function ReasonDialog({
     );
 }
 
-function LiveDrawPanel({ statusUrl, startUrl, closed }: { statusUrl: string; startUrl: string; closed: boolean }) {
+/** Live draw console (DrawControl): close, wait for the drand round, reveal. */
+function DrawConsole({
+    c,
+    statusUrl,
+    startUrl,
+    screenUrl,
+    entries,
+}: {
+    c: CompetitionDetail;
+    statusUrl: string;
+    startUrl: string;
+    screenUrl: string | null;
+    entries: number;
+}) {
+    const closed = c.status === 'closed';
+    const drawn = c.status === 'drawn';
     const [live, setLive] = useState<LiveStatus | null>(null);
     const [starting, setStarting] = useState(false);
+    const [confirming, setConfirming] = useState(false);
+    const [copied, setCopied] = useState(false);
+
     useEffect(() => {
-        if (!closed) return;
+        if (!closed) {
+            return;
+        }
         let stop = false;
+        let timer = 0;
         const poll = async () => {
-            const res = await fetch(statusUrl, { headers: { Accept: 'application/json' } });
-            if (!res.ok || stop) return;
-            const s: LiveStatus = await res.json();
-            setLive(s);
-            if (s.drawn) {
-                router.reload({ only: ['competition'] });
-                return;
+            try {
+                const res = await fetch(statusUrl, { headers: { Accept: 'application/json' } });
+                if (res.ok && !stop) {
+                    const s: LiveStatus = await res.json();
+                    setLive(s);
+                    if (s.drawn) {
+                        window.setTimeout(() => router.reload({ only: ['competition'] }), 2600);
+
+                        return;
+                    }
+                }
+            } catch {
+                // keep polling
             }
-            setTimeout(poll, 3000);
+            if (!stop) {
+                timer = window.setTimeout(poll, 2000);
+            }
         };
         poll();
+
         return () => {
             stop = true;
+            window.clearTimeout(timer);
         };
     }, [closed, statusUrl]);
 
-    if (!closed) {
-        return (
-            <section className="bg-card grid gap-3 rounded-xl border p-5">
-                <h2 className="flex items-center gap-2 font-semibold">
-                    <Radio className="size-4 text-red-500" /> Live draw
-                </h2>
-                <p className="text-muted-foreground text-sm">
-                    When you’re live on stream, press start. Entries close straight away and the winner comes from the next public drand round, about
-                    a minute later.
-                </p>
-                <Button
-                    className="justify-self-start"
-                    disabled={starting}
-                    onClick={() => {
-                        if (!confirm('Close entries now and start the live draw?')) return;
-                        setStarting(true);
-                        router.post(startUrl, {}, { preserveScroll: true, onFinish: () => setStarting(false) });
-                    }}
-                >
-                    Start live draw
-                </Button>
-            </section>
-        );
-    }
+    const winning = live?.drawn ? live.winners[0]?.ticket : drawn ? c.winners.find((w) => w.kind === 'end')?.ticket_number : undefined;
+    const step = drawn || live?.drawn ? 3 : closed ? 2 : 0;
+    const seconds = live?.seconds_to_round ?? null;
+
     return (
-        <section className="bg-card grid gap-2 rounded-xl border p-5" aria-live="polite">
-            <h2 className="flex items-center gap-2 font-semibold">
-                <Radio className="size-4 animate-pulse text-red-500" /> Live draw
-            </h2>
-            {live?.drawn ? (
-                <p className="text-sm">Drawn. Winning ticket: {live.winners.map((w) => `#${w.ticket}`).join(', ')}</p>
-            ) : (
-                <p className="text-sm tabular-nums">
-                    {live?.seconds_to_round != null ? `Drawing in ${live.seconds_to_round}s…` : 'Waiting for the drand round…'}
-                </p>
+        <section
+            className={cn(
+                'panel overflow-hidden',
+                (closed || step === 3) && 'border-[rgba(180,240,60,.35)] shadow-[0_0_0_1px_rgba(180,240,60,.12),0_20px_60px_rgba(180,240,60,.06)]',
             )}
+            aria-live="polite"
+        >
+            <div className="panel-head">
+                <div className="flex items-center gap-3">
+                    <Thumb url={c.image_url} title={c.title} className="h-11 w-16" />
+                    <div>
+                        <span className={cn('pill', closed ? 'pill-red pill-live' : step === 3 ? 'pill-green' : 'pill-grey')}>
+                            {closed ? 'On air' : step === 3 ? 'Drawn' : 'Live draw'}
+                        </span>
+                        <h2 className="font-display mt-1 text-lg leading-6 font-bold">{c.title}</h2>
+                    </div>
+                </div>
+                <div className="text-right">
+                    <div className="text-subtle text-xs">Entries</div>
+                    <div className="font-display text-[22px] leading-7 font-bold tabular-nums">{entries.toLocaleString('en-GB')}</div>
+                </div>
+            </div>
+            <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                <ol className="flex flex-col gap-4 border-white/[.06] p-[18px] md:border-r">
+                    <Step
+                        n={1}
+                        state={step >= 2 ? 'done' : 'todo'}
+                        title="Entries closed & sealed"
+                        sub={step >= 2 ? 'No more entries · fingerprint saved' : 'Closes the moment you press start'}
+                    />
+                    <Step
+                        n={2}
+                        state={step === 3 ? 'done' : step === 2 ? 'now' : 'todo'}
+                        title="Random number published"
+                        sub={
+                            step === 3
+                                ? `drand round ${c.beacon_round?.toLocaleString('en-GB') ?? ''}`
+                                : step === 2
+                                  ? seconds !== null
+                                      ? `drand round · in ${seconds}s`
+                                      : 'Waiting for the drand round'
+                                  : 'The next public drand round'
+                        }
+                    />
+                    <Step n={3} state={step === 3 ? 'done' : 'todo'} title="Winner revealed" sub="The reel stops on the drawn ticket" />
+                    {step === 2 && (
+                        <div>
+                            <div className="meter">
+                                <span
+                                    className="!animate-none transition-[width] duration-1000"
+                                    style={{ width: `${seconds === null ? 8 : Math.max(5, Math.min(100, 100 - (seconds / 65) * 100))}%` }}
+                                />
+                            </div>
+                            <p className="text-subtle mt-2 text-xs">
+                                {seconds !== null && seconds > 0 ? `Waiting for drand · about ${seconds} seconds` : 'Drawing…'}
+                            </p>
+                        </div>
+                    )}
+                </ol>
+                <Reel spinning={closed && !live?.drawn} winner={winning} max={Math.max(c.max_tickets, 10)} />
+            </div>
+            <div className="flex flex-wrap items-center gap-3 border-t border-white/[.06] p-[18px]">
+                {step === 0 &&
+                    (confirming ? (
+                        <>
+                            <button
+                                type="button"
+                                className="btn btn-primary h-11 px-5 text-[15px]"
+                                disabled={starting}
+                                onClick={() => {
+                                    setStarting(true);
+                                    router.post(startUrl, {}, { preserveScroll: true, onFinish: () => setStarting(false) });
+                                }}
+                            >
+                                <Play className="size-4" /> Close entries and draw
+                            </button>
+                            <button type="button" className="btn h-11" onClick={() => setConfirming(false)}>
+                                Not yet
+                            </button>
+                        </>
+                    ) : (
+                        <button type="button" className="btn btn-primary h-11 px-5 text-[15px]" onClick={() => setConfirming(true)}>
+                            <Radio className="size-4" /> Start live draw
+                        </button>
+                    ))}
+                {screenUrl && (
+                    <button
+                        type="button"
+                        className="btn h-11"
+                        onClick={() => {
+                            navigator.clipboard?.writeText(screenUrl);
+                            setCopied(true);
+                            window.setTimeout(() => setCopied(false), 1800);
+                        }}
+                    >
+                        {copied ? <Check className="size-4 text-[#4ade80]" /> : <Copy className="size-4" />}{' '}
+                        {copied ? 'Copied' : 'Copy stream screen link'}
+                    </button>
+                )}
+                <p className="text-subtle max-w-sm flex-1 text-xs leading-4">
+                    {confirming && step === 0
+                        ? 'Entries close straight away and can’t reopen. The winner comes from the next drand round, about a minute later.'
+                        : 'You can’t pick or change the winner. Verity draws from a number nobody knew before the close.'}
+                </p>
+            </div>
         </section>
     );
 }
 
-export default function CompetitionShow({ competition: c }: { competition: CompetitionDetail }) {
+function Step({ n, state, title, sub }: { n: number; state: 'done' | 'now' | 'todo'; title: string; sub: string }) {
+    return (
+        <li className="flex items-start gap-3">
+            <span
+                className={cn(
+                    'grid size-7 flex-none place-items-center rounded-full border-2 text-xs font-bold transition-all duration-500',
+                    state === 'done'
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : state === 'now'
+                          ? 'border-primary text-primary live-dot'
+                          : 'text-subtle border-white/15',
+                )}
+            >
+                {state === 'done' ? <Check className="size-4" strokeWidth={3} /> : n}
+            </span>
+            <div>
+                <div className={cn('text-[14px] font-semibold', state === 'todo' && 'text-muted-foreground')}>{title}</div>
+                <div className="text-subtle text-xs">{sub}</div>
+            </div>
+        </li>
+    );
+}
+
+/** Ticket numbers flick past while waiting, then settle on the winner. */
+function Reel({ spinning, winner, max }: { spinning: boolean; winner?: number; max: number }) {
+    const pad = String(max).length;
+    const fmt = (n: number) => `#${String(n).padStart(pad, '0')}`;
+    const rand = () => 1 + Math.floor(Math.random() * max);
+    const [nums, setNums] = useState<number[]>(() => [rand(), rand(), rand(), rand(), rand()]);
+    const settled = useRef(false);
+
+    useEffect(() => {
+        if (!spinning) {
+            return;
+        }
+        const t = window.setInterval(() => setNums((ns) => [...ns.slice(1), rand()]), 90);
+
+        return () => window.clearInterval(t);
+    }, [spinning]); // eslint-disable-line react-hooks/exhaustive-deps
+
+    useEffect(() => {
+        if (winner !== undefined && !settled.current) {
+            settled.current = true;
+            setNums((ns) => [ns[0]!, ns[1]!, winner, ns[3]!, ns[4]!]);
+        }
+    }, [winner]);
+
+    const show = winner !== undefined || spinning;
+
+    return (
+        <div className="relative flex min-h-[260px] flex-col items-center justify-center gap-2 overflow-hidden p-[18px] [mask-image:linear-gradient(transparent,black_22%,black_78%,transparent)]">
+            {show ? (
+                nums.map((n, i) =>
+                    i === 2 ? (
+                        <div
+                            key={`c-${winner ?? 'spin'}`}
+                            className={cn(
+                                'grid h-[58px] w-full max-w-[280px] place-items-center rounded-xl font-mono text-[30px] font-bold tabular-nums transition-all duration-500',
+                                winner !== undefined
+                                    ? 'bg-primary text-primary-foreground scale-100 shadow-[0_0_60px_rgba(180,240,60,.35)]'
+                                    : 'border border-white/10 bg-white/[.04] text-white',
+                            )}
+                        >
+                            {fmt(winner ?? n)}
+                        </div>
+                    ) : (
+                        <div
+                            key={i}
+                            className={cn(
+                                'font-mono text-xl tabular-nums',
+                                Math.abs(i - 2) === 1 ? 'text-white/35' : 'text-white/15',
+                                spinning && 'blur-[0.4px]',
+                            )}
+                        >
+                            {fmt(n)}
+                        </div>
+                    ),
+                )
+            ) : (
+                <div className="text-center">
+                    <Trophy className="text-primary mx-auto size-7" />
+                    <p className="mt-3 text-[13px] font-semibold">Ready when you are</p>
+                    <p className="text-subtle mt-1 text-xs">Go live on your stream, then press start.</p>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export default function CompetitionShow({ competition: c, stats, liveScreenUrl }: Props) {
     const site = usePage<SharedData>().props.site!;
     const base = `/sites/${site.slug}`;
     const url = `${base}/competitions/${c.id}`;
@@ -168,186 +375,305 @@ export default function CompetitionShow({ competition: c }: { competition: Compe
     const onSale = ['live', 'sold_out', 'scheduled'].includes(c.status);
     const endPrizes = c.prizes.filter((p) => p.kind === 'end');
     const instantPrizes = c.prizes.filter((p) => p.kind === 'instant');
+    const pct = c.max_tickets > 0 ? Math.round((c.sold / c.max_tickets) * 100) : 0;
+    const prizeCost = c.prizes.reduce((s, p) => s + p.value_pence * p.quantity, 0);
+    const [publishing, setPublishing] = useState(false);
+    const [copied, setCopied] = useState(false);
+    const showConsole = published && site.canPublish && c.draw_mode === 'live' && ['live', 'sold_out', 'closed', 'drawn'].includes(c.status);
 
     return (
         <AppLayout
             breadcrumbs={[
-                { title: site.name, href: base },
                 { title: 'Competitions', href: `${base}/competitions` },
                 { title: c.title || 'Draft', href: url },
             ]}
         >
             <Head title={c.title || 'Draft'} />
-            <div className="flex flex-col gap-6 p-6">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="flex items-start gap-4">
-                        {c.image_url && <img src={c.image_url} alt="" className="size-20 rounded-lg object-cover" />}
-                        <div>
-                            <div className="flex flex-wrap items-center gap-2">
-                                <h1 className="text-2xl font-semibold">{c.title || 'Untitled draft'}</h1>
-                                <CompetitionStatusBadge status={c.status} />
-                            </div>
-                            {c.subtitle && <p className="text-muted-foreground">{c.subtitle}</p>}
-                            {c.ref && <p className="text-muted-foreground mt-1 font-mono text-xs">{c.ref}</p>}
-                        </div>
+            <Page>
+                {/* Banner */}
+                <div className="panel relative overflow-hidden">
+                    <div className="absolute inset-0">
+                        {c.image_url ? (
+                            <img src={c.image_url} alt="" className="size-full scale-110 object-cover opacity-35 blur-2xl" />
+                        ) : (
+                            <Thumb url={null} title={c.title || 'Draft'} className="size-full rounded-none opacity-60" />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#111214] via-[#111214]/85 to-[#111214]/40" />
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                        <Button variant="outline" asChild>
-                            <Link href={`${url}/edit`}>
-                                <Pencil /> Edit
-                            </Link>
-                        </Button>
-                        {c.site_url && (
-                            <Button variant="outline" asChild>
-                                <a href={c.site_url} target="_blank" rel="noreferrer">
-                                    <ExternalLink /> View
+                    <div className="relative flex flex-wrap items-end justify-between gap-5 p-6">
+                        <div className="flex min-w-0 items-center gap-5">
+                            <Thumb
+                                url={c.image_url}
+                                title={c.title || 'Draft'}
+                                className="hidden size-24 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,.5)] sm:block"
+                            />
+                            <div className="min-w-0">
+                                <div className="mb-2 flex flex-wrap items-center gap-2">
+                                    <CompetitionStatusBadge status={c.status} />
+                                    {c.ref && (
+                                        <button
+                                            type="button"
+                                            className="text-subtle inline-flex items-center gap-1 font-mono text-xs transition-colors hover:text-white"
+                                            onClick={() => {
+                                                navigator.clipboard?.writeText(c.ref!);
+                                                setCopied(true);
+                                                window.setTimeout(() => setCopied(false), 1500);
+                                            }}
+                                            title="Copy Verity reference"
+                                        >
+                                            {c.ref} {copied ? <Check className="size-3 text-[#4ade80]" /> : <Copy className="size-3" />}
+                                        </button>
+                                    )}
+                                </div>
+                                <h1 className="font-display text-[28px] leading-8 font-bold">{c.title || 'Untitled draft'}</h1>
+                                {c.subtitle && <p className="text-muted-foreground mt-1">{c.subtitle}</p>}
+                            </div>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                            {c.site_url && (
+                                <a href={c.site_url} target="_blank" rel="noreferrer" className="btn">
+                                    <ExternalLink className="size-[15px]" /> View on site
                                 </a>
-                            </Button>
-                        )}
-                        {!published && site.canPublish && (
-                            <Button
-                                onClick={() => {
-                                    if (confirm('Publish now? The price, tickets, closing time and prizes are then locked in the draw record.')) {
-                                        router.post(`${url}/publish`, {}, { preserveScroll: true });
-                                    }
-                                }}
-                            >
-                                Publish
-                            </Button>
-                        )}
+                            )}
+                            <Link href={`${url}/edit`} className={cn('btn', published && 'btn')}>
+                                <Pencil className="size-[15px]" /> Edit
+                            </Link>
+                            {!published && site.canPublish && (
+                                <button
+                                    type="button"
+                                    className="btn btn-primary"
+                                    disabled={publishing}
+                                    onClick={() => {
+                                        if (confirm('Publish now? The price, tickets, closing time and prizes are then locked in the draw record.')) {
+                                            setPublishing(true);
+                                            router.post(`${url}/publish`, {}, { preserveScroll: true, onFinish: () => setPublishing(false) });
+                                        }
+                                    }}
+                                >
+                                    Publish
+                                </button>
+                            )}
+                        </div>
                     </div>
                 </div>
                 <Flash />
 
-                <div className="grid gap-4 md:grid-cols-4">
-                    <div className="bg-card rounded-xl border p-4">
-                        <div className="text-muted-foreground text-sm">Ticket price</div>
-                        <div className="mt-1 text-2xl font-semibold">{formatPence(c.ticket_price_pence, '—')}</div>
+                {/* KPIs */}
+                <div className="stagger grid grid-cols-2 gap-4 xl:grid-cols-4">
+                    <div className="panel col-span-2 p-[18px]">
+                        <div className="flex items-center justify-between">
+                            <span className="text-muted-foreground text-[13px]">Sold</span>
+                            <span className="text-subtle text-xs tabular-nums">
+                                {c.sold.toLocaleString('en-GB')} / {c.max_tickets.toLocaleString('en-GB')}
+                            </span>
+                        </div>
+                        <div className="font-display mt-2 text-[28px] leading-9 font-bold tabular-nums">
+                            <CountUp value={pct} format={(n) => `${n}%`} />
+                        </div>
+                        <div className="meter mt-3 h-2">
+                            <span style={{ width: `${pct}%` }} />
+                        </div>
                     </div>
-                    <div className="bg-card rounded-xl border p-4 md:col-span-2">
-                        <div className="text-muted-foreground mb-2 text-sm">Sales</div>
-                        <SoldProgress sold={c.sold} max={c.max_tickets} />
+                    <div className="panel p-[18px]">
+                        <span className="text-muted-foreground text-[13px]">Turnover</span>
+                        <div className="font-display mt-2 text-[28px] leading-9 font-bold tabular-nums">
+                            <CountUp value={stats.turnover_pence} format={(n) => formatPence(n, '£0')} />
+                        </div>
+                        <div className="text-subtle mt-1 text-xs">
+                            {stats.orders.toLocaleString('en-GB')} orders · {stats.entrants.toLocaleString('en-GB')} entrants
+                        </div>
                     </div>
-                    <div className="bg-card rounded-xl border p-4">
-                        <div className="text-muted-foreground text-sm">{c.status === 'drawn' ? 'Drawn' : 'Closes'}</div>
-                        <div className="mt-1 font-semibold">{formatDateTime(c.status === 'drawn' ? c.drawn_at : c.closes_at)}</div>
+                    <div className="panel p-[18px]">
+                        <span className="text-muted-foreground text-[13px]">
+                            {c.status === 'drawn' ? 'Drawn' : c.status === 'scheduled' ? 'Opens' : 'Closes'}
+                        </span>
+                        <div className="mt-2.5 text-[15px] leading-6 font-semibold">
+                            {formatDateTime(c.status === 'drawn' ? c.drawn_at : c.status === 'scheduled' ? c.opens_at : c.closes_at) || '—'}
+                        </div>
+                        <div className="text-subtle mt-1 text-xs">
+                            {formatPence(c.ticket_price_pence, '—')} a ticket · {c.draw_mode === 'live' ? 'live draw' : 'auto draw'}
+                        </div>
                     </div>
                 </div>
 
-                {published && site.canPublish && c.draw_mode === 'live' && ['live', 'sold_out', 'closed'].includes(c.status) && (
-                    <LiveDrawPanel statusUrl={`${url}/live-status`} startUrl={`${url}/live-draw`} closed={c.status === 'closed'} />
+                {showConsole && (
+                    <DrawConsole c={c} statusUrl={`${url}/live-status`} startUrl={`${url}/live-draw`} screenUrl={liveScreenUrl} entries={c.sold} />
                 )}
 
-                <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-                    <div className="grid content-start gap-6">
-                        <section className="bg-card rounded-xl border p-5">
-                            <h2 className="mb-3 font-semibold">Prizes</h2>
-                            {c.prizes.length === 0 && <p className="text-muted-foreground text-sm">No prizes yet.</p>}
-                            {[
-                                ['Drawn', endPrizes],
-                                ['Instant wins', instantPrizes],
-                            ].map(([label, list]) =>
-                                (list as typeof c.prizes).length === 0 ? null : (
-                                    <div key={label as string} className="mb-3 last:mb-0">
-                                        <h3 className="text-muted-foreground mb-1 text-xs font-medium tracking-wide uppercase">{label as string}</h3>
-                                        <ul className="grid gap-1 text-sm">
-                                            {(list as typeof c.prizes).map((p) => (
-                                                <li key={p.id} className="flex justify-between gap-4">
-                                                    <span>
-                                                        {p.quantity > 1 && (
-                                                            <span className="text-muted-foreground tabular-nums">{p.quantity} × </span>
+                <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+                    <div className="flex min-w-0 flex-col gap-4">
+                        <Panel
+                            title="Prizes"
+                            sub={
+                                prizeCost
+                                    ? `${formatPence(prizeCost)} in prizes${c.cash_alternative_pence ? ` · ${formatPence(c.cash_alternative_pence)} cash alternative` : ''}`
+                                    : undefined
+                            }
+                            flush
+                        >
+                            {c.prizes.length === 0 ? (
+                                <p className="text-muted-foreground p-[18px] text-[13px]">No prizes yet.</p>
+                            ) : (
+                                <table className="tbl">
+                                    <thead>
+                                        <tr>
+                                            <th className="pl-[18px]">Prize</th>
+                                            <th>Type</th>
+                                            <th className="text-right">Qty</th>
+                                            <th className="pr-[18px] text-right">Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {[...endPrizes, ...instantPrizes].map((p, i) => (
+                                            <tr key={p.id}>
+                                                <td className="pl-[18px]">
+                                                    <span className="flex items-center gap-2.5">
+                                                        {p.kind === 'end' ? (
+                                                            <span className="grid size-6 place-items-center rounded-md bg-[rgba(251,191,36,.1)] text-[11px] font-bold text-[#fbbf24]">
+                                                                {i + 1}
+                                                            </span>
+                                                        ) : (
+                                                            <Zap className="text-primary size-4" />
                                                         )}
-                                                        {p.name}
+                                                        <span className="font-medium">{p.name}</span>
                                                     </span>
-                                                    <span className="tabular-nums">{formatPence(p.value_pence, '—')}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                ),
+                                                </td>
+                                                <td>
+                                                    <span className={cn('pill', p.kind === 'end' ? 'pill-amber' : 'pill-lime')}>
+                                                        {p.kind === 'end' ? 'End prize' : 'Instant win'}
+                                                    </span>
+                                                </td>
+                                                <td className="text-right tabular-nums">{p.quantity}</td>
+                                                <td className="pr-[18px] text-right font-semibold tabular-nums">{formatPence(p.value_pence, '—')}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
                             )}
-                        </section>
+                        </Panel>
 
-                        <section className="bg-card rounded-xl border">
-                            <div className="flex items-center justify-between border-b p-4">
-                                <h2 className="font-semibold">Winners</h2>
-                                <Link href={`${base}/winners`} className="text-sm underline-offset-4 hover:underline">
+                        <Panel
+                            title="Winners"
+                            sub={c.winners.length ? `${c.winners.length} so far` : undefined}
+                            flush
+                            actions={
+                                <Link href={`${base}/winners`} className="btn btn-sm">
                                     All winners
                                 </Link>
-                            </div>
+                            }
+                        >
                             {c.winners.length === 0 ? (
-                                <p className="text-muted-foreground p-4 text-sm">No winners yet.</p>
+                                <div className="flex flex-col items-center px-6 py-10 text-center">
+                                    <Trophy className="text-subtle size-5" />
+                                    <p className="text-muted-foreground mt-2 text-[13px]">
+                                        No winners yet. Instant wins appear the moment they’re played.
+                                    </p>
+                                </div>
                             ) : (
-                                <ul>
-                                    {c.winners.map((w) => (
-                                        <li key={w.id} className="flex items-center justify-between gap-4 border-t p-4 text-sm first:border-t-0">
-                                            <span>
-                                                <span className="font-medium">Ticket #{w.ticket_number}</span> · {w.prize_name}
-                                                <span className="text-muted-foreground">
-                                                    {' '}
-                                                    · {w.kind === 'instant' ? 'instant win' : `prize ${w.position}`}
-                                                </span>
-                                            </span>
-                                            <span className="text-muted-foreground capitalize">{w.claim_status}</span>
-                                        </li>
-                                    ))}
-                                </ul>
+                                <table className="tbl">
+                                    <thead>
+                                        <tr>
+                                            <th className="pl-[18px]">Ticket</th>
+                                            <th>Prize</th>
+                                            <th>Winner</th>
+                                            <th className="pr-[18px]">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {c.winners.map((w) => (
+                                            <tr key={w.id}>
+                                                <td className="pl-[18px] font-mono text-xs">#{w.ticket_number}</td>
+                                                <td>
+                                                    {w.prize_name}
+                                                    <span className="text-subtle block text-xs">
+                                                        {w.kind === 'instant' ? 'Instant win' : `Prize ${w.position}`}
+                                                    </span>
+                                                </td>
+                                                <td className="text-muted-foreground">{w.display_name ?? '—'}</td>
+                                                <td className="pr-[18px]">
+                                                    <span
+                                                        className={cn(
+                                                            'pill',
+                                                            {
+                                                                unclaimed: 'pill-amber',
+                                                                claimed: 'pill-blue',
+                                                                paid: 'pill-green',
+                                                                forfeited: 'pill-grey',
+                                                            }[w.claim_status] ?? 'pill-grey',
+                                                        )}
+                                                    >
+                                                        {{ unclaimed: 'Unclaimed', claimed: 'Claimed', paid: 'Paid', forfeited: 'Forfeited' }[
+                                                            w.claim_status
+                                                        ] ?? w.claim_status}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
                             )}
-                        </section>
+                        </Panel>
                     </div>
 
-                    <aside className="grid content-start gap-6">
+                    <aside className="flex flex-col gap-4">
                         {published && (
-                            <section className="bg-card grid gap-2 rounded-xl border p-5 text-sm">
-                                <h2 className="flex items-center gap-2 font-semibold">
-                                    <ShieldCheck className="size-4" /> Verified draw
-                                </h2>
-                                <p className="text-muted-foreground">Fixed when you published. Anyone can check the draw on the verification page.</p>
-                                <dl className="grid gap-1">
-                                    <dt className="text-muted-foreground text-xs">Seed commitment</dt>
-                                    <dd className="font-mono text-xs break-all">{c.commitment}</dd>
+                            <Panel
+                                title={
+                                    <span className="flex items-center gap-2">
+                                        <ShieldCheck className="size-4 text-[#4ade80]" /> Verified draw
+                                    </span>
+                                }
+                                sub="Fixed when you published"
+                            >
+                                <p className="text-muted-foreground text-[13px] leading-5">
+                                    Anyone can check this draw on the verification page: the seed was committed before any ticket sold.
+                                </p>
+                                <dl className="mt-3 grid gap-2.5">
+                                    <div>
+                                        <dt className="text-subtle text-xs">Seed commitment</dt>
+                                        <dd className="mt-0.5 rounded-lg bg-black/30 px-2.5 py-2 font-mono text-[11px] leading-4 break-all text-white/80">
+                                            {c.commitment}
+                                        </dd>
+                                    </div>
                                     {c.beacon_round && (
-                                        <>
-                                            <dt className="text-muted-foreground mt-1 text-xs">drand round</dt>
-                                            <dd className="font-mono text-xs">{c.beacon_round}</dd>
-                                        </>
+                                        <div className="flex justify-between text-[13px]">
+                                            <dt className="text-muted-foreground">drand round</dt>
+                                            <dd className="font-mono">{c.beacon_round}</dd>
+                                        </div>
                                     )}
                                 </dl>
                                 {c.verify_url && (
-                                    <a href={c.verify_url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-                                        Verification page
+                                    <a
+                                        href={c.verify_url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="text-accent-ink mt-3 inline-flex items-center gap-1 text-[13px] font-semibold hover:underline"
+                                    >
+                                        Open verification page <ExternalLink className="size-3.5" />
                                     </a>
                                 )}
-                            </section>
+                            </Panel>
                         )}
-                        <section className="bg-card grid gap-2 rounded-xl border p-5 text-sm">
-                            <h2 className="font-semibold">Details</h2>
-                            <div className="flex justify-between">
-                                <span className="text-muted-foreground">Ticket numbers</span>
-                                <span className="capitalize">{c.ticket_allocation}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-muted-foreground">Limit per person</span>
-                                <span>{c.max_per_person ?? 'None'}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-muted-foreground">Draw</span>
-                                <span>{c.draw_mode === 'live' ? 'Live on stream' : 'Automatic'}</span>
-                            </div>
-                            {c.cash_alternative_pence !== null && (
-                                <div className="flex justify-between">
-                                    <span className="text-muted-foreground">Cash alternative</span>
-                                    <span>{formatPence(c.cash_alternative_pence)}</span>
-                                </div>
-                            )}
-                            {c.opens_at && (
-                                <div className="flex justify-between">
-                                    <span className="text-muted-foreground">On sale from</span>
-                                    <span>{formatDateTime(c.opens_at)}</span>
-                                </div>
-                            )}
-                        </section>
-                        <section className="flex flex-wrap gap-2">
+                        <Panel title="Details">
+                            <dl className="grid gap-2.5 text-[13px]">
+                                {[
+                                    [
+                                        'Ticket numbers',
+                                        { random: 'Random', sequential: 'Sequential', chosen: 'Picked by entrants' }[c.ticket_allocation],
+                                    ],
+                                    ['Limit per person', c.max_per_person ? c.max_per_person.toLocaleString('en-GB') : 'None'],
+                                    ['Draw', c.draw_mode === 'live' ? 'Live on stream' : 'Automatic'],
+                                    ...(c.opens_at ? [['On sale from', formatDateTime(c.opens_at)]] : []),
+                                    ...(c.published_at ? [['Published', formatDateTime(c.published_at)]] : []),
+                                ].map(([k, v]) => (
+                                    <div key={k} className="flex justify-between gap-4">
+                                        <dt className="text-muted-foreground">{k}</dt>
+                                        <dd className="text-right font-medium">{v}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </Panel>
+                        <div className="flex flex-wrap gap-2">
                             {onSale && site.canPublish && (
                                 <>
                                     <ReasonDialog
@@ -365,24 +691,31 @@ export default function CompetitionShow({ competition: c }: { competition: Compe
                                     />
                                 </>
                             )}
-                            <Button variant="ghost" onClick={() => router.post(`${url}/archive`, {}, { preserveScroll: true })}>
+                            <button
+                                type="button"
+                                className="btn btn-ghost"
+                                onClick={() => router.post(`${url}/archive`, {}, { preserveScroll: true })}
+                            >
+                                {c.archived ? <Eye className="size-[15px]" /> : <EyeOff className="size-[15px]" />}{' '}
                                 {c.archived ? 'Show on site' : 'Hide from site'}
-                            </Button>
+                            </button>
                             {!published && (
-                                <Button
-                                    variant="ghost"
-                                    className="text-destructive"
+                                <button
+                                    type="button"
+                                    className="btn btn-ghost text-[#f87171] hover:text-[#fca5a5]"
                                     onClick={() => {
-                                        if (confirm('Delete this draft?')) router.delete(url);
+                                        if (confirm('Delete this draft?')) {
+                                            router.delete(url);
+                                        }
                                     }}
                                 >
-                                    Delete draft
-                                </Button>
+                                    <Trash2 className="size-[15px]" /> Delete draft
+                                </button>
                             )}
-                        </section>
+                        </div>
                     </aside>
                 </div>
-            </div>
+            </Page>
         </AppLayout>
     );
 }

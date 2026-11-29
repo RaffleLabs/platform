@@ -143,8 +143,16 @@ class CompetitionController extends Controller
     {
         $competition->load('verity', 'prizes', 'winners', 'category');
 
+        $lines = OrderLine::where('order_lines.competition_id', $competition->id)->where('order_lines.status', 'entered');
+
         return Inertia::render('operator/competitions/show', [
             'competition' => CompetitionPresenter::detail($competition, $operator),
+            'stats' => [
+                'turnover_pence' => (int) (clone $lines)->sum('order_lines.total_pence'),
+                'orders' => (clone $lines)->distinct()->count('order_lines.order_id'),
+                'entrants' => (int) (clone $lines)->join('orders', 'orders.id', '=', 'order_lines.order_id')->distinct()->count('orders.customer_id'),
+            ],
+            'liveScreenUrl' => $competition->isPublished() ? $operator->url('/draws/'.$competition->verity_ref.'/live') : null,
         ]);
     }
 

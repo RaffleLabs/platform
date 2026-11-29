@@ -294,4 +294,13 @@ class CompetitionAdminTest extends TestCase
         $this->actingAs($this->owner)->get($this->url("/competitions/{$c->id}/edit"))
             ->assertInertia(fn (Assert $page) => $page->where('competition.prizes.1.prize_type', 'cash'));
     }
+
+    public function test_the_competition_page_shows_its_takings(): void
+    {
+        $c = $this->createDraft();
+
+        $this->actingAs($this->owner)->get($this->url("/competitions/{$c->id}"))->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('operator/competitions/show')
+                ->where('stats.turnover_pence', 0)->where('stats.entrants', 0)->where('liveScreenUrl', null));
+    }
 }
