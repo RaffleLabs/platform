@@ -11,6 +11,7 @@ import {
     ExternalLink,
     Gauge,
     Globe,
+    Inbox,
     LayoutGrid,
     ListChecks,
     Palette,
@@ -32,6 +33,7 @@ const adminNavItems: NavItem[] = [
     { title: 'Overview', url: '/admin', icon: ShieldCheck, exact: true },
     { title: 'Operators', url: '/admin/operators', icon: Building2 },
     { title: 'Reports', url: '/admin/reports', icon: BarChart3 },
+    { title: 'Enquiries', url: '/admin/enquiries', icon: Inbox },
     { title: 'Plans & add-ons', url: '/admin/catalog', icon: Receipt },
 ];
 

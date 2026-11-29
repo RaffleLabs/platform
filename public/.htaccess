@@ -9,10 +9,8 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    # (No trailing-slash redirect here: rafflelabs.co.uk's pages live at URLs ending in "/" and the app
+    # redirects to those itself; see App\Http\Middleware\MarketingTrailingSlash.)
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d

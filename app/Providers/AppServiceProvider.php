@@ -5,10 +5,12 @@ namespace App\Providers;
 use App\Domains\DnsLookup;
 use App\Domains\SystemDnsLookup;
 use App\Listeners\RecordVerityWinner;
+use App\Marketing\MarketingContent;
 use App\Tenancy\CentralMigrator;
 use App\Tenancy\CurrentOperator;
 use App\Tenancy\OperatorDatabase;
 use App\Tenancy\VerityPlatform;
+use App\View\MarketingComposer;
 use App\View\StorefrontComposer;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\View;
@@ -24,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(CurrentOperator::class);
         $this->app->scoped(OperatorDatabase::class);
         $this->app->bind(DnsLookup::class, SystemDnsLookup::class);
+        $this->app->scoped(MarketingContent::class);
 
         // `php artisan migrate` is the central database: keep Verity's tables out of it.
         $this->app->extend('migrator', fn ($migrator, $app) => new CentralMigrator(
@@ -38,5 +41,6 @@ class AppServiceProvider extends ServiceProvider
         Event::listen([WinnerDrawn::class, InstantWinRevealed::class, PrizeForfeited::class], RecordVerityWinner::class);
 
         View::composer(['storefront.*', 'components.sf.*'], StorefrontComposer::class);
+        View::composer(['marketing.*', 'components.mk.*'], MarketingComposer::class);
     }
 }
