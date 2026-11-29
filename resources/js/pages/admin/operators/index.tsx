@@ -1,4 +1,4 @@
-import { hash } from '@/components/dash/thumb';
+import { EmptyState, Page, PageHeader } from '@/components/dash/page';
 import InputError from '@/components/input-error';
 import { StatusBadge } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
@@ -15,8 +15,11 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
+import { formatPence } from '@/lib/money';
+import { cn } from '@/lib/utils';
 import { type BreadcrumbItem, type Operator } from '@/types';
 import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Building2, ChevronRight, Search } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -157,42 +160,98 @@ function NewOperator({ plans, packages }: { plans: Option[]; packages: Option[] 
     );
 }
 
+type Row = {
+    id: number;
+    name: string;
+    slug: string;
+    status: Operator['status'];
+    billing_model: 'monthly' | 'done_for_you' | null;
+    plan: string | null;
+    package: string | null;
+    users_count: number;
+    colour: string;
+    logo: string | null;
+    host: string;
+    sales_pence: number;
+    created_at: string | null;
+};
+
+const TABS: { value: string | null; label: string }[] = [
+    { value: null, label: 'All' },
+    { value: 'live', label: 'Live' },
+    { value: 'onboarding', label: 'Onboarding' },
+    { value: 'paused', label: 'Paused' },
+    { value: 'suspended', label: 'Suspended' },
+];
+
+const ago = (iso: string | null) => {
+    if (!iso) return '—';
+    const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+    if (days < 1) return 'Today';
+    if (days < 2) return 'Yesterday';
+    if (days < 31) return `${days} days ago`;
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' });
+};
+
 export default function OperatorsIndex({
     operators,
+    counts,
     filters,
     plans,
     packages,
 }: {
-    operators: Paginated<Operator>;
-    filters: { q: string };
+    operators: Paginated<Row>;
+    counts: Record<string, number>;
+    filters: { q: string; status: string | null };
     plans: Option[];
     packages: Option[];
 }) {
     const [q, setQ] = useState(filters.q ?? '');
+    const go = (params: { q?: string; status?: string | null }) =>
+        router.get(
+            route('admin.operators.index'),
+            Object.fromEntries(Object.entries({ q: filters.q, status: filters.status, ...params }).filter(([, v]) => v)),
+            { preserveState: true, replace: true },
+        );
     const search = (e: FormEvent) => {
         e.preventDefault();
-        router.get(route('admin.operators.index'), { q }, { preserveState: true, replace: true });
+        go({ q });
     };
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Operators" />
-            <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                    <h1 className="font-display text-[26px] leading-8 font-bold">
-                        Operators <span className="text-muted-foreground text-base font-normal">({operators.total})</span>
-                    </h1>
-                    <div className="flex gap-2">
-                        <form onSubmit={search}>
-                            <Input
-                                aria-label="Search operators"
-                                placeholder="Search name or slug"
-                                value={q}
-                                onChange={(e) => setQ(e.target.value)}
-                                className="w-64"
-                            />
-                        </form>
-                        <NewOperator plans={plans} packages={packages} />
+            <Page>
+                <PageHeader
+                    title="Operators"
+                    sub={`${counts.all ?? 0} ${counts.all === 1 ? 'site' : 'sites'} on the platform · ${counts.live ?? 0} live`}
+                    actions={<NewOperator plans={plans} packages={packages} />}
+                />
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="seg max-w-full overflow-x-auto" role="tablist" aria-label="Filter by status">
+                        {TABS.map((t) => (
+                            <button
+                                key={t.label}
+                                type="button"
+                                role="tab"
+                                aria-selected={filters.status === t.value}
+                                className={cn(filters.status === t.value && 'on')}
+                                onClick={() => go({ status: t.value })}
+                            >
+                                {t.label}
+                                <span className="text-subtle ml-1 tabular-nums">{counts[t.value ?? 'all'] ?? 0}</span>
+                            </button>
+                        ))}
                     </div>
+                    <form onSubmit={search} className="relative">
+                        <Search className="text-subtle pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+                        <Input
+                            aria-label="Search operators"
+                            placeholder="Search name or address"
+                            value={q}
+                            onChange={(e) => setQ(e.target.value)}
+                            className="w-72 max-w-full pl-9"
+                        />
+                    </form>
                 </div>
                 <div className="panel overflow-x-auto">
                     <table className="tbl w-full">
@@ -200,16 +259,22 @@ export default function OperatorsIndex({
                             <tr>
                                 <th>Operator</th>
                                 <th>Status</th>
-                                <th>Billing</th>
-                                <th>Plan / package</th>
-                                <th>Team</th>
+                                <th>Plan</th>
+                                <th className="text-right">Sales (30 days)</th>
+                                <th className="text-right">Team</th>
+                                <th>Joined</th>
+                                <th className="w-10" />
                             </tr>
                         </thead>
                         <tbody>
                             {operators.data.length === 0 && (
                                 <tr>
-                                    <td colSpan={5} className="text-muted-foreground p-6 text-center">
-                                        No operators found.
+                                    <td colSpan={7}>
+                                        <EmptyState
+                                            icon={<Building2 className="size-5" />}
+                                            title="No operators found"
+                                            body={filters.q ? `Nothing matches “${filters.q}”.` : 'No sites have this status.'}
+                                        />
                                     </td>
                                 </tr>
                             )}
@@ -218,31 +283,37 @@ export default function OperatorsIndex({
                                     <td>
                                         <div className="flex items-center gap-3">
                                             <span
-                                                className="grid size-8 flex-none place-items-center rounded-lg text-[13px] font-bold text-black"
-                                                style={{ background: `hsl(${hash(o.slug) % 360} 75% 70%)` }}
+                                                className="grid size-9 flex-none place-items-center overflow-hidden rounded-xl border border-white/10 text-[13px] font-bold text-white"
+                                                style={{ background: o.logo ? '#0b0c0e' : o.colour }}
                                             >
-                                                {o.name.charAt(0)}
+                                                {o.logo ? <img src={o.logo} alt="" className="max-h-7 max-w-7 object-contain" /> : o.name.charAt(0)}
                                             </span>
                                             <div className="min-w-0">
                                                 <Link href={route('admin.operators.show', o.slug)} className="font-semibold group-hover:underline">
                                                     {o.name}
                                                 </Link>
-                                                <div className="text-subtle font-mono text-xs">{o.slug}</div>
+                                                <div className="text-subtle truncate text-xs">{o.host}</div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
                                         <StatusBadge status={o.status} />
                                     </td>
-                                    <td>{o.billing_model === 'done_for_you' ? 'Done for you' : 'Pay monthly'}</td>
                                     <td>
-                                        {(o.plan?.name ?? o.package?.name) ? (
-                                            <span className="pill pill-grey">{o.plan?.name ?? o.package?.name}</span>
+                                        {(o.plan ?? o.package) ? (
+                                            <span className="pill pill-grey">{o.plan ?? o.package}</span>
                                         ) : (
-                                            <span className="text-subtle">—</span>
+                                            <span className="text-subtle">{o.billing_model === 'done_for_you' ? 'Done for you' : 'No plan'}</span>
                                         )}
                                     </td>
-                                    <td className="tabular-nums">{o.users_count ?? 0}</td>
+                                    <td className={cn('text-right tabular-nums', o.sales_pence === 0 && 'text-subtle')}>
+                                        {formatPence(o.sales_pence)}
+                                    </td>
+                                    <td className="text-right tabular-nums">{o.users_count}</td>
+                                    <td className="text-muted-foreground whitespace-nowrap">{ago(o.created_at)}</td>
+                                    <td>
+                                        <ChevronRight className="text-subtle size-4 transition-transform group-hover:translate-x-0.5" />
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
@@ -255,13 +326,13 @@ export default function OperatorsIndex({
                                 key={i}
                                 href={l.url ?? '#'}
                                 preserveScroll
-                                className={`rounded-md border px-3 py-1 text-sm ${l.active ? 'bg-primary text-primary-foreground' : ''} ${l.url ? '' : 'pointer-events-none opacity-50'}`}
+                                className={cn(l.active && 'on', !l.url && 'pointer-events-none opacity-50')}
                                 dangerouslySetInnerHTML={{ __html: l.label }}
                             />
                         ))}
                     </nav>
                 )}
-            </div>
+            </Page>
         </AppLayout>
     );
 }

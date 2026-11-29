@@ -97,7 +97,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         form.put(route('admin.catalog.plans.update', plan.id), { preserveScroll: true });
     };
     return (
-        <form onSubmit={submit} className="panel grid gap-4 p-5">
+        <form onSubmit={submit} className="panel grid content-start gap-4 p-5">
             <div className="flex items-center justify-between">
                 <Input
                     aria-label="Plan name"
@@ -147,7 +147,7 @@ function PackageCard({ pkg }: { pkg: Package }) {
         form.put(route('admin.catalog.packages.update', pkg.id), { preserveScroll: true });
     };
     return (
-        <form onSubmit={submit} className="panel grid gap-4 p-5">
+        <form onSubmit={submit} className="panel grid content-start gap-4 p-5">
             <div className="flex items-center justify-between">
                 <Input
                     aria-label="Package name"

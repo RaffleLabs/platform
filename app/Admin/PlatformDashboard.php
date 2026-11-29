@@ -64,6 +64,50 @@ final class PlatformDashboard
         ];
     }
 
+    /**
+     * One operator's numbers for its admin page: sales and fees for the last 30 days (against the 30 before), all-time
+     * takings, a daily chart and the latest charged orders. All from the central fee ledger.
+     *
+     * @return array<string, mixed>
+     */
+    public function operator(Operator $operator): array
+    {
+        $from30 = $this->now->subDays(30);
+        $fees = PlatformFee::where('operator_id', $operator->id)->where('charged_at', '>=', $this->now->subDays(60)->utc())
+            ->get(['order_reference', 'order_total_pence', 'fee_pence', 'charged_at']);
+        [$recent, $before] = $fees->partition(fn ($f) => $f->charged_at->gte($from30));
+        $daily = $this->dailySales($recent, 30);
+        $spark = array_slice($daily, -14);
+
+        return [
+            'kpis' => [
+                $this->compare('sales', 'Ticket sales (30 days)', (int) $recent->sum('order_total_pence'), (int) $before->sum('order_total_pence'), array_column($spark, 'sales')),
+                $this->compare('fees', 'Order fees (30 days)', (int) $recent->sum('fee_pence'), (int) $before->sum('fee_pence'), array_column($spark, 'fees')),
+                ['key' => 'orders', 'label' => 'Paid orders (30 days)', 'value' => $recent->count(), 'money' => false,
+                    'note' => $before->count() > 0 ? $before->count().' the 30 days before' : 'None the 30 days before', 'trend' => $recent->count() >= $before->count() ? 'up' : 'down', 'spark' => []],
+                ['key' => 'all', 'label' => 'Ticket sales (all time)', 'value' => (int) PlatformFee::where('operator_id', $operator->id)->sum('order_total_pence'), 'money' => true,
+                    'note' => 'Since joining '.$operator->created_at?->setTimezone(LocalTime::zone())->format('j M Y'), 'trend' => 'flat', 'spark' => []],
+            ],
+            'series' => array_map(fn ($d) => ['label' => $d['label'], 'pence' => $d['sales']], $daily),
+            'recent' => PlatformFee::where('operator_id', $operator->id)->latest('charged_at')->limit(8)
+                ->get(['order_reference', 'order_total_pence', 'fee_pence', 'charged_at'])
+                ->map(fn ($f) => ['reference' => $f->order_reference, 'total_pence' => $f->order_total_pence, 'fee_pence' => $f->fee_pence, 'charged_at' => $f->charged_at->toIso8601String()])
+                ->all(),
+        ];
+    }
+
+    /**
+     * Ticket sales per operator over the last 30 days, for the operators list.
+     *
+     * @return array<int, int>
+     */
+    public function salesByOperator(): array
+    {
+        return PlatformFee::where('charged_at', '>=', $this->now->subDays(30)->utc())
+            ->groupBy('operator_id')->selectRaw('operator_id, sum(order_total_pence) as total')
+            ->pluck('total', 'operator_id')->map(fn ($v) => (int) $v)->all();
+    }
+
     /** @param list<int> $spark @return array<string, mixed> */
     private function compare(string $key, string $label, int $value, int $before, array $spark): array
     {

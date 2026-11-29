@@ -1,8 +1,11 @@
+import { EmptyState } from '@/components/dash/page';
 import { Pagination, type Paginated } from '@/components/pagination';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
+import { cn } from '@/lib/utils';
 import { Head, router } from '@inertiajs/react';
+import { Inbox, Mail } from 'lucide-react';
 
 type Enquiry = {
     id: number;
@@ -55,7 +58,26 @@ export default function AdminEnquiries({
                             Forms sent from rafflelabs.co.uk. {open === 1 ? '1 needs a reply.' : `${open} need a reply.`}
                         </p>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
+                        <div className="seg" role="tablist" aria-label="Show">
+                            {(
+                                [
+                                    ['open', `Needs a reply${open ? ` · ${open}` : ''}`],
+                                    ['all', 'All'],
+                                ] as const
+                            ).map(([v, l]) => (
+                                <button
+                                    key={v}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={filters.show === v}
+                                    className={cn(filters.show === v && 'on')}
+                                    onClick={() => filter({ show: v })}
+                                >
+                                    {l}
+                                </button>
+                            ))}
+                        </div>
                         <select
                             aria-label="Form"
                             className="field h-9 w-auto pr-8 text-[13px]"
@@ -69,49 +91,62 @@ export default function AdminEnquiries({
                                 </option>
                             ))}
                         </select>
-                        <select
-                            aria-label="Show"
-                            className="field h-9 w-auto pr-8 text-[13px]"
-                            value={filters.show}
-                            onChange={(e) => filter({ show: e.target.value as Filters['show'] })}
-                        >
-                            <option value="open">Needs a reply</option>
-                            <option value="all">All</option>
-                        </select>
                     </div>
                 </div>
 
                 {enquiries.data.length === 0 ? (
-                    <div className="panel text-muted-foreground p-8 text-center text-sm">No enquiries here.</div>
+                    <div className="panel">
+                        <EmptyState
+                            icon={<Inbox className="size-5" />}
+                            title={filters.show === 'open' ? 'All caught up' : 'No enquiries yet'}
+                            body={
+                                filters.show === 'open'
+                                    ? 'Every enquiry has a reply. New ones from rafflelabs.co.uk land here.'
+                                    : 'Forms sent from rafflelabs.co.uk land here.'
+                            }
+                        />
+                    </div>
                 ) : (
                     <div className="flex flex-col gap-3">
                         {enquiries.data.map((e) => (
-                            <article key={e.id} className="panel p-4">
+                            <article key={e.id} className={cn('panel p-4 md:p-5', e.handled && 'opacity-70')}>
                                 <div className="flex flex-wrap items-start justify-between gap-3">
-                                    <div className="flex flex-col gap-1">
-                                        <div className="flex flex-wrap items-center gap-2">
-                                            <span className="font-medium">{e.name}</span>
-                                            <Badge variant="secondary">{e.type_label}</Badge>
-                                            {e.handled && <Badge variant="outline">Replied</Badge>}
+                                    <div className="flex min-w-0 gap-3">
+                                        <span className="bg-primary/10 text-accent-ink grid size-9 flex-none place-items-center rounded-full text-[13px] font-bold">
+                                            {e.name.charAt(0).toUpperCase()}
+                                        </span>
+                                        <div className="flex min-w-0 flex-col gap-1">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <span className="font-medium">{e.name}</span>
+                                                <Badge variant="secondary">{e.type_label}</Badge>
+                                                {e.handled && <Badge variant="outline">Replied</Badge>}
+                                            </div>
+                                            <div className="text-muted-foreground text-sm">
+                                                <a className="underline" href={`mailto:${e.email}`}>
+                                                    {e.email}
+                                                </a>
+                                                {e.phone && <> · {e.phone}</>}
+                                                {e.company && <> · {e.company}</>}
+                                                {e.website && <> · {e.website}</>}
+                                            </div>
+                                            {e.volume && <div className="text-sm">Monthly volume: {e.volume}</div>}
                                         </div>
-                                        <div className="text-muted-foreground text-sm">
-                                            <a className="underline" href={`mailto:${e.email}`}>
-                                                {e.email}
-                                            </a>
-                                            {e.phone && <> · {e.phone}</>}
-                                            {e.company && <> · {e.company}</>}
-                                            {e.website && <> · {e.website}</>}
-                                        </div>
-                                        {e.volume && <div className="text-sm">Monthly volume: {e.volume}</div>}
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <span className="text-muted-foreground text-xs">{e.received}</span>
+                                        <a className="btn btn-sm" href={`mailto:${e.email}?subject=${encodeURIComponent('Your RaffleLabs enquiry')}`}>
+                                            <Mail className="size-3.5" /> Reply
+                                        </a>
                                         <Button size="sm" variant={e.handled ? 'outline' : 'default'} onClick={() => mark(e)}>
                                             {e.handled ? 'Reopen' : 'Mark replied'}
                                         </Button>
                                     </div>
                                 </div>
-                                {e.message && <p className="mt-3 text-sm whitespace-pre-line">{e.message}</p>}
+                                {e.message && (
+                                    <p className="mt-3 rounded-lg border border-white/[.06] bg-white/[.02] p-3 text-sm whitespace-pre-line">
+                                        {e.message}
+                                    </p>
+                                )}
                                 {e.page && <p className="text-muted-foreground mt-2 text-xs">Sent from {e.page}</p>}
                             </article>
                         ))}
