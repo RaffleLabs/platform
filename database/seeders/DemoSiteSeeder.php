@@ -10,7 +10,7 @@ use App\Tenancy\OperatorDatabase;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
-/** Local only: a demo operator's database with categories and a few competitions (published on the local beacon). */
+/** Local and staging (platform:demo): a demo operator's database with categories and a few competitions (published on the local beacon). */
 class DemoSiteSeeder extends Seeder
 {
     public function run(): void
