@@ -10,6 +10,6 @@ class AllowDashboardFramingTest extends TestCase
     {
         config(['platform.app_host' => 'app.example.test', 'platform.site_scheme' => 'https']);
 
-        $this->get('/up')->assertHeader('Content-Security-Policy', "frame-ancestors 'self' https://app.example.test");
+        $this->get('/up')->assertHeader('Content-Security-Policy', "frame-ancestors 'self' app.example.test:*");
     }
 }

@@ -18,7 +18,8 @@ class AllowDashboardFraming
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);
-        $dashboard = config('platform.site_scheme').'://'.config('platform.app_host');
+        // A host with no scheme takes the page's own scheme, so this works over http locally and https live.
+        $dashboard = config('platform.app_host').':*';
         if (! $response->headers->has('Content-Security-Policy')) {
             $response->headers->set('Content-Security-Policy', "frame-ancestors 'self' {$dashboard}");
         }

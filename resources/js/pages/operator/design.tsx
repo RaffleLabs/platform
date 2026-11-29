@@ -87,7 +87,16 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
-        form.post(`${base}/design`, { forceFormData: true, preserveScroll: true });
+        form.post(`${base}/design`, {
+            forceFormData: true,
+            preserveScroll: true,
+            // What was just saved is the new starting point, so "not saved yet" and the Save button reset.
+            onSuccess: () => {
+                const saved = { ...form.data, logo: null, remove_logo: false };
+                form.setDefaults(saved);
+                form.setData(saved);
+            },
+        });
     };
     const select = 'border-input bg-background h-9 w-full rounded-md border px-2 text-sm';
 

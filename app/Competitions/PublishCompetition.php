@@ -96,6 +96,10 @@ class PublishCompetition
             if (trim($prize->name) === '' || $prize->quantity < 1) {
                 $errors['prizes'] = 'Every prize needs a name and a quantity of at least 1.';
             }
+            // Cash and site credit are paid out by value, so a winner of a £0 cash or credit prize would get nothing.
+            if (in_array($prize->prize_type, ['cash', 'credit'], true) && (int) $prize->value_pence < 1) {
+                $errors['prizes'] = 'Cash and site credit prizes need a value, so winners know what they get.';
+            }
         }
         if ($errors) {
             throw ValidationException::withMessages($errors);

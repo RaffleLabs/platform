@@ -94,6 +94,11 @@ function ReasonDialog({
                             onChange={(e) => form.setData('reason', e.target.value)}
                         />
                     </Field>
+                    {(form.errors as Record<string, string>).competition && (
+                        <div role="alert" className="rounded-[10px] border border-red-500/30 bg-red-500/10 px-3 py-2 text-[13px] text-red-200">
+                            {(form.errors as Record<string, string>).competition}
+                        </div>
+                    )}
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <button type="button" className="btn btn-ghost">
