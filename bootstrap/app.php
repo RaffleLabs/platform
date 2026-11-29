@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AllowDashboardFraming;
 use App\Http\Middleware\EnterOperatorAdmin;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\KeepOutOfSearch;
@@ -20,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->append(KeepOutOfSearch::class);
+        $middleware->append(AllowDashboardFraming::class);
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
