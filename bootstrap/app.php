@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnterOperatorAdmin;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\KeepOutOfSearch;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(KeepOutOfSearch::class);
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,

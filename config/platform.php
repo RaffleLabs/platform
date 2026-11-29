@@ -10,6 +10,9 @@ return [
     // Where rafflelabs.co.uk's contact, demo, payments, licensing and funding forms are emailed.
     'enquiries_to' => env('PLATFORM_ENQUIRIES_TO', 'info@rafflelabs.co.uk'),
 
+    // Staging and test copies: ask search engines not to index anything (see KeepOutOfSearch).
+    'noindex' => (bool) env('PLATFORM_NOINDEX', false),
+
     // How operators' sites are addressed in links and emails (http and a port only for local development).
     'site_scheme' => env('PLATFORM_SITE_SCHEME', 'https'),
     'site_port' => env('PLATFORM_SITE_PORT'),
