@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Tenancy\CurrentOperator;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -47,6 +48,26 @@ class HandleInertiaRequests extends Middleware
                 'isPlatformAdmin' => (bool) $request->user()?->isPlatformAdmin(),
             ],
             'flash' => ['success' => fn () => $request->session()->get('success')],
+            // The operator whose admin this is (/sites/{operator}/…), and the user's other sites for the switcher.
+            'site' => function () use ($request) {
+                $operator = app(CurrentOperator::class)->get();
+                if ($operator === null || ! $request->routeIs('operator.*')) {
+                    return null;
+                }
+                $role = $request->user()?->roleAt($operator);
+
+                return [
+                    'id' => $operator->id,
+                    'slug' => $operator->slug,
+                    'name' => $operator->name,
+                    'status' => $operator->status,
+                    'role' => $role ?? ($request->user()?->isPlatformAdmin() ? 'rafflelabs' : null),
+                    'canPublish' => in_array($role, ['owner', 'admin'], true) || (bool) $request->user()?->isPlatformAdmin(),
+                    'url' => 'https://'.$operator->primaryHost(),
+                ];
+            },
+            'sites' => fn () => $request->user()?->operators()->orderBy('name')->get(['operators.id', 'operators.slug', 'operators.name'])
+                ->map(fn ($o) => $o->only('id', 'slug', 'name'))->values() ?? [],
         ]);
     }
 }

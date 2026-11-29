@@ -1,0 +1,46 @@
+{
+  "about": "Spec §16.2 known answers for external draws. seal = hex(SHA-256(\"VERITY-EXTERNAL-SEAL|\" || ref || \"|\" || entries_hash || \"|\" || tool_name || \"|\" || tool_url)); draw_seed = hex(SHA-256(\"VERITY-EXTERNAL|\" || ref || \"|\" || entries_hash || \"|\" || ticket)), UTF-8, ticket in decimal. Checked by the PHP, browser and Python verifiers.",
+  "seal": [
+    {
+      "ref": "VTY-EXAMPLE",
+      "entries_hash": "a4b1c3e8f0d2a9b7c6e5d4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3",
+      "tool_name": "random.org",
+      "tool_url": "https://www.random.org/integers/",
+      "seal": "6283183d15f252253e1173eec2737182f01f6f47aea19ff136c214d9f7105748"
+    },
+    {
+      "ref": "WDS-BMW-E46",
+      "entries_hash": "0ffb9d37855907482f339ed695f71efb5328547f37878c07fe26d11fde8f56b4",
+      "tool_name": "Google random number generator",
+      "tool_url": "https://www.google.com/search?q=random+number",
+      "seal": "15fc311115d0d699c430bae6f203514a507263d458570958d853ba941348b33f"
+    },
+    {
+      "ref": "VTY-UNICODE",
+      "entries_hash": "0ffb9d37855907482f339ed695f71efb5328547f37878c07fe26d11fde8f56b4",
+      "tool_name": "Würfel – dice app",
+      "tool_url": "https://example.com/dice?x=1&y=2",
+      "seal": "4774156420940bf83853ea646e99b0ecc06d5ff2e600da020150af9c4682668b"
+    }
+  ],
+  "draw_seed": [
+    {
+      "ref": "VTY-EXAMPLE",
+      "entries_hash": "a4b1c3e8f0d2a9b7c6e5d4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3",
+      "ticket": 1,
+      "draw_seed": "4d1e93fc3dbb7db129191fad0d5440d15c6b04c36866bc8cb09077a65ec3a54e"
+    },
+    {
+      "ref": "VTY-EXAMPLE",
+      "entries_hash": "a4b1c3e8f0d2a9b7c6e5d4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3",
+      "ticket": 417,
+      "draw_seed": "d2f5f978b9999d5ca963149841644a1904904015f311c9b53703438d7d674a89"
+    },
+    {
+      "ref": "WDS-BMW-E46",
+      "entries_hash": "0ffb9d37855907482f339ed695f71efb5328547f37878c07fe26d11fde8f56b4",
+      "ticket": 749,
+      "draw_seed": "acd1cd0b5d15e333bde0e7732cc19963dcd2ba1291b8dab9ffd852e20b883a10"
+    }
+  ]
+}

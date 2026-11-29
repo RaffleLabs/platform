@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/react-starter-kit",
+    "name": "rafflelabs/platform",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "RaffleLabs pay-monthly competition website platform",
     "keywords": [
         "laravel",
         "framework"
@@ -13,7 +13,9 @@
         "inertiajs/inertia-laravel": "^2.0",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
-        "tightenco/ziggy": "^2.4"
+        "tightenco/ziggy": "^2.4",
+        "rafflelabs/verity": "4.1.0",
+        "ext-gmp": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -72,5 +74,17 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/verity",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "rafflelabs/verity": "4.1.0"
+                }
+            }
+        }
+    ]
 }

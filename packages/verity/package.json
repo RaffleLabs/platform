@@ -1,0 +1,24 @@
+{
+  "name": "@rafflelabs/verity-verifier",
+  "version": "4.1.0",
+  "private": true,
+  "description": "Verity browser verifier: framework-free ES modules that re-run a published draw (VERITY-1/2/3, drand BLS, redraw R2).",
+  "type": "module",
+  "exports": {
+    ".": "./resources/js/index.js",
+    "./verify-page": "./resources/js/verify-page/verity-verify.js"
+  },
+  "files": [
+    "resources/js/*.js",
+    "resources/js/verify-page/"
+  ],
+  "scripts": {
+    "test": "node --test resources/js/tests/*.test.mjs && node resources/js/tests/check-r2-cases.mjs verifiers/python/tests/fixtures/r2-independent.json",
+    "manifest": "node tools/manifest/manifest.mjs --write",
+    "manifest:check": "node tools/manifest/manifest.mjs --check",
+    "scan:secrets": "node tools/secret-scan/scan.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

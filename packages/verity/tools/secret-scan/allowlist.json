@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "high-entropy-hex",
+    "path": "^(src/Engine/Drand\\.php|resources/js/drand\\.js|verifiers/python/verity_ref/drand\\.py|config/verity\\.php)$",
+    "reason": "public drand quicknet chain hash, public key and BLS12-381 curve constants"
+  },
+  {
+    "rule": "high-entropy-hex",
+    "path": "^(docs/verity/(test-vectors(-v3|-external)?\\.json$|evidence/)|tests/Fixtures/|verifiers/python/tests/|resources/js/tests/)",
+    "reason": "published known-answer vectors, NIST CAVP DRBG vectors, real public drand rounds and fixture records made by the test suite (fixed test seeds, never used for a real draw)"
+  },
+  {
+    "rule": "high-entropy-hex",
+    "path": "^(tests/(Unit|Feature)/|tests/TestCase\\.php$|tools/vectors/|tools/provenance/|SOURCE-MANIFEST\\.txt$|example/)",
+    "reason": "test seeds, pinned SHA-256 file and code hashes (public digests, not secrets)"
+  },
+  {
+    "rule": "*",
+    "path": "^(phpunit(\\.production)?\\.xml|testbench\\.yaml)$",
+    "reason": "throwaway keys for the test suite only (an in-memory database; never a real site's APP_KEY or VERITY_SEED_KEY)"
+  },
+  {
+    "rule": "assigned-secret",
+    "path": "^\\.github/workflows/ci\\.yml$",
+    "reason": "passwords for the throwaway MySQL service container CI starts and discards on every run (no real database)"
+  },
+  {
+    "rule": "*",
+    "path": "^tools/secret-scan/scan\\.test\\.mjs$",
+    "reason": "the scanner's own tests: fake secrets it must find"
+  }
+]

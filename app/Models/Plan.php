@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use App\Models\Concerns\Audited;
+use App\Models\Concerns\UsesCentralConnection;
 use Illuminate\Database\Eloquent\Model;
 
 class Plan extends Model
 {
-    use Audited;
+    use Audited, UsesCentralConnection;
 
     protected $guarded = ['id'];
 

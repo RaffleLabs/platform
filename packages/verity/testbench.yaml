@@ -1,0 +1,13 @@
+# Orchestra Testbench: lets `vendor/bin/testbench verity:…` run the package's commands from this
+# repository (the evidence script, the example cycle) against a throwaway Laravel skeleton.
+providers:
+  - RaffleLabs\Verity\VerityServiceProvider
+
+migrations: true
+
+env:
+  - APP_KEY="base64:2fl+Ktvkfl+Fuz4Qp/A75G2RTiWVA/ZoKZvp6fiiM10="
+  - DB_CONNECTION=sqlite
+  - DB_DATABASE=":memory:"
+  - CACHE_STORE=array
+  - MAIL_MAILER=array

@@ -20,6 +20,8 @@ export interface NavItem {
     url: string;
     icon?: LucideIcon | null;
     isActive?: boolean;
+    /** Only active on exactly this URL (an overview whose URL prefixes its siblings'). */
+    exact?: boolean;
 }
 
 export interface SharedData {
@@ -27,6 +29,8 @@ export interface SharedData {
     quote: { message: string; author: string };
     auth: Auth;
     flash: { success?: string | null };
+    site: Site | null;
+    sites: { id: number; slug: string; name: string }[];
     [key: string]: unknown;
 }
 
@@ -86,4 +90,64 @@ export interface Operator {
     package?: { id: number; name: string } | null;
     users_count?: number;
     created_at?: string;
+}
+
+export interface Site {
+    id: number;
+    slug: string;
+    name: string;
+    status: Operator['status'];
+    role: 'owner' | 'admin' | 'staff' | 'rafflelabs' | null;
+    canPublish: boolean;
+    url: string;
+}
+
+export type CompetitionStatus = 'draft' | 'scheduled' | 'live' | 'sold_out' | 'paused' | 'closed' | 'drawn' | 'carried' | 'void';
+
+export interface CompetitionRow {
+    id: number;
+    title: string;
+    ref: string | null;
+    status: CompetitionStatus;
+    category: string | null;
+    ticket_price_pence: number;
+    max_tickets: number;
+    sold: number;
+    closes_at: string | null;
+    image_url: string | null;
+    is_featured: boolean;
+    archived: boolean;
+}
+
+export interface WinnerRow {
+    id: number;
+    kind: 'end' | 'instant';
+    position: number | null;
+    ticket_number: number;
+    prize_name: string;
+    prize_value_pence: number;
+    owner_ref: string;
+    display_name: string | null;
+    claim_status: 'unclaimed' | 'claimed' | 'paid' | 'forfeited';
+    notes: string | null;
+    won_at: string | null;
+    competition?: { id: number; title: string } | null;
+}
+
+export interface CompetitionDetail extends CompetitionRow {
+    slug: string;
+    subtitle: string | null;
+    draw_mode: 'auto' | 'live';
+    ticket_allocation: 'random' | 'sequential' | 'chosen';
+    max_per_person: number | null;
+    opens_at: string | null;
+    published_at: string | null;
+    cash_alternative_pence: number | null;
+    commitment: string | null;
+    beacon_round: number | null;
+    drawn_at: string | null;
+    site_url: string | null;
+    verify_url: string | null;
+    prizes: { id: number; kind: 'end' | 'instant'; name: string; value_pence: number; quantity: number }[];
+    winners: WinnerRow[];
 }

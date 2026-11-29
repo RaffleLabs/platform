@@ -21,6 +21,12 @@
         <env name="APP_ENV" value="testing"/>
         <env name="APP_URL" value="http://localhost" force="true"/>
         <env name="PLATFORM_APP_HOST" value="localhost" force="true"/>
+        <env name="OPERATOR_DB_DRIVER" value="sqlite" force="true"/>
+        <env name="OPERATOR_DB_PATH" value="storage/framework/testing/operators" force="true"/>
+        <env name="VERITY_BEACON" value="local" force="true"/>
+        <env name="VERITY_SEED_KEY" value="base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=" force="true"/>
+        <env name="VERITY_OWNER_PEPPER" value="7e2f0c1d9a8b4c3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e" force="true"/>
+        <env name="VERITY_TSA_URL" value="" force="true"/>
         <env name="PLATFORM_ROOT_DOMAIN" value="rafflelabs.test" force="true"/>
         <env name="PLATFORM_MARKETING_HOST" value="rafflelabs.test" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>

@@ -1,0 +1,239 @@
+<?php
+
+namespace Tests\Feature\Competitions;
+
+use App\Competitions\PublishCompetition;
+use App\Models\Operator;
+use App\Models\Tenant\Competition;
+use App\Models\Tenant\Winner;
+use App\Models\User;
+use App\Support\LocalTime;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
+use Inertia\Testing\AssertableInertia as Assert;
+use RaffleLabs\Verity\Facades\Verity;
+use RaffleLabs\Verity\Models\Competition as VerityCompetition;
+use Tests\Concerns\WithOperators;
+use Tests\TestCase;
+
+class CompetitionAdminTest extends TestCase
+{
+    use RefreshDatabase, WithOperators;
+
+    private Operator $operator;
+
+    private User $owner;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->operator = $this->makeOperator();
+        $this->owner = User::factory()->create();
+        $this->operator->users()->attach($this->owner->id, ['role' => 'owner']);
+    }
+
+    /** @return array<string, mixed> */
+    private function draft(array $overrides = []): array
+    {
+        return $overrides + [
+            'title' => 'Audi RS3 or £40,000',
+            'subtitle' => 'Cash alternative available',
+            'description' => 'A brand new RS3.',
+            'ticket_price' => '2.49',
+            'max_tickets' => 5000,
+            'max_per_person' => 100,
+            'closes_at' => LocalTime::toInput(now()->addDays(7)),
+            'draw_mode' => 'auto',
+            'ticket_allocation' => 'random',
+            'cash_alternative' => '40,000',
+            'prizes' => [
+                ['kind' => 'end', 'name' => 'Audi RS3', 'value' => '45000', 'quantity' => 1],
+                ['kind' => 'instant', 'name' => '£10 site credit', 'value' => '10', 'quantity' => 20],
+            ],
+        ];
+    }
+
+    private function url(string $path = ''): string
+    {
+        return "/sites/{$this->operator->slug}{$path}";
+    }
+
+    private function createDraft(array $overrides = []): Competition
+    {
+        $this->actingAs($this->owner)->post($this->url('/competitions'), $this->draft($overrides))->assertSessionHasNoErrors()->assertRedirect();
+
+        return $this->inOperator($this->operator, fn () => Competition::with('prizes')->latest('id')->firstOrFail());
+    }
+
+    public function test_the_team_can_open_the_site_admin_and_others_cannot(): void
+    {
+        $this->get($this->url())->assertRedirect('/login');
+        $this->actingAs($this->owner)->get($this->url())->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('operator/overview'));
+        $this->actingAs(User::factory()->create())->get($this->url())->assertForbidden();
+        $this->actingAs($this->owner)->get('/sites/nobody')->assertNotFound();
+    }
+
+    public function test_a_draft_is_saved_in_the_operators_database_with_its_prizes(): void
+    {
+        $c = $this->createDraft();
+
+        $this->assertSame('draft', $this->inOperator($this->operator, fn () => $c->status()));
+        $this->assertSame(249, $c->ticket_price_pence);
+        $this->assertSame(4_000_000, $c->cash_alternative_pence);
+        $this->assertSame('audi-rs3-or-40000', $c->slug);
+        $this->assertSame([['end', 'Audi RS3', 4_500_000, 1], ['instant', '£10 site credit', 1000, 20]],
+            $c->prizes->map(fn ($p) => [$p->kind, $p->name, $p->value_pence, $p->quantity])->all());
+    }
+
+    public function test_publishing_hands_the_terms_to_verity_and_locks_them(): void
+    {
+        $c = $this->createDraft();
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/publish"))->assertSessionHasNoErrors();
+
+        $this->inOperator($this->operator, function () use ($c) {
+            $c->refresh();
+            $this->assertNotNull($c->verity_ref);
+            $this->assertSame('live', $c->status());
+            $v = VerityCompetition::where('ref', $c->verity_ref)->firstOrFail();
+            $this->assertSame(249, (int) $v->ticket_price_pence);
+            $this->assertSame(5000, (int) $v->max_tickets);
+            $this->assertSame(1, (int) $v->winner_count);
+            $this->assertSame(20, (int) $v->instantPrizes()->sum('quantity'));
+            $this->assertSame('p1', $c->instantPrizes()->first()->verity_key);
+        });
+
+        // Price and prizes can no longer change; the listing can.
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}"), $this->draft([
+            'ticket_price' => '0.99', 'subtitle' => 'New subtitle', 'prizes' => [],
+        ]))->assertSessionHasNoErrors();
+        $this->inOperator($this->operator, function () use ($c) {
+            $c->refresh();
+            $this->assertSame(249, $c->ticket_price_pence);
+            $this->assertSame('New subtitle', $c->subtitle);
+            $this->assertCount(2, $c->prizes);
+        });
+
+        $this->actingAs($this->owner)->delete($this->url("/competitions/{$c->id}"))->assertSessionHasErrors('competition');
+    }
+
+    public function test_a_competition_made_in_code_publishes_with_the_table_defaults(): void
+    {
+        $this->inOperator($this->operator, function () {
+            $c = Competition::create(['title' => 'Cash', 'slug' => 'cash', 'ticket_price_pence' => 99, 'max_tickets' => 100, 'closes_at' => now()->addDay()]);
+            $c->prizes()->create(['kind' => 'instant', 'name' => '£1', 'value_pence' => 100, 'quantity' => 5]);
+            app(PublishCompetition::class)($c);
+            $this->assertSame('live', $c->refresh()->status());
+        });
+    }
+
+    public function test_an_incomplete_draft_cannot_be_published(): void
+    {
+        $c = $this->createDraft(['prizes' => [], 'closes_at' => LocalTime::toInput(now()->addMinute())]);
+
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/publish"))
+            ->assertSessionHasErrors(['prizes', 'closes_at']);
+        $this->assertNull($this->inOperator($this->operator, fn () => $c->refresh()->verity_ref));
+    }
+
+    public function test_instant_wins_need_random_ticket_numbers(): void
+    {
+        $c = $this->createDraft(['ticket_allocation' => 'sequential']);
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/publish"))->assertSessionHasErrors('ticket_allocation');
+    }
+
+    public function test_staff_can_edit_but_not_publish(): void
+    {
+        $staff = User::factory()->create();
+        $this->operator->users()->attach($staff->id, ['role' => 'staff']);
+        $c = $this->createDraft();
+
+        $this->actingAs($staff)->get($this->url("/competitions/{$c->id}/edit"))->assertOk();
+        $this->actingAs($staff)->post($this->url("/competitions/{$c->id}/publish"))->assertForbidden();
+    }
+
+    public function test_the_scheduled_draw_picks_winners_and_lists_them_for_the_operator(): void
+    {
+        $c = $this->createDraft(['prizes' => [['kind' => 'end', 'name' => 'Rolex', 'value' => '9000', 'quantity' => 2]]]);
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/publish"));
+        $ref = $this->inOperator($this->operator, fn () => $c->refresh()->verity_ref);
+
+        $this->inOperator($this->operator, function () use ($ref) {
+            Verity::addEntries($ref, 'customer:1', 3, ['host_ref' => 'order:1']);
+            Verity::addEntries($ref, 'customer:2', 2, ['host_ref' => 'order:2']);
+        });
+
+        $this->travelTo($this->inOperator($this->operator, fn () => $c->refresh()->closes_at)->addSeconds(20));
+        Artisan::call('verity:process-due'); // close, on time
+        $this->travel(2)->minutes();
+        Artisan::call('verity:process-due'); // draw
+
+        $this->inOperator($this->operator, function () use ($c) {
+            $this->assertSame('drawn', $c->refresh()->status());
+            $winners = Winner::orderBy('position')->get();
+            $this->assertCount(2, $winners);
+            $this->assertSame([1, 2], $winners->pluck('position')->all());
+            $this->assertSame('end', $winners[0]->kind);
+            $this->assertContains($winners[0]->customer_id, [1, 2]);
+            $this->assertSame('Rolex', $winners[0]->prize_name);
+        });
+
+        $this->actingAs($this->owner)->get($this->url('/winners'))->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('operator/winners')->has('winners.data', 2));
+    }
+
+    public function test_a_live_draw_closes_now_and_draws_on_the_next_round(): void
+    {
+        $c = $this->createDraft(['draw_mode' => 'live', 'prizes' => [['kind' => 'end', 'name' => 'BMW M2', 'value' => '60000', 'quantity' => 1]]]);
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/publish"));
+        $ref = $this->inOperator($this->operator, fn () => $c->refresh()->verity_ref);
+        $this->inOperator($this->operator, fn () => Verity::addEntries($ref, 'customer:7', 5, ['host_ref' => 'order:7']));
+
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/live-draw"))->assertSessionHasNoErrors();
+        $this->travel(2)->minutes();
+
+        $this->actingAs($this->owner)->getJson($this->url("/competitions/{$c->id}/live-status"))
+            ->assertOk()->assertJsonPath('drawn', true)->assertJsonPath('winners.0.owner_ref', 'customer:7');
+        $this->assertSame(1, $this->inOperator($this->operator, fn () => Winner::count()));
+    }
+
+    public function test_an_instant_win_is_listed_when_it_is_played(): void
+    {
+        $c = $this->createDraft(['max_tickets' => 10, 'max_per_person' => null, 'prizes' => [['kind' => 'instant', 'name' => '£5 credit', 'value' => '5', 'quantity' => 10]]]);
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/publish"));
+
+        $this->inOperator($this->operator, function () use ($c) {
+            $group = Verity::addEntries($c->refresh()->verity_ref, 'customer:3', 1, ['host_ref' => 'order:3']);
+            $result = Verity::playGroup($group);
+            $this->assertNotEmpty($result);
+            $winner = Winner::sole();
+            $this->assertSame('instant', $winner->kind);
+            $this->assertSame(3, $winner->customer_id);
+            $this->assertSame(500, $winner->prize_value_pence);
+        });
+    }
+
+    public function test_closing_early_needs_a_public_reason(): void
+    {
+        $c = $this->createDraft();
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/publish"));
+        $this->inOperator($this->operator, fn () => Verity::addEntries($c->refresh()->verity_ref, 'customer:1', 1, ['host_ref' => 'order:1']));
+
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/close"), ['reason' => 'short'])->assertSessionHasErrors('reason');
+        $this->actingAs($this->owner)->post($this->url("/competitions/{$c->id}/close"), ['reason' => 'Prize supplier withdrew the car'])->assertSessionHasNoErrors();
+        $this->assertSame('closed', $this->inOperator($this->operator, fn () => $c->refresh()->status()));
+    }
+
+    public function test_winners_can_be_marked_claimed_and_paid(): void
+    {
+        $winner = $this->inOperator($this->operator, fn () => Winner::create([
+            'competition_id' => Competition::create(['title' => 'X', 'slug' => 'x'])->id,
+            'verity_winner_id' => 1, 'kind' => 'end', 'ticket_number' => 12, 'owner_ref' => 'customer:1',
+            'prize_name' => 'Car', 'won_at' => now(),
+        ]));
+
+        $this->actingAs($this->owner)->put($this->url("/winners/{$winner->id}"), ['claim_status' => 'paid', 'display_name' => 'Sam T., Bristol'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('paid', $this->inOperator($this->operator, fn () => $winner->refresh()->claim_status));
+    }
+}

@@ -1,0 +1,446 @@
+{
+    "competition": {
+        "ref": "VTY-FIX-IW",
+        "slug": "fixture-instant-only-ekyk",
+        "title": "Fixture instant only",
+        "status": "drawn",
+        "ticket_price_pence": 0,
+        "winner_count": 0,
+        "closes_at": "2024-02-14T05:51:04Z",
+        "drawn_at": "2024-02-13T05:51:04Z",
+        "end_prizes": [],
+        "minimum": null,
+        "max_tickets": 100,
+        "tickets_sold": 30
+    },
+    "verity": {
+        "spec": "VERITY-3",
+        "ticket_allocation": "chosen",
+        "commitment": "b11dc1b13313f5b2ea5a5a45adee82db0b8c6788df7fc4d45d954a597b0d37f7",
+        "instant_table_hash": "8086a54d09ca25c07b3aecdf38d073ccaea65f21be6f4c57617ad48d0827bd8c",
+        "entries_hash": "dba0606b324e34db1a61a4b6caa7ea0f5052a86bf87c98965025db704b8d58e6",
+        "entries_count": 30,
+        "closed_at": "2024-02-13T05:51:04Z",
+        "closed_late_seconds": null,
+        "beacon_source": null,
+        "beacon_planned_round": null,
+        "beacon_round": null,
+        "beacon_late": false,
+        "drand_latest_round": null,
+        "beacon_randomness": null,
+        "beacon_signature": null,
+        "draw_seed": null,
+        "revealed_seed": "4df9191a69df144c443f5650b7ed39ab8b00eae26e6b4f5ee70aade22eede00c",
+        "winner_count": 0,
+        "min_entries": null
+    },
+    "entries": [
+        {
+            "ticket": 1,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 5,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 8,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 9,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 11,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 12,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 19,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 22,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 24,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 25,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 26,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 32,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 35,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 36,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 41,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 46,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 52,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 54,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 63,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 69,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 70,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 74,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 75,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 80,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 81,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 82,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 86,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 87,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 89,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        },
+        {
+            "ticket": 90,
+            "owner": "d54a65166311",
+            "origin": "VTY-FIX-IW",
+            "from": "-"
+        }
+    ],
+    "carried_in": [],
+    "carried_to": null,
+    "instant_prizes": [
+        {
+            "prize": "p1",
+            "name": "Instant 1",
+            "quantity": 10
+        }
+    ],
+    "instant_table": [
+        {
+            "ticket": 24,
+            "prize": "p1"
+        },
+        {
+            "ticket": 52,
+            "prize": "p1"
+        },
+        {
+            "ticket": 53,
+            "prize": "p1"
+        },
+        {
+            "ticket": 55,
+            "prize": "p1"
+        },
+        {
+            "ticket": 56,
+            "prize": "p1"
+        },
+        {
+            "ticket": 60,
+            "prize": "p1"
+        },
+        {
+            "ticket": 73,
+            "prize": "p1"
+        },
+        {
+            "ticket": 74,
+            "prize": "p1"
+        },
+        {
+            "ticket": 96,
+            "prize": "p1"
+        },
+        {
+            "ticket": 99,
+            "prize": "p1"
+        }
+    ],
+    "instant_additions": [],
+    "winning_tickets": [],
+    "redraws": [],
+    "redraw_r2_since": "2026-11-23T11:24:49Z",
+    "forfeits": [],
+    "notice": "Fixture closes early to finish the instant table",
+    "close_witnesses": [],
+    "drand": {
+        "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+        "base_url": "https://api.drand.sh",
+        "public_key": "83cf0f2896adee7eb8b5f01fcad3912212c437e0073e911fb90022d3e760183c8c4b450b6a0a6c3ac6a5776a2d1064510d1fec758c921cc22b0e17e63aaf4bcb5ed66304de9cf809bd274ca73bab4af5a6e9c76a4bc09e76eae8991ef5ece45a",
+        "genesis_time": 1692803367,
+        "period": 3,
+        "close_delay_seconds": 60,
+        "commit_ahead_seconds": 9
+    },
+    "engine": {
+        "version": "verity-v3.2.0",
+        "engine_sha256": "bba741fdda0bb9e7623c2a5b5b3af2a56120f4d881aade527428c9b826f4eaff",
+        "draw_path_sha256": "e4f39ebc0402aa881f18e0f652690d28420b5925638a77b7c37abd8bbcd0bfda"
+    },
+    "audit": [
+        {
+            "seq": 213,
+            "type": "competition.published",
+            "payload": {
+                "competition": "VTY-FIX-IW",
+                "spec": "VERITY-3",
+                "ticket_allocation": "random",
+                "title": "Fixture instant only",
+                "ticket_price_pence": 0,
+                "max_tickets": 100,
+                "closes_at": "2024-02-14T05:51:04Z",
+                "commitment": "b11dc1b13313f5b2ea5a5a45adee82db0b8c6788df7fc4d45d954a597b0d37f7",
+                "instant_table_hash": "8086a54d09ca25c07b3aecdf38d073ccaea65f21be6f4c57617ad48d0827bd8c",
+                "beacon_planned_round": null,
+                "instant_prizes": [
+                    {
+                        "key": "p1",
+                        "name": "Instant 1",
+                        "quantity": 10
+                    }
+                ],
+                "winner_count": 0
+            },
+            "occurred_at": "2024-02-13T05:51:04Z",
+            "prev_hash": "96e3a8e4d56eb216f64bb021ab0165795b9cd9d40583edbce3adbf2ca54b7c9f",
+            "hash": "8ba4aa1ea6d063207d5c64a86e49247e5222b1b80b9bd97d05ed2078c1493532"
+        },
+        {
+            "seq": 214,
+            "type": "order.paid",
+            "payload": {
+                "competition": "VTY-FIX-IW",
+                "order": "ORD-9XCICENW",
+                "owner_tag": "d54a65166311",
+                "owner_hash": "ccaa1de40b1677fc34afa347c939c4c2e3dcf4121f5423e3fe61f1372ff50e1c",
+                "tickets": [
+                    1,
+                    5,
+                    8,
+                    9,
+                    11,
+                    12,
+                    19,
+                    22,
+                    24,
+                    25,
+                    26,
+                    32,
+                    35,
+                    36,
+                    41,
+                    46,
+                    52,
+                    54,
+                    63,
+                    69,
+                    70,
+                    74,
+                    75,
+                    80,
+                    81,
+                    82,
+                    86,
+                    87,
+                    89,
+                    90
+                ],
+                "total_pence": 0,
+                "source": "paid"
+            },
+            "occurred_at": "2024-02-13T05:51:04Z",
+            "prev_hash": "8ba4aa1ea6d063207d5c64a86e49247e5222b1b80b9bd97d05ed2078c1493532",
+            "hash": "5457d0a2b8ca2acfe4685cf5d19293ec103d939ed086b8c9b270492221fb83c5"
+        },
+        {
+            "seq": 215,
+            "type": "instant.won",
+            "payload": {
+                "competition": "VTY-FIX-IW",
+                "ticket": 24,
+                "owner_tag": "d54a65166311",
+                "prize": "p1"
+            },
+            "occurred_at": "2024-02-13T05:51:04Z",
+            "prev_hash": "5457d0a2b8ca2acfe4685cf5d19293ec103d939ed086b8c9b270492221fb83c5",
+            "hash": "9548a5237258e8463275ec0f27e1f8c0aee4fb2b4093991acdb5bc23e9eb122c"
+        },
+        {
+            "seq": 216,
+            "type": "instant.won",
+            "payload": {
+                "competition": "VTY-FIX-IW",
+                "ticket": 52,
+                "owner_tag": "d54a65166311",
+                "prize": "p1"
+            },
+            "occurred_at": "2024-02-13T05:51:04Z",
+            "prev_hash": "9548a5237258e8463275ec0f27e1f8c0aee4fb2b4093991acdb5bc23e9eb122c",
+            "hash": "06b5eb86201fa6f9b14312919ab7042ce2cfe4110a87b020943105009b12304f"
+        },
+        {
+            "seq": 217,
+            "type": "instant.won",
+            "payload": {
+                "competition": "VTY-FIX-IW",
+                "ticket": 74,
+                "owner_tag": "d54a65166311",
+                "prize": "p1"
+            },
+            "occurred_at": "2024-02-13T05:51:04Z",
+            "prev_hash": "06b5eb86201fa6f9b14312919ab7042ce2cfe4110a87b020943105009b12304f",
+            "hash": "cd970e30d811f77f3504dbf6ddd824b4bcc46a292580c1dad510fbbc77a2ee4b"
+        },
+        {
+            "seq": 218,
+            "type": "competition.closed_early",
+            "payload": {
+                "competition": "VTY-FIX-IW",
+                "reason": "Fixture closes early to finish the instant table",
+                "closes_at": "2024-02-14T05:51:04Z"
+            },
+            "occurred_at": "2024-02-13T05:51:04Z",
+            "prev_hash": "cd970e30d811f77f3504dbf6ddd824b4bcc46a292580c1dad510fbbc77a2ee4b",
+            "hash": "975d3cdf88fba185a73e8592191ef4a5f4c3d1edbd3b4dbc5fbc4458946109b4"
+        },
+        {
+            "seq": 219,
+            "type": "competition.closed",
+            "payload": {
+                "competition": "VTY-FIX-IW",
+                "entries_count": 30,
+                "entries_hash": "dba0606b324e34db1a61a4b6caa7ea0f5052a86bf87c98965025db704b8d58e6",
+                "beacon_source": null,
+                "beacon_round": null,
+                "beacon_planned_round": null,
+                "beacon_late": false
+            },
+            "occurred_at": "2024-02-13T05:51:04Z",
+            "prev_hash": "975d3cdf88fba185a73e8592191ef4a5f4c3d1edbd3b4dbc5fbc4458946109b4",
+            "hash": "e7e570905777731d31b09038cc06256e5870590feeb2631869ffb280dae5fe3a"
+        },
+        {
+            "seq": 220,
+            "type": "competition.finished",
+            "payload": {
+                "competition": "VTY-FIX-IW",
+                "server_seed": "4df9191a69df144c443f5650b7ed39ab8b00eae26e6b4f5ee70aade22eede00c",
+                "entries_hash": "dba0606b324e34db1a61a4b6caa7ea0f5052a86bf87c98965025db704b8d58e6"
+            },
+            "occurred_at": "2024-02-13T05:51:04Z",
+            "prev_hash": "e7e570905777731d31b09038cc06256e5870590feeb2631869ffb280dae5fe3a",
+            "hash": "3bde0d4dd90515c1895e8fadeab165e7289f4fc6d2378cbece691d7161e65d6f"
+        }
+    ]
+}

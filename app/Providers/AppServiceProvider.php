@@ -2,24 +2,34 @@
 
 namespace App\Providers;
 
+use App\Listeners\RecordVerityWinner;
+use App\Tenancy\CentralMigrator;
 use App\Tenancy\CurrentOperator;
+use App\Tenancy\OperatorDatabase;
+use App\Tenancy\VerityPlatform;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use RaffleLabs\Verity\Events\InstantWinRevealed;
+use RaffleLabs\Verity\Events\PrizeForfeited;
+use RaffleLabs\Verity\Events\WinnerDrawn;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         $this->app->scoped(CurrentOperator::class);
+        $this->app->scoped(OperatorDatabase::class);
+
+        // `php artisan migrate` is the central database: keep Verity's tables out of it.
+        $this->app->extend('migrator', fn ($migrator, $app) => new CentralMigrator(
+            $app['migration.repository'], $app['db'], $app['files'], $app['events'],
+        ));
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        VerityPlatform::register();
+
+        Event::listen([WinnerDrawn::class, InstantWinRevealed::class, PrizeForfeited::class], RecordVerityWinner::class);
     }
 }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify a draw</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    form { display: flex; gap: .5rem; margin-bottom: 1.5rem; } input { flex: 1; padding: .5rem; } button { padding: .5rem 1rem; }
+  </style>
+</head>
+<body>
+  <!--
+    The drop-in verification page. Copy it into the host site (or render the same two lines in a Blade view)
+    after `php artisan vendor:publish --tag=verity-assets`, which puts the modules in public/vendor/verity/.
+    The record comes from the package's route (VERITY_ROUTES=true) or the host's own JSON endpoint that
+    returns Verity::verification($competition). Open it as /verify.html?ref=VTY-ABC123.
+  -->
+  <h1>Verify a draw</h1>
+  <p>Every check below runs in your browser, from the published record, with code you can read.</p>
+  <form id="f"><input name="ref" placeholder="Competition reference, e.g. VTY-ABC123" required><button>Verify</button></form>
+  <div id="out"></div>
+  <script type="module">
+    import './verity-verify.js';
+    const base = document.documentElement.dataset.verityBase ?? '/verity';
+    const show = (ref) => {
+      const el = document.createElement('verity-verify');
+      el.setAttribute('src', `${base}/competitions/${encodeURIComponent(ref)}/verification`);
+      document.getElementById('out').replaceChildren(el);
+    };
+    const ref = new URLSearchParams(location.search).get('ref');
+    if (ref) { document.querySelector('input').value = ref; show(ref); }
+    document.getElementById('f').addEventListener('submit', (e) => { e.preventDefault(); const r = new FormData(e.target).get('ref'); history.replaceState(null, '', `?ref=${encodeURIComponent(r)}`); show(r); });
+  </script>
+</body>
+</html>
