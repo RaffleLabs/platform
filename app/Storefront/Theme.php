@@ -152,7 +152,10 @@ final class Theme
         $h = self::HEADINGS[$this->values['heading_style']] ?? self::HEADINGS['wide'];
         $b = self::BODY_FONTS[$this->values['body_font']] ?? self::BODY_FONTS['inter'];
 
-        return 'https://fonts.googleapis.com/css2?family='.$h[5].'&family='.$b[1].'&family=JetBrains+Mono:wght@500&display=swap';
+        // Kanit is always loaded too: the generated prize artwork uses it whatever the heading style.
+        $families = array_unique([$h[5], $b[1], 'Kanit:ital,wght@1,800', 'JetBrains+Mono:wght@500']);
+
+        return 'https://fonts.googleapis.com/css2?family='.implode('&family=', $families).'&display=swap';
     }
 
     public function isLight(): bool

@@ -5,7 +5,7 @@
         @if ($listing->image())
             <img src="{{ $listing->image() }}" alt="" loading="lazy">
         @else
-            <span class="media-fallback hf">{{ $listing->topPrize()?->name ?? $c->title }}</span>
+            <x-sf.art :listing="$listing" />
         @endif
         @if ($listing->status() === 'sold_out')
             <span class="tag tag-brand">Sold out</span>
@@ -31,7 +31,7 @@
         <h3 class="hf">{{ $c->title }}</h3>
         @if ($c->subtitle)<p class="mu" style="font-size:13px">{{ $c->subtitle }}</p>@endif
         <div class="row" style="margin-top:auto;--gap:10px">
-            <div class="bar" style="flex:1"><i style="width:{{ max($listing->soldPercent(), 1) }}%"></i></div>
+            <div class="bar" style="flex:1"><i data-fill style="width:{{ max($listing->soldPercent(), 1) }}%"></i></div>
             <span style="font-size:11px;font-weight:700">{{ $listing->soldPercent() }}%</span>
         </div>
     </div>

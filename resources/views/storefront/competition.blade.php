@@ -6,17 +6,22 @@
     <div class="w">
         <nav class="mu" style="font-size:13px;margin-top:22px" aria-label="Breadcrumb"><a href="{{ url('/competitions') }}">Competitions</a> / {{ $c->category?->name ?? $c->title }}</nav>
         <div class="comp-layout">
-            <div class="gallery comp-gallery">
-                    @if ($listing->image())
-                        <img src="{{ $listing->image() }}" alt="{{ $c->title }}">
-                    @else
-                        <span class="media-fallback hf" style="font-size:40px">{{ $listing->topPrize()?->name ?? $c->title }}</span>
-                    @endif
+            <div class="gallery comp-gallery" data-in>
+                @if ($listing->image())
+                    <img src="{{ $listing->image() }}" alt="{{ $c->title }}">
+                @else
+                    <x-sf.art :listing="$listing" size="lg" />
+                @endif
+                <div class="gallery-tags">
+                    @if ($listing->instantWinCount())<span class="tag tag-brand"><x-sf.icon name="bolt" :size="12" />{{ number_format($listing->instantWinCount()) }} instant wins</span>@endif
+                    @if ($c->draw_mode === 'live')<span class="tag tag-dark"><span class="dot live"></span>Drawn live</span>@endif
+                    @if ($listing->isOnSale())<span class="tag tag-dark">{{ number_format($listing->remaining()) }} left</span>@endif
+                </div>
             </div>
             <div class="stack comp-details" style="--gap:22px">
 
                 @if ($endPrizes->isNotEmpty())
-                    <section class="card panel">
+                    <section class="card panel" data-in>
                         <h2 class="hf" style="font-size:20px;margin-bottom:8px">{{ $endPrizes->sum('quantity') > 1 ? 'Prizes in the draw' : 'The prize' }}</h2>
                         <ul class="prize-list">
                             @foreach ($endPrizes as $p)
@@ -30,7 +35,7 @@
                 @endif
 
                 @if ($instantPrizes->isNotEmpty())
-                    <section class="card panel">
+                    <section class="card panel" data-in>
                         <div class="row between wrap" style="margin-bottom:8px"><h2 class="hf" style="font-size:20px">Instant wins</h2><span class="tag tag-tint"><x-sf.icon name="bolt" :size="12" />{{ number_format($instantPrizes->sum('quantity')) }} to win</span></div>
                         <p class="mu" style="font-size:13px;margin-bottom:6px">Hidden among the ticket numbers before sales opened. Reveal yours straight after buying.</p>
                         <table class="table">
@@ -46,13 +51,13 @@
                 @endif
 
                 @if ($c->description)
-                    <section class="card panel">
+                    <section class="card panel" data-in>
                         <h2 class="hf" style="font-size:20px;margin-bottom:10px">About this competition</h2>
                         <div class="prose">{!! nl2br(e($c->description)) !!}</div>
                     </section>
                 @endif
 
-                <section class="card panel stack" style="--gap:10px">
+                <section class="card panel stack" style="--gap:10px" data-in>
                     <h2 class="hf" style="font-size:20px">How the winner is picked</h2>
                     <p class="prose">This draw was locked in before any ticket was sold: its commitment <span class="mono" style="word-break:break-all">{{ \Illuminate\Support\Str::limit($c->verity?->commitment, 24) }}</span> is public. When entries close, the winner comes from the next round of <a class="link" href="https://drand.love" rel="noopener" target="_blank">drand</a>, a public random number nobody can know in advance. After the draw anyone can re-run it.</p>
                     <div class="row wrap">
@@ -64,7 +69,7 @@
             </div>
 
             <aside class="buy-box">
-                <div class="card panel glow stack" style="--gap:18px">
+                <div class="card panel glow stack buy-card" style="--gap:18px" data-in>
                     <div class="stack" style="--gap:10px">
                         @if ($c->draw_mode === 'live')<span class="tag tag-tint" style="align-self:flex-start"><span class="dot live"></span>Drawn live</span>@endif
                         <h1 class="hf" style="font-size:clamp(24px,3vw,32px)">{{ $c->title }}</h1>
@@ -80,9 +85,16 @@
                         <p class="mu" style="font-size:13px;margin-top:-8px">Closes {{ \App\Support\LocalTime::human($c->closes_at) }}</p>
                     @endif
 
-                    <div class="stack" style="--gap:6px">
-                        <div class="row between"><span class="mu" style="font-size:13px">{{ number_format($listing->sold()) }} sold</span><span style="font-size:13px;font-weight:700">{{ number_format($listing->remaining()) }} left</span></div>
-                        <div class="bar"><i style="width:{{ max($listing->soldPercent(), 1) }}%"></i></div>
+                    <div class="price-ticket">
+                        <div class="row between">
+                            <span>@if ($listing->wasPrice())<s class="mu" style="font-size:13px;margin-right:6px">{{ $listing->wasPrice() }}</s>@endif<b class="hf bc" style="font-size:30px">{{ $listing->price() }}</b><span class="mu" style="font-size:12px"> / entry</span></span>
+                            <span class="mu" style="font-size:13px">{{ $listing->soldPercent() }}% sold</span>
+                        </div>
+                        <div class="perf"></div>
+                        <div class="stack" style="--gap:6px">
+                            <div class="row between"><span class="mu" style="font-size:13px">{{ number_format($listing->sold()) }} sold</span><span style="font-size:13px;font-weight:700">{{ number_format($listing->remaining()) }} left</span></div>
+                            <div class="bar"><i data-fill style="width:{{ max($listing->soldPercent(), 1) }}%"></i></div>
+                        </div>
                     </div>
 
                     @if ($listing->isOnSale())
@@ -97,7 +109,7 @@
                                     <button type="button" data-step="1" aria-label="One more">+</button>
                                 </div>
                                 <div class="quick">
-                                    @foreach ($listing->quickPickPrices() as $n => $p)<button type="button" data-quick="{{ $n }}">{{ $n }}@if ($p < $n * $listing->unitPence())<span style="display:block;font-size:10px;font-weight:600" class="bc">{{ \App\Pricing\Money::format($p) }}</span>@endif</button>@endforeach
+                                    @foreach ($listing->quickPickPrices() as $n => $p)<button type="button" data-quick="{{ $n }}"><b>{{ number_format($n) }}</b><span>{{ \App\Pricing\Money::format($p) }}{{ $p < $n * $listing->unitPence() ? ' · save' : '' }}</span></button>@endforeach
                                 </div>
                                 @if ($listing->wasPrice() || $listing->bundles())
                                     <div class="row wrap" style="--gap:6px">
@@ -125,7 +137,7 @@
                             @endif
 
                             <div class="stack" style="--gap:8px">
-                                <button type="submit" name="buy_now" value="1" class="btn btn-lg btn-block">Enter now</button>
+                                <button type="submit" name="buy_now" value="1" class="btn btn-lg btn-block btn-shine">Enter now<x-sf.icon name="arrow" :size="16" /></button>
                                 <button type="submit" class="ghost btn-block" style="min-height:46px">Add to basket</button>
                             </div>
                             <p class="mu" style="font-size:12px;text-align:center">18+ UK residents only. <a class="link" href="{{ url('/postal-entry') }}">Free entry route</a>.</p>

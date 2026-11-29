@@ -117,4 +117,27 @@ final class Listing
     {
         return collect($this->quickPicks())->mapWithKeys(fn ($n) => [$n => TicketPricing::linePence($this->competition, $n)])->all();
     }
+
+    /**
+     * Artwork for a competition with no image (the designs' gradient posters): two colours picked from the title so
+     * each competition looks different, the prize name and, where there is one, its value.
+     *
+     * @return array{from: string, to: string, glow: string, name: string, value: ?string}
+     */
+    public function art(): array
+    {
+        $palettes = [
+            ['#ff2e93', '#ffb21e', '#4a0a3a'], ['#16e08a', '#0b7a4c', '#05261b'], ['#a855f7', '#ff4fd8', '#2a0a46'],
+            ['#38bdf8', '#2563eb', '#071a3a'], ['#ff6a2b', '#ffd23d', '#3a1203'], ['#f43f5e', '#ff8a3d', '#3a0614'],
+            ['#22d3ee', '#a3e635', '#062a2e'], ['#facc15', '#f97316', '#2e1a02'],
+        ];
+        [$from, $glow, $to] = $palettes[crc32($this->competition->title) % count($palettes)];
+        $prize = $this->topPrize();
+        $value = null;
+        if ($prize && $prize->value_pence > 0) {
+            $value = ($prize->prize_type === 'cash' ? 'Win ' : '').Money::format($prize->value_pence);
+        }
+
+        return ['from' => $from, 'to' => $to, 'glow' => $glow, 'name' => $prize->name ?? $this->competition->title, 'value' => $value];
+    }
 }

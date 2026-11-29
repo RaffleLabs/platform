@@ -19,12 +19,26 @@ class PageController extends Controller
     {
         $open = $this->open();
 
+        $won = Winner::where('claim_status', '!=', 'forfeited');
+        $lastDraw = Competition::with('verity', 'prizes')->listed()->get()
+            ->filter(fn (Competition $c) => $c->status() === 'drawn' && $c->verity?->drawn_at)
+            ->sortByDesc(fn (Competition $c) => $c->verity->drawn_at)->first();
+        $nextLive = $open->filter(fn (Listing $l) => $l->competition->draw_mode === 'live')->sortBy(fn (Listing $l) => $l->closesIso())->first();
+
         return view('storefront.home', [
             'featured' => $open->first(fn (Listing $l) => $l->competition->is_featured) ?? $open->first(),
-            'endingSoon' => $open->sortBy(fn (Listing $l) => $l->closesIso())->take(4)->values(),
-            'instant' => $open->filter(fn (Listing $l) => $l->instantWinCount() > 0)->take(8)->values(),
+            'endingSoon' => $open->sortBy(fn (Listing $l) => $l->closesIso())->take(3)->values(),
             'all' => $open,
             'recentWinners' => Winner::with('competition:id,title,slug')->where('claim_status', '!=', 'forfeited')->latest('won_at')->take(6)->get(),
+            'stats' => [
+                'paid' => (int) (clone $won)->sum('prize_value_pence'),
+                'winners' => (clone $won)->count(),
+                'draws' => Competition::listed()->get()->filter(fn (Competition $c) => $c->status() === 'drawn')->count(),
+                'live' => $open->count(),
+            ],
+            'lastDraw' => $lastDraw,
+            'lastDrawWinner' => $lastDraw ? Winner::where('competition_id', $lastDraw->id)->where('kind', 'end')->orderBy('position')->first() : null,
+            'nextLive' => $nextLive,
         ]);
     }
 

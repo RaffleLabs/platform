@@ -23,7 +23,14 @@ function countdowns() {
             }
             (Object.keys(parts) as (keyof typeof parts)[]).forEach((k) => {
                 const slot = el.querySelector(`[data-unit="${k}"]`);
-                if (slot) slot.textContent = String(parts[k]).padStart(2, '0');
+                const next = String(parts[k]).padStart(2, '0');
+                if (slot && slot.textContent !== next) {
+                    slot.textContent = next;
+                    // Restart the little nudge each time a digit changes.
+                    slot.classList.remove('tick');
+                    void (slot as HTMLElement).offsetWidth;
+                    slot.classList.add('tick');
+                }
             });
         });
     };
@@ -51,7 +58,15 @@ function quantityPickers() {
         const quick = root.querySelectorAll<HTMLButtonElement>('[data-quick]');
         const set = (n: number) => {
             input.value = String(Math.min(max, Math.max(1, Math.round(n) || 1)));
-            if (total) total.textContent = pence(cost(Number(input.value)));
+            if (total) {
+                const next = pence(cost(Number(input.value)));
+                if (total.textContent !== next) {
+                    total.textContent = next;
+                    total.classList.remove('bump');
+                    void (total as HTMLElement).offsetWidth;
+                    total.classList.add('bump');
+                }
+            }
             quick.forEach((b) => b.classList.toggle('on', Number(b.dataset.quick) === Number(input.value)));
             root.dispatchEvent(new CustomEvent('qty', { detail: Number(input.value) }));
         };
@@ -222,7 +237,64 @@ function copyButtons() {
     );
 }
 
+/** Fade sections in as they scroll into view. */
+function entrances() {
+    (window as unknown as { sfReady: boolean }).sfReady = true;
+    const els = document.querySelectorAll<HTMLElement>('[data-in]');
+    if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('in'));
+        return;
+    }
+    const io = new IntersectionObserver(
+        (entries) =>
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in');
+                    io.unobserve(e.target);
+                }
+            }),
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    );
+    els.forEach((el) => io.observe(el));
+}
+
+/** Filter chips on the home page ("Instant wins", "Live draws"...). */
+function filters() {
+    document.querySelectorAll<HTMLElement>('[data-filter-root]').forEach((root) => {
+        const chips = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+        chips.forEach((chip) =>
+            chip.addEventListener('click', () => {
+                const kind = chip.dataset.filter ?? 'all';
+                chips.forEach((c) => {
+                    c.classList.toggle('on', c === chip);
+                    c.setAttribute('aria-selected', String(c === chip));
+                });
+                root.querySelectorAll<HTMLElement>('[data-kinds]').forEach((item) => {
+                    const show = (item.dataset.kinds ?? '').split(' ').includes(kind);
+                    item.classList.toggle('is-hidden', !show);
+                    if (show) {
+                        item.classList.remove('in');
+                        requestAnimationFrame(() => item.classList.add('in'));
+                    }
+                });
+            }),
+        );
+    });
+}
+
+/** The header turns glassy once the page scrolls. */
+function stickyHeader() {
+    const header = document.querySelector('.sf-header');
+    if (!header) return;
+    const update = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    entrances();
+    filters();
+    stickyHeader();
     countdowns();
     quantityPickers();
     numberPickers();
