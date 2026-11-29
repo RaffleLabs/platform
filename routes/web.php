@@ -142,6 +142,8 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::get('reports', [ReportController::class, 'index'])->name('reports');
                 Route::get('design', [DesignController::class, 'edit'])->name('design');
                 Route::post('design', [DesignController::class, 'update']); // POST: may carry a logo
+                Route::post('design/preview', [DesignController::class, 'preview'])->middleware('throttle:120,1')->name('design.preview');
+                Route::post('design/media', [DesignController::class, 'media'])->middleware('throttle:30,1')->name('design.media');
                 Route::get('settings/site', [SiteDetailsController::class, 'edit'])->name('settings.site');
                 Route::put('settings/site', [SiteDetailsController::class, 'update']);
                 Route::get('settings/domains', [DomainController::class, 'index'])->name('settings.domains');

@@ -1,131 +1,339 @@
+import { type CatalogueItem, type Section, SectionEditor, Seg, type Settings } from '@/components/builder/section-editors';
+import { Field, Toggle } from '@/components/dash/fields';
 import { Flash } from '@/components/flash';
 import InputError from '@/components/input-error';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { cn } from '@/lib/utils';
 import { type SharedData } from '@/types';
-import { Head, useForm, usePage } from '@inertiajs/react';
-import { ImageUp, Monitor, RotateCcw, Smartphone } from 'lucide-react';
-import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Head, router, usePage } from '@inertiajs/react';
+import {
+    Activity,
+    ArrowDown,
+    ArrowUp,
+    BadgeCheck,
+    ChevronDown,
+    CircleHelp,
+    Copy,
+    Eye,
+    EyeOff,
+    GalleryHorizontal,
+    GripVertical,
+    Image as ImageIcon,
+    ImageUp,
+    LayoutGrid,
+    ListOrdered,
+    Loader2,
+    type LucideIcon,
+    Megaphone,
+    Monitor,
+    Paintbrush,
+    PanelTop,
+    Plus,
+    ShieldCheck,
+    Smartphone,
+    Timer,
+    Trash2,
+    Trophy,
+    Type,
+    X,
+} from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-type Theme = {
+type Design = {
     brand: string;
+    accent: string;
     background: string;
     cards: string;
     text: string;
     muted: string;
     heading_style: string;
+    heading_italic: boolean | null;
+    heading_upper: boolean | null;
     body_font: string;
     corners: string;
     pill_buttons: boolean;
     glow: boolean;
+    button_style: string;
+    card_style: string;
+    image_ratio: string;
+    mobile_columns: number;
+    background_style: string;
+    container: string;
+    ticker: string[];
+    ticker_scroll: boolean;
+    show_wins_today: boolean;
+    mobile_bar: boolean;
+    sections: Section[];
 };
+type FontOption = { value: string; label: string; family: string };
 
 interface Props {
-    theme: Theme;
-    defaults: Theme;
+    theme: Design;
+    fontDefaults: Record<string, { italic: boolean; upper: boolean }>;
     logoUrl: string | null;
+    mediaBase: string;
     previewUrl: string;
-    options: { heading_style: string[]; body_font: string[]; corners: string[] };
+    catalogue: CatalogueItem[];
+    categories: { name: string; slug: string }[];
+    options: { heading_style: FontOption[]; body_font: FontOption[]; corners: string[] };
 }
 
-const brandPresets = ['#7c5cff', '#19d3e0', '#ff3fa4', '#b6f23c', '#ffc83d', '#ff6a2b', '#22c55e', '#3b82f6'];
-const palettes: { name: string; values: Pick<Theme, 'background' | 'cards' | 'text' | 'muted'> }[] = [
+const ICONS: Record<string, LucideIcon> = {
+    hero: GalleryHorizontal,
+    live_stats: Activity,
+    competitions: LayoutGrid,
+    ending_soon: Timer,
+    steps: ListOrdered,
+    winners: Trophy,
+    verified: ShieldCheck,
+    trust: BadgeCheck,
+    faq: CircleHelp,
+    text: Type,
+    banner: ImageIcon,
+    cta: Megaphone,
+};
+const brandPresets = ['#7c5cff', '#19d3e0', '#ff3fa4', '#b6f23c', '#ffc83d', '#ff6a2b', '#22c55e', '#3b82f6', '#ef4444', '#f5f5f5'];
+const accentPresets = ['#ffd23d', '#ff3fa4', '#19d3e0', '#b6f23c', '#ffffff', '#ff6a2b'];
+const palettes: { name: string; values: Pick<Design, 'background' | 'cards' | 'text' | 'muted'> }[] = [
     { name: 'Midnight', values: { background: '#07080c', cards: '#0f1117', text: '#ffffff', muted: '#9aa0ae' } },
+    { name: 'Jet black', values: { background: '#000000', cards: '#0b0d0f', text: '#ffffff', muted: '#8d939c' } },
     { name: 'Deep sea', values: { background: '#03080a', cards: '#081114', text: '#e9f6f7', muted: '#8fa9ad' } },
     { name: 'Plum', values: { background: '#0b0612', cards: '#140c1d', text: '#ffffff', muted: '#a596b5' } },
+    { name: 'Forest', values: { background: '#050a07', cards: '#0b140f', text: '#f1f7f2', muted: '#8fa597' } },
     { name: 'Light', values: { background: '#f4f5f8', cards: '#ffffff', text: '#14161c', muted: '#646a78' } },
 ];
-const labels: Record<'heading_style' | 'body_font' | 'corners', Record<string, string>> = {
-    heading_style: { wide: 'Wide (Unbounded)', italic: 'Bold italic (Kanit)', rounded: 'Rounded (Lilita One)', condensed: 'Condensed (Bebas Neue)' },
-    body_font: { inter: 'Inter', manrope: 'Manrope', outfit: 'Outfit' },
-    corners: { sharp: 'Sharp', rounded: 'Rounded', extra: 'Extra round' },
-};
+const DESKTOP_WIDTH = 1280;
+const newId = () => Math.random().toString(36).slice(2, 10).padEnd(8, '0');
 
-function Colour({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (v: string) => void }) {
+function xsrf(): string {
+    const m = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : '';
+}
+
+/** Loads a Google Font into the dashboard so the font pickers can show what each font looks like. */
+function useFonts(families: string[]) {
+    useEffect(() => {
+        const href = `https://fonts.googleapis.com/css2?family=${families.join('&family=')}&display=swap`;
+        if (document.querySelector(`link[data-builder-fonts]`)) return;
+        const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
+        link.dataset.builderFonts = '1';
+        document.head.appendChild(link);
+    }, [families]);
+}
+
+function Colour({ label, value, onChange, presets }: { label: string; value: string; onChange: (v: string) => void; presets?: string[] }) {
     return (
-        <div className="flex items-center justify-between gap-3">
-            <Label htmlFor={id}>{label}</Label>
-            <span className="flex items-center gap-2">
-                <input
-                    id={id}
-                    type="color"
-                    value={value}
-                    onChange={(e) => onChange(e.target.value)}
-                    className="size-8 cursor-pointer rounded border"
-                />
-                <input
-                    aria-label={`${label} hex`}
-                    value={value}
-                    onChange={(e) => onChange(e.target.value)}
-                    className="border-input w-24 rounded-md border px-2 py-1 font-mono text-xs"
-                />
-            </span>
+        <div className="grid gap-2">
+            <div className="flex items-center justify-between gap-3">
+                <span className="text-[13px] font-medium">{label}</span>
+                <span className="flex items-center gap-2">
+                    <input
+                        type="color"
+                        value={value}
+                        onChange={(e) => onChange(e.target.value)}
+                        className="size-7 cursor-pointer rounded-md border border-white/10 bg-transparent"
+                        aria-label={label}
+                    />
+                    <input
+                        aria-label={`${label} hex`}
+                        value={value}
+                        onChange={(e) => /^#[0-9a-fA-F]{0,6}$/.test(e.target.value) && onChange(e.target.value)}
+                        className="field h-8 w-24 font-mono text-xs"
+                    />
+                </span>
+            </div>
+            {presets && (
+                <div className="flex flex-wrap gap-1.5">
+                    {presets.map((c) => (
+                        <button
+                            key={c}
+                            type="button"
+                            onClick={() => onChange(c)}
+                            aria-label={c}
+                            className={cn(
+                                'size-6 rounded-full border border-white/10 transition-transform hover:scale-110',
+                                value.toLowerCase() === c && 'ring-primary ring-2 ring-offset-2 ring-offset-[#111214]',
+                            )}
+                            style={{ background: c }}
+                        />
+                    ))}
+                </div>
+            )}
         </div>
     );
 }
 
-export default function Design({ theme, defaults, logoUrl, previewUrl, options }: Props) {
+function Group({ title, children, sub }: { title: string; sub?: string; children: React.ReactNode }) {
+    return (
+        <section className="grid gap-3.5 border-b border-white/[.06] px-4 py-5 last:border-0">
+            <div>
+                <h3 className="text-[13px] font-semibold">{title}</h3>
+                {sub && <p className="text-subtle mt-0.5 text-xs">{sub}</p>}
+            </div>
+            {children}
+        </section>
+    );
+}
+
+export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, previewUrl, catalogue, categories, options }: Props) {
     const site = usePage<SharedData>().props.site!;
+    const errors = usePage().props.errors as Record<string, string>;
     const base = `/sites/${site.slug}`;
-    const form = useForm({ ...theme, logo: null as File | null, remove_logo: false as boolean });
+    const [design, setDesign] = useState<Design>(theme);
+    const [saved, setSaved] = useState(JSON.stringify(theme));
+    const [tab, setTab] = useState<'sections' | 'style' | 'header'>('sections');
+    const [open, setOpen] = useState<string | null>(null);
+    const [adding, setAdding] = useState(false);
     const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
-    const [dragging, setDragging] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const [logo, setLogo] = useState<File | null>(null);
     const [localLogo, setLocalLogo] = useState<string | null>(null);
-    const [frameKey, setFrameKey] = useState(0);
-    const frame = useRef<HTMLIFrameElement>(null);
-    const shownLogo = form.data.remove_logo ? null : (localLogo ?? logoUrl);
+    const [removeLogo, setRemoveLogo] = useState(false);
+    const [dragging, setDragging] = useState<number | null>(null);
+
+    useFonts(useMemo(() => [...options.heading_style.map((f) => f.family), ...options.body_font.map((f) => f.family)], [options]));
+
+    const dirty = JSON.stringify(design) !== saved || !!logo || removeLogo;
+    const set = <K extends keyof Design>(k: K, v: Design[K]) => setDesign((d) => ({ ...d, [k]: v }));
+    const setSections = (fn: (s: Section[]) => Section[]) => setDesign((d) => ({ ...d, sections: fn(d.sections) }));
+    const shownLogo = removeLogo ? null : (localLogo ?? logoUrl);
+
+    // Warn before leaving with unsaved changes.
+    useEffect(() => {
+        const warn = (e: BeforeUnloadEvent) => {
+            if (dirty) e.preventDefault();
+        };
+        window.addEventListener('beforeunload', warn);
+        return () => window.removeEventListener('beforeunload', warn);
+    }, [dirty]);
+
+    /* ---------------- Live preview: two frames, the new one swaps in once loaded (no flash) ---------------- */
+    const [frames, setFrames] = useState<[string, string]>([previewUrl, '']);
+    const [active, setActive] = useState(0);
+    const [loading, setLoading] = useState(false);
+    const refs = [useRef<HTMLIFrameElement>(null), useRef<HTMLIFrameElement>(null)];
+    const pending = useRef(0);
+    useEffect(() => {
+        const json = JSON.stringify(design);
+        const n = ++pending.current;
+        setLoading(true);
+        const t = window.setTimeout(async () => {
+            const res = await fetch(`${base}/design/preview`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'X-XSRF-TOKEN': xsrf(),
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: JSON.stringify({ design: json }),
+            }).catch(() => null);
+            if (!res?.ok || n !== pending.current) return;
+            const { url } = (await res.json()) as { url: string };
+            const next = 1 - active;
+            setFrames((f) => (next === 0 ? [url, f[1]] : [f[0], url]));
+        }, 450);
+        return () => window.clearTimeout(t);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [design]);
+    const onFrameLoad = (i: number) => {
+        if (i !== active && frames[i]) {
+            setActive(i);
+            setLoading(false);
+        } else if (i === active) setLoading(false);
+        sendLogo(i);
+        if (open) refs[i].current?.contentWindow?.postMessage({ type: 'rl-preview-section', section: open }, '*');
+    };
+    const sendLogo = useCallback(
+        (i?: number) => {
+            if (!localLogo) return;
+            (i === undefined ? refs : [refs[i]]).forEach((r) =>
+                r.current?.contentWindow?.postMessage({ type: 'rl-preview-logo', src: localLogo }, '*'),
+            );
+        },
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [localLogo],
+    );
+    useEffect(() => sendLogo(), [sendLogo]);
+    // The desktop preview renders the site at a real desktop width and scales it down to fit.
+    const stage = useRef<HTMLDivElement>(null);
+    const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
+    useEffect(() => {
+        if (!stage.current) return;
+        const ro = new ResizeObserver(([e]) => setStageSize({ w: e.contentRect.width, h: e.contentRect.height }));
+        ro.observe(stage.current);
+        return () => ro.disconnect();
+    }, []);
+    const scale = device === 'desktop' && stageSize.w > 0 ? Math.min(1, stageSize.w / DESKTOP_WIDTH) : 1;
+
+    const focusSection = (id: string | null) => {
+        setOpen(id);
+        if (id) refs[active].current?.contentWindow?.postMessage({ type: 'rl-preview-section', section: id }, '*');
+    };
+
+    /* ---------------- Saving and uploads ---------------- */
+    const save = () => {
+        setSaving(true);
+        router.post(
+            `${base}/design`,
+            { design: JSON.stringify(design), logo, remove_logo: removeLogo ? 1 : 0 },
+            {
+                forceFormData: true,
+                preserveScroll: true,
+                preserveState: true,
+                onSuccess: () => {
+                    setSaved(JSON.stringify(design));
+                    setLogo(null);
+                    setRemoveLogo(false);
+                },
+                onFinish: () => setSaving(false),
+            },
+        );
+    };
+    const upload = async (file: File): Promise<string | null> => {
+        const body = new FormData();
+        body.append('image', file);
+        const res = await fetch(`${base}/design/media`, {
+            method: 'POST',
+            headers: { Accept: 'application/json', 'X-XSRF-TOKEN': xsrf(), 'X-Requested-With': 'XMLHttpRequest' },
+            body,
+        }).catch(() => null);
+        if (!res?.ok) return null;
+        return ((await res.json()) as { path: string }).path;
+    };
     const pickLogo = (file: File) => {
-        form.setData((d) => ({ ...d, logo: file, remove_logo: false }));
+        setLogo(file);
+        setRemoveLogo(false);
         const reader = new FileReader();
         reader.onload = () => setLocalLogo(typeof reader.result === 'string' ? reader.result : null);
         reader.readAsDataURL(file);
     };
-    // Show a picked (not yet saved) logo in the preview straight away.
-    const sendLogo = useCallback(() => {
-        if (localLogo) frame.current?.contentWindow?.postMessage({ type: 'rl-preview-logo', src: localLogo }, '*');
-    }, [localLogo]);
-    useEffect(() => {
-        sendLogo();
-        const onMessage = (e: MessageEvent) => {
-            if ((e.data as { type?: string })?.type === 'rl-preview-ready') sendLogo();
-        };
-        window.addEventListener('message', onMessage);
 
-        return () => window.removeEventListener('message', onMessage);
-    }, [sendLogo]);
-    const visual = useMemo(() => {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const { logo, remove_logo, ...rest } = form.data;
-        return rest;
-    }, [form.data]);
-    const [previewSrc, setPreviewSrc] = useState(previewUrl);
-    useEffect(() => {
-        const t = setTimeout(() => {
-            const encoded = btoa(JSON.stringify(visual)).replace(/\+/g, '-').replace(/\//g, '_');
-            setPreviewSrc(`${previewUrl}?preview_theme=${encoded}`);
-        }, 400);
-        return () => clearTimeout(t);
-    }, [visual, previewUrl]);
-
-    const submit = (e: FormEvent) => {
-        e.preventDefault();
-        form.post(`${base}/design`, {
-            forceFormData: true,
-            preserveScroll: true,
-            // What was just saved is the new starting point, so "not saved yet" and the Save button reset.
-            onSuccess: () => {
-                const saved = { ...form.data, logo: null, remove_logo: false };
-                form.setDefaults(saved);
-                form.setData(saved);
-                setLocalLogo(null);
-                // Reload the preview so it shows what is now saved (a new logo included).
-                setFrameKey((k) => k + 1);
-            },
+    /* ---------------- Sections ---------------- */
+    const move = (from: number, to: number) =>
+        setSections((list) => {
+            if (to < 0 || to >= list.length) return list;
+            const copy = [...list];
+            const [item] = copy.splice(from, 1);
+            copy.splice(to, 0, item);
+            return copy;
         });
+    const add = (item: CatalogueItem) => {
+        const s: Section = { id: newId(), type: item.type, enabled: true, settings: structuredClone(item.defaults) };
+        setSections((list) => [...list, s]);
+        setAdding(false);
+        setOpen(s.id);
+        window.setTimeout(() => document.getElementById(`sec-row-${s.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
     };
-    const select = 'border-input bg-background h-9 w-full rounded-md border px-2 text-sm';
+    const nameOf = (type: string) => catalogue.find((c) => c.type === type)?.name ?? type;
+    const summary = (s: Section) => {
+        const h = (s.settings.heading as string) || '';
+        return h ? `“${h}”` : (catalogue.find((c) => c.type === s.type)?.description ?? '');
+    };
+
+    const italic = design.heading_italic ?? fontDefaults[design.heading_style]?.italic ?? false;
+    const upper = design.heading_upper ?? fontDefaults[design.heading_style]?.upper ?? false;
+    const headingFont = options.heading_style.find((f) => f.value === design.heading_style);
 
     return (
         <AppLayout
@@ -135,202 +343,655 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
             ]}
         >
             <Head title="Website builder" />
-            <div className="grid gap-6 px-4 pt-7 pb-16 md:px-7 xl:grid-cols-[22rem_1fr]">
-                <form onSubmit={submit} className="grid content-start gap-5">
-                    <div className="flex items-center justify-between">
-                        <h1 className="font-display text-[26px] leading-8 font-bold">Website builder</h1>
-                        <Button disabled={form.processing || !form.isDirty}>Save</Button>
-                    </div>
-                    <Flash />
-                    <section className="panel grid gap-4 p-4">
+            <div className="grid h-[calc(100svh-57px)] min-h-[620px] grid-rows-[auto_1fr] lg:grid-cols-[380px_1fr] lg:grid-rows-1">
+                {/* ---------- Editor ---------- */}
+                <aside className="flex min-h-0 min-w-0 flex-col overflow-hidden border-white/[.06] lg:border-r">
+                    <div className="flex items-center justify-between gap-3 border-b border-white/[.06] px-4 py-3">
                         <div>
-                            <h2 className="font-semibold">Logo</h2>
-                            <p className="text-muted-foreground mt-1 text-xs">Shown in your site’s header and footer, and as the browser tab icon.</p>
-                        </div>
-                        <label
-                            className={cn(
-                                'group relative grid cursor-pointer place-items-center gap-2 rounded-xl border border-dashed p-5 text-center transition-colors',
-                                dragging ? 'border-primary bg-primary/5' : 'hover:border-primary/60 border-white/15 hover:bg-white/[.02]',
-                            )}
-                            onDragOver={(e) => {
-                                e.preventDefault();
-                                setDragging(true);
-                            }}
-                            onDragLeave={() => setDragging(false)}
-                            onDrop={(e) => {
-                                e.preventDefault();
-                                setDragging(false);
-                                const file = e.dataTransfer.files?.[0];
-                                if (file) pickLogo(file);
-                            }}
-                        >
-                            {shownLogo ? (
-                                <span className="grid h-24 w-full place-items-center rounded-lg bg-[repeating-conic-gradient(#ffffff0d_0%_25%,transparent_0%_50%)] bg-[length:16px_16px] p-3">
-                                    <img src={shownLogo} alt="Your logo" className="h-[72px] w-auto max-w-full object-contain" />
-                                </span>
-                            ) : (
-                                <span className="bg-primary/10 text-primary grid size-12 place-items-center rounded-xl transition-transform group-hover:scale-105">
-                                    <ImageUp className="size-5" />
-                                </span>
-                            )}
-                            <span className="text-sm font-semibold">{shownLogo ? 'Drop a new file or click to replace' : 'Upload your logo'}</span>
-                            <span className="text-muted-foreground text-xs">
-                                PNG, SVG, WebP or JPG, up to 2 MB. A wide logo on a transparent background looks best.
-                            </span>
-                            <input
-                                type="file"
-                                className="sr-only"
-                                accept="image/png,image/jpeg,image/webp,image/svg+xml"
-                                aria-label="Upload a logo"
-                                onChange={(e) => {
-                                    const file = e.target.files?.[0];
-                                    if (file) pickLogo(file);
-                                    e.target.value = '';
-                                }}
-                            />
-                        </label>
-                        {form.data.logo && <p className="text-xs text-[#fbbf24]">New logo picked: save to put it on your site.</p>}
-                        {(logoUrl || form.data.logo) && !form.data.remove_logo && (
-                            <button
-                                type="button"
-                                className="btn btn-sm w-fit"
-                                onClick={() => {
-                                    form.setData((d) => ({ ...d, logo: null, remove_logo: !!logoUrl }));
-                                    setLocalLogo(null);
-                                }}
-                            >
-                                Remove logo
-                            </button>
-                        )}
-                        {form.data.remove_logo && (
-                            <p className="text-muted-foreground text-xs">
-                                Your logo will be removed when you save.{' '}
-                                <button type="button" className="text-primary hover:underline" onClick={() => form.setData('remove_logo', false)}>
-                                    Undo
-                                </button>
+                            <h1 className="font-display text-[19px] leading-6 font-bold">Website builder</h1>
+                            <p className={cn('text-xs', dirty ? 'text-[#fbbf24]' : 'text-subtle')}>
+                                {dirty ? 'Unsaved changes' : 'All changes saved'}
                             </p>
-                        )}
-                        <InputError message={form.errors.logo} />
-                    </section>
-                    <section className="panel grid gap-3 p-4">
-                        <h2 className="font-semibold">Brand colour</h2>
-                        <p className="text-muted-foreground text-xs">Buttons, prices, frames and glow all use this one colour.</p>
-                        <div className="flex flex-wrap gap-2">
-                            {brandPresets.map((c) => (
-                                <button
-                                    key={c}
-                                    type="button"
-                                    aria-label={`Use ${c}`}
-                                    onClick={() => form.setData('brand', c)}
-                                    className={cn('size-8 rounded-full border-2', form.data.brand === c ? 'border-foreground' : 'border-transparent')}
-                                    style={{ background: c }}
-                                />
-                            ))}
                         </div>
-                        <Colour id="brand" label="Custom" value={form.data.brand} onChange={(v) => form.setData('brand', v)} />
-                        <InputError message={form.errors.brand} />
-                    </section>
-                    <section className="panel grid gap-3 p-4">
-                        <h2 className="font-semibold">Page colours</h2>
-                        <div className="grid grid-cols-2 gap-2">
-                            {palettes.map((p) => (
+                        <div className="flex items-center gap-2">
+                            {dirty && (
                                 <button
-                                    key={p.name}
                                     type="button"
-                                    onClick={() => form.setData((d) => ({ ...d, ...p.values }))}
-                                    className="flex items-center gap-2 rounded-lg border p-2 text-left text-sm"
+                                    className="btn btn-sm btn-ghost"
+                                    onClick={() => {
+                                        setDesign(JSON.parse(saved));
+                                        setLogo(null);
+                                        setLocalLogo(null);
+                                        setRemoveLogo(false);
+                                    }}
                                 >
-                                    <span
-                                        className="size-6 rounded"
-                                        style={{ background: p.values.background, boxShadow: `inset 0 0 0 6px ${p.values.cards}` }}
-                                    />
-                                    {p.name}
+                                    Discard
                                 </button>
-                            ))}
-                        </div>
-                        <Colour id="background" label="Background" value={form.data.background} onChange={(v) => form.setData('background', v)} />
-                        <Colour id="cards" label="Cards and panels" value={form.data.cards} onChange={(v) => form.setData('cards', v)} />
-                        <Colour id="text" label="Text" value={form.data.text} onChange={(v) => form.setData('text', v)} />
-                        <Colour id="muted" label="Secondary text" value={form.data.muted} onChange={(v) => form.setData('muted', v)} />
-                    </section>
-                    <section className="panel grid gap-3 p-4">
-                        <h2 className="font-semibold">Type and shape</h2>
-                        {(['heading_style', 'body_font', 'corners'] as const).map((k) => (
-                            <div key={k} className="grid content-start gap-1.5">
-                                <Label htmlFor={k}>{{ heading_style: 'Headings', body_font: 'Body text', corners: 'Corners' }[k]}</Label>
-                                <select id={k} className={select} value={form.data[k]} onChange={(e) => form.setData(k, e.target.value)}>
-                                    {options[k].map((o) => (
-                                        <option key={o} value={o}>
-                                            {labels[k][o] ?? o.charAt(0).toUpperCase() + o.slice(1)}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-                        ))}
-                        <label className="flex items-center gap-2 text-sm">
-                            <input
-                                type="checkbox"
-                                className="size-4"
-                                checked={form.data.pill_buttons}
-                                onChange={(e) => form.setData('pill_buttons', e.target.checked)}
-                            />
-                            Pill-shaped buttons
-                        </label>
-                        <label className="flex items-center gap-2 text-sm">
-                            <input
-                                type="checkbox"
-                                className="size-4"
-                                checked={form.data.glow}
-                                onChange={(e) => form.setData('glow', e.target.checked)}
-                            />
-                            Glow on buttons and featured cards
-                        </label>
-                    </section>
-
-                    <button
-                        type="button"
-                        className="text-muted-foreground flex items-center gap-1 justify-self-start text-sm hover:underline"
-                        onClick={() => form.setData((d) => ({ ...d, ...defaults }))}
-                    >
-                        <RotateCcw className="size-3.5" /> Back to the default look
-                    </button>
-                </form>
-
-                <section className="grid content-start gap-3">
-                    <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">Live preview{form.isDirty ? ' (not saved yet)' : ''}</span>
-                        <div className="flex gap-1">
-                            <Button
-                                type="button"
-                                size="icon"
-                                variant={device === 'desktop' ? 'secondary' : 'ghost'}
-                                aria-label="Desktop preview"
-                                onClick={() => setDevice('desktop')}
-                            >
-                                <Monitor />
-                            </Button>
-                            <Button
-                                type="button"
-                                size="icon"
-                                variant={device === 'mobile' ? 'secondary' : 'ghost'}
-                                aria-label="Mobile preview"
-                                onClick={() => setDevice('mobile')}
-                            >
-                                <Smartphone />
-                            </Button>
+                            )}
+                            <button type="button" className="btn btn-sm btn-primary" disabled={!dirty || saving} onClick={save}>
+                                {saving && <Loader2 className="size-3.5 animate-spin" />} Save
+                            </button>
                         </div>
                     </div>
-                    <div className="bg-muted flex justify-center overflow-hidden rounded-xl border p-3">
-                        <iframe
-                            key={frameKey}
-                            ref={frame}
-                            title="Site preview"
-                            src={previewSrc}
-                            className={cn('h-[78vh] rounded-lg border bg-white transition-all', device === 'desktop' ? 'w-full' : 'w-[390px]')}
+                    <div className="px-4 pt-3">
+                        <Flash />
+                        <InputError message={errors?.design ?? errors?.logo ?? Object.values(errors ?? {})[0]} />
+                        <Seg
+                            value={tab}
+                            onChange={setTab}
+                            className="mt-1"
+                            options={[
+                                {
+                                    value: 'sections',
+                                    label: (
+                                        <>
+                                            <LayoutGrid className="size-3.5" />
+                                            Sections
+                                        </>
+                                    ),
+                                },
+                                {
+                                    value: 'style',
+                                    label: (
+                                        <>
+                                            <Paintbrush className="size-3.5" />
+                                            Style
+                                        </>
+                                    ),
+                                },
+                                {
+                                    value: 'header',
+                                    label: (
+                                        <>
+                                            <PanelTop className="size-3.5" />
+                                            Header
+                                        </>
+                                    ),
+                                },
+                            ]}
                         />
+                    </div>
+
+                    <div className="min-h-0 flex-1 overflow-y-auto pb-10">
+                        {tab === 'sections' && (
+                            <div className="grid grid-cols-[minmax(0,1fr)] gap-2 p-4">
+                                <p className="text-subtle text-xs">
+                                    Your home page, top to bottom. Drag to reorder, click to edit, use the eye to hide.
+                                </p>
+                                {design.sections.map((s, i) => {
+                                    const Icon = ICONS[s.type] ?? LayoutGrid;
+                                    const isOpen = open === s.id;
+                                    const item = catalogue.find((c) => c.type === s.type);
+                                    return (
+                                        <div
+                                            key={s.id}
+                                            id={`sec-row-${s.id}`}
+                                            draggable={!isOpen}
+                                            onDragStart={() => setDragging(i)}
+                                            onDragOver={(e) => {
+                                                e.preventDefault();
+                                                if (dragging !== null && dragging !== i) {
+                                                    move(dragging, i);
+                                                    setDragging(i);
+                                                }
+                                            }}
+                                            onDragEnd={() => setDragging(null)}
+                                            className={cn(
+                                                'rounded-xl border bg-[#111214] transition-all',
+                                                isOpen
+                                                    ? 'border-primary/40 shadow-[0_0_0_3px_rgba(180,240,60,.08)]'
+                                                    : 'border-white/[.07] hover:border-white/15',
+                                                !s.enabled && 'opacity-55',
+                                                dragging === i && 'scale-[.98] opacity-60',
+                                            )}
+                                        >
+                                            <div className="flex items-center gap-2 p-2.5">
+                                                <GripVertical className="text-subtle size-4 flex-none cursor-grab" />
+                                                <span className="bg-primary/10 text-primary grid size-8 flex-none place-items-center rounded-lg">
+                                                    <Icon className="size-4" />
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    className="min-w-0 flex-1 text-left"
+                                                    onClick={() => focusSection(isOpen ? null : s.id)}
+                                                >
+                                                    <span className="block text-[13px] font-semibold">{nameOf(s.type)}</span>
+                                                    <span className="text-subtle block truncate text-[11.5px]">{summary(s)}</span>
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="text-subtle grid size-7 place-items-center rounded-md hover:bg-white/5 hover:text-white"
+                                                    onClick={() =>
+                                                        setSections((l) => l.map((x) => (x.id === s.id ? { ...x, enabled: !x.enabled } : x)))
+                                                    }
+                                                    aria-label={s.enabled ? 'Hide section' : 'Show section'}
+                                                    title={s.enabled ? 'Hide' : 'Show'}
+                                                >
+                                                    {s.enabled ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="text-subtle grid size-7 place-items-center rounded-md hover:bg-white/5 hover:text-white"
+                                                    onClick={() => focusSection(isOpen ? null : s.id)}
+                                                    aria-label="Edit"
+                                                >
+                                                    <ChevronDown className={cn('size-4 transition-transform', isOpen && 'rotate-180')} />
+                                                </button>
+                                            </div>
+                                            {isOpen && (
+                                                <div className="grid gap-3.5 border-t border-white/[.06] p-3.5">
+                                                    <SectionEditor
+                                                        section={s}
+                                                        categories={categories}
+                                                        mediaBase={mediaBase}
+                                                        upload={upload}
+                                                        onChange={(settings: Settings) =>
+                                                            setSections((l) => l.map((x) => (x.id === s.id ? { ...x, settings } : x)))
+                                                        }
+                                                    />
+                                                    <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[.06] pt-3">
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-sm btn-ghost"
+                                                            onClick={() => move(i, i - 1)}
+                                                            disabled={i === 0}
+                                                        >
+                                                            <ArrowUp className="size-3.5" /> Up
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-sm btn-ghost"
+                                                            onClick={() => move(i, i + 1)}
+                                                            disabled={i === design.sections.length - 1}
+                                                        >
+                                                            <ArrowDown className="size-3.5" /> Down
+                                                        </button>
+                                                        {item?.multiple && (
+                                                            <button
+                                                                type="button"
+                                                                className="btn btn-sm btn-ghost"
+                                                                onClick={() =>
+                                                                    setSections((l) => {
+                                                                        const c = [...l];
+                                                                        c.splice(i + 1, 0, { ...structuredClone(s), id: newId() });
+                                                                        return c;
+                                                                    })
+                                                                }
+                                                            >
+                                                                <Copy className="size-3.5" /> Duplicate
+                                                            </button>
+                                                        )}
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-sm btn-ghost ml-auto text-[#f87171]"
+                                                            onClick={() => {
+                                                                setSections((l) => l.filter((x) => x.id !== s.id));
+                                                                setOpen(null);
+                                                            }}
+                                                        >
+                                                            <Trash2 className="size-3.5" /> Remove
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                                {design.sections.length === 0 && (
+                                    <p className="text-muted-foreground rounded-xl border border-dashed border-white/10 p-6 text-center text-sm">
+                                        Your home page is empty. Add a section to get started.
+                                    </p>
+                                )}
+                                <button
+                                    type="button"
+                                    className="btn mt-1 w-full justify-center border-dashed"
+                                    onClick={() => setAdding(true)}
+                                    disabled={design.sections.length >= 24}
+                                >
+                                    <Plus className="size-4" /> Add a section
+                                </button>
+                            </div>
+                        )}
+
+                        {tab === 'style' && (
+                            <>
+                                <Group title="Logo" sub="In your header, footer and browser tab.">
+                                    <label
+                                        className="hover:border-primary/60 group grid cursor-pointer place-items-center gap-2 rounded-xl border border-dashed border-white/15 p-4 text-center transition-colors"
+                                        onDragOver={(e) => e.preventDefault()}
+                                        onDrop={(e) => {
+                                            e.preventDefault();
+                                            const f = e.dataTransfer.files?.[0];
+                                            if (f) pickLogo(f);
+                                        }}
+                                    >
+                                        {shownLogo ? (
+                                            <span className="grid h-20 w-full place-items-center rounded-lg bg-[repeating-conic-gradient(#ffffff0d_0%_25%,transparent_0%_50%)] bg-[length:16px_16px] p-2">
+                                                <img src={shownLogo} alt="Your logo" className="h-16 w-auto max-w-full object-contain" />
+                                            </span>
+                                        ) : (
+                                            <span className="bg-primary/10 text-primary grid size-11 place-items-center rounded-xl">
+                                                <ImageUp className="size-5" />
+                                            </span>
+                                        )}
+                                        <span className="text-sm font-semibold">
+                                            {shownLogo ? 'Drop a new file or click to replace' : 'Upload your logo'}
+                                        </span>
+                                        <span className="text-subtle text-xs">
+                                            PNG, SVG, WebP or JPG, up to 2 MB. Transparent background looks best.
+                                        </span>
+                                        <input
+                                            type="file"
+                                            className="sr-only"
+                                            accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                            aria-label="Upload a logo"
+                                            onChange={(e) => {
+                                                const f = e.target.files?.[0];
+                                                if (f) pickLogo(f);
+                                                e.target.value = '';
+                                            }}
+                                        />
+                                    </label>
+                                    {(logoUrl || logo) && !removeLogo && (
+                                        <button
+                                            type="button"
+                                            className="btn btn-sm w-fit"
+                                            onClick={() => {
+                                                setLogo(null);
+                                                setLocalLogo(null);
+                                                setRemoveLogo(!!logoUrl);
+                                            }}
+                                        >
+                                            <X className="size-3.5" /> Remove logo
+                                        </button>
+                                    )}
+                                    {removeLogo && (
+                                        <p className="text-subtle text-xs">
+                                            Removed when you save.{' '}
+                                            <button type="button" className="text-primary hover:underline" onClick={() => setRemoveLogo(false)}>
+                                                Undo
+                                            </button>
+                                        </p>
+                                    )}
+                                </Group>
+
+                                <Group title="Colours" sub="Your brand colour drives buttons, prices, frames and glow.">
+                                    <Colour label="Brand" value={design.brand} onChange={(v) => set('brand', v)} presets={brandPresets} />
+                                    <Colour label="Highlight" value={design.accent} onChange={(v) => set('accent', v)} presets={accentPresets} />
+                                    <p className="text-subtle -mt-1 text-xs">Used for sale badges, “most popular” and money paid out.</p>
+                                    <div className="grid grid-cols-3 gap-1.5">
+                                        {palettes.map((p) => (
+                                            <button
+                                                key={p.name}
+                                                type="button"
+                                                onClick={() => setDesign((d) => ({ ...d, ...p.values }))}
+                                                className={cn(
+                                                    'flex items-center gap-2 rounded-lg border px-2 py-2 text-left text-[11.5px] font-medium transition-colors',
+                                                    design.background === p.values.background
+                                                        ? 'border-primary/60 bg-primary/5'
+                                                        : 'border-white/[.07] hover:border-white/20',
+                                                )}
+                                            >
+                                                <span
+                                                    className="size-4 flex-none rounded border border-white/15"
+                                                    style={{
+                                                        background: `linear-gradient(135deg, ${p.values.background} 50%, ${p.values.cards} 50%)`,
+                                                    }}
+                                                />
+                                                {p.name}
+                                            </button>
+                                        ))}
+                                    </div>
+                                    <Colour label="Page" value={design.background} onChange={(v) => set('background', v)} />
+                                    <Colour label="Cards" value={design.cards} onChange={(v) => set('cards', v)} />
+                                    <Colour label="Text" value={design.text} onChange={(v) => set('text', v)} />
+                                    <Colour label="Secondary text" value={design.muted} onChange={(v) => set('muted', v)} />
+                                    <Field label="Background effect">
+                                        <Seg
+                                            value={design.background_style}
+                                            onChange={(v) => set('background_style', v)}
+                                            options={[
+                                                { value: 'plain', label: 'Plain' },
+                                                { value: 'glow', label: 'Glow' },
+                                                { value: 'grid', label: 'Grid' },
+                                            ]}
+                                        />
+                                    </Field>
+                                </Group>
+
+                                <Group title="Fonts">
+                                    <Field label="Headings">
+                                        <div className="grid max-h-64 grid-cols-2 gap-1.5 overflow-y-auto pr-1">
+                                            {options.heading_style.map((f) => (
+                                                <button
+                                                    key={f.value}
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setDesign((d) => ({
+                                                            ...d,
+                                                            heading_style: f.value,
+                                                            heading_italic: null,
+                                                            heading_upper: null,
+                                                        }))
+                                                    }
+                                                    className={cn(
+                                                        'rounded-lg border px-2.5 py-2 text-left transition-colors',
+                                                        design.heading_style === f.value
+                                                            ? 'border-primary/60 bg-primary/5'
+                                                            : 'border-white/[.07] hover:border-white/20',
+                                                    )}
+                                                >
+                                                    <span
+                                                        className="block truncate text-[17px] leading-6"
+                                                        style={{
+                                                            fontFamily: `"${f.label}"`,
+                                                            fontStyle: fontDefaults[f.value]?.italic ? 'italic' : 'normal',
+                                                            textTransform: fontDefaults[f.value]?.upper ? 'uppercase' : 'none',
+                                                            fontWeight: 800,
+                                                        }}
+                                                    >
+                                                        Win big
+                                                    </span>
+                                                    <span className="text-subtle block truncate text-[10.5px]">{f.label}</span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </Field>
+                                    <div className="rounded-lg border border-white/[.07] bg-white/[.02] px-3 py-3 text-center">
+                                        <span
+                                            className="text-[24px] leading-7"
+                                            style={{
+                                                fontFamily: `"${headingFont?.label}"`,
+                                                fontStyle: italic ? 'italic' : 'normal',
+                                                textTransform: upper ? 'uppercase' : 'none',
+                                                fontWeight: 800,
+                                            }}
+                                        >
+                                            Live <span style={{ color: design.brand }}>competitions</span>
+                                        </span>
+                                    </div>
+                                    <Toggle checked={italic} onChange={(v) => set('heading_italic', v)} label="Italic headings" />
+                                    <Toggle checked={upper} onChange={(v) => set('heading_upper', v)} label="Capital letters" />
+                                    <Field label="Body text">
+                                        <select
+                                            className="field"
+                                            value={design.body_font}
+                                            onChange={(e) => set('body_font', e.target.value)}
+                                            style={{ fontFamily: `"${options.body_font.find((f) => f.value === design.body_font)?.label}"` }}
+                                        >
+                                            {options.body_font.map((f) => (
+                                                <option key={f.value} value={f.value}>
+                                                    {f.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </Field>
+                                </Group>
+
+                                <Group title="Buttons and corners">
+                                    <Field label="Button style">
+                                        <Seg
+                                            value={design.button_style}
+                                            onChange={(v) => set('button_style', v)}
+                                            options={[
+                                                { value: 'solid', label: 'Solid' },
+                                                { value: 'gradient', label: 'Gradient' },
+                                                { value: 'outline', label: 'Outline' },
+                                            ]}
+                                        />
+                                    </Field>
+                                    <Toggle checked={design.pill_buttons} onChange={(v) => set('pill_buttons', v)} label="Round (pill) buttons" />
+                                    <Toggle
+                                        checked={design.glow}
+                                        onChange={(v) => set('glow', v)}
+                                        label="Glow"
+                                        sub="A soft glow on buttons, prices and featured cards."
+                                    />
+                                    <Field label="Corners">
+                                        <Seg
+                                            value={design.corners}
+                                            onChange={(v) => set('corners', v)}
+                                            options={[
+                                                { value: 'sharp', label: 'Sharp' },
+                                                { value: 'rounded', label: 'Rounded' },
+                                                { value: 'extra', label: 'Extra round' },
+                                            ]}
+                                        />
+                                    </Field>
+                                </Group>
+
+                                <Group title="Competition cards">
+                                    <Field label="Card style">
+                                        <Seg
+                                            value={design.card_style}
+                                            onChange={(v) => set('card_style', v)}
+                                            options={[
+                                                { value: 'bordered', label: 'Bordered' },
+                                                { value: 'glass', label: 'Glass' },
+                                                { value: 'flat', label: 'Flat' },
+                                                { value: 'raised', label: 'Raised' },
+                                            ]}
+                                        />
+                                    </Field>
+                                    <Field label="Picture shape">
+                                        <Seg
+                                            value={design.image_ratio}
+                                            onChange={(v) => set('image_ratio', v)}
+                                            options={[
+                                                { value: 'square', label: 'Square' },
+                                                { value: 'portrait', label: 'Tall' },
+                                                { value: 'landscape', label: 'Wide' },
+                                            ]}
+                                        />
+                                    </Field>
+                                    <Field label="Cards per row on phones" hint="Two per row shows more at once, with less detail on each card.">
+                                        <Seg
+                                            value={design.mobile_columns}
+                                            onChange={(v) => set('mobile_columns', v)}
+                                            options={[
+                                                { value: 1, label: 'One' },
+                                                { value: 2, label: 'Two' },
+                                            ]}
+                                        />
+                                    </Field>
+                                    <Field label="Page width">
+                                        <Seg
+                                            value={design.container}
+                                            onChange={(v) => set('container', v)}
+                                            options={[
+                                                { value: 'normal', label: 'Normal' },
+                                                { value: 'wide', label: 'Wide' },
+                                            ]}
+                                        />
+                                    </Field>
+                                </Group>
+                            </>
+                        )}
+
+                        {tab === 'header' && (
+                            <>
+                                <Group title="Scrolling top bar" sub="Short messages that run across the very top of every page. Up to 8.">
+                                    {design.ticker.map((m, i) => (
+                                        <div key={i} className="flex items-center gap-2">
+                                            <input
+                                                className="field"
+                                                maxLength={90}
+                                                value={m}
+                                                onChange={(e) =>
+                                                    set(
+                                                        'ticker',
+                                                        design.ticker.map((x, j) => (j === i ? e.target.value : x)),
+                                                    )
+                                                }
+                                                placeholder="Over £500,000 paid out"
+                                            />
+                                            <button
+                                                type="button"
+                                                className="text-subtle hover:text-[#f87171]"
+                                                onClick={() =>
+                                                    set(
+                                                        'ticker',
+                                                        design.ticker.filter((_, j) => j !== i),
+                                                    )
+                                                }
+                                                aria-label="Remove message"
+                                            >
+                                                <Trash2 className="size-4" />
+                                            </button>
+                                        </div>
+                                    ))}
+                                    {design.ticker.length < 8 && (
+                                        <button type="button" className="btn btn-sm w-fit" onClick={() => set('ticker', [...design.ticker, ''])}>
+                                            <Plus className="size-3.5" /> Add a message
+                                        </button>
+                                    )}
+                                    <Toggle
+                                        checked={design.ticker_scroll}
+                                        onChange={(v) => set('ticker_scroll', v)}
+                                        label="Scroll the messages"
+                                        sub="Off shows a single still message."
+                                    />
+                                </Group>
+                                <Group title="Header">
+                                    <Toggle
+                                        checked={design.show_wins_today}
+                                        onChange={(v) => set('show_wins_today', v)}
+                                        label="“Wins today” counter"
+                                        sub="Shows today’s instant wins next to Log in (desktop)."
+                                    />
+                                </Group>
+                                <Group title="Phones">
+                                    <Toggle
+                                        checked={design.mobile_bar}
+                                        onChange={(v) => set('mobile_bar', v)}
+                                        label="Bottom tab bar"
+                                        sub="Home, Competitions, Winners, Basket and Account, always in reach of a thumb."
+                                    />
+                                    <button type="button" className="btn btn-sm w-fit" onClick={() => setDevice('mobile')}>
+                                        <Smartphone className="size-3.5" /> Preview on a phone
+                                    </button>
+                                </Group>
+                            </>
+                        )}
+                    </div>
+                </aside>
+
+                {/* ---------- Preview ---------- */}
+                <section className="hidden min-h-0 flex-col bg-[#0b0c0e] lg:flex">
+                    <div className="flex items-center justify-between gap-3 border-b border-white/[.06] px-4 py-2.5">
+                        <span className="text-muted-foreground flex items-center gap-2 text-sm">
+                            {loading ? (
+                                <Loader2 className="size-3.5 animate-spin" />
+                            ) : (
+                                <span className="live-dot size-1.5 rounded-full bg-[#4ade80]" />
+                            )}
+                            Live preview{dirty ? ' · not saved yet' : ''}
+                        </span>
+                        <div className="flex items-center gap-2">
+                            <div className="seg">
+                                <button
+                                    type="button"
+                                    className={cn(device === 'desktop' && 'on')}
+                                    onClick={() => setDevice('desktop')}
+                                    aria-label="Desktop preview"
+                                >
+                                    <Monitor className="size-3.5" /> Desktop
+                                </button>
+                                <button
+                                    type="button"
+                                    className={cn(device === 'mobile' && 'on')}
+                                    onClick={() => setDevice('mobile')}
+                                    aria-label="Mobile preview"
+                                >
+                                    <Smartphone className="size-3.5" /> Phone
+                                </button>
+                            </div>
+                            <a href={previewUrl} target="_blank" rel="noreferrer" className="btn btn-sm">
+                                View site
+                            </a>
+                        </div>
+                    </div>
+                    <div className="flex min-h-0 flex-1 justify-center overflow-hidden p-4">
+                        <div
+                            ref={stage}
+                            className={cn(
+                                'relative h-full overflow-hidden transition-[width,border-radius] duration-300',
+                                device === 'desktop'
+                                    ? 'w-full rounded-xl border border-white/[.08]'
+                                    : 'h-[min(100%,844px)] w-[390px] rounded-[44px] border-[10px] border-[#1c1d21] shadow-2xl',
+                            )}
+                        >
+                            <div
+                                className="absolute top-0 left-0 origin-top-left"
+                                style={
+                                    scale < 1
+                                        ? { width: DESKTOP_WIDTH, height: stageSize.h / scale, transform: `scale(${scale})` }
+                                        : { width: '100%', height: '100%' }
+                                }
+                            >
+                                {frames.map((src, i) =>
+                                    src ? (
+                                        <iframe
+                                            key={i}
+                                            ref={refs[i]}
+                                            title={i === active ? 'Site preview' : 'Next preview'}
+                                            src={src}
+                                            onLoad={() => onFrameLoad(i)}
+                                            className={cn(
+                                                'absolute inset-0 h-full w-full bg-[#07080c] transition-opacity duration-200',
+                                                i === active ? 'z-[1] opacity-100' : 'pointer-events-none z-0 opacity-0',
+                                            )}
+                                        />
+                                    ) : null,
+                                )}
+                            </div>
+                        </div>
                     </div>
                 </section>
             </div>
+
+            {/* ---------- Add a section ---------- */}
+            {adding && (
+                <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setAdding(false)}>
+                    <div className="rise panel max-h-[85vh] w-full max-w-2xl overflow-y-auto p-5" onClick={(e) => e.stopPropagation()}>
+                        <div className="mb-4 flex items-center justify-between">
+                            <div>
+                                <h2 className="font-display text-lg font-bold">Add a section</h2>
+                                <p className="text-subtle text-xs">It goes at the bottom of your home page. You can move it after.</p>
+                            </div>
+                            <button type="button" className="text-subtle hover:text-white" onClick={() => setAdding(false)} aria-label="Close">
+                                <X className="size-5" />
+                            </button>
+                        </div>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                            {catalogue.map((c) => {
+                                const Icon = ICONS[c.type] ?? LayoutGrid;
+                                const taken = !c.multiple && design.sections.some((s) => s.type === c.type);
+                                return (
+                                    <button
+                                        key={c.type}
+                                        type="button"
+                                        disabled={taken}
+                                        onClick={() => add(c)}
+                                        className="hover:border-primary/50 flex items-start gap-3 rounded-xl border border-white/[.07] p-3 text-left transition-colors hover:bg-white/[.02] disabled:cursor-not-allowed disabled:opacity-40"
+                                    >
+                                        <span className="bg-primary/10 text-primary grid size-9 flex-none place-items-center rounded-lg">
+                                            <Icon className="size-4" />
+                                        </span>
+                                        <span>
+                                            <span className="block text-[13px] font-semibold">
+                                                {c.name}
+                                                {taken && <span className="text-subtle ml-1.5 text-[11px] font-normal">already added</span>}
+                                            </span>
+                                            <span className="text-subtle block text-xs">{c.description}</span>
+                                        </span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+            )}
         </AppLayout>
     );
 }

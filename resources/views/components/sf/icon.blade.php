@@ -20,6 +20,17 @@
         'wallet' => '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18M6 6V4h11v2"/>',
         'facebook' => '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',
         'instagram' => '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/>',
+        'star' => '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+        'coins' => '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M15 11.2c3.2.2 6 1.4 6 2.8 0 1.7-2.7 3-6 3-1.4 0-2.7-.2-3.7-.6"/><path d="M21 14v4c0 1.7-2.7 3-6 3s-6-1.3-6-3v-1"/>',
+        'home' => '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/>',
+        'grid' => '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+        'chevron-left' => '<path d="m15 6-6 6 6 6"/>',
+        'chevron-right' => '<path d="m9 6 6 6-6 6"/>',
+        'chevron-down' => '<path d="m6 9 6 6 6-6"/>',
+        'share' => '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
+        'plus' => '<path d="M12 5v14M5 12h14"/>',
+        'minus' => '<path d="M5 12h14"/>',
+        'pointer' => '<path d="M9 11V5a2 2 0 0 1 4 0v5l4.3.9a2 2 0 0 1 1.6 2.3l-.8 4.6A3 3 0 0 1 15.1 20H11a3 3 0 0 1-2.4-1.2L5 14a1.6 1.6 0 0 1 2.4-2.1L9 13.5"/>',
         'tiktok' => '<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.5 2.5 4 5 4"/>',
     ];
 @endphp

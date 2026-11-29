@@ -52,10 +52,59 @@ class BuilderTest extends StorefrontTestCase
 
     public function test_the_preview_link_only_changes_the_look(): void
     {
-        $preview = rtrim(strtr(base64_encode(json_encode(['brand' => '#19d3e0', 'announcement' => 'FREE MONEY', 'background' => 'javascript:alert(1)'])), '+/', '-_'), '=');
-        $page = $this->get($this->url('/?preview_theme='.$preview))->assertOk();
-        $page->assertSee('--b:#19d3e0', false)->assertDontSee('FREE MONEY')->assertDontSee('javascript:alert', false)->assertSee('Design preview');
+        $design = json_encode(['brand' => '#19d3e0', 'announcement' => 'FREE MONEY', 'background' => 'javascript:alert(1)']);
+        $this->actingAs($this->owner)->postJson('/sites/northstar/design/preview', ['design' => $design])->assertUnprocessable();
+
+        $design = json_encode(['brand' => '#19d3e0', 'announcement' => 'FREE MONEY']);
+        $url = $this->actingAs($this->owner)->postJson('/sites/northstar/design/preview', ['design' => $design])->assertOk()->json('url');
+        $this->assertMatchesRegularExpression('/\?sf_preview=[A-Za-z0-9]{40}$/', $url);
+        $token = substr($url, -40);
+
+        $page = $this->get($this->url('/?sf_preview='.$token))->assertOk();
+        $page->assertSee('--b:#19d3e0', false)->assertDontSee('FREE MONEY')->assertSee('Design preview');
         $this->get($this->url('/'))->assertDontSee('--b:#19d3e0', false);
+        $this->get($this->url('/?sf_preview='.str_repeat('a', 40)))->assertDontSee('--b:#19d3e0', false);
+    }
+
+    public function test_a_preview_cannot_be_used_on_another_operators_site(): void
+    {
+        $other = $this->makeOperator(['name' => 'Vault Nine', 'slug' => 'vaultnine']);
+        $url = $this->actingAs($this->owner)->postJson('/sites/northstar/design/preview', ['design' => json_encode(['brand' => '#19d3e0'])])->json('url');
+        $this->get('http://vaultnine.rafflelabs.test/?sf_preview='.substr($url, -40))->assertOk()->assertDontSee('--b:#19d3e0', false);
+        $this->actingAs($this->owner)->postJson('/sites/vaultnine/design/preview', ['design' => '{}'])->assertNotFound();
+        $this->assertNotNull($other);
+    }
+
+    public function test_sections_are_saved_cleaned_and_shown_in_order(): void
+    {
+        $sections = [
+            ['id' => 'aaaa1111', 'type' => 'text', 'enabled' => true, 'settings' => ['heading' => 'Hello <b>world</b>', 'body' => 'Our story', 'button_link' => 'javascript:alert(1)']],
+            ['id' => 'bbbb2222', 'type' => 'faq', 'enabled' => false, 'settings' => ['heading' => 'Hidden questions', 'items' => [['q' => 'Q?', 'a' => 'A.']]]],
+            ['id' => 'cccc3333', 'type' => 'banner', 'enabled' => true, 'settings' => ['image' => 'operators/999/sections/x.png']],
+            ['id' => 'dddd4444', 'type' => 'nonsense', 'enabled' => true, 'settings' => []],
+            ['id' => 'eeee5555', 'type' => 'cta', 'enabled' => true, 'settings' => ['heading' => 'Join the VIP club', 'button_label' => 'Join', 'button_link' => '/competitions']],
+        ];
+        $this->actingAs($this->owner)->post('/sites/northstar/design', ['design' => json_encode(['sections' => $sections])])->assertSessionHasNoErrors();
+
+        $saved = Theme::for($this->operator->fresh())->sections();
+        $this->assertSame(['text', 'faq', 'banner', 'cta'], array_column($saved, 'type'));
+        $this->assertSame('', $saved[0]['settings']['button_link']);
+        $this->assertEmpty($saved[2]['settings']['image']);
+
+        $page = $this->get($this->url('/'))->assertOk();
+        $page->assertSeeInOrder(['Hello world', 'Join the VIP club'])->assertDontSee('<b>world', false)->assertDontSee('Hidden questions')->assertDontSee('javascript:alert', false);
+    }
+
+    public function test_section_images_are_uploaded_to_the_operators_folder(): void
+    {
+        Storage::fake('public');
+        $path = $this->actingAs($this->owner)->post('/sites/northstar/design/media', ['image' => UploadedFile::fake()->image('banner.png', 1200, 400)], ['Accept' => 'application/json'])
+            ->assertOk()->json('path');
+        $this->assertStringStartsWith("operators/{$this->operator->id}/sections/", $path);
+        Storage::disk('public')->assertExists($path);
+
+        $this->actingAs($this->owner)->post('/sites/northstar/design', ['design' => json_encode(['sections' => [['id' => 'ffff6666', 'type' => 'banner', 'enabled' => true, 'settings' => ['image' => $path, 'alt' => 'Big summer giveaway']]]])]);
+        $this->get($this->url('/'))->assertSee('Big summer giveaway');
     }
 
     public function test_site_details_appear_on_the_free_entry_page_and_footer(): void

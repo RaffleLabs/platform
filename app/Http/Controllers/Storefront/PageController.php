@@ -8,6 +8,7 @@ use App\Models\Tenant\Competition;
 use App\Models\Tenant\CompetitionPrize;
 use App\Models\Tenant\Winner;
 use App\Storefront\Listing;
+use App\Storefront\StorefrontStats;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -18,28 +19,70 @@ class PageController extends Controller
     public function home(): View
     {
         $open = $this->open();
-
         $won = Winner::where('claim_status', '!=', 'forfeited');
-        $lastDraw = Competition::with('verity', 'prizes')->listed()->get()
-            ->filter(fn (Competition $c) => $c->status() === 'drawn' && $c->verity?->drawn_at)
+        $listed = Competition::with('verity', 'prizes')->listed()->get();
+        $lastDraw = $listed->filter(fn (Competition $c) => $c->status() === 'drawn' && $c->verity?->drawn_at)
             ->sortByDesc(fn (Competition $c) => $c->verity->drawn_at)->first();
-        $nextLive = $open->filter(fn (Listing $l) => $l->competition->draw_mode === 'live')->sortBy(fn (Listing $l) => $l->closesIso())->first();
 
         return view('storefront.home', [
-            'featured' => $open->first(fn (Listing $l) => $l->competition->is_featured) ?? $open->first(),
-            'endingSoon' => $open->sortBy(fn (Listing $l) => $l->closesIso())->take(3)->values(),
             'all' => $open,
-            'recentWinners' => Winner::with('competition:id,title,slug')->where('claim_status', '!=', 'forfeited')->latest('won_at')->take(6)->get(),
+            'slides' => fn (string $source, int $limit) => $this->slides($open, $source, $limit),
+            'recentWinners' => Winner::with('competition:id,title,slug,image_path,verity_ref', 'customer:id,first_name,last_name')
+                ->where('claim_status', '!=', 'forfeited')->latest('won_at')->take(12)->get(),
             'stats' => [
                 'paid' => (int) (clone $won)->sum('prize_value_pence'),
                 'winners' => (clone $won)->count(),
-                'draws' => Competition::listed()->get()->filter(fn (Competition $c) => $c->status() === 'drawn')->count(),
+                'instant_today' => app(StorefrontStats::class)->instantWinsToday(),
+                'draws' => $listed->filter(fn (Competition $c) => $c->status() === 'drawn')->count(),
                 'live' => $open->count(),
             ],
+            'tiles' => $this->tiles($open),
+            'categories' => Category::orderBy('sort_order')->get(),
             'lastDraw' => $lastDraw,
             'lastDrawWinner' => $lastDraw ? Winner::where('competition_id', $lastDraw->id)->where('kind', 'end')->orderBy('position')->first() : null,
-            'nextLive' => $nextLive,
+            'nextLive' => $open->filter(fn (Listing $l) => $l->competition->draw_mode === 'live')->sortBy(fn (Listing $l) => $l->closesIso())->first(),
         ]);
+    }
+
+    /** @return Collection<int, Listing> */
+    private function slides(Collection $open, string $source, int $limit): Collection
+    {
+        $sorted = match ($source) {
+            'ending' => $open->sortBy(fn (Listing $l) => $l->closesIso()),
+            'newest' => $open->sortByDesc(fn (Listing $l) => $l->competition->published_at),
+            default => $open->filter(fn (Listing $l) => $l->competition->is_featured)->whenEmpty(fn () => $open),
+        };
+
+        return $sorted->take($limit)->values();
+    }
+
+    /**
+     * Quick filter tiles over the competitions grid, with counts (the reference design's "All comps / Ending soon /
+     * Penny plays / End draws only / Instant wins").
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function tiles(Collection $open): array
+    {
+        $soon = $open->filter(fn (Listing $l) => Listing::isEndingSoon($l));
+        $instant = $open->filter(fn (Listing $l) => $l->instantWinCount() > 0);
+        $penny = $open->filter(fn (Listing $l) => $l->unitPence() > 0 && $l->unitPence() <= 25);
+        $endOnly = $open->filter(fn (Listing $l) => $l->instantWinCount() === 0);
+        $next = $soon->sortBy(fn (Listing $l) => $l->closesIso())->first() ?? $open->sortBy(fn (Listing $l) => $l->closesIso())->first();
+
+        return array_values(array_filter([
+            ['key' => 'all', 'label' => 'All comps', 'icon' => 'star', 'count' => $open->count(), 'note' => 'live now', 'images' => $this->thumbs($open)],
+            ['key' => 'ending', 'label' => 'Ending soon', 'icon' => 'clock', 'count' => $soon->count(), 'countdown' => $next?->closesIso(), 'images' => $this->thumbs($soon)],
+            ['key' => 'penny', 'label' => 'Penny plays', 'icon' => 'coins', 'count' => $penny->count(), 'note' => 'from '.($penny->min(fn (Listing $l) => $l->unitPence()) ?? 0).'p', 'images' => $this->thumbs($penny)],
+            ['key' => 'end_only', 'label' => 'End draws only', 'icon' => 'trophy', 'count' => $endOnly->count(), 'note' => 'one big draw', 'images' => $this->thumbs($endOnly)],
+            ['key' => 'instant', 'label' => 'Instant wins', 'icon' => 'bolt', 'count' => $instant->count(), 'note' => number_format($instant->sum(fn (Listing $l) => $l->instantWinCount())).' to win', 'images' => $this->thumbs($instant)],
+        ], fn ($t) => $t['key'] === 'all' || $t['count'] > 0));
+    }
+
+    /** @return list<array{0: ?string, 1: Listing}> */
+    private function thumbs(Collection $listings): array
+    {
+        return $listings->take(3)->map(fn (Listing $l) => [$l->image(), $l])->values()->all();
     }
 
     public function competitions(Request $request): View
@@ -85,7 +128,7 @@ class PageController extends Controller
         $won = Winner::where('claim_status', '!=', 'forfeited');
 
         return view('storefront.winners', [
-            'winners' => (clone $won)->with('competition:id,title,slug,image_path,verity_ref')->latest('won_at')->paginate(30),
+            'winners' => (clone $won)->with('competition:id,title,slug,image_path,verity_ref', 'customer:id,first_name,last_name')->latest('won_at')->paginate(30),
             'stats' => [
                 'paid' => (int) (clone $won)->sum('prize_value_pence'),
                 'winners' => (clone $won)->count(),

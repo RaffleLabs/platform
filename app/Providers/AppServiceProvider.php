@@ -6,6 +6,7 @@ use App\Domains\DnsLookup;
 use App\Domains\SystemDnsLookup;
 use App\Listeners\RecordVerityWinner;
 use App\Marketing\MarketingContent;
+use App\Storefront\StorefrontStats;
 use App\Tenancy\CentralMigrator;
 use App\Tenancy\CurrentOperator;
 use App\Tenancy\OperatorDatabase;
@@ -23,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // Shared storefront data is worked out once per request, not once per view and component.
+        $this->app->scoped(StorefrontComposer::class);
+        $this->app->scoped(StorefrontStats::class);
         $this->app->scoped(CurrentOperator::class);
         $this->app->scoped(OperatorDatabase::class);
         $this->app->bind(DnsLookup::class, SystemDnsLookup::class);

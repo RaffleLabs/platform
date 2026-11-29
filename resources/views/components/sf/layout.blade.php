@@ -1,19 +1,21 @@
-@props(['title' => null, 'description' => null, 'active' => null])
+@props(['title' => null, 'description' => null, 'active' => null, 'stickyBar' => null])
 @php
     $pageTitle = $title ? $title.' | '.$operator->name : $operator->name.' | '.$theme->get('tagline');
     $nav = [
-        'home' => ['Home', url('/')],
         'competitions' => ['Competitions', url('/competitions')],
-        'results' => ['Draws & results', url('/results')],
+        'results' => ['Results', url('/results')],
         'winners' => ['Winners', url('/winners')],
         'help' => ['How it works', url('/how-it-works')],
+        'faq' => ['FAQs', url('/faq')],
     ];
+    $ticker = $theme->tickerMessages();
+    $logo = $theme->logoUrl();
 @endphp
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $description ?? $theme->get('tagline') }}">
@@ -23,7 +25,7 @@
     <meta property="og:site_name" content="{{ $operator->name }}">
     <meta property="og:type" content="website">
     <link rel="canonical" href="{{ $operator->url(request()->path() === '/' ? '' : request()->path()) }}">
-    <link rel="icon" href="{{ $theme->logoUrl() ?? '/favicon.svg' }}">
+    <link rel="icon" href="{{ $logo ?? '/favicon.svg' }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="{{ $theme->fontsUrl() }}">
@@ -33,55 +35,87 @@
     {{ $head ?? '' }}
 </head>
 <body>
-<div class="sf" style="{{ $theme->cssVariables() }}" @if ($previewing) data-preview-from="{{ config('platform.app_host') }}" data-site-name="{{ $operator->name }}" @endif>
+<div class="sf" style="{{ $theme->cssVariables() }}" {!! $theme->dataAttributes() !!} @if ($theme->get('mobile_bar')) data-mobile-bar @endif
+     @if ($previewing) data-preview-from="{{ config('platform.app_host') }}" data-preview-token="{{ $previewToken }}" data-site-name="{{ $operator->name }}" @endif>
     <a href="#main" class="sr-only">Skip to content</a>
     @if ($previewing)
-        <div class="announce" style="background:#111;color:#fff">Design preview</div>
+        <div class="announce" style="background:#111;color:#fff">Design preview: only you can see this</div>
     @elseif ($operator->status === 'onboarding')
         <div class="announce" style="background:#111;color:#fff">Preview: this site isn’t live yet.</div>
     @endif
     @if ($operator->payment_provider === 'test')
         <div class="announce" style="background:#f59e0b;color:#111">Test mode: payments are simulated and no money is taken.</div>
-    @elseif ($theme->get('announcement'))
-        <div class="announce">{{ $theme->get('announcement') }}</div>
     @endif
 
-    <header class="sf-header">
-        <div class="w">
-            <button type="button" class="ghost icon-btn hide-lg" data-menu-toggle aria-controls="mobile-nav" aria-expanded="false" aria-label="Menu"><x-sf.icon name="menu" /></button>
+    @if ($ticker)
+        <div @class(['ticker', 'is-scrolling' => $theme->get('ticker_scroll') && (count($ticker) > 1 || mb_strlen($ticker[0]) > 40)]) aria-label="Announcements">
+            <div class="ticker-track">
+                @foreach ($theme->get('ticker_scroll') ? [0, 1] : [0] as $copy)
+                    <div class="ticker-set" @if ($copy) aria-hidden="true" @endif>
+                        @foreach ($ticker as $msg)<span><x-sf.icon name="star" :size="12" />{{ $msg }}</span>@endforeach
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
+    <header class="hd">
+        <div class="w hd-row">
+            <button type="button" class="hd-icon hide-lg" data-drawer-open aria-controls="drawer" aria-expanded="false" aria-label="Menu"><x-sf.icon name="menu" :size="20" /></button>
             <a href="{{ url('/') }}" class="brand" aria-label="{{ $operator->name }} home">
-                @if ($theme->logoUrl())
-                    <img src="{{ $theme->logoUrl() }}" alt="{{ $operator->name }}">
+                @if ($logo)
+                    <img src="{{ $logo }}" alt="{{ $operator->name }}">
                 @else
                     <span class="brand-mark"><x-sf.icon name="ticket" :size="20" :stroke="1.8" /></span>
                     <span class="hf brand-name">{{ $operator->name }}</span>
                 @endif
             </a>
-            <nav class="seg sf-nav" aria-label="Main">
+            <nav class="hd-nav show-lg" aria-label="Main">
                 @foreach ($nav as $key => [$label, $href])
                     <a href="{{ $href }}" @class(['on' => $active === $key]) @if ($active === $key) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
-            <div class="sf-actions">
-                <a href="{{ url('/basket') }}" class="ghost icon-btn" style="position:relative" aria-label="Basket, {{ $basketCount }} {{ $basketCount === 1 ? 'item' : 'items' }}">
-                    <x-sf.icon name="cart" :size="17" />
+            <div class="hd-actions">
+                @if ($winsToday)
+                    <a href="{{ url('/winners') }}" class="hd-pill show-lg"><span class="dot live"></span><b>{{ number_format($winsToday) }}</b> {{ $winsToday === 1 ? 'win' : 'wins' }} today</a>
+                @endif
+                @if ($customer)
+                    <a href="{{ url('/account') }}" class="hd-ghost show-md"><x-sf.icon name="user" :size="16" />{{ $customer->first_name }}</a>
+                @else
+                    <a href="{{ url('/login') }}" class="hd-ghost show-md">Log in</a>
+                    <a href="{{ url('/register') }}" class="btn btn-sm hd-join">Sign up <x-sf.icon name="star" :size="13" /></a>
+                @endif
+                <a href="{{ url('/basket') }}" class="hd-icon" aria-label="Basket, {{ $basketCount }} {{ $basketCount === 1 ? 'item' : 'items' }}">
+                    <x-sf.icon name="cart" :size="18" />
                     @if ($basketCount)<span class="badge-count">{{ $basketCount }}</span>@endif
                 </a>
-                @if ($customer)
-                    <a href="{{ url('/account') }}" class="ghost"><x-sf.icon name="user" :size="16" /><span class="hide-sm">{{ $customer->first_name }}</span></a>
-                @else
-                    <a href="{{ url('/login') }}" class="ghost hide-sm">Sign in</a>
-                    <a href="{{ url('/register') }}" class="btn btn-sm">Join</a>
-                @endif
             </div>
         </div>
-        <nav id="mobile-nav" class="mobile-nav hide-lg" hidden aria-label="Mobile">
-            @foreach ($nav as $key => [$label, $href])
-                <a href="{{ $href }}" @if ($active === $key) aria-current="page" @endif>{{ $label }}</a>
-            @endforeach
-            @unless ($customer)<a href="{{ url('/login') }}">Sign in</a>@endunless
-        </nav>
+        <div class="hd-progress" aria-hidden="true"><i data-scroll-progress></i></div>
     </header>
+
+    <div class="drawer" id="drawer" hidden>
+        <div class="drawer-scrim" data-drawer-close></div>
+        <nav class="drawer-panel" aria-label="Menu">
+            <div class="row between" style="margin-bottom:18px">
+                <a href="{{ url('/') }}" class="brand">@if ($logo)<img src="{{ $logo }}" alt="{{ $operator->name }}">@else<span class="hf brand-name">{{ $operator->name }}</span>@endif</a>
+                <button type="button" class="hd-icon" data-drawer-close aria-label="Close menu"><x-sf.icon name="x" :size="20" /></button>
+            </div>
+            <a href="{{ url('/') }}" @class(['on' => $active === 'home'])><x-sf.icon name="home" :size="18" />Home</a>
+            @foreach ($nav as $key => [$label, $href])
+                <a href="{{ $href }}" @class(['on' => $active === $key])><x-sf.icon :name="['competitions' => 'grid', 'results' => 'shield', 'winners' => 'trophy', 'help' => 'pointer', 'faq' => 'mail'][$key]" :size="18" />{{ $label }}</a>
+            @endforeach
+            <a href="{{ url('/postal-entry') }}"><x-sf.icon name="mail" :size="18" />Free postal entry</a>
+            <div class="drawer-foot">
+                @if ($customer)
+                    <a href="{{ url('/account') }}" class="btn btn-block">My account</a>
+                @else
+                    <a href="{{ url('/register') }}" class="btn btn-block">Sign up free</a>
+                    <a href="{{ url('/login') }}" class="ghost btn-block" style="margin-top:8px">Log in</a>
+                @endif
+            </div>
+        </nav>
+    </div>
 
     <main id="main">
         @if (session('status'))
@@ -101,12 +135,12 @@
             <div class="footer-cols">
                 <div class="stack" style="--gap:12px">
                     <a href="{{ url('/') }}" class="brand">
-                    @if ($theme->logoUrl())
-                        <img src="{{ $theme->logoUrl() }}" alt="{{ $operator->name }}">
-                    @else
-                        <span class="brand-mark"><x-sf.icon name="ticket" :size="18" :stroke="1.8" /></span><span class="hf brand-name">{{ $operator->name }}</span>
-                    @endif
-                </a>
+                        @if ($logo)
+                            <img src="{{ $logo }}" alt="{{ $operator->name }}">
+                        @else
+                            <span class="brand-mark"><x-sf.icon name="ticket" :size="18" :stroke="1.8" /></span><span class="hf brand-name">{{ $operator->name }}</span>
+                        @endif
+                    </a>
                     <p class="mu" style="max-width:280px">{{ $theme->get('tagline') }}</p>
                     @if ($socials = array_filter((array) $theme->get('socials')))
                         <div class="row" style="--gap:8px">
@@ -126,6 +160,18 @@
             </div>
         </div>
     </footer>
+
+    {{ $stickyBar ?? '' }}
+
+    @if ($theme->get('mobile_bar'))
+        <nav class="tabbar hide-lg" aria-label="Quick links">
+            <a href="{{ url('/') }}" @class(['on' => $active === 'home'])><x-sf.icon name="home" :size="20" /><span>Home</span></a>
+            <a href="{{ url('/competitions') }}" @class(['on' => $active === 'competitions'])><x-sf.icon name="grid" :size="20" /><span>Comps</span></a>
+            <a href="{{ url('/winners') }}" @class(['on' => in_array($active, ['winners', 'results'], true)])><x-sf.icon name="trophy" :size="20" /><span>Winners</span></a>
+            <a href="{{ url('/basket') }}" @class(['on' => $active === 'basket'])><span class="tabbar-ic"><x-sf.icon name="cart" :size="20" />@if ($basketCount)<span class="badge-count">{{ $basketCount }}</span>@endif</span><span>Basket</span></a>
+            <a href="{{ url($customer ? '/account' : '/login') }}" @class(['on' => $active === 'account'])><x-sf.icon name="user" :size="20" /><span>{{ $customer ? 'Account' : 'Log in' }}</span></a>
+        </nav>
+    @endif
 </div>
 </body>
 </html>

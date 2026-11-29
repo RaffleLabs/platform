@@ -1,43 +1,43 @@
 @props(['listing'])
-@php($c = $listing->competition)
-<a href="{{ $listing->url() }}" class="card comp-card">
-    <div class="media">
+@php
+    $c = $listing->competition;
+    $ending = \App\Storefront\Listing::isEndingSoon($listing);
+    $soldOut = $listing->status() === 'sold_out';
+    $endPrize = $listing->instantWinCount() ? $c->prizes->where('kind', 'end')->first() : null;
+@endphp
+<article @class(['cc', 'is-ending' => $ending, 'is-soldout' => $soldOut])>
+    <a href="{{ $listing->url() }}" class="cc-media" tabindex="-1" aria-hidden="true">
         @if ($listing->image())
             <img src="{{ $listing->image() }}" alt="" loading="lazy">
         @else
             <x-sf.art :listing="$listing" />
         @endif
-        @if ($listing->status() === 'sold_out')
-            <span class="tag tag-brand">Sold out</span>
-        @else
-            <span class="tag tag-dark"><x-sf.icon name="clock" :size="12" /><span data-countdown="{{ $listing->closesIso() }}" data-format="short">{{ \App\Support\LocalTime::human($c->closes_at) }}</span></span>
+        <span class="cc-badges">
+            @if ($soldOut)<span class="cc-badge is-dark">Sold out</span>
+            @elseif ($listing->wasPrice())<span class="cc-badge is-accent">Sale</span>@endif
+            @if ($c->is_featured && ! $soldOut)<span class="cc-badge is-dark"><x-sf.icon name="star" :size="11" />Popular</span>@endif
+        </span>
+        @if ($ending)
+            <span class="cc-strip"><x-sf.icon name="clock" :size="13" />Ending soon <i></i> Ends {{ \Illuminate\Support\Str::lower($listing->drawLabel()) }}</span>
         @endif
-    </div>
-    <div class="body">
-        <div class="row wrap" style="--gap:6px">
+    </a>
+    <div class="cc-body">
+        <div class="cc-price">
+            <span>@if ($listing->wasPrice())<s>{{ $listing->wasPrice() }}</s>@endif<b class="hf">{{ $listing->price() }}</b>@if ($listing->unitPence())<small>per entry</small>@endif</span>
             @if ($listing->instantWinCount())
-                <span class="tag tag-tint"><x-sf.icon name="bolt" :size="12" />{{ number_format($listing->instantWinCount()) }} instant wins</span>
-            @endif
-            @if ($listing->wasPrice())
-                <span class="tag tag-brand">Sale</span>
-            @endif
-            @if ($listing->bundles())
-                <span class="tag tag-tint">Multi-buy</span>
-            @endif
-            @if ($c->draw_mode === 'live')
-                <span class="tag tag-tint"><span class="dot"></span>Live draw</span>
+                <span class="cc-chip"><x-sf.icon name="bolt" :size="12" />{{ number_format($listing->instantWinCount()) }} <span class="hide-xs">instant wins</span></span>
             @endif
         </div>
-        <h3 class="hf">{{ $c->title }}</h3>
-        @if ($c->subtitle)<p class="mu" style="font-size:13px">{{ $c->subtitle }}</p>@endif
-        <div class="row" style="margin-top:auto;--gap:10px">
-            <div class="bar" style="flex:1"><i data-fill style="width:{{ max($listing->soldPercent(), 1) }}%"></i></div>
-            <span style="font-size:11px;font-weight:700">{{ $listing->soldPercent() }}%</span>
-        </div>
+        <h3 class="hf cc-title"><a href="{{ $listing->url() }}">{{ $c->title }}</a></h3>
+        @if ($endPrize)
+            <p class="cc-plus"><x-sf.icon name="star" :size="12" />Plus {{ $endPrize->value_pence ? \App\Pricing\Money::format($endPrize->value_pence).' ' : '' }}end prize</p>
+        @endif
+        <p class="cc-meta">Draw <b>{{ $listing->drawLabel() }}</b> · {{ $c->draw_mode === 'live' ? 'Live draw' : 'Auto draw' }}</p>
+        @if (! $soldOut && $listing->closesIso())
+            <p class="cc-ends"><span class="dot live"></span>Ends in <b data-countdown="{{ $listing->closesIso() }}" data-format="long">{{ \App\Support\LocalTime::human($c->closes_at) }}</b></p>
+        @endif
+        <div class="bar"><i data-fill style="width:{{ max($listing->soldPercent(), 1) }}%"></i></div>
+        <div class="cc-sold"><span><b>{{ $listing->soldPercent() }}%</b> sold</span><span><b>{{ number_format($listing->remaining()) }}</b> left</span></div>
+        <a href="{{ $listing->url() }}" class="btn btn-block cc-cta">{{ $soldOut ? 'View draw' : 'Enter now' }} <x-sf.icon name="star" :size="13" /></a>
     </div>
-    <div class="perf" style="margin:0 8px"></div>
-    <div class="foot">
-        <span>@if ($listing->wasPrice())<s class="mu" style="font-size:12px;margin-right:4px">{{ $listing->wasPrice() }}</s>@endif<span class="hf bc price">{{ $listing->price() }}</span>@if ($listing->unitPence())<span class="mu" style="font-size:11px"> / entry</span>@endif</span>
-        <span class="btn btn-sm">{{ $listing->status() === 'sold_out' ? 'View' : 'Enter' }}</span>
-    </div>
-</a>
+</article>

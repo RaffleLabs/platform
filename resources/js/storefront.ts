@@ -21,6 +21,15 @@ function countdowns() {
                 el.textContent = end <= now ? 'Closed' : parts.d > 0 ? `${parts.d}d ${parts.h}h` : `${parts.h}h ${parts.m}m ${parts.s}s`;
                 return;
             }
+            if (el.dataset.format === 'long') {
+                el.textContent = end <= now ? 'Closed' : parts.d > 0 ? `${parts.d}d ${parts.h}h ${parts.m}m` : `${parts.h}h ${parts.m}m ${parts.s}s`;
+                return;
+            }
+            if (el.dataset.format === 'clock') {
+                const p2 = (n: number) => String(n).padStart(2, '0');
+                el.textContent = end <= now ? 'now' : `${p2(parts.d * 24 + parts.h)}:${p2(parts.m)}:${p2(parts.s)}`;
+                return;
+            }
             (Object.keys(parts) as (keyof typeof parts)[]).forEach((k) => {
                 const slot = el.querySelector(`[data-unit="${k}"]`);
                 const next = String(parts[k]).padStart(2, '0');
@@ -73,6 +82,17 @@ function quantityPickers() {
         root.querySelector('[data-step="-1"]')?.addEventListener('click', () => set(Number(input.value) - 1));
         root.querySelector('[data-step="1"]')?.addEventListener('click', () => set(Number(input.value) + 1));
         quick.forEach((b) => b.addEventListener('click', () => set(Number(b.dataset.quick))));
+        root.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((b) =>
+            b.addEventListener('click', () => set(Number(input.value) + Number(b.dataset.add))),
+        );
+        const form = root.closest('form');
+        root.addEventListener('qty', (e) => {
+            const n = (e as CustomEvent<number>).detail;
+            const word = n === 1 ? 'ticket' : 'tickets';
+            form?.querySelectorAll('[data-qty-short]').forEach((el) => (el.textContent = n.toLocaleString('en-GB')));
+            form?.querySelectorAll('[data-qty-word]').forEach((el) => (el.textContent = word));
+            form?.querySelectorAll('[data-qty-label]').forEach((el) => (el.textContent = `${n.toLocaleString('en-GB')} ${word}`));
+        });
         input.addEventListener('change', () => set(Number(input.value)));
         set(Number(input.value));
     });
@@ -125,14 +145,18 @@ function numberPickers() {
     });
 }
 
-function mobileMenu() {
-    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-    const menu = document.getElementById('mobile-nav');
-    toggle?.addEventListener('click', () => {
-        const open = menu!.hidden;
-        menu!.hidden = !open;
-        toggle.setAttribute('aria-expanded', String(open));
-    });
+function drawer() {
+    const panel = document.getElementById('drawer');
+    const opener = document.querySelector<HTMLButtonElement>('[data-drawer-open]');
+    if (!panel || !opener) return;
+    const set = (open: boolean) => {
+        panel.hidden = !open;
+        opener.setAttribute('aria-expanded', String(open));
+        document.documentElement.style.overflow = open ? 'hidden' : '';
+    };
+    opener.addEventListener('click', () => set(true));
+    panel.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && !panel.hidden && set(false));
 }
 
 interface Revealed {
@@ -299,26 +323,47 @@ function entrances() {
 }
 
 /** Filter chips on the home page ("Instant wins", "Live draws"...). */
+/** Filter tiles and the sticky filter bar over a competitions grid. */
 function filters() {
     document.querySelectorAll<HTMLElement>('[data-filter-root]').forEach((root) => {
-        const chips = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
-        chips.forEach((chip) =>
-            chip.addEventListener('click', () => {
-                const kind = chip.dataset.filter ?? 'all';
-                chips.forEach((c) => {
-                    c.classList.toggle('on', c === chip);
-                    c.setAttribute('aria-selected', String(c === chip));
-                });
-                root.querySelectorAll<HTMLElement>('[data-kinds]').forEach((item) => {
-                    const show = (item.dataset.kinds ?? '').split(' ').includes(kind);
-                    item.classList.toggle('is-hidden', !show);
-                    if (show) {
-                        item.classList.remove('in');
-                        requestAnimationFrame(() => item.classList.add('in'));
-                    }
-                });
-            }),
-        );
+        const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+        const items = root.querySelectorAll<HTMLElement>('[data-kinds]');
+        const empty = root.querySelector<HTMLElement>('[data-filter-empty]');
+        const shown = root.querySelector('[data-shown]');
+        const grid = root.querySelector<HTMLElement>('[data-cards]');
+        const bar = root.querySelector<HTMLElement>('[data-filterbar]');
+        const tiles = root.querySelector<HTMLElement>('[data-tiles]');
+        const apply = (kind: string, fromBar: boolean) => {
+            buttons.forEach((b) => {
+                const on = b.dataset.filter === kind;
+                b.classList.toggle('on', on);
+                if (b.hasAttribute('aria-selected')) b.setAttribute('aria-selected', String(on));
+            });
+            let n = 0;
+            items.forEach((item) => {
+                const show = (item.dataset.kinds ?? '').split(' ').includes(kind);
+                item.classList.toggle('is-hidden', !show);
+                if (show) {
+                    n++;
+                    item.classList.remove('in');
+                    requestAnimationFrame(() => item.classList.add('in'));
+                }
+            });
+            if (shown) shown.textContent = String(n);
+            if (empty) empty.hidden = n > 0;
+            if (fromBar && grid) window.scrollTo({ top: grid.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' });
+        };
+        buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all', !!b.closest('[data-filterbar]'))));
+        // The bar appears once the tiles have scrolled away and while the grid is still on screen.
+        if (bar && tiles) {
+            const update = () => {
+                const t = tiles.getBoundingClientRect();
+                const r = root.getBoundingClientRect();
+                bar.hidden = !(t.bottom < 70 && r.bottom > 260);
+            };
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+        }
     });
 }
 
@@ -343,13 +388,145 @@ function search() {
     });
 }
 
-/** The header turns glassy once the page scrolls. */
-function stickyHeader() {
-    const header = document.querySelector('.sf-header');
-    if (!header) return;
-    const update = () => header.classList.toggle('scrolled', window.scrollY > 8);
-    update();
+/** A thin progress line under the header as the page scrolls. */
+function scrollProgress() {
+    const bar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+    if (!bar) return;
+    const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
     window.addEventListener('scroll', update, { passive: true });
+    update();
+}
+
+/** Hero slider: swipe (native scroll snap), arrows, dots and optional autoplay that stops once touched. */
+function sliders() {
+    document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+        const track = root.querySelector<HTMLElement>('[data-slider-track]')!;
+        const slides = [...track.children] as HTMLElement[];
+        const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-slider-dots] button')];
+        if (slides.length < 2) return;
+        const index = () => Math.round(track.scrollLeft / track.clientWidth);
+        const go = (i: number) => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth, behavior: 'smooth' });
+        let timer: number | undefined;
+        const stop = () => window.clearInterval(timer);
+        root.querySelector('[data-slider-prev]')?.addEventListener('click', () => (stop(), go(index() - 1)));
+        root.querySelector('[data-slider-next]')?.addEventListener('click', () => (stop(), go(index() + 1)));
+        dots.forEach((d, i) => d.addEventListener('click', () => (stop(), go(i))));
+        track.addEventListener('scroll', () => dots.forEach((d, i) => d.classList.toggle('on', i === index())), { passive: true });
+        track.addEventListener('pointerdown', stop, { once: true });
+        const every = Number(root.dataset.autoplay);
+        if (every && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            timer = window.setInterval(() => {
+                if (document.visibilityState === 'visible') go(index() + 1);
+            }, every);
+        }
+    });
+}
+
+/** Numbers that count up when they come into view (live wins, paid out). */
+function countUps() {
+    const els = document.querySelectorAll<HTMLElement>('[data-count]');
+    if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((entries) =>
+        entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            const el = e.target as HTMLElement;
+            const target = Number(el.dataset.count);
+            const done = el.textContent;
+            const start = performance.now();
+            const step = (t: number) => {
+                const p = Math.min(1, (t - start) / 1400);
+                el.textContent =
+                    p < 1
+                        ? `${el.dataset.prefix ?? ''}${Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-GB')}${el.dataset.suffix ?? ''}`
+                        : done;
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }),
+    );
+    els.forEach((el) => io.observe(el));
+}
+
+/** Competition page: online / postal tabs, gallery thumbnails, share, and the sticky "Enter now" bar. */
+function competitionPage() {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    tabs.forEach((t) =>
+        t.addEventListener('click', () => {
+            tabs.forEach((o) => {
+                o.classList.toggle('on', o === t);
+                o.setAttribute('aria-selected', String(o === t));
+            });
+            document.querySelectorAll<HTMLElement>('[data-tab-panel]').forEach((p) => (p.hidden = p.dataset.tabPanel !== t.dataset.tab));
+        }),
+    );
+    const main = document.querySelector<HTMLElement>('[data-gallery-main]');
+    document.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]').forEach((b) =>
+        b.addEventListener('click', () => {
+            const img = main?.querySelector('img');
+            if (img) img.src = b.dataset.galleryThumb ?? img.src;
+            document.querySelectorAll('[data-gallery-thumb]').forEach((o) => o.classList.toggle('on', o === b));
+        }),
+    );
+    document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+        b.addEventListener('click', async () => {
+            const data = { title: b.dataset.title ?? document.title, url: location.href.split('?')[0] };
+            try {
+                if (navigator.share) await navigator.share(data);
+                else {
+                    await navigator.clipboard.writeText(data.url);
+                    b.lastChild!.textContent = 'Link copied';
+                }
+            } catch {
+                /* the visitor closed the share sheet */
+            }
+        }),
+    );
+    const bar = document.querySelector<HTMLElement>('[data-enterbar]');
+    const panel = document.getElementById('enter');
+    if (bar && panel && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => (bar.hidden = e.isIntersecting || e.boundingClientRect.top > 0)).observe(
+            panel.querySelector('form') ?? panel,
+        );
+    }
+}
+
+/**
+ * The website builder's preview: links keep the preview going, the scroll position survives the reloads the builder
+ * makes as settings change, and the builder can scroll to the section being edited.
+ */
+function previewMode() {
+    const root = document.querySelector<HTMLElement>('[data-preview-token]');
+    if (!root) return;
+    const token = root.dataset.previewToken!;
+    document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+        try {
+            const u = new URL(a.href);
+            if (u.origin === location.origin && !u.searchParams.has('sf_preview')) {
+                u.searchParams.set('sf_preview', token);
+                a.href = u.toString();
+            }
+        } catch {
+            /* not a URL */
+        }
+    });
+    const key = `sf-preview-y:${location.pathname}`;
+    try {
+        const y = Number(sessionStorage.getItem(key) ?? 0);
+        if (y) window.scrollTo(0, y);
+        window.addEventListener('scroll', () => sessionStorage.setItem(key, String(window.scrollY)), { passive: true });
+    } catch {
+        /* storage is blocked in this frame */
+    }
+    window.addEventListener('message', (e: MessageEvent) => {
+        const data = e.data as { type?: string; section?: string };
+        if (data?.type === 'rl-preview-section' && data.section) {
+            document.getElementById(`sec-${data.section}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
 }
 
 /**
@@ -385,11 +562,15 @@ document.addEventListener('DOMContentLoaded', () => {
     entrances();
     filters();
     search();
-    stickyHeader();
+    scrollProgress();
+    sliders();
+    countUps();
+    competitionPage();
+    previewMode();
     countdowns();
     quantityPickers();
     numberPickers();
-    mobileMenu();
+    drawer();
     reveal();
     liveDraw();
     copyButtons();

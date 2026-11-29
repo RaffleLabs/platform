@@ -23,4 +23,20 @@ class Winner extends Model
     {
         return $this->belongsTo(Competition::class);
     }
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
+    /** What the site shows: the name the operator set, else "Sam T." from the account, else a neutral label. */
+    public function publicName(): string
+    {
+        if ($this->display_name) {
+            return $this->display_name;
+        }
+        $c = $this->relationLoaded('customer') ? $this->customer : null;
+
+        return $c ? trim($c->first_name.' '.mb_substr((string) $c->last_name, 0, 1).'.') : 'Lucky winner';
+    }
 }

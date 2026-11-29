@@ -37,7 +37,7 @@
                 </div>
                 <div class="grid-cards">
                     @foreach ($winners as $i => $w)
-                        @php($who = $w->display_name ?: 'A lucky player')
+                        @php($who = $w->display_name ?: $w->publicName())
                         <div data-in style="--d:{{ min($i, 7) * 0.05 }}s" data-kinds="all {{ $w->kind }}">
                             <article class="card win-card">
                                 <div class="win-top" style="--h:{{ crc32($w->prize_name) % 360 }}">
