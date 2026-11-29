@@ -47,10 +47,10 @@ export default function AdminEnquiries({
             ]}
         >
             <Head title="Enquiries" />
-            <div className="flex flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl font-semibold">Enquiries</h1>
+                        <h1 className="font-display text-[26px] leading-8 font-bold">Enquiries</h1>
                         <p className="text-muted-foreground text-sm">
                             Forms sent from rafflelabs.co.uk. {open === 1 ? '1 needs a reply.' : `${open} need a reply.`}
                         </p>
@@ -58,7 +58,7 @@ export default function AdminEnquiries({
                     <div className="flex gap-2">
                         <select
                             aria-label="Form"
-                            className="border-input bg-background h-9 rounded-md border px-2 text-sm"
+                            className="field h-9 w-auto pr-8 text-[13px]"
                             value={filters.type ?? ''}
                             onChange={(e) => filter({ type: e.target.value || null })}
                         >
@@ -71,7 +71,7 @@ export default function AdminEnquiries({
                         </select>
                         <select
                             aria-label="Show"
-                            className="border-input bg-background h-9 rounded-md border px-2 text-sm"
+                            className="field h-9 w-auto pr-8 text-[13px]"
                             value={filters.show}
                             onChange={(e) => filter({ show: e.target.value as Filters['show'] })}
                         >
@@ -82,11 +82,11 @@ export default function AdminEnquiries({
                 </div>
 
                 {enquiries.data.length === 0 ? (
-                    <div className="bg-card text-muted-foreground rounded-xl border p-8 text-center text-sm">No enquiries here.</div>
+                    <div className="panel text-muted-foreground p-8 text-center text-sm">No enquiries here.</div>
                 ) : (
                     <div className="flex flex-col gap-3">
                         {enquiries.data.map((e) => (
-                            <article key={e.id} className="bg-card rounded-xl border p-4">
+                            <article key={e.id} className="panel p-4">
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div className="flex flex-col gap-1">
                                         <div className="flex flex-wrap items-center gap-2">

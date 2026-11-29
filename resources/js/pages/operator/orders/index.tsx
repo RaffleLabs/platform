@@ -1,6 +1,5 @@
 import { Pagination, type Paginated } from '@/components/pagination';
 import { SearchBox } from '@/components/search-box';
-import { Badge } from '@/components/ui/badge';
 import AppLayout from '@/layouts/app-layout';
 import { formatDateTime } from '@/lib/format';
 import { formatPence } from '@/lib/money';
@@ -27,7 +26,8 @@ export const orderStatusLabels: Record<OrderRow['status'], string> = {
 };
 
 export function OrderStatus({ status }: { status: OrderRow['status'] }) {
-    return <Badge variant={status === 'fulfilled' ? 'default' : 'secondary'}>{orderStatusLabels[status]}</Badge>;
+    const tone = { pending: 'pill-amber', paid: 'pill-blue', fulfilled: 'pill-green', failed: 'pill-red', cancelled: 'pill-grey' }[status];
+    return <span className={`pill ${tone}`}>{orderStatusLabels[status]}</span>;
 }
 
 export default function OrdersIndex({ orders, filters }: { orders: Paginated<OrderRow>; filters: { q: string; status: string } }) {
@@ -48,9 +48,9 @@ export default function OrdersIndex({ orders, filters }: { orders: Paginated<Ord
             ]}
         >
             <Head title="Orders" />
-            <div className="flex flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                    <h1 className="text-2xl font-semibold">Orders</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">Orders</h1>
                     <SearchBox
                         url={`${base}/orders`}
                         value={filters.q}
@@ -58,29 +58,26 @@ export default function OrdersIndex({ orders, filters }: { orders: Paginated<Ord
                         extra={{ status: filters.status }}
                     />
                 </div>
-                <nav className="flex flex-wrap gap-2" aria-label="Filter orders">
+                <nav className="seg w-fit max-w-full overflow-x-auto" aria-label="Filter orders">
                     {tabs.map(([value, label]) => (
                         <Link
                             key={value}
                             href={`${base}/orders${value ? `?status=${value}` : ''}`}
-                            className={cn(
-                                'rounded-full border px-3 py-1 text-sm',
-                                filters.status === value ? 'bg-foreground text-background border-foreground' : 'hover:bg-muted',
-                            )}
+                            className={cn('whitespace-nowrap', filters.status === value && 'on')}
                         >
                             {label}
                         </Link>
                     ))}
                 </nav>
-                <div className="bg-card overflow-x-auto rounded-xl border">
-                    <table className="w-full text-sm">
-                        <thead className="text-muted-foreground text-left">
+                <div className="panel overflow-x-auto">
+                    <table className="tbl w-full">
+                        <thead>
                             <tr>
-                                <th className="p-3 font-medium">Order</th>
-                                <th className="p-3 font-medium">Customer</th>
-                                <th className="p-3 font-medium">Placed</th>
-                                <th className="p-3 font-medium">Status</th>
-                                <th className="p-3 text-right font-medium">Paid</th>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Placed</th>
+                                <th>Status</th>
+                                <th className="text-right">Paid</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -93,12 +90,12 @@ export default function OrdersIndex({ orders, filters }: { orders: Paginated<Ord
                             )}
                             {orders.data.map((o) => (
                                 <tr key={o.id} className="hover:bg-muted/40 border-t">
-                                    <td className="p-3 font-mono">
+                                    <td className="font-mono">
                                         <Link href={`${base}/orders/${o.reference}`} className="hover:underline">
                                             {o.reference}
                                         </Link>
                                     </td>
-                                    <td className="p-3">
+                                    <td>
                                         {o.customer ? (
                                             <Link href={`${base}/customers/${o.customer.id}`} className="hover:underline">
                                                 {o.customer.name}
@@ -108,11 +105,11 @@ export default function OrdersIndex({ orders, filters }: { orders: Paginated<Ord
                                             '—'
                                         )}
                                     </td>
-                                    <td className="p-3 whitespace-nowrap">{formatDateTime(o.created_at)}</td>
-                                    <td className="p-3">
+                                    <td className="whitespace-nowrap">{formatDateTime(o.created_at)}</td>
+                                    <td>
                                         <OrderStatus status={o.status} />
                                     </td>
-                                    <td className="p-3 text-right tabular-nums">{formatPence(o.total_pence)}</td>
+                                    <td className="text-right tabular-nums">{formatPence(o.total_pence)}</td>
                                 </tr>
                             ))}
                         </tbody>

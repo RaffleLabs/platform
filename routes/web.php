@@ -64,7 +64,15 @@ Route::domain(config('platform.app_host'))->group(function () {
     Route::middleware(['auth'])->group(function () {
         Route::get('dashboard', function () {
             return Inertia::render('dashboard', [
-                'operators' => request()->user()->operators()->get(['operators.id', 'name', 'slug', 'status']),
+                'operators' => request()->user()->operators()->get()->map(fn ($o) => [
+                    'id' => $o->id,
+                    'name' => $o->name,
+                    'slug' => $o->slug,
+                    'status' => $o->status,
+                    'role' => $o->pivot->role,
+                    'url' => $o->url(),
+                    'colour' => $o->theme['brand'] ?? '#7c5cff',
+                ])->values(),
             ]);
         })->name('dashboard');
 

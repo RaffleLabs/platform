@@ -1,3 +1,4 @@
+import { SettingsTabs } from '@/components/dash/settings-tabs';
 import { Flash } from '@/components/flash';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -67,15 +68,16 @@ export default function Categories({ categories }: { categories: Category[] }) {
             ]}
         >
             <Head title="Categories" />
-            <div className="flex max-w-2xl flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div>
-                    <h1 className="text-2xl font-semibold">Categories</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">Categories</h1>
                     <p className="text-muted-foreground text-sm">
                         Filters on your competitions page, such as Cars, Cash or Tech. Lower numbers show first.
                     </p>
                 </div>
+                <SettingsTabs />
                 <Flash />
-                <div className="bg-card rounded-xl border">
+                <div className="panel">
                     {categories.length === 0 && <p className="text-muted-foreground p-4 text-sm">No categories yet.</p>}
                     {categories.map((c) => (
                         <Row key={c.id} c={c} base={base} />

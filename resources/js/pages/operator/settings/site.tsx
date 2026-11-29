@@ -1,3 +1,4 @@
+import { SettingsTabs } from '@/components/dash/settings-tabs';
 import { Flash } from '@/components/flash';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -52,13 +53,14 @@ export default function SiteSettings({ details }: { details: Details }) {
             ]}
         >
             <Head title="Site details" />
-            <form onSubmit={submit} className="flex max-w-3xl flex-col gap-6 p-6">
+            <form onSubmit={submit} className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div className="flex items-center justify-between">
-                    <h1 className="text-2xl font-semibold">Site details</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">Site details</h1>
                     <Button disabled={form.processing || !form.isDirty}>Save</Button>
                 </div>
+                <SettingsTabs />
                 <Flash />
-                <section className="bg-card grid gap-4 rounded-xl border p-5 sm:grid-cols-2">
+                <section className="panel grid gap-4 p-5 sm:grid-cols-2">
                     <h2 className="font-semibold sm:col-span-2">Your business</h2>
                     <Field id="name" label="Site name" error={err.name}>
                         <Input id="name" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
@@ -111,7 +113,7 @@ export default function SiteSettings({ details }: { details: Details }) {
                         </Field>
                     </div>
                 </section>
-                <section className="bg-card grid gap-4 rounded-xl border p-5">
+                <section className="panel grid gap-4 p-5">
                     <h2 className="font-semibold">Words on your site</h2>
                     <Field id="tagline" label="Tagline" hint="Under your name in the footer and in search results." error={err.tagline}>
                         <Input id="tagline" value={form.data.tagline} onChange={(e) => form.setData('tagline', e.target.value)} />
@@ -142,7 +144,7 @@ export default function SiteSettings({ details }: { details: Details }) {
                         ))}
                     </div>
                 </section>
-                <section className="bg-card grid gap-4 rounded-xl border p-5">
+                <section className="panel grid gap-4 p-5">
                     <h2 className="font-semibold">Legal pages</h2>
                     <p className="text-muted-foreground text-sm">
                         Leave these blank to use RaffleLabs’ standard wording, filled in with your details. Have your own checked by a solicitor.

@@ -709,3 +709,21 @@
 .chart-fade {
     animation: rl-fade 0.9s ease 0.35s both;
 }
+
+.bar-grow {
+    transform-origin: bottom;
+    animation: rl-grow-y 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rl-grow-y {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bar-grow {
+        animation: none;
+    }
+}

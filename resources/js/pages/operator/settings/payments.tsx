@@ -1,3 +1,4 @@
+import { SettingsTabs } from '@/components/dash/settings-tabs';
 import { Flash } from '@/components/flash';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -51,20 +52,21 @@ export default function PaymentSettings({ provider, cashflows, webhookUrl }: Pro
             ]}
         >
             <Head title="Payments" />
-            <form onSubmit={submit} className="flex max-w-3xl flex-col gap-6 p-6">
+            <form onSubmit={submit} className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div>
-                    <h1 className="text-2xl font-semibold">Payments</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">Payments</h1>
                     <p className="text-muted-foreground text-sm">How customers pay on your site.</p>
                 </div>
+                <SettingsTabs />
                 <Flash />
                 <div className="grid gap-3 sm:grid-cols-2">
                     {option('test', 'Test checkout', 'Try your site end to end. Customers see a test payment page and no money is taken.')}
                     {option('cashflows', 'Cashflows', 'Take real card payments into your own Cashflows account (Apple Pay and Google Pay included).')}
                 </div>
                 {form.data.provider === 'cashflows' && (
-                    <section className="bg-card grid gap-4 rounded-xl border p-5">
+                    <section className="panel grid gap-4 p-5">
                         <p className="text-muted-foreground text-sm">Find these in the Cashflows Portal under Configuration → API Data.</p>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="configuration_id">Configuration ID</Label>
                             <Input
                                 id="configuration_id"
@@ -73,7 +75,7 @@ export default function PaymentSettings({ provider, cashflows, webhookUrl }: Pro
                             />
                             <InputError message={form.errors.configuration_id} />
                         </div>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="api_key">API key</Label>
                             <Input
                                 id="api_key"
@@ -85,11 +87,11 @@ export default function PaymentSettings({ provider, cashflows, webhookUrl }: Pro
                             />
                             <InputError message={form.errors.api_key} />
                         </div>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="environment">Account</Label>
                             <select
                                 id="environment"
-                                className="border-input bg-background h-9 rounded-md border px-2 text-sm"
+                                className="field h-9 w-auto pr-8 text-[13px]"
                                 value={form.data.environment}
                                 onChange={(e) => form.setData('environment', e.target.value as Props['cashflows']['environment'])}
                             >

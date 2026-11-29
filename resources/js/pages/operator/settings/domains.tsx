@@ -1,3 +1,4 @@
+import { SettingsTabs } from '@/components/dash/settings-tabs';
 import { Flash } from '@/components/flash';
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
@@ -35,17 +36,18 @@ export default function Domains({ freeHost, domains }: { freeHost: string; domai
             ]}
         >
             <Head title="Domains" />
-            <div className="flex max-w-3xl flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div>
-                    <h1 className="text-2xl font-semibold">Domains</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">Domains</h1>
                     <p className="text-muted-foreground text-sm">
                         Your site is always at <span className="font-medium">{freeHost}</span>. Add your own domain to use that instead. Secure
                         (https) certificates are set up for you.
                     </p>
                 </div>
+                <SettingsTabs />
                 <Flash />
                 {domains.map((d) => (
-                    <section key={d.id} className="bg-card grid gap-3 rounded-xl border p-5">
+                    <section key={d.id} className="panel grid gap-3 p-5">
                         <div className="flex flex-wrap items-center gap-2">
                             <span className="font-semibold">{d.host}</span>
                             {d.verified ? <Badge>Connected</Badge> : <Badge variant="secondary">Waiting for DNS</Badge>}
@@ -84,8 +86,8 @@ export default function Domains({ freeHost, domains }: { freeHost: string; domai
                             <>
                                 {d.check_error && <p className="text-sm text-amber-700 dark:text-amber-400">{d.check_error}</p>}
                                 <p className="text-muted-foreground text-sm">Add this at your domain provider (GoDaddy, 123 Reg, Cloudflare…):</p>
-                                <table className="w-full text-sm">
-                                    <thead className="text-muted-foreground text-left">
+                                <table className="tbl w-full">
+                                    <thead>
                                         <tr>
                                             <th className="py-1 font-medium">Type</th>
                                             <th className="py-1 font-medium">Name</th>

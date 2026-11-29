@@ -37,13 +37,13 @@ export default function OrderShow({ order }: { order: OrderDetail }) {
             ]}
         >
             <Head title={`Order ${order.reference}`} />
-            <div className="flex flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div className="flex flex-wrap items-center gap-3">
-                    <h1 className="font-mono text-2xl font-semibold">{order.reference}</h1>
+                    <h1 className="font-display font-mono text-[24px] leading-8 font-bold">{order.reference}</h1>
                     <OrderStatus status={order.status} />
                 </div>
                 <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-                    <section className="bg-card rounded-xl border">
+                    <section className="panel">
                         <h2 className="border-b p-4 font-semibold">Tickets</h2>
                         <ul>
                             {order.lines.map((l) => (
@@ -56,13 +56,20 @@ export default function OrderShow({ order }: { order: OrderDetail }) {
                                         ) : (
                                             '—'
                                         )}
-                                        <div className="text-muted-foreground">
-                                            {l.quantity} × ·{' '}
-                                            {l.status === 'entered'
-                                                ? `entered, entry code ${l.owner_tag}`
-                                                : l.status === 'refused'
-                                                  ? `not entered: ${l.refused_reason} (refunded as credit)`
-                                                  : 'not entered yet'}
+                                        <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-xs">
+                                            <span>
+                                                {l.quantity} {l.quantity === 1 ? 'ticket' : 'tickets'}
+                                            </span>
+                                            {l.status === 'entered' ? (
+                                                <>
+                                                    <span className="pill pill-green">Entered</span>
+                                                    {l.owner_tag && <span className="font-mono">Entry code {l.owner_tag}</span>}
+                                                </>
+                                            ) : l.status === 'refused' ? (
+                                                <span className="pill pill-red">Not entered: {l.refused_reason} (refunded as credit)</span>
+                                            ) : (
+                                                <span className="pill pill-amber">Not entered yet</span>
+                                            )}
                                         </div>
                                     </div>
                                     <span className="tabular-nums">{formatPence(l.total_pence)}</span>
@@ -70,7 +77,7 @@ export default function OrderShow({ order }: { order: OrderDetail }) {
                             ))}
                         </ul>
                     </section>
-                    <aside className="bg-card grid content-start gap-2 rounded-xl border p-5 text-sm">
+                    <aside className="panel grid content-start gap-2 p-5 text-sm">
                         {order.customer && (
                             <Link href={`${base}/customers/${order.customer.id}`} className="font-medium hover:underline">
                                 {order.customer.name}

@@ -47,9 +47,9 @@ export default function CustomerShow({ customer: c, orders, credit }: Props) {
             ]}
         >
             <Head title={c.name} />
-            <div className="flex flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div>
-                    <h1 className="text-2xl font-semibold">{c.name}</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">{c.name}</h1>
                     <p className="text-muted-foreground text-sm">
                         {c.email}
                         {c.phone ? ` · ${c.phone}` : ''} · born {c.date_of_birth} · joined {formatDateTime(c.created_at)}
@@ -58,7 +58,7 @@ export default function CustomerShow({ customer: c, orders, credit }: Props) {
                 <Flash />
                 <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
                     <div className="grid content-start gap-6">
-                        <section className="bg-card rounded-xl border">
+                        <section className="panel">
                             <h2 className="border-b p-4 font-semibold">Orders</h2>
                             {orders.length === 0 ? (
                                 <p className="text-muted-foreground p-4 text-sm">No orders.</p>
@@ -77,7 +77,7 @@ export default function CustomerShow({ customer: c, orders, credit }: Props) {
                                 </ul>
                             )}
                         </section>
-                        <section className="bg-card rounded-xl border">
+                        <section className="panel">
                             <h2 className="border-b p-4 font-semibold">Credit history</h2>
                             {credit.length === 0 ? (
                                 <p className="text-muted-foreground p-4 text-sm">No credit yet.</p>
@@ -102,23 +102,23 @@ export default function CustomerShow({ customer: c, orders, credit }: Props) {
                         </section>
                     </div>
                     <aside className="grid content-start gap-6">
-                        <section className="bg-card grid gap-1 rounded-xl border p-5">
+                        <section className="panel grid gap-1 p-5">
                             <span className="text-muted-foreground text-sm">Site credit</span>
                             <span className="text-3xl font-semibold tabular-nums">{formatPence(c.credit_pence)}</span>
                         </section>
                         {site.canPublish && (
-                            <form onSubmit={submit} className="bg-card grid gap-3 rounded-xl border p-5">
+                            <form onSubmit={submit} className="panel grid gap-3 p-5">
                                 <h2 className="font-semibold">Adjust credit</h2>
                                 <select
                                     aria-label="Add or remove"
-                                    className="border-input bg-background h-9 rounded-md border px-2 text-sm"
+                                    className="field h-9 w-auto pr-8 text-[13px]"
                                     value={form.data.direction}
                                     onChange={(e) => form.setData('direction', e.target.value)}
                                 >
                                     <option value="add">Add credit</option>
                                     <option value="remove">Remove credit</option>
                                 </select>
-                                <div className="grid gap-1.5">
+                                <div className="grid content-start gap-1.5">
                                     <Label htmlFor="amount">Amount (£)</Label>
                                     <Input
                                         id="amount"
@@ -128,7 +128,7 @@ export default function CustomerShow({ customer: c, orders, credit }: Props) {
                                     />
                                     <InputError message={form.errors.amount} />
                                 </div>
-                                <div className="grid gap-1.5">
+                                <div className="grid content-start gap-1.5">
                                     <Label htmlFor="note">Note (the customer sees this)</Label>
                                     <Input
                                         id="note"

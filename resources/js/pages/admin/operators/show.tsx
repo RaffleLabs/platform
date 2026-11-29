@@ -15,7 +15,7 @@ interface Detail extends Operator {
     addons: { id: number; name: string; pivot: { price_pence_at_purchase: number | null } }[];
 }
 
-const selectClass = 'border-input bg-background h-9 rounded-md border px-2 text-sm';
+const selectClass = 'field h-9 w-auto pr-8 text-[13px]';
 
 export default function OperatorShow({ operator, freeHost, plans }: { operator: Detail; freeHost: string; plans: { id: number; name: string }[] }) {
     const { flash } = usePage<SharedData>().props;
@@ -32,9 +32,9 @@ export default function OperatorShow({ operator, freeHost, plans }: { operator: 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={operator.name} />
-            <div className="flex flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div className="flex flex-wrap items-center gap-3">
-                    <h1 className="text-2xl font-semibold">{operator.name}</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">{operator.name}</h1>
                     <StatusBadge status={operator.status} />
                     <Button variant="outline" size="sm" className="ml-auto" asChild>
                         <Link href={`/sites/${operator.slug}`}>Open site admin</Link>
@@ -43,7 +43,7 @@ export default function OperatorShow({ operator, freeHost, plans }: { operator: 
                 {flash?.success && <div className="rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-2 text-sm">{flash.success}</div>}
                 <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
                     <div className="grid gap-6">
-                        <section className="bg-card grid gap-2 rounded-xl border p-5 text-sm">
+                        <section className="panel grid gap-2 p-5 text-sm">
                             <h2 className="mb-1 font-semibold">Site</h2>
                             <div>
                                 Free address:{' '}
@@ -59,7 +59,7 @@ export default function OperatorShow({ operator, freeHost, plans }: { operator: 
                             <div>Company number: {operator.company_number ?? '—'}</div>
                             <div>Contact: {operator.contact_email ?? '—'}</div>
                         </section>
-                        <section className="bg-card rounded-xl border p-5 text-sm">
+                        <section className="panel p-5 text-sm">
                             <h2 className="mb-3 font-semibold">Team</h2>
                             <ul className="grid gap-2">
                                 {operator.users.map((u) => (
@@ -72,7 +72,7 @@ export default function OperatorShow({ operator, freeHost, plans }: { operator: 
                                 ))}
                             </ul>
                         </section>
-                        <section className="bg-card rounded-xl border p-5 text-sm">
+                        <section className="panel p-5 text-sm">
                             <h2 className="mb-3 font-semibold">Add-ons bought</h2>
                             {operator.addons.length === 0 && <p className="text-muted-foreground">None.</p>}
                             <ul className="grid gap-2">
@@ -85,9 +85,9 @@ export default function OperatorShow({ operator, freeHost, plans }: { operator: 
                             </ul>
                         </section>
                     </div>
-                    <form onSubmit={submit} className="bg-card grid content-start gap-4 rounded-xl border p-5">
+                    <form onSubmit={submit} className="panel grid content-start gap-4 p-5">
                         <h2 className="font-semibold">Account</h2>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="status">Status</Label>
                             <select
                                 id="status"
@@ -101,7 +101,7 @@ export default function OperatorShow({ operator, freeHost, plans }: { operator: 
                                 <option value="suspended">Suspended (site goes offline)</option>
                             </select>
                         </div>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="billing">Billing</Label>
                             <select
                                 id="billing"
@@ -113,7 +113,7 @@ export default function OperatorShow({ operator, freeHost, plans }: { operator: 
                                 <option value="done_for_you">Done for you (paid upfront)</option>
                             </select>
                         </div>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="plan">Plan</Label>
                             <select
                                 id="plan"

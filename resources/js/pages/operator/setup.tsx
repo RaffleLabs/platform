@@ -29,9 +29,9 @@ export default function Setup({ steps, status, siteUrl }: { steps: Step[]; statu
             ]}
         >
             <Head title="Set up your site" />
-            <div className="flex max-w-3xl flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div>
-                    <h1 className="text-2xl font-semibold">{status === 'live' ? 'Your site is live' : 'Set up your site'}</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">{status === 'live' ? 'Your site is live' : 'Set up your site'}</h1>
                     <p className="text-muted-foreground text-sm">
                         {done} of {steps.length} done.{' '}
                         <a href={siteUrl} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
@@ -40,7 +40,7 @@ export default function Setup({ steps, status, siteUrl }: { steps: Step[]; statu
                     </p>
                 </div>
                 <Flash />
-                <ol className="bg-card rounded-xl border">
+                <ol className="panel">
                     {steps.map((s, i) => (
                         <li key={s.key} className="border-t first:border-t-0">
                             <Link href={s.href} className="hover:bg-muted/40 flex items-center gap-4 p-4">

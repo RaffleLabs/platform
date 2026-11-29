@@ -91,8 +91,8 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                     </p>
                 </div>
 
-                <section className="bg-card grid gap-5 rounded-xl border p-6 md:grid-cols-2">
-                    <div className="grid gap-1.5">
+                <section className="panel grid gap-5 p-6 md:grid-cols-2">
+                    <div className="grid content-start gap-1.5">
                         <Label htmlFor="business_name">Business name</Label>
                         <Input
                             id="business_name"
@@ -105,7 +105,7 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                         />
                         <InputError message={form.errors.business_name} />
                     </div>
-                    <div className="grid gap-1.5">
+                    <div className="grid content-start gap-1.5">
                         <Label htmlFor="slug">Your free web address</Label>
                         <div className="border-input flex h-9 items-center overflow-hidden rounded-md border">
                             <input
@@ -180,14 +180,14 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                 )}
 
                 {!signedIn && (
-                    <section className="bg-card grid gap-5 rounded-xl border p-6 md:grid-cols-2">
+                    <section className="panel grid gap-5 p-6 md:grid-cols-2">
                         <h2 className="font-semibold md:col-span-2">Your account</h2>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="name">Your name</Label>
                             <Input id="name" autoComplete="name" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
                             <InputError message={form.errors.name} />
                         </div>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="email">Email</Label>
                             <Input
                                 id="email"
@@ -198,7 +198,7 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                             />
                             <InputError message={form.errors.email} />
                         </div>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="password">Password</Label>
                             <Input
                                 id="password"
@@ -209,7 +209,7 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                             />
                             <InputError message={form.errors.password} />
                         </div>
-                        <div className="grid gap-1.5">
+                        <div className="grid content-start gap-1.5">
                             <Label htmlFor="password_confirmation">Confirm password</Label>
                             <Input
                                 id="password_confirmation"

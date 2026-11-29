@@ -37,13 +37,13 @@ export default function AdminReports({
             ]}
         >
             <Head title="Reports" />
-            <div className="flex flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                    <h1 className="text-2xl font-semibold">Platform sales and fees</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">Platform sales and fees</h1>
                     <div className="flex gap-2">
                         <select
                             aria-label="Month"
-                            className="border-input bg-background h-9 rounded-md border px-2 text-sm"
+                            className="field h-9 w-auto pr-8 text-[13px]"
                             value={month}
                             onChange={(e) => router.get('/admin/reports', { month: e.target.value }, { preserveState: true })}
                         >
@@ -67,36 +67,36 @@ export default function AdminReports({
                         ['Per-order fees', formatPence(totals.fees_pence)],
                         ['Live sites', formatNumber(totals.live_operators)],
                     ].map(([l, v]) => (
-                        <div key={l} className="bg-card rounded-xl border p-4">
+                        <div key={l} className="panel p-4">
                             <div className="text-muted-foreground text-sm">{l}</div>
                             <div className="mt-1 text-2xl font-semibold tabular-nums">{v}</div>
                         </div>
                     ))}
                 </div>
-                <div className="bg-card overflow-x-auto rounded-xl border">
-                    <table className="w-full text-sm">
-                        <thead className="text-muted-foreground text-left">
+                <div className="panel overflow-x-auto">
+                    <table className="tbl w-full">
+                        <thead>
                             <tr>
-                                <th className="p-3 font-medium">Operator</th>
-                                <th className="p-3 font-medium">Plan</th>
-                                <th className="p-3 text-right font-medium">Orders</th>
-                                <th className="p-3 text-right font-medium">Sales</th>
-                                <th className="p-3 text-right font-medium">Fees</th>
+                                <th>Operator</th>
+                                <th>Plan</th>
+                                <th className="text-right">Orders</th>
+                                <th className="text-right">Sales</th>
+                                <th className="text-right">Fees</th>
                             </tr>
                         </thead>
                         <tbody>
                             {rows.map((r) => (
                                 <tr key={r.id} className="border-t">
-                                    <td className="p-3">
+                                    <td>
                                         <Link href={`/admin/operators/${r.slug}`} className="font-medium hover:underline">
                                             {r.name}
                                         </Link>
                                         <span className="text-muted-foreground block text-xs capitalize">{r.status}</span>
                                     </td>
-                                    <td className="p-3">{r.plan ?? (r.billing_model === 'done_for_you' ? 'Done for you' : '—')}</td>
-                                    <td className="p-3 text-right tabular-nums">{formatNumber(r.orders)}</td>
-                                    <td className="p-3 text-right tabular-nums">{formatPence(r.sales_pence)}</td>
-                                    <td className="p-3 text-right tabular-nums">{formatPence(r.fees_pence)}</td>
+                                    <td>{r.plan ?? (r.billing_model === 'done_for_you' ? 'Done for you' : '—')}</td>
+                                    <td className="text-right tabular-nums">{formatNumber(r.orders)}</td>
+                                    <td className="text-right tabular-nums">{formatPence(r.sales_pence)}</td>
+                                    <td className="text-right tabular-nums">{formatPence(r.fees_pence)}</td>
                                 </tr>
                             ))}
                         </tbody>

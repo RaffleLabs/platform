@@ -95,18 +95,18 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
         <AppLayout
             breadcrumbs={[
                 { title: site.name, href: base },
-                { title: 'Design', href: `${base}/design` },
+                { title: 'Website builder', href: `${base}/design` },
             ]}
         >
-            <Head title="Design" />
-            <div className="grid gap-6 p-6 xl:grid-cols-[22rem_1fr]">
+            <Head title="Website builder" />
+            <div className="grid gap-6 px-4 pt-7 pb-16 md:px-7 xl:grid-cols-[22rem_1fr]">
                 <form onSubmit={submit} className="grid content-start gap-5">
                     <div className="flex items-center justify-between">
-                        <h1 className="text-2xl font-semibold">Design</h1>
+                        <h1 className="font-display text-[26px] leading-8 font-bold">Website builder</h1>
                         <Button disabled={form.processing || !form.isDirty}>Save</Button>
                     </div>
                     <Flash />
-                    <section className="bg-card grid gap-3 rounded-xl border p-4">
+                    <section className="panel grid gap-3 p-4">
                         <h2 className="font-semibold">Brand colour</h2>
                         <p className="text-muted-foreground text-xs">Buttons, prices, frames and glow all use this one colour.</p>
                         <div className="flex flex-wrap gap-2">
@@ -124,7 +124,7 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
                         <Colour id="brand" label="Custom" value={form.data.brand} onChange={(v) => form.setData('brand', v)} />
                         <InputError message={form.errors.brand} />
                     </section>
-                    <section className="bg-card grid gap-3 rounded-xl border p-4">
+                    <section className="panel grid gap-3 p-4">
                         <h2 className="font-semibold">Page colours</h2>
                         <div className="grid grid-cols-2 gap-2">
                             {palettes.map((p) => (
@@ -147,10 +147,10 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
                         <Colour id="text" label="Text" value={form.data.text} onChange={(v) => form.setData('text', v)} />
                         <Colour id="muted" label="Secondary text" value={form.data.muted} onChange={(v) => form.setData('muted', v)} />
                     </section>
-                    <section className="bg-card grid gap-3 rounded-xl border p-4">
+                    <section className="panel grid gap-3 p-4">
                         <h2 className="font-semibold">Type and shape</h2>
                         {(['heading_style', 'body_font', 'corners'] as const).map((k) => (
-                            <div key={k} className="grid gap-1.5">
+                            <div key={k} className="grid content-start gap-1.5">
                                 <Label htmlFor={k}>{{ heading_style: 'Headings', body_font: 'Body text', corners: 'Corners' }[k]}</Label>
                                 <select id={k} className={select} value={form.data[k]} onChange={(e) => form.setData(k, e.target.value)}>
                                     {options[k].map((o) => (
@@ -180,7 +180,7 @@ export default function Design({ theme, defaults, logoUrl, previewUrl, options }
                             Glow on buttons and featured cards
                         </label>
                     </section>
-                    <section className="bg-card grid gap-3 rounded-xl border p-4">
+                    <section className="panel grid gap-3 p-4">
                         <h2 className="font-semibold">Logo</h2>
                         {logoUrl && !form.data.remove_logo && <img src={logoUrl} alt="Your logo" className="max-h-12 w-auto self-start" />}
                         <input

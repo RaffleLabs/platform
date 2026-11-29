@@ -1,5 +1,7 @@
+import { hash } from '@/components/dash/thumb';
 import { Pagination, type Paginated } from '@/components/pagination';
 import { SearchBox } from '@/components/search-box';
+import { initials } from '@/components/shell/nav';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { formatDate } from '@/lib/format';
@@ -30,9 +32,9 @@ export default function CustomersIndex({ customers, filters }: { customers: Pagi
             ]}
         >
             <Head title="Customers" />
-            <div className="flex flex-col gap-6 p-6">
+            <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                    <h1 className="text-2xl font-semibold">Customers</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">Customers</h1>
                     <div className="flex gap-2">
                         <SearchBox url={`${base}/customers`} value={filters.q} placeholder="Name or email" />
                         {site.canPublish && (
@@ -44,15 +46,15 @@ export default function CustomersIndex({ customers, filters }: { customers: Pagi
                         )}
                     </div>
                 </div>
-                <div className="bg-card overflow-x-auto rounded-xl border">
-                    <table className="w-full text-sm">
-                        <thead className="text-muted-foreground text-left">
+                <div className="panel overflow-x-auto">
+                    <table className="tbl w-full">
+                        <thead>
                             <tr>
-                                <th className="p-3 font-medium">Customer</th>
-                                <th className="p-3 font-medium">Joined</th>
-                                <th className="p-3 text-right font-medium">Orders</th>
-                                <th className="p-3 text-right font-medium">Spent</th>
-                                <th className="p-3 text-right font-medium">Credit</th>
+                                <th>Customer</th>
+                                <th>Joined</th>
+                                <th className="text-right">Orders</th>
+                                <th className="text-right">Spent</th>
+                                <th className="text-right">Credit</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -65,16 +67,26 @@ export default function CustomersIndex({ customers, filters }: { customers: Pagi
                             )}
                             {customers.data.map((c) => (
                                 <tr key={c.id} className="hover:bg-muted/40 border-t">
-                                    <td className="p-3">
-                                        <Link href={`${base}/customers/${c.id}`} className="font-medium hover:underline">
-                                            {c.name}
-                                        </Link>
-                                        <span className="text-muted-foreground block text-xs">{c.email}</span>
+                                    <td>
+                                        <div className="flex items-center gap-3">
+                                            <span
+                                                className="grid size-8 flex-none place-items-center rounded-full text-[11px] font-bold text-black"
+                                                style={{ background: `hsl(${hash(c.email) % 360} 70% 72%)` }}
+                                            >
+                                                {initials(c.name)}
+                                            </span>
+                                            <div className="min-w-0">
+                                                <Link href={`${base}/customers/${c.id}`} className="font-medium hover:underline">
+                                                    {c.name}
+                                                </Link>
+                                                <span className="text-muted-foreground block text-xs">{c.email}</span>
+                                            </div>
+                                        </div>
                                     </td>
-                                    <td className="p-3">{formatDate(c.created_at)}</td>
-                                    <td className="p-3 text-right tabular-nums">{c.orders_count}</td>
-                                    <td className="p-3 text-right tabular-nums">{formatPence(c.spent_pence)}</td>
-                                    <td className="p-3 text-right tabular-nums">{formatPence(c.credit_pence)}</td>
+                                    <td>{formatDate(c.created_at)}</td>
+                                    <td className="text-right tabular-nums">{c.orders_count}</td>
+                                    <td className="text-right tabular-nums">{formatPence(c.spent_pence)}</td>
+                                    <td className="text-right tabular-nums">{formatPence(c.credit_pence)}</td>
                                 </tr>
                             ))}
                         </tbody>

@@ -58,27 +58,27 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
         <AppLayout
             breadcrumbs={[
                 { title: site!.name, href: base },
-                { title: 'Offers', href: `${base}/offers` },
+                { title: 'Promotions', href: `${base}/offers` },
             ]}
         >
-            <Head title="Offers" />
-            <div className="flex max-w-5xl flex-col gap-6 p-6">
+            <Head title="Promotions" />
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div>
-                    <h1 className="text-2xl font-semibold">Offers</h1>
+                    <h1 className="font-display text-[26px] leading-8 font-bold">Promotions</h1>
                     <p className="text-muted-foreground text-sm">
                         Discount codes and refer a friend. Sale prices and multi-buy bundles are set on each competition.
                     </p>
                 </div>
                 <Flash />
                 <InputError message={errors?.code} />
-                <section className="bg-card overflow-x-auto rounded-xl border">
-                    <table className="w-full text-sm">
-                        <thead className="text-muted-foreground text-left">
+                <section className="panel overflow-x-auto">
+                    <table className="tbl w-full">
+                        <thead>
                             <tr>
-                                <th className="p-3 font-medium">Code</th>
-                                <th className="p-3 font-medium">Offer</th>
-                                <th className="p-3 font-medium">Used</th>
-                                <th className="p-3 font-medium">Given away</th>
+                                <th>Code</th>
+                                <th>Offer</th>
+                                <th>Used</th>
+                                <th>Given away</th>
                                 <th className="p-3" />
                             </tr>
                         </thead>
@@ -92,12 +92,12 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                             )}
                             {codes.map((c) => (
                                 <tr key={c.id} className="border-t align-top">
-                                    <td className="p-3">
+                                    <td>
                                         <span className="font-mono font-semibold">{c.code}</span>{' '}
                                         {!c.is_active && <Badge variant="secondary">Off</Badge>}
                                         {c.description && <span className="text-muted-foreground block text-xs">{c.description}</span>}
                                     </td>
-                                    <td className="p-3">
+                                    <td>
                                         {c.label}
                                         <span className="text-muted-foreground block text-xs">
                                             {[
@@ -110,12 +110,12 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                                                 .join(' · ')}
                                         </span>
                                     </td>
-                                    <td className="p-3 tabular-nums">
+                                    <td className="tabular-nums">
                                         {c.uses}
                                         {c.max_uses ? ` / ${c.max_uses}` : ''}
                                     </td>
-                                    <td className="p-3 tabular-nums">{formatPence(c.discounted_pence)}</td>
-                                    <td className="p-3 text-right whitespace-nowrap">
+                                    <td className="tabular-nums">{formatPence(c.discounted_pence)}</td>
+                                    <td className="text-right whitespace-nowrap">
                                         <Button
                                             size="sm"
                                             variant="outline"
@@ -142,9 +142,9 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                     </table>
                 </section>
 
-                <form onSubmit={create} className="bg-card grid gap-4 rounded-xl border p-5 md:grid-cols-3">
+                <form onSubmit={create} className="panel grid gap-4 p-5 md:grid-cols-3">
                     <h2 className="font-semibold md:col-span-3">New discount code</h2>
-                    <div className="grid gap-1.5">
+                    <div className="grid content-start gap-1.5">
                         <Label htmlFor="code">Code</Label>
                         <Input
                             id="code"
@@ -155,7 +155,7 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                         />
                         <InputError message={form.errors.code} />
                     </div>
-                    <div className="grid gap-1.5">
+                    <div className="grid content-start gap-1.5">
                         <Label htmlFor="type">Discount</Label>
                         <div className="flex gap-2">
                             <select
@@ -178,7 +178,7 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                         </div>
                         <InputError message={form.errors.value} />
                     </div>
-                    <div className="grid gap-1.5">
+                    <div className="grid content-start gap-1.5">
                         <Label htmlFor="competition_id">Only for</Label>
                         <select
                             id="competition_id"
@@ -194,7 +194,7 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                             ))}
                         </select>
                     </div>
-                    <div className="grid gap-1.5">
+                    <div className="grid content-start gap-1.5">
                         <Label htmlFor="min_spend">Minimum spend (£)</Label>
                         <Input
                             id="min_spend"
@@ -204,7 +204,7 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                         />
                         <InputError message={form.errors.min_spend} />
                     </div>
-                    <div className="grid gap-1.5">
+                    <div className="grid content-start gap-1.5">
                         <Label htmlFor="max_uses">Total uses</Label>
                         <Input
                             id="max_uses"
@@ -215,7 +215,7 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                             placeholder="Unlimited"
                         />
                     </div>
-                    <div className="grid gap-1.5">
+                    <div className="grid content-start gap-1.5">
                         <Label htmlFor="ends_at">Ends</Label>
                         <Input
                             id="ends_at"
@@ -252,7 +252,7 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                         e.preventDefault();
                         referral.put(`${base}/offers/referrals`, { preserveScroll: true });
                     }}
-                    className="bg-card grid gap-3 rounded-xl border p-5"
+                    className="panel grid gap-3 p-5"
                 >
                     <h2 className="font-semibold">Refer a friend</h2>
                     <p className="text-muted-foreground text-sm">
