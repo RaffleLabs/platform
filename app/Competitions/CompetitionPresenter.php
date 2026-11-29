@@ -48,8 +48,8 @@ final class CompetitionPresenter
             'commitment' => $v?->commitment,
             'beacon_round' => $v?->beacon_round ? (int) $v->beacon_round : null,
             'drawn_at' => LocalTime::iso($v?->drawn_at),
-            'site_url' => $c->isPublished() ? 'https://'.$operator->primaryHost().'/competitions/'.$c->slug : null,
-            'verify_url' => $c->isPublished() ? 'https://'.$operator->primaryHost().'/verify/'.$c->verity_ref : null,
+            'site_url' => $c->isPublished() ? $operator->url('/competitions/'.$c->slug) : null,
+            'verify_url' => $c->isPublished() ? $operator->url('/verify/'.$c->verity_ref) : null,
             'prizes' => $c->prizes->map(fn (CompetitionPrize $p) => [
                 'id' => $p->id, 'kind' => $p->kind, 'name' => $p->name, 'value_pence' => $p->value_pence, 'quantity' => $p->quantity,
             ])->values(),

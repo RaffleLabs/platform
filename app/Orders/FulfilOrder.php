@@ -4,8 +4,10 @@ namespace App\Orders;
 
 use App\Customers\Wallet;
 use App\Mail\OrderConfirmed;
+use App\Models\PlatformFee;
 use App\Models\Tenant\Order;
 use App\Storefront\Mailer;
+use App\Tenancy\CurrentOperator;
 use Illuminate\Support\Facades\DB;
 use RaffleLabs\Verity\Engine\VerityException;
 use RaffleLabs\Verity\Facades\Verity;
@@ -64,11 +66,28 @@ class FulfilOrder
         });
 
         if ($fulfilled !== null) {
+            $this->recordPlatformFee($fulfilled);
             $this->mailer->send($fulfilled->customer->email, new OrderConfirmed($fulfilled->load('lines.competition')));
 
             return $fulfilled;
         }
 
         return $order->refresh();
+    }
+
+    /** RaffleLabs' per-order fee (the operator's plan or package), for monthly billing. Not for test orders. */
+    private function recordPlatformFee(Order $order): void
+    {
+        $operator = app(CurrentOperator::class)->get();
+        if ($operator === null || $order->gateway === 'test') {
+            return;
+        }
+        $fee = $operator->billing_model === 'done_for_you'
+            ? (int) ($operator->package?->per_order_fee_pence ?? 0)
+            : (int) ($operator->plan?->per_order_fee_pence ?? 0);
+        PlatformFee::firstOrCreate(
+            ['operator_id' => $operator->id, 'order_reference' => $order->reference],
+            ['order_total_pence' => $order->subtotal_pence, 'fee_pence' => $fee, 'charged_at' => $order->fulfilled_at ?? now()],
+        );
     }
 }

@@ -63,7 +63,7 @@ class HandleInertiaRequests extends Middleware
                     'status' => $operator->status,
                     'role' => $role ?? ($request->user('web')?->isPlatformAdmin() ? 'rafflelabs' : null),
                     'canPublish' => in_array($role, ['owner', 'admin'], true) || (bool) $request->user('web')?->isPlatformAdmin(),
-                    'url' => 'https://'.$operator->primaryHost(),
+                    'url' => rtrim($operator->url(), '/'),
                 ];
             },
             'sites' => fn () => $request->user('web')?->operators()->orderBy('name')->get(['operators.id', 'operators.slug', 'operators.name'])

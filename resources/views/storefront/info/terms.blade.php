@@ -2,7 +2,7 @@
     @if (! empty($operator->theme['terms']))
         {!! nl2br(e($operator->theme['terms'])) !!}
     @else
-        <p>These terms apply to every competition run by {{ $operator->name }}@if ($operator->company_number) (company number {{ $operator->company_number }})@endif ("we", "us") on this website.</p>
+        <p>These terms apply to every competition run by {{ $operator->legal_name ?? $operator->name }}@if ($operator->company_number) (company number {{ $operator->company_number }})@endif ("we", "us") on this website.</p>
         <h2 class="hf">1. Who can enter</h2>
         <p>Entrants must be 18 or over and resident in the United Kingdom. Our employees, their households and anyone professionally connected with a competition can’t enter.</p>
         <h2 class="hf">2. How to enter</h2>
@@ -17,6 +17,9 @@
         <p>If a winner can’t be contacted or doesn’t complete the claim within 14 days, the prize may be redrawn using the same verifiable process, and the reason is published.</p>
         <h2 class="hf">7. Refunds</h2>
         <p>If we can’t enter your tickets (for example the competition sold out while you were paying), the amount is returned to you as site credit, or to your card on request.</p>
+        @if ($operator->postal_address)
+            <p>Postal address: {{ preg_replace('/\s*\R\s*/', ', ', trim($operator->postal_address)) }}.</p>
+        @endif
         <h2 class="hf">8. Contact</h2>
         <p>@if ($operator->contact_email)Email <a class="link" href="mailto:{{ $operator->contact_email }}">{{ $operator->contact_email }}</a>.@else Contact us through this website.@endif</p>
     @endif

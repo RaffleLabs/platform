@@ -17,7 +17,7 @@ class CustomerResetPassword extends Notification
     {
         // Captured now, while the operator's site is the current request.
         $operator = app(CurrentOperator::class)->get();
-        $this->host = $operator?->primaryHost() ?? (string) request()->getHost();
+        $this->host = rtrim($operator?->url() ?? request()->getSchemeAndHttpHost(), '/');
         $this->operatorName = $this->operatorName ?? config('app.name');
     }
 
@@ -28,7 +28,7 @@ class CustomerResetPassword extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        $url = 'https://'.$this->host.'/reset-password/'.$this->token.'?email='.urlencode($notifiable->email);
+        $url = $this->host.'/reset-password/'.$this->token.'?email='.urlencode($notifiable->email);
 
         return (new MailMessage)
             ->subject('Reset your password')

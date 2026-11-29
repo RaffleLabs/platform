@@ -24,7 +24,7 @@ class PrizeWon extends Mailable
         return new Content(markdown: 'mail.prize-won', with: [
             'operator' => $operator,
             'competition' => $this->winner->competition,
-            'accountUrl' => 'https://'.$operator?->primaryHost().'/account',
+            'accountUrl' => $operator?->url('/account'),
         ]);
     }
 }

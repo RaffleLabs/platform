@@ -34,7 +34,7 @@ class OrderConfirmed extends Mailable
         return new Content(markdown: 'mail.order-confirmed', with: [
             'operator' => $operator,
             'lines' => $lines,
-            'orderUrl' => 'https://'.$operator?->primaryHost().'/orders/'.$this->order->reference,
+            'orderUrl' => $operator?->url('/orders/'.$this->order->reference),
         ]);
     }
 }

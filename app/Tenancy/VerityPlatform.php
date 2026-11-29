@@ -38,7 +38,7 @@ class VerityPlatform
         ])));
 
         return [
-            'verify_url' => 'https://'.$operator->primaryHost().'/verify',
+            'verify_url' => $operator->url('/verify'),
             'alert_recipients' => $alerts,
         ];
     }

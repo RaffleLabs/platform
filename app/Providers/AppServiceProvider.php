@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Domains\DnsLookup;
+use App\Domains\SystemDnsLookup;
 use App\Listeners\RecordVerityWinner;
 use App\Tenancy\CentralMigrator;
 use App\Tenancy\CurrentOperator;
@@ -21,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped(CurrentOperator::class);
         $this->app->scoped(OperatorDatabase::class);
+        $this->app->bind(DnsLookup::class, SystemDnsLookup::class);
 
         // `php artisan migrate` is the central database: keep Verity's tables out of it.
         $this->app->extend('migrator', fn ($migrator, $app) => new CentralMigrator(

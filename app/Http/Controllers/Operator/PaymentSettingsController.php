@@ -24,7 +24,7 @@ class PaymentSettingsController extends Controller
                 'environment' => $settings['environment'] ?? 'integration',
                 'has_api_key' => ! empty($settings['api_key']),
             ],
-            'webhookUrl' => 'https://'.$operator->primaryHost().'/payments/cashflows',
+            'webhookUrl' => $operator->url('/payments/cashflows'),
         ]);
     }
 

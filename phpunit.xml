@@ -21,6 +21,8 @@
         <env name="APP_ENV" value="testing"/>
         <env name="APP_URL" value="http://localhost" force="true"/>
         <env name="PLATFORM_APP_HOST" value="localhost" force="true"/>
+        <env name="PLATFORM_SITE_SCHEME" value="https" force="true"/>
+        <env name="PLATFORM_SITE_PORT" value="" force="true"/>
         <env name="OPERATOR_DB_DRIVER" value="sqlite" force="true"/>
         <env name="OPERATOR_DB_PATH" value="storage/framework/testing/operators" force="true"/>
         <env name="VERITY_BEACON" value="local" force="true"/>

@@ -3,14 +3,21 @@
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\OperatorController;
 use App\Http\Controllers\Admin\OverviewController;
+use App\Http\Controllers\Operator\CategoryController;
 use App\Http\Controllers\Operator\CompetitionController;
 use App\Http\Controllers\Operator\CustomerController;
+use App\Http\Controllers\Operator\DesignController;
+use App\Http\Controllers\Operator\DomainController;
 use App\Http\Controllers\Operator\LiveDrawStatusController;
 use App\Http\Controllers\Operator\OrderController as OperatorOrderController;
 use App\Http\Controllers\Operator\PaymentSettingsController;
+use App\Http\Controllers\Operator\SetupController;
 use App\Http\Controllers\Operator\SiteController;
+use App\Http\Controllers\Operator\SiteDetailsController;
+use App\Http\Controllers\Operator\TeamController;
 use App\Http\Controllers\Operator\WinnerController;
 use App\Http\Controllers\PricingController;
+use App\Http\Controllers\SignupController;
 use App\Http\Controllers\Storefront\AccountController;
 use App\Http\Controllers\Storefront\AuthController;
 use App\Http\Controllers\Storefront\BasketController;
@@ -18,6 +25,7 @@ use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\DrawController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\PageController;
+use App\Http\Controllers\TlsController;
 use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +41,14 @@ use Inertia\Inertia;
 
 Route::domain(config('platform.app_host'))->group(function () {
     Route::get('/', fn () => redirect()->route('dashboard'))->name('home');
+
+    // Self-serve sign-up (signed in users can add another site the same way).
+    Route::get('get-started', [SignupController::class, 'show'])->name('signup');
+    Route::get('get-started/address', [SignupController::class, 'address'])->middleware('throttle:60,1')->name('signup.address');
+    Route::post('get-started', [SignupController::class, 'store'])->middleware('throttle:10,1')->name('signup.store');
+
+    // The web server asks this before issuing a certificate for a custom domain (on-demand TLS).
+    Route::get('tls/allowed', TlsController::class)->name('tls.allowed');
 
     Route::middleware(['auth'])->group(function () {
         Route::get('dashboard', function () {
@@ -80,7 +96,30 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
             Route::get('customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
 
+            Route::get('setup', [SetupController::class, 'show'])->name('setup');
+            Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
+            Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
+            Route::put('categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+            Route::delete('categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+            Route::get('settings/team', [TeamController::class, 'index'])->name('settings.team');
+
+            Route::middleware('operator.admin:owner')->group(function () {
+                Route::post('settings/team', [TeamController::class, 'store'])->name('settings.team.store');
+                Route::put('settings/team/{user}', [TeamController::class, 'update'])->name('settings.team.update');
+                Route::delete('settings/team/{user}', [TeamController::class, 'destroy'])->name('settings.team.destroy');
+            });
+
             Route::middleware('operator.admin:admin')->group(function () {
+                Route::post('setup/go-live', [SetupController::class, 'goLive'])->name('setup.go-live');
+                Route::get('design', [DesignController::class, 'edit'])->name('design');
+                Route::post('design', [DesignController::class, 'update']); // POST: may carry a logo
+                Route::get('settings/site', [SiteDetailsController::class, 'edit'])->name('settings.site');
+                Route::put('settings/site', [SiteDetailsController::class, 'update']);
+                Route::get('settings/domains', [DomainController::class, 'index'])->name('settings.domains');
+                Route::post('settings/domains', [DomainController::class, 'store'])->name('settings.domains.store');
+                Route::post('settings/domains/{domain}/verify', [DomainController::class, 'verify'])->name('settings.domains.verify');
+                Route::post('settings/domains/{domain}/primary', [DomainController::class, 'primary'])->name('settings.domains.primary');
+                Route::delete('settings/domains/{domain}', [DomainController::class, 'destroy'])->name('settings.domains.destroy');
                 Route::post('customers/{customer}/credit', [CustomerController::class, 'adjustCredit'])->name('customers.credit');
                 Route::get('customers-marketing.csv', [CustomerController::class, 'exportMarketing'])->name('customers.export');
                 Route::get('settings/payments', [PaymentSettingsController::class, 'edit'])->name('settings.payments');
