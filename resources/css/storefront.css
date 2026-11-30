@@ -4736,3 +4736,45 @@ a.banner:hover img {
         display: none;
     }
 }
+
+/* Cookie consent (only when the operator has tracking set up) */
+.consent {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 80;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    border-radius: var(--r);
+    background: color-mix(in srgb, var(--sf) 96%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        inset 0 0 0 1px var(--fr2),
+        0 20px 50px -20px rgba(0, 0, 0, 0.8);
+    font-size: 13.5px;
+}
+.consent[hidden] {
+    display: none;
+}
+[data-mobile-bar] .consent {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+    [data-mobile-bar] .consent {
+        bottom: 18px;
+    }
+}
+.link-btn {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}

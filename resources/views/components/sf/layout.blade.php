@@ -1,16 +1,8 @@
 @props(['title' => null, 'description' => null, 'active' => null, 'stickyBar' => null])
 @php
     $pageTitle = $title ? $title.' | '.$operator->name : $operator->name.' | '.$theme->get('tagline');
-    $nav = [
-        'competitions' => ['Competitions', url('/competitions')],
-        'results' => ['Results', url('/results')],
-        'winners' => ['Winners', url('/winners')],
-        'help' => ['How it works', url('/how-it-works')],
-        'faq' => ['FAQs', url('/faq')],
-    ];
-    if ($theme->get('daily_spin')) {
-        $nav = ['competitions' => $nav['competitions'], 'spin' => ['Free spin', url('/spin')]] + $nav;
-    }
+    $nav = $theme->menu();
+    $tracking = (array) $theme->get('tracking');
     $ticker = $theme->tickerMessages();
     $logo = $theme->logoUrl();
 @endphp
@@ -74,8 +66,8 @@
                 @endif
             </a>
             <nav class="hd-nav show-lg" aria-label="Main">
-                @foreach ($nav as $key => [$label, $href])
-                    <a href="{{ $href }}" @class(['on' => $active === $key]) @if ($active === $key) aria-current="page" @endif>{{ $label }}</a>
+                @foreach ($nav as $item)
+                    <a href="{{ $item['href'] }}" @class(['on' => $active === $item['key']]) @if ($active === $item['key']) aria-current="page" @endif @if ($item['external']) target="_blank" rel="noopener" @endif>{{ $item['label'] }}</a>
                 @endforeach
             </nav>
             <div class="hd-actions">
@@ -105,8 +97,8 @@
                 <button type="button" class="hd-icon" data-drawer-close aria-label="Close menu"><x-sf.icon name="x" :size="20" /></button>
             </div>
             <a href="{{ url('/') }}" @class(['on' => $active === 'home'])><x-sf.icon name="home" :size="18" />Home</a>
-            @foreach ($nav as $key => [$label, $href])
-                <a href="{{ $href }}" @class(['on' => $active === $key])><x-sf.icon :name="['competitions' => 'grid', 'spin' => 'wheel', 'results' => 'shield', 'winners' => 'trophy', 'help' => 'pointer', 'faq' => 'mail'][$key] ?? 'star'" :size="18" />{{ $label }}</a>
+            @foreach ($nav as $item)
+                <a href="{{ $item['href'] }}" @class(['on' => $active === $item['key']]) @if ($item['external']) target="_blank" rel="noopener" @endif><x-sf.icon :name="['competitions' => 'grid', 'spin' => 'wheel', 'results' => 'shield', 'winners' => 'trophy', 'help' => 'pointer', 'faq' => 'mail'][$item['key']] ?? 'star'" :size="18" />{{ $item['label'] }}</a>
             @endforeach
             <a href="{{ url('/postal-entry') }}"><x-sf.icon name="mail" :size="18" />Free postal entry</a>
             <div class="drawer-foot">
@@ -155,7 +147,7 @@
                 </div>
                 <div><b>Play</b><ul><li><a class="mu" href="{{ url('/competitions') }}">All competitions</a></li><li><a class="mu" href="{{ url('/competitions?instant=1') }}">Instant wins</a></li><li><a class="mu" href="{{ url('/results') }}">Draws &amp; results</a></li><li><a class="mu" href="{{ url('/winners') }}">Winners</a></li></ul></div>
                 <div><b>Help</b><ul><li><a class="mu" href="{{ url('/how-it-works') }}">How it works</a></li><li><a class="mu" href="{{ url('/postal-entry') }}">Free postal entry</a></li><li><a class="mu" href="{{ url('/faq') }}">FAQs</a></li>@if ($operator->contact_email)<li><a class="mu" href="mailto:{{ $operator->contact_email }}">Contact us</a></li>@endif</ul></div>
-                <div><b>Legal</b><ul><li><a class="mu" href="{{ url('/terms') }}">Terms &amp; conditions</a></li><li><a class="mu" href="{{ url('/privacy') }}">Privacy policy</a></li><li><a class="mu" href="{{ url('/responsible-play') }}">Responsible play</a></li></ul></div>
+                <div><b>Legal</b><ul><li><a class="mu" href="{{ url('/terms') }}">Terms &amp; conditions</a></li><li><a class="mu" href="{{ url('/privacy') }}">Privacy policy</a></li><li><a class="mu" href="{{ url('/responsible-play') }}">Responsible play</a></li>@if ($tracking)<li><button type="button" class="mu link-btn" data-consent-open>Cookie settings</button></li>@endif</ul></div>
             </div>
             <div class="footer-base mu">
                 <span>© {{ now()->year }} {{ $operator->legal_name ?? $operator->name }}@if ($operator->company_number) · Company no. {{ $operator->company_number }}@endif @if ($operator->postal_address) · {{ preg_replace('/\s*\R\s*/', ', ', trim($operator->postal_address)) }}@endif</span>
@@ -165,6 +157,17 @@
     </footer>
 
     {{ $stickyBar ?? '' }}
+
+    @if ($tracking && ! $previewing)
+        <script type="application/json" id="sf-tracking">@json($tracking)</script>
+        <div class="consent" data-consent hidden role="dialog" aria-label="Cookies" aria-live="polite">
+            <p><b>Cookies.</b> We’d like to use cookies to measure our ads and how the site is used. <a class="link" href="{{ url('/privacy') }}">Privacy policy</a></p>
+            <div class="row" style="--gap:8px">
+                <button type="button" class="ghost btn-sm" data-consent-choice="no">Reject</button>
+                <button type="button" class="btn btn-sm" data-consent-choice="yes">Accept</button>
+            </div>
+        </div>
+    @endif
 
     @if ($theme->get('activity_toasts') && ! $previewing)
         <div class="toasts" data-activity="{{ url('/activity') }}" aria-live="polite" aria-label="Recent activity"></div>

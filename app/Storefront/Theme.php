@@ -58,6 +58,8 @@ final class Theme
             ['name' => 'Gold', 'min_pence' => 25000, 'perk' => 'Exclusive VIP-only competitions.'],
             ['name' => 'Platinum', 'min_pence' => 100000, 'perk' => 'Our biggest thank-you offers.'],
         ],
+        'menu' => null,            // null: the standard menu; otherwise [{label, link}]
+        'tracking' => [],          // analytics and ad pixel IDs (Settings → Tracking), loaded only after cookie consent
         'sections' => null, // null: Sections::defaults()
         'logo_path' => null,
         'announcement' => 'Free postal entry on every competition · 18+ · Play responsibly',
@@ -227,11 +229,71 @@ final class Theme
                 $out['vip_tiers'] = $tiers;
             }
         }
+        if (array_key_exists('menu', $input)) {
+            $out['menu'] = self::cleanMenu($input['menu']);
+        }
+        if (array_key_exists('tracking', $input) && is_array($input['tracking'])) {
+            $out['tracking'] = Tracking::clean($input['tracking']);
+        }
         if (array_key_exists('sections', $input) && is_array($input['sections']) && $operator !== null) {
             $out['sections'] = Sections::sanitise($input['sections'], $operator);
         }
 
         return $out;
+    }
+
+    /**
+     * The operator's own menu: up to 8 links (site paths or https links), or null for the standard menu.
+     *
+     * @return list<array{label: string, link: string}>|null
+     */
+    public static function cleanMenu(mixed $menu): ?array
+    {
+        if (! is_array($menu)) {
+            return null;
+        }
+        $items = [];
+        foreach (array_slice(array_values($menu), 0, 8) as $item) {
+            if (! is_array($item)) {
+                continue;
+            }
+            $label = mb_substr(trim(strip_tags((string) ($item['label'] ?? ''))), 0, 24);
+            $link = Sections::link($item['link'] ?? null);
+            if ($label !== '' && $link !== '') {
+                $items[] = ['label' => $label, 'link' => $link];
+            }
+        }
+
+        return $items ?: null;
+    }
+
+    /**
+     * The links in the header and menu: the operator's own, or the standard ones.
+     *
+     * @return list<array{key: string, label: string, href: string, external: bool}>
+     */
+    public function menu(): array
+    {
+        $own = $this->values['menu'] ?? null;
+        if (is_array($own) && $own) {
+            return array_map(fn ($i) => [
+                'key' => 'custom:'.$i['link'], 'label' => $i['label'],
+                'href' => str_starts_with($i['link'], '/') ? url($i['link']) : $i['link'],
+                'external' => ! str_starts_with($i['link'], '/'),
+            ], $own);
+        }
+        $items = [
+            ['competitions', 'Competitions', '/competitions'],
+            ['results', 'Results', '/results'],
+            ['winners', 'Winners', '/winners'],
+            ['help', 'How it works', '/how-it-works'],
+            ['faq', 'FAQs', '/faq'],
+        ];
+        if ($this->values['daily_spin']) {
+            array_splice($items, 1, 0, [['spin', 'Free spin', '/spin']]);
+        }
+
+        return array_map(fn ($i) => ['key' => $i[0], 'label' => $i[1], 'href' => url($i[2]), 'external' => false], $items);
     }
 
     /** @return array<string, mixed> */

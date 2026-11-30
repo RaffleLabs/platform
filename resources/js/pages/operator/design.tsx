@@ -76,6 +76,7 @@ type Design = {
     spin_prizes: { label: string; credit_pence: number; weight: number }[];
     vip: boolean;
     vip_tiers: { name: string; min_pence: number; perk: string }[];
+    menu: { label: string; link: string }[] | null;
     sections: Section[];
 };
 type FontOption = { value: string; label: string; family: string };
@@ -1134,6 +1135,101 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                         label="Scroll the messages"
                                         sub="Off shows a single still message."
                                     />
+                                </Group>
+                                <Group title="Menu" sub="The links in your header and the menu on phones.">
+                                    <Toggle
+                                        checked={design.menu !== null}
+                                        onChange={(v) =>
+                                            set(
+                                                'menu',
+                                                v
+                                                    ? [
+                                                          { label: 'Competitions', link: '/competitions' },
+                                                          ...(design.daily_spin ? [{ label: 'Free spin', link: '/spin' }] : []),
+                                                          { label: 'Results', link: '/results' },
+                                                          { label: 'Winners', link: '/winners' },
+                                                          { label: 'How it works', link: '/how-it-works' },
+                                                          { label: 'FAQs', link: '/faq' },
+                                                      ]
+                                                    : null,
+                                            )
+                                        }
+                                        label="Use my own menu"
+                                        sub="Off: the standard menu (Competitions, Results, Winners, How it works, FAQs)."
+                                    />
+                                    {design.menu && (
+                                        <>
+                                            {design.menu.map((m, i) => (
+                                                <div key={i} className="grid grid-cols-[1fr_1.2fr_auto] items-center gap-1.5">
+                                                    <input
+                                                        className="field h-8 text-xs"
+                                                        maxLength={24}
+                                                        value={m.label}
+                                                        placeholder="Label"
+                                                        aria-label={`Link ${i + 1} label`}
+                                                        onChange={(e) =>
+                                                            set(
+                                                                'menu',
+                                                                design.menu!.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)),
+                                                            )
+                                                        }
+                                                    />
+                                                    <input
+                                                        className="field h-8 font-mono text-[11px]"
+                                                        maxLength={255}
+                                                        value={m.link}
+                                                        placeholder="/competitions or https://…"
+                                                        aria-label={`Link ${i + 1} address`}
+                                                        onChange={(e) =>
+                                                            set(
+                                                                'menu',
+                                                                design.menu!.map((x, j) => (j === i ? { ...x, link: e.target.value } : x)),
+                                                            )
+                                                        }
+                                                    />
+                                                    <span className="flex">
+                                                        <button
+                                                            type="button"
+                                                            className="text-subtle hover:text-foreground grid size-7 place-items-center disabled:opacity-30"
+                                                            disabled={i === 0}
+                                                            aria-label="Move up"
+                                                            onClick={() =>
+                                                                set(
+                                                                    'menu',
+                                                                    design.menu!.map((x, j, a) => (j === i - 1 ? a[i] : j === i ? a[i - 1] : x)),
+                                                                )
+                                                            }
+                                                        >
+                                                            <ArrowUp className="size-3.5" />
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            className="text-subtle grid size-7 place-items-center hover:text-[#f87171]"
+                                                            aria-label="Remove link"
+                                                            onClick={() =>
+                                                                set('menu', design.menu!.length > 1 ? design.menu!.filter((_, j) => j !== i) : null)
+                                                            }
+                                                        >
+                                                            <Trash2 className="size-3.5" />
+                                                        </button>
+                                                    </span>
+                                                </div>
+                                            ))}
+                                            {design.menu.length < 8 && (
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-sm w-fit"
+                                                    onClick={() => set('menu', [...design.menu!, { label: '', link: '/' }])}
+                                                >
+                                                    <Plus className="size-3.5" /> Add a link
+                                                </button>
+                                            )}
+                                            <p className="text-subtle text-xs">
+                                                Up to 8. Use a page on your site (like /competitions?instant=1 or /spin) or a full https:// link,
+                                                which opens in a new tab. Links without a label or address are dropped when you save.
+                                            </p>
+                                        </>
+                                    )}
                                 </Group>
                                 <Group title="Header">
                                     <Toggle

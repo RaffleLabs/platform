@@ -3,7 +3,8 @@
     <div class="w">
         <div class="page-head stack" style="--gap:8px">
             @if ($order->status === 'fulfilled')
-                <div class="done-head">
+                @php($trackPurchase = ['id' => $order->reference, 'value' => ($order->subtotal_pence - $order->discount_pence) / 100, 'items' => $lines->map(fn ($i) => ['id' => (string) $i['line']->competition_id, 'name' => $i['line']->competition->title, 'quantity' => $i['line']->quantity, 'price' => $i['line']->unit_price_pence / 100])->values()->all()])
+                <div class="done-head" data-track-purchase='@json($trackPurchase)'>
                     <span class="done-check" aria-hidden="true"><x-sf.icon name="check" :size="30" /></span>
                     <h1 class="hf page-title">You’re in!</h1>
                     <span class="tag tag-tint mono" style="white-space:nowrap">Order {{ $order->reference }}</span>

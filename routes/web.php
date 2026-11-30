@@ -20,6 +20,7 @@ use App\Http\Controllers\Operator\SetupController;
 use App\Http\Controllers\Operator\SiteController;
 use App\Http\Controllers\Operator\SiteDetailsController;
 use App\Http\Controllers\Operator\TeamController;
+use App\Http\Controllers\Operator\TrackingSettingsController;
 use App\Http\Controllers\Operator\WinnerController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\SignupController;
@@ -160,6 +161,8 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::delete('settings/domains/{domain}', [DomainController::class, 'destroy'])->name('settings.domains.destroy');
                 Route::post('customers/{customer}/credit', [CustomerController::class, 'adjustCredit'])->name('customers.credit');
                 Route::get('customers-marketing.csv', [CustomerController::class, 'exportMarketing'])->name('customers.export');
+                Route::get('settings/tracking', [TrackingSettingsController::class, 'edit'])->name('settings.tracking');
+                Route::put('settings/tracking', [TrackingSettingsController::class, 'update']);
                 Route::get('settings/payments', [PaymentSettingsController::class, 'edit'])->name('settings.payments');
                 Route::put('settings/payments', [PaymentSettingsController::class, 'update']);
             });

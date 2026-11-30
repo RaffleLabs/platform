@@ -9,6 +9,7 @@ import { liveDraw } from './sf/live-draw';
 import { motion } from './sf/motion';
 import { reveal } from './sf/reveal';
 import { dailySpin } from './sf/spin';
+import { tracking } from './sf/tracking';
 
 const pence = (p: number) =>
     p > 0 && p < 100 ? `${p}p` : `£${(p / 100).toLocaleString('en-GB', { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
@@ -452,4 +453,5 @@ document.addEventListener('DOMContentLoaded', () => {
     feedTimes();
     motion();
     dailySpin();
+    tracking();
 });

@@ -5,6 +5,7 @@ import { Link, usePage } from '@inertiajs/react';
 const tabs = [
     ['Site details', '/settings/site'],
     ['Payments', '/settings/payments'],
+    ['Tracking', '/settings/tracking'],
     ['Domains', '/settings/domains'],
     ['Team', '/settings/team'],
     ['Categories', '/categories'],

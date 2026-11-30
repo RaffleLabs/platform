@@ -11,7 +11,7 @@
         @if ($listing->image())<meta property="og:image" content="{{ $listing->image() }}">@endif
     </x-slot:head>
 
-    <div class="w">
+    <div class="w" data-track-view='@json(['id' => (string) $c->id, 'name' => $c->title, 'price' => $listing->unitPence() / 100])'>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url('/competitions') }}">Competitions</a><x-sf.icon name="chevron-right" :size="12" /><span>{{ \Illuminate\Support\Str::limit($c->title, 40) }}</span></nav>
 
         <div class="cp">
@@ -84,7 +84,7 @@
                         <a class="link" href="{{ url('/postal-entry') }}" style="display:inline-block;margin-top:8px">How to enter by post →</a>
                     </div>
 
-                    <form method="POST" action="{{ url('/basket') }}" class="stack" style="--gap:14px" data-tab-panel="online">
+                    <form method="POST" action="{{ url('/basket') }}" class="stack" style="--gap:14px" data-tab-panel="online" data-track-add='@json(['id' => (string) $c->id, 'name' => $c->title, 'price' => $listing->unitPence() / 100])'>
                         @csrf
                         <input type="hidden" name="competition" value="{{ $c->id }}">
                         <div class="cp-box stack" style="--gap:14px" data-qty data-price="{{ $listing->unitPence() }}" data-bundles='@json($listing->bundles())'>
