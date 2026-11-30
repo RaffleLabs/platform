@@ -197,7 +197,7 @@ function DrawConsole({
                 </div>
             </div>
             <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                <ol className="flex flex-col gap-4 border-white/[.06] p-[18px] md:border-r">
+                <ol className="border-border flex flex-col gap-4 p-[18px] md:border-r">
                     <Step
                         n={1}
                         state={step >= 2 ? 'done' : 'todo'}
@@ -235,7 +235,7 @@ function DrawConsole({
                 </ol>
                 <Reel spinning={closed && !live?.drawn} winner={winning} max={Math.max(c.max_tickets, 10)} />
             </div>
-            <div className="flex flex-wrap items-center gap-3 border-t border-white/[.06] p-[18px]">
+            <div className="border-border flex flex-wrap items-center gap-3 border-t p-[18px]">
                 {step === 0 &&
                     (confirming ? (
                         <>
@@ -293,7 +293,7 @@ function Step({ n, state, title, sub }: { n: number; state: 'done' | 'now' | 'to
                         ? 'border-primary bg-primary text-primary-foreground'
                         : state === 'now'
                           ? 'border-primary text-primary live-dot'
-                          : 'text-subtle border-white/15',
+                          : 'text-subtle border-foreground/15',
                 )}
             >
                 {state === 'done' ? <Check className="size-4" strokeWidth={3} /> : n}
@@ -343,7 +343,7 @@ function Reel({ spinning, winner, max }: { spinning: boolean; winner?: number; m
                                 'grid h-[58px] w-full max-w-[280px] place-items-center rounded-xl font-mono text-[30px] font-bold tabular-nums transition-all duration-500',
                                 winner !== undefined
                                     ? 'bg-primary text-primary-foreground scale-100 shadow-[0_0_60px_rgba(180,240,60,.35)]'
-                                    : 'border border-white/10 bg-white/[.04] text-white',
+                                    : 'border-foreground/10 bg-foreground/[.04] text-foreground border',
                             )}
                         >
                             {fmt(winner ?? n)}
@@ -403,7 +403,7 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl }
                         ) : (
                             <Thumb url={null} title={c.title || 'Draft'} className="size-full rounded-none opacity-60" />
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#111214] via-[#111214]/85 to-[#111214]/40" />
+                        <div className="from-card via-card/85 to-card/40 absolute inset-0 bg-gradient-to-r" />
                     </div>
                     <div className="relative flex flex-wrap items-end justify-between gap-5 p-6">
                         <div className="flex min-w-0 items-center gap-5">
@@ -418,7 +418,7 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl }
                                     {c.ref && (
                                         <button
                                             type="button"
-                                            className="text-subtle inline-flex items-center gap-1 font-mono text-xs transition-colors hover:text-white"
+                                            className="text-subtle hover:text-foreground inline-flex items-center gap-1 font-mono text-xs transition-colors"
                                             onClick={() => {
                                                 navigator.clipboard?.writeText(c.ref!);
                                                 setCopied(true);
@@ -594,7 +594,18 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl }
                                                         {w.kind === 'instant' ? 'Instant win' : `Prize ${w.position}`}
                                                     </span>
                                                 </td>
-                                                <td className="text-muted-foreground">{w.display_name ?? '—'}</td>
+                                                <td className="text-muted-foreground">
+                                                    {w.customer ? (
+                                                        <Link href={`${base}/customers/${w.customer.id}`} className="text-foreground hover:underline">
+                                                            {w.customer.name || w.customer.email}
+                                                        </Link>
+                                                    ) : (
+                                                        'Postal or guest'
+                                                    )}
+                                                    <span className="text-subtle block text-xs">
+                                                        Shown as {w.public_name ?? w.display_name ?? '—'}
+                                                    </span>
+                                                </td>
                                                 <td className="pr-[18px]">
                                                     <span
                                                         className={cn(

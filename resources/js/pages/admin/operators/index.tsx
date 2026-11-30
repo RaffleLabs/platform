@@ -283,7 +283,7 @@ export default function OperatorsIndex({
                                     <td>
                                         <div className="flex items-center gap-3">
                                             <span
-                                                className="grid size-9 flex-none place-items-center overflow-hidden rounded-xl border border-white/10 text-[13px] font-bold text-white"
+                                                className="border-foreground/10 grid size-9 flex-none place-items-center overflow-hidden rounded-xl border text-[13px] font-bold text-white"
                                                 style={{ background: o.logo ? '#0b0c0e' : o.colour }}
                                             >
                                                 {o.logo ? <img src={o.logo} alt="" className="max-h-7 max-w-7 object-contain" /> : o.name.charAt(0)}

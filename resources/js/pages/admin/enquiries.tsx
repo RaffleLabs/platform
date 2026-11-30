@@ -143,7 +143,7 @@ export default function AdminEnquiries({
                                     </div>
                                 </div>
                                 {e.message && (
-                                    <p className="mt-3 rounded-lg border border-white/[.06] bg-white/[.02] p-3 text-sm whitespace-pre-line">
+                                    <p className="border-border bg-foreground/[.02] mt-3 rounded-lg border p-3 text-sm whitespace-pre-line">
                                         {e.message}
                                     </p>
                                 )}

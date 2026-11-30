@@ -63,8 +63,14 @@ Route::domain(config('platform.app_host'))->group(function () {
 
     Route::middleware(['auth'])->group(function () {
         Route::get('dashboard', function () {
+            $operators = request()->user()->operators()->get();
+            // One site and not RaffleLabs staff: skip the picker and go straight to it.
+            if ($operators->count() === 1 && ! request()->user()->platform_role) {
+                return redirect('/sites/'.$operators->first()->slug);
+            }
+
             return Inertia::render('dashboard', [
-                'operators' => request()->user()->operators()->get()->map(fn ($o) => [
+                'operators' => $operators->map(fn ($o) => [
                     'id' => $o->id,
                     'name' => $o->name,
                     'slug' => $o->slug,

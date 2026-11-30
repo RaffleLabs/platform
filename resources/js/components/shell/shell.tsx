@@ -152,7 +152,7 @@ function Sidebar({
                 type="button"
                 onClick={onSearch}
                 className={cn(
-                    'text-subtle hover:text-foreground mb-1.5 flex h-[34px] items-center gap-2 rounded-[9px] border border-white/[.06] bg-[#0b0c0e] px-2.5 text-[13px] font-medium transition-colors hover:border-white/10',
+                    'text-subtle hover:text-foreground border-border bg-sunken hover:border-foreground/10 mb-1.5 flex h-[34px] items-center gap-2 rounded-[9px] border px-2.5 text-[13px] font-medium transition-colors',
                     collapsed && 'justify-center px-0',
                 )}
                 aria-label="Search"
@@ -241,7 +241,7 @@ function SiteSwitcher({ collapsed }: { collapsed: boolean }) {
                 <button
                     type="button"
                     className={cn(
-                        'mb-2 flex h-11 items-center gap-2.5 rounded-[9px] border border-white/10 bg-[#141518] px-2 text-left shadow-[inset_0_1px_0_rgba(255,255,255,.04)] transition-colors hover:bg-[#191a1e]',
+                        'border-foreground/10 bg-popover hover:bg-hover mb-2 flex h-11 items-center gap-2.5 rounded-[9px] border px-2 text-left shadow-[inset_0_1px_0_rgba(255,255,255,.04)] transition-colors',
                         collapsed && 'justify-center px-0',
                     )}
                     aria-label="Switch site"
@@ -308,13 +308,13 @@ function UserFooter({ collapsed }: { collapsed: boolean }) {
           : 'Account';
 
     return (
-        <div className={cn('mt-2 flex items-center gap-2.5 border-t border-white/[.06] px-1.5 pt-3', collapsed && 'flex-col px-0')}>
+        <div className={cn('border-border mt-2 flex items-center gap-2.5 border-t px-1.5 pt-3', collapsed && 'flex-col px-0')}>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <button
                         type="button"
                         className={cn(
-                            'flex min-w-0 flex-1 items-center gap-2.5 rounded-lg p-1 text-left transition-colors hover:bg-white/[.04]',
+                            'hover:bg-foreground/[.04] flex min-w-0 flex-1 items-center gap-2.5 rounded-lg p-1 text-left transition-colors',
                             collapsed && 'justify-center',
                         )}
                     >
@@ -363,7 +363,7 @@ function TopBar({ breadcrumbs, onMenu }: { breadcrumbs: BreadcrumbItem[]; onMenu
     const crumbs = site && breadcrumbs[0]?.title !== site.name ? [{ title: site.name, href: `/sites/${site.slug}` }, ...breadcrumbs] : breadcrumbs;
 
     return (
-        <header className="bg-background/80 sticky top-0 z-30 flex h-[52px] flex-none items-center gap-3 border-b border-white/[.06] px-4 backdrop-blur-xl md:px-7">
+        <header className="bg-background/80 border-border sticky top-0 z-30 flex h-[52px] flex-none items-center gap-3 border-b px-4 backdrop-blur-xl md:px-7">
             <button type="button" onClick={onMenu} className="btn btn-ghost btn-sm -ml-1 lg:hidden" aria-label="Open menu">
                 <Menu className="size-[17px]" />
             </button>

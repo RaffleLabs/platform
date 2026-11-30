@@ -78,7 +78,7 @@ export default function AdminReports({
                         ] as const
                     ).map(([Icon, l, v]) => (
                         <div key={l} className="panel flex items-center gap-3.5 p-[18px]">
-                            <span className="text-accent-ink grid size-10 flex-none place-items-center rounded-xl border border-white/[.06] bg-[rgba(180,240,60,.08)]">
+                            <span className="text-accent-ink border-border grid size-10 flex-none place-items-center rounded-xl border bg-[rgba(180,240,60,.08)]">
                                 <Icon className="size-[18px]" />
                             </span>
                             <span className="min-w-0">
@@ -123,7 +123,7 @@ export default function AdminReports({
                                     <td className="text-right tabular-nums">{formatPence(r.sales_pence)}</td>
                                     <td className="text-right tabular-nums">{formatPence(r.fees_pence)}</td>
                                     <td className="hidden md:table-cell">
-                                        <span className="block h-1.5 overflow-hidden rounded-full bg-white/[.06]">
+                                        <span className="bg-foreground/[.06] block h-1.5 overflow-hidden rounded-full">
                                             <span
                                                 className="bg-primary block h-full rounded-full"
                                                 style={{

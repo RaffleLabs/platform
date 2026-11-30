@@ -19,8 +19,8 @@ export function SearchBox({
         router.get(url, { ...extra, q }, { preserveState: true, replace: true });
     };
     return (
-        <form onSubmit={submit} role="search">
-            <Input aria-label={placeholder} placeholder={placeholder} value={q} onChange={(e) => setQ(e.target.value)} className="w-64" />
+        <form onSubmit={submit} role="search" className="min-w-0 flex-1 sm:flex-none">
+            <Input aria-label={placeholder} placeholder={placeholder} value={q} onChange={(e) => setQ(e.target.value)} className="w-full sm:w-64" />
         </form>
     );
 }

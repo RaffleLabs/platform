@@ -72,7 +72,7 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
     return (
         <div className="bg-background min-h-svh">
             <Head title="Start your competition site" />
-            <header className="flex h-16 items-center justify-between border-b border-white/[.06] px-6 lg:px-8">
+            <header className="border-border flex h-16 items-center justify-between border-b px-6 lg:px-8">
                 <Link href="/login">
                     <img src="/images/rafflelabs-logo-white.svg" alt="RaffleLabs" className="h-[20px] w-auto" />
                 </Link>
@@ -117,7 +117,7 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                                     }}
                                     aria-describedby="slug-status"
                                 />
-                                <span className="text-muted-foreground flex h-full items-center border-l border-white/[.06] px-3 text-sm">
+                                <span className="text-muted-foreground border-border flex h-full items-center border-l px-3 text-sm">
                                     .{rootDomain}
                                 </span>
                             </div>
@@ -187,7 +187,7 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
 
                     {!signedIn && (
                         <section className="grid gap-5 sm:grid-cols-2">
-                            <h2 className="text-subtle border-t border-white/[.06] pt-6 text-xs font-semibold tracking-wider uppercase sm:col-span-2">
+                            <h2 className="text-subtle border-border border-t pt-6 text-xs font-semibold tracking-wider uppercase sm:col-span-2">
                                 Your account
                             </h2>
                             <div className="grid content-start gap-1.5">
@@ -252,7 +252,7 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                     </Button>
                 </form>
 
-                <aside aria-hidden="true" className="relative hidden overflow-hidden border-l border-white/[.06] bg-[#0b0c0e] lg:block">
+                <aside aria-hidden="true" className="border-border bg-sunken relative hidden overflow-hidden border-l lg:block">
                     <div className="auth-glow absolute -top-40 left-1/4 size-[560px] rounded-full bg-[radial-gradient(circle,rgba(124,92,255,.12),transparent_65%)]" />
                     <div className="sticky top-0 grid gap-8 p-12">
                         <div className="panel stagger grid gap-5 p-6">
@@ -269,19 +269,19 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                         </div>
                         <div>
                             <div className="text-subtle mb-3 text-xs font-semibold tracking-wider uppercase">Live preview</div>
-                            <div className="auth-float overflow-hidden rounded-2xl border border-white/[.08] bg-[#111214] shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
-                                <div className="flex items-center gap-1.5 border-b border-white/[.06] px-4 py-3">
+                            <div className="auth-float border-border bg-card overflow-hidden rounded-2xl border shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
+                                <div className="border-border flex items-center gap-1.5 border-b px-4 py-3">
                                     <span className="size-2.5 rounded-full bg-white/10" />
                                     <span className="size-2.5 rounded-full bg-white/10" />
                                     <span className="size-2.5 rounded-full bg-white/10" />
-                                    <span className="mx-auto max-w-[70%] truncate rounded-md bg-white/[.04] px-3 py-0.5 font-mono text-[11px] text-white/50">
+                                    <span className="bg-foreground/[.04] mx-auto max-w-[70%] truncate rounded-md px-3 py-0.5 font-mono text-[11px] text-white/50">
                                         {address}
                                     </span>
                                 </div>
                                 <div className="bg-[#7c5cff] px-4 py-1.5 text-center text-[10px] font-semibold text-white/90">
                                     Free postal entry on every competition · 18+ · Play responsibly
                                 </div>
-                                <div className="flex items-center justify-between border-b border-white/[.05] px-5 py-3">
+                                <div className="border-border flex items-center justify-between border-b px-5 py-3">
                                     <span className="flex items-center gap-2 text-[13px] font-bold text-white">
                                         <span className="grid size-6 place-items-center rounded-md bg-[#7c5cff] text-[11px]">
                                             {name.charAt(0).toUpperCase()}
@@ -301,7 +301,7 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                                     {PREVIEW.map((c, i) => (
                                         <div
                                             key={c.title}
-                                            className="auth-card overflow-hidden rounded-xl border border-white/[.06] bg-[#16171a]"
+                                            className="auth-card border-border overflow-hidden rounded-xl border bg-[#16171a]"
                                             style={{ animationDelay: `${0.2 + i * 0.12}s` }}
                                         >
                                             <div
@@ -313,7 +313,7 @@ export default function Start({ plans, selectedPlan, rootDomain, signedIn }: Pro
                                             </div>
                                             <div className="p-2.5">
                                                 <div className="text-[11px] font-semibold text-white">{c.title}</div>
-                                                <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/[.06]">
+                                                <div className="bg-foreground/[.06] mt-2 h-1 overflow-hidden rounded-full">
                                                     <div className="auth-bar h-full rounded-full bg-[#7c5cff]" style={{ width: `${c.sold}%` }} />
                                                 </div>
                                                 <div className="mt-2 flex items-center justify-between">

@@ -33,7 +33,7 @@ export function Affix({ prefix, suffix, children }: { prefix?: string; suffix?: 
     return (
         <div className="relative">
             {prefix && (
-                <span className="text-subtle pointer-events-none absolute top-1/2 left-0 grid h-full w-8 -translate-y-1/2 place-items-center border-r border-white/[.08] text-[13px]">
+                <span className="text-subtle border-border pointer-events-none absolute top-1/2 left-0 grid h-full w-8 -translate-y-1/2 place-items-center border-r text-[13px]">
                     {prefix}
                 </span>
             )}

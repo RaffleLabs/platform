@@ -144,7 +144,7 @@ export default function OperatorShow({
                     />
                     <div className="relative flex flex-wrap items-center gap-4">
                         <span
-                            className="grid size-16 flex-none place-items-center overflow-hidden rounded-2xl border border-white/10 text-2xl font-bold text-white"
+                            className="border-foreground/10 grid size-16 flex-none place-items-center overflow-hidden rounded-2xl border text-2xl font-bold text-white"
                             style={{ background: brand.logo ? '#0b0c0e' : brand.colour }}
                         >
                             {brand.logo ? <img src={brand.logo} alt="" className="max-h-12 max-w-12 object-contain" /> : operator.name.charAt(0)}
@@ -233,10 +233,10 @@ export default function OperatorShow({
                         </Panel>
 
                         <Panel title="Team" sub={`${operator.users.length} ${operator.users.length === 1 ? 'person' : 'people'} with access`} flush>
-                            <ul className="divide-y divide-white/[.05]">
+                            <ul className="divide-border divide-y">
                                 {operator.users.map((u) => (
                                     <li key={u.id} className="flex items-center gap-3 px-[18px] py-3">
-                                        <span className="grid size-8 flex-none place-items-center rounded-full bg-white/[.06] text-xs font-semibold">
+                                        <span className="bg-foreground/[.06] grid size-8 flex-none place-items-center rounded-full text-xs font-semibold">
                                             {u.name
                                                 .split(' ')
                                                 .map((p) => p.charAt(0))
@@ -279,7 +279,7 @@ export default function OperatorShow({
                                                     'flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5 transition-colors',
                                                     form.data.status === s.value
                                                         ? 'border-primary/50 bg-primary/[.05]'
-                                                        : 'border-white/[.07] hover:border-white/15',
+                                                        : 'border-border hover:border-foreground/15',
                                                     s.value === 'suspended' &&
                                                         form.data.status === s.value &&
                                                         'border-[#f87171]/50 bg-[#f87171]/[.06]',
@@ -338,7 +338,7 @@ export default function OperatorShow({
 
                         <Panel title="Addresses" sub="Where the storefront is served">
                             <ul className="grid gap-2">
-                                <li className="flex items-center gap-2 rounded-lg border border-white/[.07] px-3 py-2">
+                                <li className="border-border flex items-center gap-2 rounded-lg border px-3 py-2">
                                     <Globe className="text-subtle size-4 flex-none" />
                                     <a
                                         href={`https://${freeHost}`}
@@ -351,7 +351,7 @@ export default function OperatorShow({
                                     <span className="pill">Free</span>
                                 </li>
                                 {operator.domains.map((d) => (
-                                    <li key={d.id} className="flex items-center gap-2 rounded-lg border border-white/[.07] px-3 py-2">
+                                    <li key={d.id} className="border-border flex items-center gap-2 rounded-lg border px-3 py-2">
                                         <ShieldCheck className={cn('size-4 flex-none', d.verified_at ? 'text-[#4ade80]' : 'text-[#fbbf24]')} />
                                         <span className="min-w-0 flex-1 truncate text-[13px]">{d.host}</span>
                                         {d.is_primary && <span className="pill">Primary</span>}

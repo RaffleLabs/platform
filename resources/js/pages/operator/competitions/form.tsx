@@ -292,7 +292,7 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                         </div>
                     )}
                     {locked && (
-                        <div className="flex items-start gap-3 rounded-xl border border-white/[.06] bg-white/[.02] px-4 py-3 text-[13px]">
+                        <div className="border-border bg-foreground/[.02] flex items-start gap-3 rounded-xl border px-4 py-3 text-[13px]">
                             <Lock className="text-subtle mt-0.5 size-4 flex-none" />
                             <p className="text-muted-foreground">
                                 This competition is published, so its title, price, tickets, timing and prizes are locked in Verity’s record. You can
@@ -315,8 +315,8 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                     className={cn(
                                         'flex h-[34px] items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors',
                                         active === s.id
-                                            ? 'bg-sidebar-accent text-white'
-                                            : 'text-muted-foreground hover:bg-white/[.03] hover:text-white',
+                                            ? 'bg-sidebar-accent text-foreground'
+                                            : 'text-muted-foreground hover:bg-foreground/[.03] hover:text-foreground',
                                     )}
                                 >
                                     <span
@@ -326,7 +326,7 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                                 ? 'border-primary bg-primary text-primary-foreground'
                                                 : active === s.id
                                                   ? 'border-primary text-primary'
-                                                  : 'text-subtle border-white/15',
+                                                  : 'text-subtle border-foreground/15',
                                         )}
                                     >
                                         {done[s.id] ? <Check className="size-3" strokeWidth={3} /> : i + 1}
@@ -464,7 +464,7 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                             className="fade-in grid grid-cols-[26px_minmax(0,1fr)_110px_64px_34px] items-start gap-2 sm:grid-cols-[26px_minmax(0,1fr)_140px_80px_34px]"
                                         >
                                             <span
-                                                className="text-subtle mt-2 grid size-[22px] place-items-center rounded-md bg-white/[.04] text-[11px] font-bold"
+                                                className="text-subtle bg-foreground/[.04] mt-2 grid size-[22px] place-items-center rounded-md text-[11px] font-bold"
                                                 title={`Prize ${n + 1}`}
                                             >
                                                 {n + 1}
@@ -570,7 +570,7 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                 }
                             >
                                 {instantPrizes.length === 0 ? (
-                                    <div className="flex flex-col items-center rounded-xl border border-dashed border-white/10 px-6 py-8 text-center">
+                                    <div className="border-foreground/10 flex flex-col items-center rounded-xl border border-dashed px-6 py-8 text-center">
                                         <Zap className="text-primary size-5" />
                                         <p className="mt-2 text-[13px] font-semibold">No instant wins</p>
                                         <p className="text-subtle mt-1 max-w-sm text-xs">
@@ -578,7 +578,7 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                         </p>
                                     </div>
                                 ) : (
-                                    <div className="overflow-hidden rounded-xl border border-white/[.06]">
+                                    <div className="border-border overflow-hidden rounded-xl border">
                                         <table className="tbl">
                                             <thead>
                                                 <tr>
@@ -695,7 +695,7 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                     ]}
                                 />
                                 {err.ticket_allocation && <p className="text-xs text-[#f87171]">{err.ticket_allocation}</p>}
-                                <div className="divide-y divide-white/[.05]">
+                                <div className="divide-border divide-y">
                                     <Toggle
                                         checked
                                         label="Free postal entry"
@@ -868,7 +868,7 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                             </div>
                                         )}
                                     </div>
-                                    <span className="absolute top-2.5 right-2.5 flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/50 px-2 py-1 text-[11px] font-semibold opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+                                    <span className="border-foreground/15 absolute top-2.5 right-2.5 flex items-center gap-1.5 rounded-lg border bg-black/50 px-2 py-1 text-[11px] font-semibold opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
                                         <ImagePlus className="size-3.5" /> {preview ? 'Change picture' : 'Add picture'}
                                     </span>
                                     <input
@@ -896,7 +896,7 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                     <Row label="Max revenue" value={formatPence(money.revenue, '£0')} />
                                     <Row label="End prizes" value={money.end ? `−${formatPence(money.end)}` : '£0'} />
                                     <Row label="Instant wins" value={money.instant ? `−${formatPence(money.instant)}` : '£0'} />
-                                    <div className="my-1 h-px bg-white/[.06]" />
+                                    <div className="bg-foreground/[.06] my-1 h-px" />
                                     <div className="flex items-center justify-between">
                                         <dt className="font-semibold">Profit</dt>
                                         <dd

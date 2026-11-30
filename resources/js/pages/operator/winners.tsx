@@ -54,7 +54,14 @@ function WinnerRowForm({ w, base }: { w: WinnerRow; base: string }) {
             </td>
             <td className="font-mono tabular-nums">#{w.ticket_number}</td>
             <td className="text-muted-foreground text-xs">
-                <div>{w.owner_ref}</div>
+                {w.customer ? (
+                    <Link href={`${base}/customers/${w.customer.id}`} className="text-foreground block font-medium hover:underline">
+                        {w.customer.name || w.customer.email}
+                    </Link>
+                ) : (
+                    <div>Postal or guest entry</div>
+                )}
+                {w.customer && <div className="truncate">{w.customer.email}</div>}
                 <div>{formatDateTime(w.won_at)}</div>
             </td>
             <td className="" colSpan={forfeited ? 2 : 1}>
@@ -74,7 +81,7 @@ function WinnerRowForm({ w, base }: { w: WinnerRow; base: string }) {
                         </select>
                         <Input
                             aria-label="Name shown on site"
-                            placeholder="Name shown on site"
+                            placeholder={w.public_name ? `Shown as “${w.public_name}”` : 'Name shown on site'}
                             className="w-44"
                             value={form.data.display_name}
                             onChange={(e) => form.setData('display_name', e.target.value)}

@@ -148,7 +148,7 @@ export default function Overview({ dashboard, firstName }: Props) {
                         ) : (
                             <ul className="stagger">
                                 {dashboard.needs.map((n, i) => (
-                                    <li key={i} className="flex items-center gap-3 border-b border-white/[.05] px-[18px] py-3.5 last:border-0">
+                                    <li key={i} className="border-border flex items-center gap-3 border-b px-[18px] py-3.5 last:border-0">
                                         <span className={cn('size-2 flex-none rounded-full', DOT[n.tone], n.tone === 'red' && 'live-dot')} />
                                         <span className="min-w-0 flex-1">
                                             <span className="block text-[13px] font-semibold">{n.title}</span>
@@ -222,7 +222,7 @@ export default function Overview({ dashboard, firstName }: Props) {
                                                 <StatusBadge status={o.status} />
                                             </td>
                                             <td className="w-8">
-                                                <ArrowRight className="text-subtle size-4 transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
+                                                <ArrowRight className="text-subtle group-hover:text-foreground size-4 transition-transform group-hover:translate-x-0.5" />
                                             </td>
                                         </tr>
                                     ))}

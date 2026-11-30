@@ -12,9 +12,9 @@ const buttonVariants = cva(
                 default:
                     'border-primary bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_6px_20px_rgba(180,240,60,.18)] hover:border-[#c6f86a] hover:bg-[#c6f86a] hover:shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_8px_28px_rgba(180,240,60,.3)]',
                 destructive: 'border-[rgba(248,113,113,.3)] bg-[rgba(248,113,113,.1)] text-[#f87171] hover:bg-[rgba(248,113,113,.18)]',
-                outline: 'border-input bg-secondary text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,.04)] hover:border-white/15 hover:bg-[#1c1d21]',
-                secondary: 'border-input bg-secondary text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,.04)] hover:border-white/15 hover:bg-[#1c1d21]',
-                ghost: 'border-transparent text-muted-foreground hover:bg-white/5 hover:text-foreground',
+                outline: 'border-input bg-secondary text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,.04)] hover:border-foreground/15 hover:bg-hover',
+                secondary: 'border-input bg-secondary text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,.04)] hover:border-foreground/15 hover:bg-hover',
+                ghost: 'border-transparent text-muted-foreground hover:bg-foreground/5 hover:text-foreground',
                 link: 'border-transparent text-accent-ink underline-offset-4 hover:underline',
             },
             size: {

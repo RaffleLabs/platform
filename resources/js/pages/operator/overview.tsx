@@ -44,7 +44,7 @@ const NEED_ICON = {
     prize: { icon: Send, tone: 'text-[#60a5fa] bg-[rgba(96,165,250,.1)]' },
     winner: { icon: Gift, tone: 'text-[#b4f03c] bg-[rgba(180,240,60,.1)]' },
     failed: { icon: AlertTriangle, tone: 'text-[#f87171] bg-[rgba(248,113,113,.1)]' },
-    draft: { icon: FileText, tone: 'text-[#a1a5ad] bg-white/[.06]' },
+    draft: { icon: FileText, tone: 'text-[#a1a5ad] bg-foreground/[.06]' },
 } as const;
 
 const AVATAR = ['#b4f03c', '#93c5fd', '#fca5a5', '#fcd34d', '#c4b5fd', '#5eead4'];
@@ -174,7 +174,7 @@ export default function Overview({ dashboard, firstName, siteUrl, testMode, isLi
                                     const { icon: Icon, tone } = NEED_ICON[n.kind];
 
                                     return (
-                                        <li key={n.kind} className="border-b border-white/[.05] last:border-0">
+                                        <li key={n.kind} className="border-border border-b last:border-0">
                                             <Link
                                                 href={n.href}
                                                 className="group flex items-center gap-3 px-[18px] py-3.5 transition-colors hover:bg-white/[.025]"
@@ -186,7 +186,7 @@ export default function Overview({ dashboard, firstName, siteUrl, testMode, isLi
                                                     <span className="block text-[13px] font-semibold">{n.title}</span>
                                                     <span className="text-subtle block truncate text-xs">{n.detail}</span>
                                                 </span>
-                                                <ArrowRight className="text-subtle size-4 transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
+                                                <ArrowRight className="text-subtle group-hover:text-foreground size-4 transition-transform group-hover:translate-x-0.5" />
                                             </Link>
                                         </li>
                                     );
@@ -245,7 +245,7 @@ export default function Overview({ dashboard, firstName, siteUrl, testMode, isLi
                                                             <div className="min-w-0">
                                                                 <Link
                                                                     href={`${base}/competitions/${c.id}`}
-                                                                    className="block truncate font-semibold text-white hover:underline"
+                                                                    className="text-foreground block truncate font-semibold hover:underline"
                                                                     onClick={(e) => e.stopPropagation()}
                                                                 >
                                                                     {c.title}

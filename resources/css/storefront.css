@@ -3942,3 +3942,40 @@ a.banner:hover img {
         aspect-ratio: 16 / 9;
     }
 }
+
+/* Tables that turn into stacked cards on phones (account orders, site credit). */
+@media (max-width: 640px) {
+    .table-stack thead {
+        display: none;
+    }
+    .table-stack tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+        padding: 14px 16px;
+        border-top: 1px solid var(--fr);
+    }
+    .table-stack tr:first-child {
+        border-top: 0;
+    }
+    .table-stack td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 !important;
+        border: 0 !important;
+        text-align: right !important;
+        grid-column: 1 / -1;
+    }
+    .table-stack td[data-label]::before {
+        content: attr(data-label);
+        color: var(--mu);
+        font-size: 12px;
+        font-weight: 600;
+        flex: none;
+    }
+    .table-stack td.table-empty {
+        justify-content: center;
+        padding: 24px 0 !important;
+    }
+}

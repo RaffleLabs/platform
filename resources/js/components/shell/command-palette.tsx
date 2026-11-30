@@ -59,11 +59,11 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
             <DialogPrimitive.Portal>
                 <DialogPrimitive.Overlay className="data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
                 <DialogPrimitive.Content
-                    className="data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=open]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 fixed top-[14vh] left-1/2 z-50 w-[min(560px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 bg-[#121316] shadow-[0_30px_80px_rgba(0,0,0,.6)] duration-200"
+                    className="data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=open]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 border-foreground/10 bg-popover fixed top-[14vh] left-1/2 z-50 w-[min(560px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-2xl border shadow-[0_30px_80px_rgba(0,0,0,.6)] duration-200"
                     aria-describedby={undefined}
                 >
                     <DialogPrimitive.Title className="sr-only">Search</DialogPrimitive.Title>
-                    <div className="flex items-center gap-3 border-b border-white/[.06] px-4">
+                    <div className="border-border flex items-center gap-3 border-b px-4">
                         <Search className="text-subtle size-4" />
                         <input
                             autoFocus
@@ -103,7 +103,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                                     onClick={() => go(item)}
                                     className={cn(
                                         'flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-[13px] transition-colors',
-                                        i === index ? 'bg-white/[.06]' : 'hover:bg-white/[.03]',
+                                        i === index ? 'bg-foreground/[.06]' : 'hover:bg-foreground/[.03]',
                                     )}
                                 >
                                     <Icon className={cn('size-4 flex-none', i === index ? 'text-primary' : 'text-subtle')} />

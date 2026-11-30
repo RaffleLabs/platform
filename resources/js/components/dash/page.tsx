@@ -66,7 +66,7 @@ export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; ti
     return (
         <div className="flex flex-col items-center px-6 py-12 text-center">
             {icon && (
-                <div className="text-accent-ink mb-4 grid size-11 place-items-center rounded-xl border border-white/[.06] bg-[rgba(180,240,60,.08)]">
+                <div className="text-accent-ink border-border mb-4 grid size-11 place-items-center rounded-xl border bg-[rgba(180,240,60,.08)]">
                     {icon}
                 </div>
             )}

@@ -135,6 +135,8 @@ export interface WinnerRow {
     notes: string | null;
     won_at: string | null;
     competition?: { id: number; title: string } | null;
+    customer?: { id: number; name: string; email: string } | null;
+    public_name?: string;
 }
 
 export interface CompetitionDetail extends CompetitionRow {

@@ -35,7 +35,7 @@ export default function CustomersIndex({ customers, filters }: { customers: Pagi
             <div className="mx-auto flex w-full flex-col gap-6 px-4 pt-7 pb-16 md:px-7">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <h1 className="font-display text-[26px] leading-8 font-bold">Customers</h1>
-                    <div className="flex gap-2">
+                    <div className="flex w-full flex-wrap gap-2 sm:w-auto">
                         <SearchBox url={`${base}/customers`} value={filters.q} placeholder="Name or email" />
                         {site.canPublish && (
                             <Button variant="outline" asChild>

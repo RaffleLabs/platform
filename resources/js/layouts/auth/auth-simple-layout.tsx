@@ -38,22 +38,24 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                 </div>
             </div>
 
-            <div aria-hidden="true" className="relative hidden overflow-hidden border-l border-white/[.06] bg-[#0b0c0e] lg:block">
+            <div aria-hidden="true" className="border-border bg-sunken relative hidden overflow-hidden border-l lg:block">
                 <div className="auth-glow absolute -top-40 left-1/3 size-[620px] rounded-full bg-[radial-gradient(circle,rgba(180,240,60,.10),transparent_65%)]" />
                 <div className="auth-glow-2 absolute right-[-10%] bottom-[-20%] size-[520px] rounded-full bg-[radial-gradient(circle,rgba(124,92,255,.14),transparent_65%)]" />
 
                 <div className="relative flex h-full flex-col justify-center px-14 py-12">
-                    <div className="auth-float overflow-hidden rounded-2xl border border-white/[.08] bg-[#111214] shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
-                        <div className="flex items-center gap-1.5 border-b border-white/[.06] px-4 py-3">
+                    <div className="auth-float border-border bg-card overflow-hidden rounded-2xl border shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
+                        <div className="border-border flex items-center gap-1.5 border-b px-4 py-3">
                             <span className="size-2.5 rounded-full bg-white/10" />
                             <span className="size-2.5 rounded-full bg-white/10" />
                             <span className="size-2.5 rounded-full bg-white/10" />
-                            <span className="mx-auto rounded-md bg-white/[.04] px-3 py-0.5 font-mono text-[11px] text-white/40">yourcomps.co.uk</span>
+                            <span className="bg-foreground/[.04] mx-auto rounded-md px-3 py-0.5 font-mono text-[11px] text-white/40">
+                                yourcomps.co.uk
+                            </span>
                         </div>
                         <div className="bg-[#7c5cff] px-4 py-1.5 text-center text-[10px] font-semibold text-white/90">
                             Free postal entry on every competition · 18+ · Play responsibly
                         </div>
-                        <div className="flex items-center justify-between border-b border-white/[.05] px-5 py-3">
+                        <div className="border-border flex items-center justify-between border-b px-5 py-3">
                             <span className="text-[13px] font-bold text-white">Your Brand</span>
                             <span className="flex gap-4 text-[11px] text-white/50">
                                 <span className="text-white">Home</span>
@@ -66,7 +68,7 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                             {CARDS.map((c, i) => (
                                 <div
                                     key={c.title}
-                                    className="auth-card overflow-hidden rounded-xl border border-white/[.06] bg-[#16171a]"
+                                    className="auth-card border-border overflow-hidden rounded-xl border bg-[#16171a]"
                                     style={{ animationDelay: `${0.2 + i * 0.12}s` }}
                                 >
                                     <div
@@ -81,7 +83,7 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                                     <div className="p-2.5">
                                         <span className="rounded bg-[#7c5cff]/15 px-1.5 py-0.5 text-[9px] font-semibold text-[#b9a8ff]">{c.tag}</span>
                                         <div className="mt-1.5 text-[11px] font-semibold text-white">{c.title}</div>
-                                        <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/[.06]">
+                                        <div className="bg-foreground/[.06] mt-2 h-1 overflow-hidden rounded-full">
                                             <div
                                                 className="auth-bar h-full rounded-full bg-[#7c5cff]"
                                                 style={{ width: `${c.sold}%`, animationDelay: `${0.6 + i * 0.15}s` }}

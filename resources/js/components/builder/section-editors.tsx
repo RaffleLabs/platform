@@ -110,7 +110,7 @@ function Items({
     return (
         <div className="grid gap-2.5">
             {items.map((item, i) => (
-                <div key={i} className="grid gap-2 rounded-[10px] border border-white/[.07] bg-white/[.02] p-3">
+                <div key={i} className="border-border bg-foreground/[.02] grid gap-2 rounded-[10px] border p-3">
                     <div className="flex items-center justify-between">
                         <span className="text-subtle text-[11px] font-semibold tracking-wider uppercase">#{i + 1}</span>
                         <button
@@ -189,7 +189,7 @@ function ImageField({
     const p = str(path);
     return (
         <Field label="Image" hint="A wide image works best, around 1600 × 500. Up to 4 MB." error={error ?? undefined}>
-            <label className="hover:border-primary/60 group relative grid cursor-pointer place-items-center gap-2 overflow-hidden rounded-xl border border-dashed border-white/15 p-4 text-center transition-colors">
+            <label className="hover:border-primary/60 group border-foreground/15 relative grid cursor-pointer place-items-center gap-2 overflow-hidden rounded-xl border border-dashed p-4 text-center transition-colors">
                 {p ? (
                     <img src={mediaBase + p} alt="" className="max-h-32 w-full rounded-lg object-cover" />
                 ) : (

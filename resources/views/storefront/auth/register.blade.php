@@ -20,7 +20,7 @@
             <label class="check"><input type="checkbox" name="terms" value="1" required> I’m 18 or over and accept the <a class="link" href="{{ url('/terms') }}" target="_blank">terms</a> and <a class="link" href="{{ url('/privacy') }}" target="_blank">privacy policy</a></label>
             @error('terms')<span class="error">{{ $message }}</span>@enderror
             <button class="btn btn-lg btn-block">Create account</button>
-            <p class="mu" style="text-align:center;font-size:14px">Already have one? <a class="link" href="{{ url('/login') }}">Sign in</a></p>
+            <p class="mu" style="text-align:center;font-size:14px">Already have one? <a class="link" href="{{ url('/login') }}">Log in</a></p>
         </form>
     </div>
 </x-sf.layout>

@@ -125,7 +125,7 @@ export function AreaChart({ data, height = 230 }: { data: Point[]; height?: numb
             </svg>
             {hover !== null && (
                 <div
-                    className="pointer-events-none absolute top-1 z-10 -translate-x-1/2 rounded-lg border border-white/10 bg-[#17181b] px-2.5 py-1.5 text-xs shadow-[0_10px_30px_rgba(0,0,0,.5)]"
+                    className="border-foreground/10 bg-popover pointer-events-none absolute top-1 z-10 -translate-x-1/2 rounded-lg border px-2.5 py-1.5 text-xs shadow-[0_10px_30px_rgba(0,0,0,.5)]"
                     style={{ left: `${(x(hover) / width) * 100}%` }}
                 >
                     <div className="text-subtle">{data[hover]!.label}</div>

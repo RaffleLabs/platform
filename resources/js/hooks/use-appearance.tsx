@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export type Appearance = 'light' | 'dark' | 'system';
 
@@ -12,35 +12,29 @@ const applyTheme = (appearance: Appearance) => {
 
 const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-const handleSystemThemeChange = () => {
-    const currentAppearance = localStorage.getItem('appearance') as Appearance;
-    applyTheme(currentAppearance || 'system');
+// Dark is the house style: anyone who hasn't picked an appearance gets dark, whatever their computer is set to.
+const saved = (): Appearance => {
+    const a = localStorage.getItem('appearance');
+    return a === 'light' || a === 'dark' || a === 'system' ? a : 'dark';
 };
 
-export function initializeTheme() {
-    const savedAppearance = (localStorage.getItem('appearance') as Appearance) || 'dark';
+const handleSystemThemeChange = () => applyTheme(saved());
 
-    applyTheme(savedAppearance);
+export function initializeTheme() {
+    applyTheme(saved());
 
     // Add the event listener for system theme changes...
     mediaQuery.addEventListener('change', handleSystemThemeChange);
 }
 
 export function useAppearance() {
-    const [appearance, setAppearance] = useState<Appearance>('dark');
+    const [appearance, setAppearance] = useState<Appearance>(saved);
 
     const updateAppearance = (mode: Appearance) => {
         setAppearance(mode);
         localStorage.setItem('appearance', mode);
         applyTheme(mode);
     };
-
-    useEffect(() => {
-        const savedAppearance = localStorage.getItem('appearance') as Appearance | null;
-        updateAppearance(savedAppearance || 'system');
-
-        return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
-    }, []);
 
     return { appearance, updateAppearance };
 }

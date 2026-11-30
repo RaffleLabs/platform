@@ -55,11 +55,21 @@ class TenancyTest extends TestCase
         $user = User::factory()->create();
         $mine = Operator::create(['name' => 'Mine', 'slug' => 'mine']);
         Operator::create(['name' => 'Theirs', 'slug' => 'theirs']);
+        $also = Operator::create(['name' => 'Also mine', 'slug' => 'also-mine']);
         $mine->users()->attach($user, ['role' => 'owner']);
+        $also->users()->attach($user, ['role' => 'staff']);
 
         $this->actingAs($user)->get('/dashboard')->assertOk()
-            ->assertInertia(fn ($page) => $page->component('dashboard')->has('operators', 1)->where('operators.0.name', 'Mine'));
+            ->assertInertia(fn ($page) => $page->component('dashboard')->has('operators', 2)->where('operators.0.name', 'Mine'));
         $this->assertSame('owner', $user->roleAt($mine));
+    }
+
+    public function test_someone_with_one_site_goes_straight_to_it(): void
+    {
+        $user = User::factory()->create();
+        Operator::create(['name' => 'Mine', 'slug' => 'mine'])->users()->attach($user, ['role' => 'owner']);
+
+        $this->actingAs($user)->get('/dashboard')->assertRedirect('/sites/mine');
     }
 
     public function test_operator_admin_pages_are_platform_admin_only(): void

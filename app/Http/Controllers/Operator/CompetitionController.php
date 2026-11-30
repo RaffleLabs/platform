@@ -141,7 +141,7 @@ class CompetitionController extends Controller
 
     public function show(Operator $operator, Competition $competition): Response
     {
-        $competition->load('verity', 'prizes', 'winners', 'category');
+        $competition->load('verity', 'prizes', 'winners.customer:id,first_name,last_name,email', 'category');
 
         $lines = OrderLine::where('order_lines.competition_id', $competition->id)->where('order_lines.status', 'entered');
 

@@ -202,7 +202,7 @@ export default function CompetitionsIndex({ competitions, tab, counts, search }:
                                                             <Link
                                                                 href={`${base}/competitions/${c.id}`}
                                                                 onClick={(e) => e.stopPropagation()}
-                                                                className="flex items-center gap-1.5 font-semibold text-white"
+                                                                className="text-foreground flex items-center gap-1.5 font-semibold"
                                                             >
                                                                 {c.is_featured && (
                                                                     <Star

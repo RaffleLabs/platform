@@ -131,7 +131,7 @@ function Colour({ label, value, onChange, presets }: { label: string; value: str
                         type="color"
                         value={value}
                         onChange={(e) => onChange(e.target.value)}
-                        className="size-7 cursor-pointer rounded-md border border-white/10 bg-transparent"
+                        className="border-foreground/10 size-7 cursor-pointer rounded-md border bg-transparent"
                         aria-label={label}
                     />
                     <input
@@ -151,8 +151,8 @@ function Colour({ label, value, onChange, presets }: { label: string; value: str
                             onClick={() => onChange(c)}
                             aria-label={c}
                             className={cn(
-                                'size-6 rounded-full border border-white/10 transition-transform hover:scale-110',
-                                value.toLowerCase() === c && 'ring-primary ring-2 ring-offset-2 ring-offset-[#111214]',
+                                'border-foreground/10 size-6 rounded-full border transition-transform hover:scale-110',
+                                value.toLowerCase() === c && 'ring-primary ring-offset-card ring-2 ring-offset-2',
                             )}
                             style={{ background: c }}
                         />
@@ -165,7 +165,7 @@ function Colour({ label, value, onChange, presets }: { label: string; value: str
 
 function Group({ title, children, sub }: { title: string; sub?: string; children: React.ReactNode }) {
     return (
-        <section className="grid gap-3.5 border-b border-white/[.06] px-4 py-5 last:border-0">
+        <section className="border-border grid gap-3.5 border-b px-4 py-5 last:border-0">
             <div>
                 <h3 className="text-[13px] font-semibold">{title}</h3>
                 {sub && <p className="text-subtle mt-0.5 text-xs">{sub}</p>}
@@ -345,8 +345,8 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
             <Head title="Website builder" />
             <div className="grid h-[calc(100svh-57px)] min-h-[620px] grid-rows-[auto_1fr] lg:grid-cols-[380px_1fr] lg:grid-rows-1">
                 {/* ---------- Editor ---------- */}
-                <aside className="flex min-h-0 min-w-0 flex-col overflow-hidden border-white/[.06] lg:border-r">
-                    <div className="flex items-center justify-between gap-3 border-b border-white/[.06] px-4 py-3">
+                <aside className="border-border flex min-h-0 min-w-0 flex-col overflow-hidden lg:border-r">
+                    <div className="border-border flex items-center justify-between gap-3 border-b px-4 py-3">
                         <div>
                             <h1 className="font-display text-[19px] leading-6 font-bold">Website builder</h1>
                             <p className={cn('text-xs', dirty ? 'text-[#fbbf24]' : 'text-subtle')}>
@@ -437,10 +437,10 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                             }}
                                             onDragEnd={() => setDragging(null)}
                                             className={cn(
-                                                'rounded-xl border bg-[#111214] transition-all',
+                                                'bg-card rounded-xl border transition-all',
                                                 isOpen
                                                     ? 'border-primary/40 shadow-[0_0_0_3px_rgba(180,240,60,.08)]'
-                                                    : 'border-white/[.07] hover:border-white/15',
+                                                    : 'border-border hover:border-foreground/15',
                                                 !s.enabled && 'opacity-55',
                                                 dragging === i && 'scale-[.98] opacity-60',
                                             )}
@@ -460,7 +460,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    className="text-subtle grid size-7 place-items-center rounded-md hover:bg-white/5 hover:text-white"
+                                                    className="text-subtle hover:bg-foreground/5 hover:text-foreground grid size-7 place-items-center rounded-md"
                                                     onClick={() =>
                                                         setSections((l) => l.map((x) => (x.id === s.id ? { ...x, enabled: !x.enabled } : x)))
                                                     }
@@ -471,7 +471,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    className="text-subtle grid size-7 place-items-center rounded-md hover:bg-white/5 hover:text-white"
+                                                    className="text-subtle hover:bg-foreground/5 hover:text-foreground grid size-7 place-items-center rounded-md"
                                                     onClick={() => focusSection(isOpen ? null : s.id)}
                                                     aria-label="Edit"
                                                 >
@@ -479,7 +479,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                                 </button>
                                             </div>
                                             {isOpen && (
-                                                <div className="grid gap-3.5 border-t border-white/[.06] p-3.5">
+                                                <div className="border-border grid gap-3.5 border-t p-3.5">
                                                     <SectionEditor
                                                         section={s}
                                                         categories={categories}
@@ -489,7 +489,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                                             setSections((l) => l.map((x) => (x.id === s.id ? { ...x, settings } : x)))
                                                         }
                                                     />
-                                                    <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[.06] pt-3">
+                                                    <div className="border-border flex flex-wrap items-center gap-1.5 border-t pt-3">
                                                         <button
                                                             type="button"
                                                             className="btn btn-sm btn-ghost"
@@ -538,7 +538,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                     );
                                 })}
                                 {design.sections.length === 0 && (
-                                    <p className="text-muted-foreground rounded-xl border border-dashed border-white/10 p-6 text-center text-sm">
+                                    <p className="text-muted-foreground border-foreground/10 rounded-xl border border-dashed p-6 text-center text-sm">
                                         Your home page is empty. Add a section to get started.
                                     </p>
                                 )}
@@ -557,7 +557,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                             <>
                                 <Group title="Logo" sub="In your header, footer and browser tab.">
                                     <label
-                                        className="hover:border-primary/60 group grid cursor-pointer place-items-center gap-2 rounded-xl border border-dashed border-white/15 p-4 text-center transition-colors"
+                                        className="hover:border-primary/60 group border-foreground/15 grid cursor-pointer place-items-center gap-2 rounded-xl border border-dashed p-4 text-center transition-colors"
                                         onDragOver={(e) => e.preventDefault()}
                                         onDrop={(e) => {
                                             e.preventDefault();
@@ -629,11 +629,11 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                                     'flex items-center gap-2 rounded-lg border px-2 py-2 text-left text-[11.5px] font-medium transition-colors',
                                                     design.background === p.values.background
                                                         ? 'border-primary/60 bg-primary/5'
-                                                        : 'border-white/[.07] hover:border-white/20',
+                                                        : 'border-border hover:border-foreground/20',
                                                 )}
                                             >
                                                 <span
-                                                    className="size-4 flex-none rounded border border-white/15"
+                                                    className="border-foreground/15 size-4 flex-none rounded border"
                                                     style={{
                                                         background: `linear-gradient(135deg, ${p.values.background} 50%, ${p.values.cards} 50%)`,
                                                     }}
@@ -678,7 +678,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                                         'rounded-lg border px-2.5 py-2 text-left transition-colors',
                                                         design.heading_style === f.value
                                                             ? 'border-primary/60 bg-primary/5'
-                                                            : 'border-white/[.07] hover:border-white/20',
+                                                            : 'border-border hover:border-foreground/20',
                                                     )}
                                                 >
                                                     <span
@@ -697,7 +697,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                             ))}
                                         </div>
                                     </Field>
-                                    <div className="rounded-lg border border-white/[.07] bg-white/[.02] px-3 py-3 text-center">
+                                    <div className="border-border bg-foreground/[.02] rounded-lg border px-3 py-3 text-center">
                                         <span
                                             className="text-[24px] leading-7"
                                             style={{
@@ -877,8 +877,8 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                 </aside>
 
                 {/* ---------- Preview ---------- */}
-                <section className="hidden min-h-0 flex-col bg-[#0b0c0e] lg:flex">
-                    <div className="flex items-center justify-between gap-3 border-b border-white/[.06] px-4 py-2.5">
+                <section className="bg-sunken hidden min-h-0 flex-col lg:flex">
+                    <div className="border-border flex items-center justify-between gap-3 border-b px-4 py-2.5">
                         <span className="text-muted-foreground flex items-center gap-2 text-sm">
                             {loading ? (
                                 <Loader2 className="size-3.5 animate-spin" />
@@ -917,7 +917,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                             className={cn(
                                 'relative h-full overflow-hidden transition-[width,border-radius] duration-300',
                                 device === 'desktop'
-                                    ? 'w-full rounded-xl border border-white/[.08]'
+                                    ? 'border-border w-full rounded-xl border'
                                     : 'h-[min(100%,844px)] w-[390px] rounded-[44px] border-[10px] border-[#1c1d21] shadow-2xl',
                             )}
                         >
@@ -959,7 +959,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                 <h2 className="font-display text-lg font-bold">Add a section</h2>
                                 <p className="text-subtle text-xs">It goes at the bottom of your home page. You can move it after.</p>
                             </div>
-                            <button type="button" className="text-subtle hover:text-white" onClick={() => setAdding(false)} aria-label="Close">
+                            <button type="button" className="text-subtle hover:text-foreground" onClick={() => setAdding(false)} aria-label="Close">
                                 <X className="size-5" />
                             </button>
                         </div>
@@ -973,7 +973,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                         type="button"
                                         disabled={taken}
                                         onClick={() => add(c)}
-                                        className="hover:border-primary/50 flex items-start gap-3 rounded-xl border border-white/[.07] p-3 text-left transition-colors hover:bg-white/[.02] disabled:cursor-not-allowed disabled:opacity-40"
+                                        className="hover:border-primary/50 border-border hover:bg-foreground/[.02] flex items-start gap-3 rounded-xl border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-40"
                                     >
                                         <span className="bg-primary/10 text-primary grid size-9 flex-none place-items-center rounded-lg">
                                             <Icon className="size-4" />

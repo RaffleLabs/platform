@@ -103,6 +103,9 @@ final class CompetitionPresenter
             'claim_status' => $w->claim_status,
             'notes' => $w->notes,
             'won_at' => LocalTime::iso($w->won_at),
+            'customer' => $w->relationLoaded('customer') && $w->customer
+                ? ['id' => $w->customer->id, 'name' => $w->customer->name(), 'email' => $w->customer->email] : null,
+            'public_name' => $w->publicName(),
         ];
     }
 
