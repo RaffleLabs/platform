@@ -5,6 +5,7 @@ use App\Http\Middleware\EnterOperatorAdmin;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\KeepOutOfSearch;
 use App\Http\Middleware\ResolveOperatorFromHost;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->append(KeepOutOfSearch::class);
         $middleware->append(AllowDashboardFraming::class);
+        $middleware->append(SecurityHeaders::class);
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,

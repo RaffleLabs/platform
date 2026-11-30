@@ -1,4 +1,4 @@
-import { buzz, confetti, motionOn } from './fx';
+import { buzz, confetti, escapeHtml, motionOn } from './fx';
 
 /** The daily free spin page. The server picks the prize; the wheel turns to land on it. */
 export function dailySpin() {
@@ -37,7 +37,7 @@ export function dailySpin() {
             out.innerHTML =
                 data.credit_pence > 0
                     ? `You won <b class="bc">${pence(data.credit_pence)} site credit</b>! It’s in your account now.`
-                    : `<b>${data.label}</b> this time. Come back tomorrow for another spin.`;
+                    : `<b>${escapeHtml(data.label)}</b> this time. Come back tomorrow for another spin.`;
         if (data.credit_pence > 0) {
             confetti();
             buzz([40, 60, 40]);

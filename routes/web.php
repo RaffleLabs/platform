@@ -237,7 +237,7 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::get('forgot-password', [AuthController::class, 'showForgot'])->name('password.request');
         Route::post('forgot-password', [AuthController::class, 'sendReset'])->middleware('throttle:5,1')->name('password.email');
         Route::get('reset-password/{token}', [AuthController::class, 'showReset'])->name('password.reset');
-        Route::post('reset-password', [AuthController::class, 'reset'])->name('password.store');
+        Route::post('reset-password', [AuthController::class, 'reset'])->middleware('throttle:6,1')->name('password.store');
     });
 
     Route::middleware('auth:customer')->group(function () {
@@ -253,7 +253,7 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::get('account/orders', [AccountController::class, 'orders'])->name('account.orders');
         Route::get('account/wallet', [AccountController::class, 'wallet'])->name('account.wallet');
         Route::get('account/details', [AccountController::class, 'details'])->name('account.details');
-        Route::put('account/details', [AccountController::class, 'updateDetails']);
+        Route::put('account/details', [AccountController::class, 'updateDetails'])->middleware('throttle:10,1');
         Route::get('account/limits', [AccountController::class, 'limits'])->name('account.limits');
         Route::put('account/limits', [AccountController::class, 'updateLimit']);
         Route::post('account/break', [AccountController::class, 'takeABreak'])->name('account.break');

@@ -7,6 +7,7 @@ use App\Models\Operator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -40,6 +41,12 @@ class PaymentSettingsController extends Controller
             'configuration_id.required_if' => 'Enter your Cashflows configuration ID (Cashflows Portal → Configuration → API Data).',
             'api_key.required_if' => 'Enter your Cashflows API key.',
         ]);
+
+        // A live site must take real money: switching to the test checkout (or a Cashflows test account) would let
+        // people "pay" without paying and still get real entries.
+        if ($operator->status === 'live' && ($data['provider'] === 'test' || $data['environment'] !== 'production')) {
+            throw ValidationException::withMessages(['provider' => 'Your site is live, so it has to take real payments. To test payments, ask us to pause your site first.']);
+        }
 
         $operator->forceFill([
             'payment_provider' => $data['provider'],

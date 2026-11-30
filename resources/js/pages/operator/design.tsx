@@ -603,13 +603,11 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                         <span className="text-sm font-semibold">
                                             {shownLogo ? 'Drop a new file or click to replace' : 'Upload your logo'}
                                         </span>
-                                        <span className="text-subtle text-xs">
-                                            PNG, SVG, WebP or JPG, up to 2 MB. Transparent background looks best.
-                                        </span>
+                                        <span className="text-subtle text-xs">PNG, WebP or JPG, up to 2 MB. Transparent background looks best.</span>
                                         <input
                                             type="file"
                                             className="sr-only"
-                                            accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                            accept="image/png,image/jpeg,image/webp"
                                             aria-label="Upload a logo"
                                             onChange={(e) => {
                                                 const f = e.target.files?.[0];

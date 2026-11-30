@@ -63,7 +63,7 @@ class DesignController extends Controller
     public function update(Request $request, Operator $operator): RedirectResponse
     {
         $request->validate([
-            'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
+            'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
             'remove_logo' => ['boolean'],
         ]);
         $clean = $this->design($request, $operator);

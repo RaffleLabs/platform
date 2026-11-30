@@ -70,3 +70,8 @@ export function confetti(opts: { count?: number; from?: { x: number; y: number }
 export const buzz = (pattern: number | number[] = 30) => {
     if (motionOn()) navigator.vibrate?.(pattern);
 };
+
+/** Escapes text before it goes into innerHTML. Prize names and labels are written by operators. */
+export function escapeHtml(s: unknown): string {
+    return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+}

@@ -1,4 +1,4 @@
-import { buzz, confetti, motionOn } from './fx';
+import { buzz, confetti, escapeHtml, motionOn } from './fx';
 
 /**
  * The instant-win reveal on the order page, in the style the operator chose: tiles (flip), scratch cards, a prize
@@ -34,13 +34,13 @@ export function reveal() {
         const done = order.filter((t) => shown.has(t)).map((t) => results!.get(t)!);
         const wins = done.filter((r) => r.won);
         const left = order.length - done.length;
-        const won = wins.length ? `So far: ${wins.map(prizeName).join(', ')}` : 'No instant wins yet';
+        const won = wins.length ? `So far: ${wins.map((w) => escapeHtml(prizeName(w))).join(', ')}` : 'No instant wins yet';
         if (!summary) return;
         summary.innerHTML =
             left > 0
                 ? `${won} · <b>${left}</b> left to reveal`
                 : wins.length
-                  ? `You won ${wins.length} instant ${wins.length === 1 ? 'prize' : 'prizes'}: ${wins.map(prizeName).join(', ')}. Check your email for the details.`
+                  ? `You won ${wins.length} instant ${wins.length === 1 ? 'prize' : 'prizes'}: ${wins.map((w) => escapeHtml(prizeName(w))).join(', ')}. Check your email for the details.`
                   : 'No instant wins this time, but every ticket is still in the main draw.';
         if (left === 0) {
             allBtn?.setAttribute('hidden', '');
@@ -280,8 +280,4 @@ function slotStage(): Stage {
             caption.innerHTML = r.won ? `<b class="bc">#${r.ticket} won ${escapeHtml(prizeName(r))}!</b>` : `#${r.ticket}: no win this time`;
         },
     };
-}
-
-function escapeHtml(s: string) {
-    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 }

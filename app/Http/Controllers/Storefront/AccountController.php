@@ -13,7 +13,9 @@ use App\Support\LocalTime;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use RaffleLabs\Verity\Facades\Verity;
 
@@ -70,6 +72,11 @@ class AccountController extends Controller
             'phone' => ['nullable', 'string', 'max:30'],
             'marketing_opt_in' => ['boolean'],
         ]);
+        // Changing the email (and so where password resets go) needs the current password, so a moment's access
+        // to someone's unlocked phone isn't enough to take over their account.
+        if (strcasecmp($data['email'], $customer->email) !== 0 && ! Hash::check((string) $request->input('current_password'), $customer->password)) {
+            throw ValidationException::withMessages(['current_password' => 'Enter your current password to change your email.']);
+        }
         $customer->update($data + ['marketing_opt_in' => $request->boolean('marketing_opt_in')]);
 
         return back()->with('status', 'Details saved.');

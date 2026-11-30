@@ -873,7 +873,7 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                     </span>
                                     <input
                                         type="file"
-                                        accept="image/*"
+                                        accept="image/png,image/jpeg,image/webp,image/gif"
                                         className="sr-only"
                                         onChange={(e) => setData('image', e.target.files?.[0] ?? null)}
                                     />

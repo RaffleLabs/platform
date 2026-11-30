@@ -1,4 +1,4 @@
-import { buzz, confetti, motionOn } from './fx';
+import { buzz, confetti, escapeHtml, motionOn } from './fx';
 
 /**
  * The live draw page: a number roulette that spins while the draw is being made, then locks in the winning
@@ -63,9 +63,9 @@ export function liveDraw() {
                     .forEach((d, i) => ((digits[i].textContent = d), digits[i].classList.add('locked')));
                 root.classList.add('landed');
             } else await land(first.ticket);
-            caption.innerHTML = `Ticket <b>#${first.ticket}</b> wins <b class="bc">${first.prize.replace(/</g, '&lt;')}</b>`;
+            caption.innerHTML = `Ticket <b>#${first.ticket}</b> wins <b class="bc">${escapeHtml(first.prize)}</b>`;
             if (list && s.winners.length > 1)
-                list.innerHTML = s.winners.map((w) => `<li class="ticket won">#${w.ticket} · ${w.prize.replace(/</g, '&lt;')}</li>`).join('');
+                list.innerHTML = s.winners.map((w) => `<li class="ticket won">#${w.ticket} · ${escapeHtml(w.prize)}</li>`).join('');
             share?.removeAttribute('hidden');
             return;
         }

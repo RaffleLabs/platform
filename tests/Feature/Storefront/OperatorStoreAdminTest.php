@@ -49,6 +49,7 @@ class OperatorStoreAdminTest extends StorefrontTestCase
 
     public function test_payment_settings_keep_the_api_key_secret(): void
     {
+        $this->operator->forceFill(['status' => 'onboarding'])->save();
         $this->actingAs($this->owner)->put('/sites/northstar/settings/payments', ['provider' => 'cashflows', 'environment' => 'integration'])
             ->assertSessionHasErrors(['configuration_id', 'api_key']);
         $this->actingAs($this->owner)->put('/sites/northstar/settings/payments', ['provider' => 'cashflows', 'environment' => 'integration', 'configuration_id' => 'CFG', 'api_key' => 'sk_secret'])
@@ -65,6 +66,12 @@ class OperatorStoreAdminTest extends StorefrontTestCase
         // Saving again without a key keeps the saved one.
         $this->actingAs($this->owner)->put('/sites/northstar/settings/payments', ['provider' => 'cashflows', 'environment' => 'production', 'configuration_id' => 'CFG'])->assertSessionHasNoErrors();
         $this->assertSame('sk_secret', $this->operator->refresh()->payment_settings['api_key']);
+
+        // Once live, the site can't go back to taking test payments.
+        $this->operator->forceFill(['status' => 'live'])->save();
+        $this->actingAs($this->owner)->put('/sites/northstar/settings/payments', ['provider' => 'test', 'environment' => 'production'])->assertSessionHasErrors('provider');
+        $this->actingAs($this->owner)->put('/sites/northstar/settings/payments', ['provider' => 'cashflows', 'environment' => 'integration', 'configuration_id' => 'CFG'])->assertSessionHasErrors('provider');
+        $this->assertSame('production', $this->operator->refresh()->payment_settings['environment']);
     }
 
     public function test_staff_cannot_change_payments_or_credit(): void

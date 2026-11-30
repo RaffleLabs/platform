@@ -277,7 +277,7 @@ class CompetitionController extends Controller
             'bundles' => ['array', 'max:6'],
             'bundles.*.quantity' => ['required', 'integer', 'min:2', 'max:5000'],
             'bundles.*.price' => ['required', new Pounds(10_000_000)],
-            'image' => ['nullable', 'image', 'max:5120'],
+            'image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp,gif', 'max:5120'],
             'prizes' => ['array', 'max:200'],
             'prizes.*.id' => ['nullable', 'integer'],
             'prizes.*.kind' => ['required', Rule::in([CompetitionPrize::END, CompetitionPrize::INSTANT])],
