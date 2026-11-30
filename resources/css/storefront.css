@@ -4046,7 +4046,7 @@ a.banner:hover img {
 }
 .is-full .hero-art {
     order: 1;
-    width: min(78vw, 340px);
+    width: min(58vw, 250px);
     justify-self: center;
     border-radius: var(--r);
     box-shadow:
