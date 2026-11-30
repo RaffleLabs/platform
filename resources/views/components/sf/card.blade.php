@@ -4,8 +4,9 @@
     $ending = \App\Storefront\Listing::isEndingSoon($listing);
     $soldOut = $listing->status() === 'sold_out';
     $endPrize = $listing->instantWinCount() ? $c->prizes->where('kind', 'end')->first() : null;
+    $hot = ! $soldOut && ($theme ?? null)?->get('selling_fast') && app(\App\Storefront\StorefrontStats::class)->isSellingFast($c->id, (int) $c->max_tickets);
 @endphp
-<article @class(['cc', 'is-ending' => $ending, 'is-soldout' => $soldOut])>
+<article @class(['cc', 'is-ending' => $ending, 'is-soldout' => $soldOut, 'is-hot' => $hot]) data-tilt>
     <a href="{{ $listing->url() }}" class="cc-media" tabindex="-1" aria-hidden="true">
         @if ($listing->image())
             <img src="{{ $listing->image() }}" alt="" loading="lazy">
@@ -15,7 +16,8 @@
         <span class="cc-badges">
             @if ($soldOut)<span class="cc-badge is-dark">Sold out</span>
             @elseif ($listing->wasPrice())<span class="cc-badge is-accent">Sale</span>@endif
-            @if ($c->is_featured && ! $soldOut)<span class="cc-badge is-dark"><x-sf.icon name="star" :size="11" />Popular</span>@endif
+            @if ($hot)<span class="cc-badge is-hot"><x-sf.icon name="flame" :size="11" />Selling fast</span>
+            @elseif ($c->is_featured && ! $soldOut)<span class="cc-badge is-dark"><x-sf.icon name="star" :size="11" />Popular</span>@endif
         </span>
         @if ($ending)
             <span class="cc-strip"><x-sf.icon name="clock" :size="13" />Ending soon <i></i> Ends {{ \Illuminate\Support\Str::lower($listing->drawLabel()) }}</span>

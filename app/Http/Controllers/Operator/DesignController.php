@@ -33,6 +33,7 @@ class DesignController extends Controller
         'brand', 'accent', 'background', 'cards', 'text', 'muted', 'heading_style', 'heading_italic', 'heading_upper',
         'body_font', 'corners', 'pill_buttons', 'glow', 'button_style', 'card_style', 'image_ratio', 'mobile_columns',
         'background_style', 'container', 'ticker', 'ticker_scroll', 'show_wins_today', 'mobile_bar', 'sections',
+        'activity_toasts', 'selling_fast', 'motion', 'confetti', 'reveal_style', 'daily_spin', 'spin_prizes', 'vip', 'vip_tiers',
     ];
 
     public function edit(Operator $operator): Response

@@ -28,6 +28,7 @@ use App\Http\Controllers\Storefront\AuthController;
 use App\Http\Controllers\Storefront\BasketController;
 use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\DrawController;
+use App\Http\Controllers\Storefront\EngageController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\PageController;
 use App\Http\Controllers\Storefront\SeoController;
@@ -206,6 +207,8 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
     Route::get('verify/{ref}/record.json', [DrawController::class, 'verification'])->where('ref', '[A-Za-z0-9-]+')->middleware('throttle:60,1')->name('verify.record');
     Route::get('draws/{ref}/live', [DrawController::class, 'live'])->where('ref', '[A-Za-z0-9-]+')->name('draw.live');
     Route::get('draws/{ref}/status', [DrawController::class, 'status'])->where('ref', '[A-Za-z0-9-]+')->middleware('throttle:120,1')->name('draw.status');
+    Route::get('activity', [EngageController::class, 'activity'])->middleware('throttle:120,1')->name('activity');
+    Route::get('spin', [EngageController::class, 'spinPage'])->name('spin');
     Route::get('{page}', [PageController::class, 'info'])->whereIn('page', ['how-it-works', 'faq', 'postal-entry', 'terms', 'privacy', 'responsible-play'])->name('info');
 
     Route::get('basket', [BasketController::class, 'show'])->name('basket');
@@ -246,5 +249,6 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::get('account/limits', [AccountController::class, 'limits'])->name('account.limits');
         Route::put('account/limits', [AccountController::class, 'updateLimit']);
         Route::post('account/break', [AccountController::class, 'takeABreak'])->name('account.break');
+        Route::post('spin', [EngageController::class, 'spin'])->middleware('throttle:10,1')->name('spin.go');
     });
 });

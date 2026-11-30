@@ -270,6 +270,34 @@ export function SectionEditor({
                         label="Move slides automatically"
                         sub="Stops as soon as someone swipes."
                     />
+                    <Field label="Layout">
+                        <Seg
+                            value={str(s.style) || 'full'}
+                            onChange={set('style')}
+                            options={[
+                                { value: 'full', label: 'Full screen' },
+                                { value: 'split', label: 'Boxed' },
+                            ]}
+                        />
+                    </Field>
+                    {str(s.style) !== 'split' && (
+                        <>
+                            <Toggle
+                                checked={s.countdown !== false}
+                                onChange={set('countdown')}
+                                label="Big countdown"
+                                sub="Days, hours, minutes and seconds to the draw."
+                            />
+                            <Text
+                                label="Background video (optional)"
+                                value={s.video}
+                                onChange={set('video')}
+                                max={500}
+                                placeholder="https://…/promo.mp4"
+                                hint="A link to an .mp4 or .webm file. It plays silently behind the slides."
+                            />
+                        </>
+                    )}
                 </>
             );
         case 'live_stats':
@@ -348,8 +376,58 @@ export function SectionEditor({
             return (
                 <>
                     {heads}
+                    <Field label="Layout">
+                        <Seg
+                            value={str(s.style) || 'carousel'}
+                            onChange={set('style')}
+                            options={[
+                                { value: 'carousel', label: 'Moving carousel' },
+                                { value: 'wall', label: 'Wall' },
+                            ]}
+                        />
+                    </Field>
                     <Number_ label="Winners to show" value={s.limit} onChange={set('limit')} min={3} max={12} />
                     <Toggle checked={!!s.show_total} onChange={set('show_total')} label="Show total paid out" />
+                </>
+            );
+        case 'live_feed':
+            return (
+                <>
+                    {heads}
+                    <p className="text-subtle text-xs">
+                        Real entries and instant wins from the last three days, as first name and surname initial (“Jo B.”). Hidden until there’s some
+                        activity.
+                    </p>
+                </>
+            );
+        case 'trustpilot':
+            return (
+                <>
+                    {heads}
+                    <Text
+                        label="Trustpilot business unit ID"
+                        value={s.business_unit_id}
+                        onChange={set('business_unit_id')}
+                        max={24}
+                        placeholder="5f1a2b3c4d5e6f7a8b9c0d1e"
+                        hint="In Trustpilot Business: Integrations → TrustBox. Shows Trustpilot’s own widget with your real reviews."
+                    />
+                    <Text
+                        label="Your Trustpilot page"
+                        value={s.profile_url}
+                        onChange={set('profile_url')}
+                        max={200}
+                        placeholder="https://uk.trustpilot.com/review/yoursite.co.uk"
+                    />
+                </>
+            );
+        case 'daily_spin':
+            return (
+                <>
+                    <Text label="Heading" value={s.heading} onChange={set('heading')} max={80} />
+                    <Text label="Text" value={s.body} onChange={set('body')} max={200} area />
+                    <Text label="Button" value={s.button_label} onChange={set('button_label')} max={30} />
+                    <p className="text-subtle text-xs">Only shows when the daily free spin is switched on (Engage tab).</p>
                 </>
             );
         case 'verified':

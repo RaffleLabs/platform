@@ -8,6 +8,9 @@
         'help' => ['How it works', url('/how-it-works')],
         'faq' => ['FAQs', url('/faq')],
     ];
+    if ($theme->get('daily_spin')) {
+        $nav = ['competitions' => $nav['competitions'], 'spin' => ['Free spin', url('/spin')]] + $nav;
+    }
     $ticker = $theme->tickerMessages();
     $logo = $theme->logoUrl();
 @endphp
@@ -103,7 +106,7 @@
             </div>
             <a href="{{ url('/') }}" @class(['on' => $active === 'home'])><x-sf.icon name="home" :size="18" />Home</a>
             @foreach ($nav as $key => [$label, $href])
-                <a href="{{ $href }}" @class(['on' => $active === $key])><x-sf.icon :name="['competitions' => 'grid', 'results' => 'shield', 'winners' => 'trophy', 'help' => 'pointer', 'faq' => 'mail'][$key]" :size="18" />{{ $label }}</a>
+                <a href="{{ $href }}" @class(['on' => $active === $key])><x-sf.icon :name="['competitions' => 'grid', 'spin' => 'wheel', 'results' => 'shield', 'winners' => 'trophy', 'help' => 'pointer', 'faq' => 'mail'][$key] ?? 'star'" :size="18" />{{ $label }}</a>
             @endforeach
             <a href="{{ url('/postal-entry') }}"><x-sf.icon name="mail" :size="18" />Free postal entry</a>
             <div class="drawer-foot">
@@ -162,6 +165,10 @@
     </footer>
 
     {{ $stickyBar ?? '' }}
+
+    @if ($theme->get('activity_toasts') && ! $previewing)
+        <div class="toasts" data-activity="{{ url('/activity') }}" aria-live="polite" aria-label="Recent activity"></div>
+    @endif
 
     @if ($theme->get('mobile_bar'))
         <nav class="tabbar hide-lg" aria-label="Quick links">

@@ -4,7 +4,12 @@
  * animations only present it.
  */
 
-const csrf = () => document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
+import { activityToasts, feedTimes } from './sf/activity';
+import { liveDraw } from './sf/live-draw';
+import { motion } from './sf/motion';
+import { reveal } from './sf/reveal';
+import { dailySpin } from './sf/spin';
+
 const pence = (p: number) =>
     p > 0 && p < 100 ? `${p}p` : `£${(p / 100).toLocaleString('en-GB', { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
@@ -157,137 +162,6 @@ function drawer() {
     opener.addEventListener('click', () => set(true));
     panel.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => set(false)));
     document.addEventListener('keydown', (e) => e.key === 'Escape' && !panel.hidden && set(false));
-}
-
-interface Revealed {
-    ticket: number;
-    won: boolean;
-    prize: { name: string; value_pence: number } | null;
-}
-
-function reveal() {
-    const root = document.querySelector<HTMLElement>('[data-reveal]');
-    if (!root) return;
-    const allBtn = root.querySelector<HTMLButtonElement>('[data-reveal-all]');
-    const nextBtn = root.querySelector<HTMLButtonElement>('[data-reveal-next]');
-    const summary = root.querySelector('[data-reveal-summary]');
-    // The server reveals (and records) every outcome in one go; the page then shows them in batches.
-    let queue: Revealed[] | null = null;
-    const shown: Revealed[] = [];
-    const prizeName = (r: Revealed) => r.prize?.name ?? 'Winner';
-    const tally = () => {
-        const wins = shown.filter((r) => r.won);
-        const left = root.querySelectorAll('.scratch:not(.open)').length;
-        const won = wins.length ? `So far: ${wins.map(prizeName).join(', ')}` : 'No instant wins yet';
-        if (summary)
-            summary.innerHTML =
-                left > 0
-                    ? `${won} · <b>${left}</b> left to reveal`
-                    : wins.length
-                      ? `You won ${wins.length} instant ${wins.length === 1 ? 'prize' : 'prizes'}: ${wins.map(prizeName).join(', ')}. Check your email for the details.`
-                      : 'No instant wins this time, but every ticket is still in the main draw.';
-    };
-    const burst = (tile: HTMLElement) => {
-        const box = document.createElement('span');
-        box.className = 'burst';
-        for (let i = 0; i < 14; i++) {
-            const bit = document.createElement('i');
-            bit.style.setProperty('--a', `${(360 / 14) * i}deg`);
-            bit.style.setProperty('--r', `${50 + Math.random() * 40}px`);
-            box.appendChild(bit);
-        }
-        tile.appendChild(box);
-        setTimeout(() => box.remove(), 1100);
-    };
-    const open = (batch: Revealed[]) => {
-        batch.forEach((r, i) => {
-            const tile = root.querySelector<HTMLElement>(`[data-ticket="${r.ticket}"]`);
-            if (!tile) return;
-            tile.dataset.pending = '1';
-            setTimeout(() => {
-                tile.querySelector('.result')!.innerHTML = r.won
-                    ? `<span class="mono">#${r.ticket}</span><b class="bc">${prizeName(r)}</b>`
-                    : `<span class="mono">#${r.ticket}</span><b>No win</b>`;
-                tile.classList.add('open', r.won ? 'win' : 'lose');
-                delete tile.dataset.pending;
-                if (r.won) burst(tile);
-                shown.push(r);
-                tally();
-            }, i * 160);
-        });
-    };
-    const load = async (): Promise<boolean> => {
-        if (queue) return true;
-        [allBtn, nextBtn].forEach((b) => b && (b.disabled = true));
-        const res = await fetch(root.dataset.reveal!, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf(), Accept: 'application/json' } });
-        [allBtn, nextBtn].forEach((b) => b && (b.disabled = false));
-        if (!res.ok) {
-            if (summary) summary.textContent = 'Something went wrong. Please try again.';
-            return false;
-        }
-        const data: { results: Revealed[] } = await res.json();
-        // Keep the page's order so the reveal runs left to right.
-        const order = [...root.querySelectorAll<HTMLElement>('[data-ticket]')].map((t) => Number(t.dataset.ticket));
-        queue = data.results.filter((r) => order.includes(r.ticket)).sort((a, b) => order.indexOf(a.ticket) - order.indexOf(b.ticket));
-        return true;
-    };
-    const finish = () => {
-        if (queue && queue.length === 0) {
-            allBtn?.setAttribute('hidden', '');
-            nextBtn?.setAttribute('hidden', '');
-        }
-    };
-    allBtn?.addEventListener('click', async () => {
-        if (!(await load())) return;
-        open(queue!.splice(0));
-        finish();
-    });
-    nextBtn?.addEventListener('click', async () => {
-        if (!(await load())) return;
-        open(queue!.splice(0, Number(nextBtn.dataset.revealNext) || 5));
-        if (queue!.length <= 0) finish();
-    });
-}
-
-interface LiveStatus {
-    status: string;
-    seconds_to_round: number | null;
-    drawn: boolean;
-    winners: { position: number; ticket: number; prize: string }[];
-}
-
-function liveDraw() {
-    const root = document.querySelector<HTMLElement>('[data-live-draw]');
-    if (!root) return;
-    const number = root.querySelector('[data-draw-number]')!;
-    const caption = root.querySelector('[data-draw-caption]')!;
-    const list = root.querySelector('[data-draw-winners]');
-    const max = Number(root.dataset.max || 9999);
-    let spin: number | undefined;
-    const spinStart = () => {
-        if (spin) return;
-        root.classList.add('spinning');
-        spin = window.setInterval(() => (number.textContent = String(1 + Math.floor(Math.random() * max))), 70);
-    };
-    const poll = async () => {
-        const res = await fetch(root.dataset.liveDraw!, { headers: { Accept: 'application/json' } });
-        if (!res.ok) return setTimeout(poll, 5000);
-        const s: LiveStatus = await res.json();
-        if (s.drawn && s.winners.length) {
-            clearInterval(spin);
-            root.classList.remove('spinning');
-            number.textContent = `#${s.winners[0].ticket}`;
-            caption.textContent = `Winning ticket for ${s.winners[0].prize}`;
-            if (list && s.winners.length > 1) list.innerHTML = s.winners.map((w) => `<li class="ticket won">#${w.ticket} · ${w.prize}</li>`).join('');
-            return;
-        }
-        if (s.status === 'closed') {
-            spinStart();
-            caption.textContent = s.seconds_to_round ? `Drawing in ${s.seconds_to_round}s from drand round…` : 'Drawing now…';
-        }
-        setTimeout(poll, 2500);
-    };
-    poll();
 }
 
 function copyButtons() {
@@ -574,4 +448,8 @@ document.addEventListener('DOMContentLoaded', () => {
     reveal();
     liveDraw();
     copyButtons();
+    activityToasts();
+    feedTimes();
+    motion();
+    dailySpin();
 });

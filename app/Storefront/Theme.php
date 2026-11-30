@@ -36,6 +36,28 @@ final class Theme
         'ticker_scroll' => true,
         'show_wins_today' => true,
         'mobile_bar' => true,
+        // Engagement
+        'activity_toasts' => true,   // "Jo B. just entered …" pop-ups from real entries
+        'selling_fast' => true,      // "Selling fast" badges on competitions moving quickly
+        'motion' => true,            // tilt, glow and scroll animations
+        'confetti' => true,          // confetti on instant wins and live draws
+        'reveal_style' => 'scratch', // how instant wins are revealed: tiles | scratch | wheel | slots
+        'daily_spin' => false,       // a free daily spin for site credit
+        'spin_prizes' => [
+            ['label' => '10p credit', 'credit_pence' => 10, 'weight' => 40],
+            ['label' => '25p credit', 'credit_pence' => 25, 'weight' => 25],
+            ['label' => '50p credit', 'credit_pence' => 50, 'weight' => 12],
+            ['label' => '£1 credit', 'credit_pence' => 100, 'weight' => 5],
+            ['label' => '£5 credit', 'credit_pence' => 500, 'weight' => 1],
+            ['label' => 'No luck', 'credit_pence' => 0, 'weight' => 17],
+        ],
+        'vip' => false,              // VIP levels by how much someone has entered
+        'vip_tiers' => [
+            ['name' => 'Bronze', 'min_pence' => 0, 'perk' => 'Welcome to the club.'],
+            ['name' => 'Silver', 'min_pence' => 5000, 'perk' => 'First to hear about new competitions.'],
+            ['name' => 'Gold', 'min_pence' => 25000, 'perk' => 'Exclusive VIP-only competitions.'],
+            ['name' => 'Platinum', 'min_pence' => 100000, 'perk' => 'Our biggest thank-you offers.'],
+        ],
         'sections' => null, // null: Sections::defaults()
         'logo_path' => null,
         'announcement' => 'Free postal entry on every competition · 18+ · Play responsibly',
@@ -95,9 +117,16 @@ final class Theme
         'image_ratio' => ['square', 'portrait', 'landscape'],
         'background_style' => ['plain', 'glow', 'grid'],
         'container' => ['normal', 'wide'],
+        'reveal_style' => ['tiles', 'scratch', 'wheel', 'slots'],
     ];
 
-    public const BOOLEANS = ['pill_buttons', 'glow', 'ticker_scroll', 'show_wins_today', 'mobile_bar'];
+    public const BOOLEANS = [
+        'pill_buttons', 'glow', 'ticker_scroll', 'show_wins_today', 'mobile_bar',
+        'activity_toasts', 'selling_fast', 'motion', 'confetti', 'daily_spin', 'vip',
+    ];
+
+    /** The most a daily spin can give, so a typo can't hand out £500. */
+    public const MAX_SPIN_PENCE = 2000;
 
     /** @param array<string, mixed> $values */
     private function __construct(private array $values) {}
@@ -162,6 +191,41 @@ final class Theme
                 fn ($m) => is_string($m) ? mb_substr(trim(strip_tags($m)), 0, 90) : '',
                 $input['ticker'],
             )), 0, 8));
+        }
+        if (array_key_exists('spin_prizes', $input) && is_array($input['spin_prizes'])) {
+            $prizes = [];
+            foreach (array_slice(array_values($input['spin_prizes']), 0, 12) as $p) {
+                if (! is_array($p)) {
+                    continue;
+                }
+                $label = mb_substr(trim(strip_tags((string) ($p['label'] ?? ''))), 0, 24);
+                $pence = max(0, min(self::MAX_SPIN_PENCE, (int) ($p['credit_pence'] ?? 0)));
+                $weight = max(0, min(1000, (int) ($p['weight'] ?? 0)));
+                if ($label !== '') {
+                    $prizes[] = ['label' => $label, 'credit_pence' => $pence, 'weight' => $weight];
+                }
+            }
+            // A wheel needs at least two segments and at least one that can come up.
+            if (count($prizes) >= 2 && array_sum(array_column($prizes, 'weight')) > 0) {
+                $out['spin_prizes'] = $prizes;
+            }
+        }
+        if (array_key_exists('vip_tiers', $input) && is_array($input['vip_tiers'])) {
+            $tiers = [];
+            foreach (array_slice(array_values($input['vip_tiers']), 0, 6) as $t) {
+                if (! is_array($t)) {
+                    continue;
+                }
+                $name = mb_substr(trim(strip_tags((string) ($t['name'] ?? ''))), 0, 24);
+                if ($name !== '') {
+                    $tiers[] = ['name' => $name, 'min_pence' => max(0, min(100_000_000, (int) ($t['min_pence'] ?? 0))), 'perk' => mb_substr(trim(strip_tags((string) ($t['perk'] ?? ''))), 0, 140)];
+                }
+            }
+            usort($tiers, fn ($a, $b) => $a['min_pence'] <=> $b['min_pence']);
+            if ($tiers) {
+                $tiers[0]['min_pence'] = 0; // everyone starts in the first level
+                $out['vip_tiers'] = $tiers;
+            }
         }
         if (array_key_exists('sections', $input) && is_array($input['sections']) && $operator !== null) {
             $out['sections'] = Sections::sanitise($input['sections'], $operator);
@@ -260,6 +324,8 @@ final class Theme
         }
         $attrs[] = 'data-mobile-columns="'.((int) $this->values['mobile_columns'] === 2 ? 2 : 1).'"';
         $attrs[] = 'data-glow="'.($this->values['glow'] ? 'on' : 'off').'"';
+        $attrs[] = 'data-motion="'.($this->values['motion'] ? 'on' : 'off').'"';
+        $attrs[] = 'data-confetti="'.($this->values['confetti'] ? 'on' : 'off').'"';
 
         return implode(' ', $attrs);
     }

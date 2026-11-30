@@ -3979,3 +3979,760 @@ a.banner:hover img {
         padding: 24px 0 !important;
     }
 }
+
+/* ==========================================================================
+   Engagement: full-screen hero, live activity, selling fast, motion, reveal
+   games, daily spin, VIP, winners carousel, live draw roulette, confetti.
+   ========================================================================== */
+
+/* Split hero keeps its old layout; the copy and picture sit straight in the slide. */
+.hero-wrap:not(.is-full) .hero-inner {
+    display: contents;
+}
+
+/* Full-screen hero */
+.hero-wrap.is-full {
+    margin-top: 0;
+}
+.is-full .hero-track {
+    border-radius: 0;
+    box-shadow: none;
+}
+.is-full .hero-slide {
+    min-height: min(88svh, 760px);
+    background: var(--bg);
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+.is-full .hero-inner {
+    width: 100%;
+}
+.is-full .hero-bg {
+    opacity: 0.55;
+    filter: blur(2px) saturate(1.2);
+    transform: scale(1.06);
+}
+.is-full .hero-slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(60% 70% at 70% 40%, color-mix(in srgb, var(--b) 28%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--bg) 35%, transparent), var(--bg) 96%),
+        linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 60%, transparent) 55%, transparent);
+    pointer-events: none;
+}
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    z-index: 0;
+}
+.is-full .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 22px;
+    padding-top: 22px;
+    padding-bottom: 54px;
+}
+.is-full .hero-copy {
+    order: 2;
+    padding: 0;
+    gap: 16px;
+}
+.is-full .hero-art {
+    order: 1;
+    width: min(78vw, 340px);
+    justify-self: center;
+    border-radius: var(--r);
+    box-shadow:
+        0 0 0 1px var(--b2),
+        0 30px 90px -30px color-mix(in srgb, var(--b) 75%, transparent);
+    animation: hero-float 6s ease-in-out infinite;
+}
+.is-full .hero-title {
+    font-size: clamp(38px, 10.5vw, 92px);
+    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.5);
+}
+.is-full .hero-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    margin: 0;
+    z-index: 3;
+}
+.hero-count {
+    max-width: 420px;
+}
+.hero-count > div {
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    backdrop-filter: blur(10px);
+}
+.hero-count b {
+    font-size: clamp(26px, 7vw, 40px);
+}
+@media (min-width: 900px) {
+    .is-full .hero-inner {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 48px;
+        padding-top: 48px;
+        padding-bottom: 80px;
+    }
+    .is-full .hero-copy {
+        order: 1;
+    }
+    .is-full .hero-art {
+        order: 2;
+        width: 100%;
+        max-width: 460px;
+        justify-self: end;
+    }
+}
+@keyframes hero-float {
+    50% {
+        transform: translateY(-10px) rotate(-0.6deg);
+    }
+}
+
+/* A button that gently pulses with the brand glow */
+.btn-pulse {
+    animation: btn-pulse 2.4s ease-in-out infinite;
+}
+@keyframes btn-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--b) 55%, transparent);
+    }
+    50% {
+        box-shadow: 0 0 0 10px color-mix(in srgb, var(--b) 0%, transparent);
+    }
+}
+
+/* Selling fast */
+.cc-badge.is-hot {
+    background: linear-gradient(90deg, #ff5a1f, #ff2d55);
+    color: #fff;
+    animation: hot 1.6s ease-in-out infinite;
+}
+@keyframes hot {
+    50% {
+        box-shadow: 0 0 16px rgba(255, 70, 40, 0.75);
+    }
+}
+.cc.is-hot {
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 90, 31, 0.45),
+        0 18px 50px -30px rgba(255, 70, 40, 0.8);
+}
+
+/* Card tilt and shine (mouse only, set by script) */
+.js-motion [data-tilt] {
+    transition:
+        transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 0.35s;
+    transform-style: preserve-3d;
+}
+.js-motion [data-tilt].tilting {
+    transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(-4px);
+    transition: transform 0.08s linear;
+}
+.js-motion [data-tilt].tilting .cc-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(400px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.18), transparent 45%);
+    pointer-events: none;
+}
+
+/* Progress bars fill as they come into view */
+.js-motion .bar i[data-fill] {
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+}
+.js-motion .bar i[data-fill]:not(.filled) {
+    transform: scaleX(0);
+}
+.bar i[data-fill].filled {
+    transform: none;
+}
+
+/* "Just entered" pop-ups */
+.toasts {
+    position: fixed;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 60;
+    display: grid;
+    gap: 8px;
+    max-width: min(360px, calc(100vw - 24px));
+    pointer-events: none;
+}
+[data-mobile-bar] .toasts {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+    [data-mobile-bar] .toasts {
+        bottom: 18px;
+    }
+}
+.toast {
+    pointer-events: auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 10px 12px;
+    border-radius: var(--rs);
+    background: color-mix(in srgb, var(--sf) 92%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        inset 0 0 0 1px var(--fr2),
+        0 16px 40px -16px rgba(0, 0, 0, 0.7);
+    color: var(--tx);
+    font-size: 13px;
+    line-height: 1.3;
+    transform: translateY(16px) scale(0.98);
+    opacity: 0;
+    transition:
+        transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        opacity 0.35s;
+}
+.toast.in {
+    transform: none;
+    opacity: 1;
+}
+.toast.is-win {
+    box-shadow:
+        inset 0 0 0 1px var(--b2),
+        0 16px 40px -16px color-mix(in srgb, var(--b) 60%, transparent);
+}
+.toast-ic {
+    font-size: 20px;
+}
+.toast small {
+    display: block;
+    color: var(--mu);
+    font-size: 11.5px;
+    margin-top: 2px;
+}
+.toast button {
+    border: 0;
+    background: none;
+    color: var(--mu);
+    font-size: 18px;
+    padding: 4px 6px;
+    cursor: pointer;
+}
+
+/* Live activity feed (marquee) */
+.live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--b1);
+    color: var(--b);
+    font-size: 12px;
+    font-weight: 700;
+}
+.feed,
+.wins-carousel {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.feed-track,
+.wins-track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    animation: marquee 60s linear infinite;
+}
+.wins-track {
+    gap: 16px;
+    animation-duration: 70s;
+}
+.feed:hover .feed-track,
+.wins-carousel:hover .wins-track {
+    animation-play-state: paused;
+}
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+.feed-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px 10px 10px;
+    border-radius: var(--rs);
+    background: var(--sf);
+    box-shadow: inset 0 0 0 1px var(--fr);
+    font-size: 13px;
+    white-space: nowrap;
+}
+.feed-item.is-win {
+    box-shadow: inset 0 0 0 1px var(--b2);
+    background: color-mix(in srgb, var(--b) 8%, var(--sf));
+}
+.feed-ic {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--b1);
+    color: var(--b);
+    flex: none;
+}
+.feed-copy {
+    display: grid;
+}
+.feed-copy .mu {
+    font-size: 11.5px;
+}
+
+/* Winners carousel */
+.win-slide {
+    display: grid;
+    width: 250px;
+    border-radius: var(--r);
+    overflow: hidden;
+    background: var(--sf);
+    box-shadow: inset 0 0 0 1px var(--fr);
+    transition: transform 0.3s;
+}
+.win-slide:hover {
+    transform: translateY(-4px);
+}
+.win-slide-pic {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    background: var(--b1);
+    color: var(--b);
+}
+.win-slide-pic img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.win-slide-pic .cc-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+}
+.win-slide-copy {
+    display: grid;
+    gap: 3px;
+    padding: 12px 14px 14px;
+    font-size: 12.5px;
+}
+.win-slide-copy .hf {
+    font-size: 18px;
+}
+.win-slide-prize {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Trustpilot */
+.tp-card {
+    padding: 20px;
+}
+.tp-mark {
+    font-weight: 800;
+    font-size: 18px;
+}
+.tp-star {
+    color: #00b67a;
+}
+
+/* Prize wheel (daily spin and the wheel reveal) */
+.wheel {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+.wheel-spin {
+    transform-origin: 100px 100px;
+    transform-box: view-box;
+}
+.wheel-seg.is-a {
+    fill: var(--b);
+}
+.wheel-seg.is-b {
+    fill: color-mix(in srgb, var(--b) 22%, var(--sf));
+}
+.wheel-seg.is-big.is-b {
+    fill: color-mix(in srgb, var(--ac) 70%, var(--sf));
+}
+.wheel-seg.is-big.is-a {
+    fill: var(--ac);
+}
+.wheel-seg {
+    stroke: color-mix(in srgb, var(--bg) 60%, transparent);
+    stroke-width: 1;
+}
+.wheel-label {
+    font: 800 9px var(--hf);
+    fill: #fff;
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, 0.35);
+    stroke-width: 2px;
+    letter-spacing: 0.02em;
+}
+.wheel-rim {
+    fill: none;
+    stroke: color-mix(in srgb, var(--tx) 85%, transparent);
+    stroke-width: 4;
+}
+.wheel-bulb {
+    fill: #fff;
+    animation: bulbs 1s steps(2) infinite;
+}
+.wheel-bulb:nth-of-type(odd) {
+    animation-delay: 0.5s;
+}
+@keyframes bulbs {
+    50% {
+        fill: var(--ac);
+    }
+}
+.wheel-hub {
+    fill: var(--bg);
+    stroke: var(--tx);
+    stroke-width: 3;
+}
+.wheel-pointer {
+    fill: var(--tx);
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+}
+.spin-wheel-wrap {
+    position: relative;
+    width: min(86vw, 420px);
+    margin: 0 auto;
+}
+.spin-wheel-wrap.is-game {
+    width: min(72vw, 300px);
+}
+.spin-glow {
+    position: absolute;
+    inset: -12%;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--b) 45%, transparent), transparent 65%);
+    filter: blur(20px);
+    z-index: -1;
+}
+.is-spinning .spin-glow {
+    animation: spin-glow 0.6s ease-in-out infinite alternate;
+}
+@keyframes spin-glow {
+    to {
+        opacity: 0.5;
+        transform: scale(1.06);
+    }
+}
+
+/* Daily spin page */
+.spin-stage {
+    display: grid;
+    gap: 26px;
+    justify-items: center;
+    margin: 10px 0 26px;
+}
+@media (min-width: 900px) {
+    .spin-stage {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+}
+.spin-side {
+    max-width: 380px;
+}
+.spin-result {
+    font-size: 17px;
+    min-height: 1.5em;
+}
+.spin-odds {
+    padding: 20px;
+    display: grid;
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+.spin-odds ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+}
+.spin-odds li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid var(--fr);
+    font-size: 14px;
+}
+
+/* Daily spin promo section and account card */
+.spin-promo {
+    display: grid;
+    gap: 18px;
+    align-items: center;
+    padding: 22px;
+    border-radius: var(--r);
+    background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--b) 28%, transparent), transparent 60%), var(--sf);
+    box-shadow: inset 0 0 0 1px var(--b2);
+    overflow: hidden;
+}
+@media (min-width: 700px) {
+    .spin-promo {
+        grid-template-columns: 220px 1fr;
+        padding: 28px 34px;
+    }
+}
+.spin-promo-wheel {
+    width: 170px;
+    justify-self: center;
+}
+.spin-promo-wheel .wheel-spin,
+.spin-mini-wheel .wheel-spin {
+    animation: idle-spin 18s linear infinite;
+}
+@keyframes idle-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.spin-promo-copy {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+}
+.spin-promo-title {
+    font-size: clamp(24px, 5vw, 36px);
+    line-height: 1.02;
+}
+.acct-perks {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+@media (min-width: 700px) {
+    .acct-perks {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.vip-card {
+    padding: 18px;
+    display: grid;
+    gap: 8px;
+    background: radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--ac) 22%, transparent), transparent 60%), var(--sf);
+}
+.vip-badge {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--ac);
+    color: var(--acink);
+}
+.vip-name {
+    font-size: 28px;
+    line-height: 1;
+}
+.spin-mini {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 16px;
+}
+.spin-mini .btn {
+    justify-self: start;
+}
+
+/* Reveal games */
+.scratch.is-scratch {
+    position: relative;
+}
+.scratch-foil {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    cursor: grab;
+    touch-action: none;
+    z-index: 3;
+}
+.scratch.open .scratch-foil {
+    display: none;
+}
+.is-scratch .cover {
+    visibility: hidden;
+}
+.game-stage {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 18px 10px 6px;
+}
+.game-caption {
+    min-height: 1.5em;
+    font-size: 16px;
+    text-align: center;
+}
+.slots {
+    position: relative;
+    padding: 14px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--b) 35%, var(--sf)), var(--sf));
+    box-shadow:
+        inset 0 0 0 2px var(--b2),
+        0 20px 50px -20px color-mix(in srgb, var(--b) 70%, transparent);
+}
+.slots-window {
+    display: grid;
+    grid-template-columns: repeat(3, 76px);
+    gap: 8px;
+}
+.reel {
+    height: 192px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow:
+        inset 0 10px 18px -8px rgba(0, 0, 0, 0.45),
+        inset 0 -10px 18px -8px rgba(0, 0, 0, 0.45);
+}
+.reel-strip span {
+    display: grid;
+    place-items: center;
+    height: 64px;
+    font-size: 38px;
+}
+.slots-line {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 50%;
+    height: 2px;
+    background: var(--ac);
+    box-shadow: 0 0 10px var(--ac);
+    pointer-events: none;
+}
+
+/* Live draw roulette */
+.draw-stage {
+    position: relative;
+    overflow: hidden;
+}
+.draw-rays {
+    position: absolute;
+    inset: -50%;
+    background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--b) 12%, transparent) 0 10deg, transparent 10deg 20deg);
+    opacity: 0;
+    transition: opacity 0.6s;
+    pointer-events: none;
+}
+.spinning .draw-rays,
+.landed .draw-rays {
+    opacity: 1;
+    animation: idle-spin 14s linear infinite;
+}
+.draw-reel {
+    position: relative;
+    display: inline-flex;
+    gap: 8px;
+}
+.digit {
+    display: grid;
+    place-items: center;
+    width: clamp(46px, 14vw, 92px);
+    height: clamp(64px, 19vw, 124px);
+    border-radius: var(--rs);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--fr2);
+    font-size: clamp(40px, 12vw, 88px);
+    font-variant-numeric: tabular-nums;
+}
+.digit.locked {
+    background: var(--b);
+    color: var(--bink);
+    box-shadow: 0 0 30px -4px var(--b);
+    animation: lock 0.35s cubic-bezier(0.2, 0.7, 0.2, 1.4);
+}
+@keyframes lock {
+    from {
+        transform: scale(1.25);
+    }
+}
+.draw-caption {
+    position: relative;
+    margin-top: 18px;
+    font-size: 18px;
+}
+
+/* Confetti canvas */
+.confetti {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Operators can switch motion off; visitors who ask for less motion get none. */
+[data-motion='off'] .btn-pulse,
+[data-motion='off'] .cc-badge.is-hot,
+[data-motion='off'] .hero-art,
+[data-motion='off'] .wheel-bulb,
+[data-motion='off'] .spin-promo-wheel .wheel-spin,
+[data-motion='off'] .spin-mini-wheel .wheel-spin,
+[data-motion='off'] .draw-rays {
+    animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .btn-pulse,
+    .cc-badge.is-hot,
+    .is-full .hero-art,
+    .wheel-bulb,
+    .wheel-spin,
+    .feed-track,
+    .wins-track,
+    .draw-rays {
+        animation: none !important;
+    }
+    .feed,
+    .wins-carousel {
+        overflow-x: auto;
+    }
+}
+
+/* Keep the header on one line on smaller laptops: How it works and FAQs stay in the menu and footer. */
+.hd-nav a,
+.hd-actions a,
+.hd-actions button {
+    white-space: nowrap;
+}
+@media (max-width: 1239px) {
+    .hd-nav a:nth-last-child(-n + 2) {
+        display: none;
+    }
+}

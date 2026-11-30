@@ -17,6 +17,7 @@ import {
     Eye,
     EyeOff,
     GalleryHorizontal,
+    Gift,
     GripVertical,
     Image as ImageIcon,
     ImageUp,
@@ -29,8 +30,11 @@ import {
     Paintbrush,
     PanelTop,
     Plus,
+    Radio,
     ShieldCheck,
     Smartphone,
+    Sparkles,
+    Star,
     Timer,
     Trash2,
     Trophy,
@@ -63,6 +67,15 @@ type Design = {
     ticker_scroll: boolean;
     show_wins_today: boolean;
     mobile_bar: boolean;
+    activity_toasts: boolean;
+    selling_fast: boolean;
+    motion: boolean;
+    confetti: boolean;
+    reveal_style: 'tiles' | 'scratch' | 'wheel' | 'slots';
+    daily_spin: boolean;
+    spin_prizes: { label: string; credit_pence: number; weight: number }[];
+    vip: boolean;
+    vip_tiers: { name: string; min_pence: number; perk: string }[];
     sections: Section[];
 };
 type FontOption = { value: string; label: string; family: string };
@@ -91,6 +104,9 @@ const ICONS: Record<string, LucideIcon> = {
     text: Type,
     banner: ImageIcon,
     cta: Megaphone,
+    live_feed: Radio,
+    trustpilot: Star,
+    daily_spin: Gift,
 };
 const brandPresets = ['#7c5cff', '#19d3e0', '#ff3fa4', '#b6f23c', '#ffc83d', '#ff6a2b', '#22c55e', '#3b82f6', '#ef4444', '#f5f5f5'];
 const accentPresets = ['#ffd23d', '#ff3fa4', '#19d3e0', '#b6f23c', '#ffffff', '#ff6a2b'];
@@ -181,7 +197,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
     const base = `/sites/${site.slug}`;
     const [design, setDesign] = useState<Design>(theme);
     const [saved, setSaved] = useState(JSON.stringify(theme));
-    const [tab, setTab] = useState<'sections' | 'style' | 'header'>('sections');
+    const [tab, setTab] = useState<'sections' | 'style' | 'header' | 'engage'>('sections');
     const [open, setOpen] = useState<string | null>(null);
     const [adding, setAdding] = useState(false);
     const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
@@ -405,6 +421,15 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                         <>
                                             <PanelTop className="size-3.5" />
                                             Header
+                                        </>
+                                    ),
+                                },
+                                {
+                                    value: 'engage',
+                                    label: (
+                                        <>
+                                            <Sparkles className="size-3.5" />
+                                            Engage
                                         </>
                                     ),
                                 },
@@ -804,6 +829,264 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                             ]}
                                         />
                                     </Field>
+                                </Group>
+                            </>
+                        )}
+
+                        {tab === 'engage' && (
+                            <>
+                                <Group title="Live activity" sub="Make the site feel busy, using only real entries and wins.">
+                                    <Toggle
+                                        checked={design.activity_toasts}
+                                        onChange={(v) => set('activity_toasts', v)}
+                                        label="“Just entered” pop-ups"
+                                        sub="Small pop-ups like “Jo B. entered with 10 tickets”, from real orders in the last two hours."
+                                    />
+                                    <Toggle
+                                        checked={design.selling_fast}
+                                        onChange={(v) => set('selling_fast', v)}
+                                        label="“Selling fast” badges"
+                                        sub="On competitions with 25+ tickets (or 5%) sold in the last day."
+                                    />
+                                    <p className="text-subtle text-xs">
+                                        Add the Live activity section on the Sections tab for a scrolling feed on your home page.
+                                    </p>
+                                </Group>
+                                <Group
+                                    title="Instant win reveal"
+                                    sub="How players reveal their instant wins after paying. The result is fixed at payment either way."
+                                >
+                                    <div className="grid grid-cols-2 gap-1.5">
+                                        {(
+                                            [
+                                                ['scratch', 'Scratch cards', 'Scratch the foil off each ticket'],
+                                                ['wheel', 'Prize wheel', 'Spin a wheel for each ticket'],
+                                                ['slots', 'Slot machine', 'Three reels, three trophies wins'],
+                                                ['tiles', 'Flip tiles', 'Tap to flip, or reveal all'],
+                                            ] as const
+                                        ).map(([v, l, d]) => (
+                                            <button
+                                                key={v}
+                                                type="button"
+                                                onClick={() => set('reveal_style', v)}
+                                                className={cn(
+                                                    'rounded-lg border px-3 py-2.5 text-left transition-colors',
+                                                    design.reveal_style === v
+                                                        ? 'border-primary/60 bg-primary/5'
+                                                        : 'border-border hover:border-foreground/20',
+                                                )}
+                                            >
+                                                <span className="block text-[13px] font-semibold">{l}</span>
+                                                <span className="text-subtle block text-[11.5px]">{d}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </Group>
+                                <Group title="Motion">
+                                    <Toggle
+                                        checked={design.motion}
+                                        onChange={(v) => set('motion', v)}
+                                        label="Animations"
+                                        sub="Cards that tilt and shine, pulsing buttons, bars that fill. Visitors who turn motion off on their phone never see it."
+                                    />
+                                    <Toggle
+                                        checked={design.confetti}
+                                        onChange={(v) => set('confetti', v)}
+                                        label="Confetti"
+                                        sub="On instant wins, spin prizes and live draw results."
+                                    />
+                                </Group>
+                                <Group
+                                    title="Daily free spin"
+                                    sub="Signed-in players spin once a day for free site credit. Free to play, so it’s a free prize draw."
+                                >
+                                    <Toggle
+                                        checked={design.daily_spin}
+                                        onChange={(v) => set('daily_spin', v)}
+                                        label="Daily free spin"
+                                        sub="Adds a Free spin page and menu link."
+                                    />
+                                    {design.daily_spin && (
+                                        <>
+                                            <div className="grid gap-2">
+                                                <div className="text-subtle grid grid-cols-[1fr_74px_64px_24px] gap-2 text-[11px] font-medium">
+                                                    <span>Segment</span>
+                                                    <span>Credit (£)</span>
+                                                    <span>Odds</span>
+                                                    <span />
+                                                </div>
+                                                {design.spin_prizes.map((p, i) => (
+                                                    <div key={i} className="grid grid-cols-[1fr_74px_64px_24px] items-center gap-2">
+                                                        <input
+                                                            className="field h-8 text-xs"
+                                                            maxLength={24}
+                                                            value={p.label}
+                                                            aria-label="Segment label"
+                                                            onChange={(e) =>
+                                                                set(
+                                                                    'spin_prizes',
+                                                                    design.spin_prizes.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)),
+                                                                )
+                                                            }
+                                                        />
+                                                        <input
+                                                            className="field h-8 text-xs"
+                                                            inputMode="decimal"
+                                                            aria-label="Credit in pounds"
+                                                            defaultValue={(p.credit_pence / 100).toFixed(2)}
+                                                            onBlur={(e) => {
+                                                                const pence = Math.max(
+                                                                    0,
+                                                                    Math.min(2000, Math.round(parseFloat(e.target.value || '0') * 100) || 0),
+                                                                );
+                                                                e.target.value = (pence / 100).toFixed(2);
+                                                                set(
+                                                                    'spin_prizes',
+                                                                    design.spin_prizes.map((x, j) => (j === i ? { ...x, credit_pence: pence } : x)),
+                                                                );
+                                                            }}
+                                                        />
+                                                        <input
+                                                            className="field h-8 text-xs"
+                                                            type="number"
+                                                            min={0}
+                                                            max={1000}
+                                                            aria-label="Odds weight"
+                                                            value={p.weight}
+                                                            onChange={(e) =>
+                                                                set(
+                                                                    'spin_prizes',
+                                                                    design.spin_prizes.map((x, j) =>
+                                                                        j === i ? { ...x, weight: Math.max(0, Number(e.target.value) || 0) } : x,
+                                                                    ),
+                                                                )
+                                                            }
+                                                        />
+                                                        <button
+                                                            type="button"
+                                                            className="text-subtle hover:text-[#f87171] disabled:opacity-30"
+                                                            disabled={design.spin_prizes.length <= 2}
+                                                            onClick={() =>
+                                                                set(
+                                                                    'spin_prizes',
+                                                                    design.spin_prizes.filter((_, j) => j !== i),
+                                                                )
+                                                            }
+                                                            aria-label="Remove segment"
+                                                        >
+                                                            <Trash2 className="size-4" />
+                                                        </button>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                            {design.spin_prizes.length < 12 && (
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-sm w-fit"
+                                                    onClick={() =>
+                                                        set('spin_prizes', [
+                                                            ...design.spin_prizes,
+                                                            { label: 'Try again', credit_pence: 0, weight: 10 },
+                                                        ])
+                                                    }
+                                                >
+                                                    <Plus className="size-3.5" /> Add a segment
+                                                </button>
+                                            )}
+                                            <p className="text-subtle text-xs">
+                                                Odds are relative: a segment with 40 comes up four times as often as one with 10. Up to £20 per
+                                                segment. Players see the chances on the spin page.
+                                            </p>
+                                        </>
+                                    )}
+                                </Group>
+                                <Group title="VIP levels" sub="Levels by how much someone has entered, shown on their account page.">
+                                    <Toggle checked={design.vip} onChange={(v) => set('vip', v)} label="VIP levels" />
+                                    {design.vip && (
+                                        <>
+                                            {design.vip_tiers.map((t, i) => (
+                                                <div key={i} className="border-border grid gap-1.5 rounded-lg border p-2.5">
+                                                    <div className="grid grid-cols-[1fr_96px_24px] items-center gap-2">
+                                                        <input
+                                                            className="field h-8 text-xs"
+                                                            maxLength={24}
+                                                            value={t.name}
+                                                            aria-label="Level name"
+                                                            onChange={(e) =>
+                                                                set(
+                                                                    'vip_tiers',
+                                                                    design.vip_tiers.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)),
+                                                                )
+                                                            }
+                                                        />
+                                                        <input
+                                                            className="field h-8 text-xs disabled:opacity-60"
+                                                            inputMode="decimal"
+                                                            aria-label="Spent to reach, in pounds"
+                                                            disabled={i === 0}
+                                                            defaultValue={i === 0 ? 'From £0' : (t.min_pence / 100).toFixed(0)}
+                                                            onBlur={(e) => {
+                                                                const pence = Math.max(0, Math.round(parseFloat(e.target.value || '0') * 100) || 0);
+                                                                set(
+                                                                    'vip_tiers',
+                                                                    design.vip_tiers.map((x, j) => (j === i ? { ...x, min_pence: pence } : x)),
+                                                                );
+                                                            }}
+                                                        />
+                                                        <button
+                                                            type="button"
+                                                            className="text-subtle hover:text-[#f87171] disabled:opacity-30"
+                                                            disabled={design.vip_tiers.length <= 1}
+                                                            onClick={() =>
+                                                                set(
+                                                                    'vip_tiers',
+                                                                    design.vip_tiers.filter((_, j) => j !== i),
+                                                                )
+                                                            }
+                                                            aria-label="Remove level"
+                                                        >
+                                                            <Trash2 className="size-4" />
+                                                        </button>
+                                                    </div>
+                                                    <input
+                                                        className="field h-8 text-xs"
+                                                        maxLength={140}
+                                                        placeholder="What they get"
+                                                        value={t.perk}
+                                                        aria-label="Perk"
+                                                        onChange={(e) =>
+                                                            set(
+                                                                'vip_tiers',
+                                                                design.vip_tiers.map((x, j) => (j === i ? { ...x, perk: e.target.value } : x)),
+                                                            )
+                                                        }
+                                                    />
+                                                </div>
+                                            ))}
+                                            {design.vip_tiers.length < 6 && (
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-sm w-fit"
+                                                    onClick={() =>
+                                                        set('vip_tiers', [
+                                                            ...design.vip_tiers,
+                                                            {
+                                                                name: 'New level',
+                                                                min_pence: (design.vip_tiers.at(-1)?.min_pence ?? 0) + 10000,
+                                                                perk: '',
+                                                            },
+                                                        ])
+                                                    }
+                                                >
+                                                    <Plus className="size-3.5" /> Add a level
+                                                </button>
+                                            )}
+                                            <p className="text-subtle text-xs">
+                                                The second box is how much someone has spent on entries to reach the level (£). Perks are for you to
+                                                honour; the site shows them. Each card links to spending limits.
+                                            </p>
+                                        </>
+                                    )}
                                 </Group>
                             </>
                         )}

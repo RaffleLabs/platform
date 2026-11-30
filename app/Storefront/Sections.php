@@ -18,7 +18,7 @@ final class Sections
     /** type => [name, what it is, can appear more than once, default settings] */
     public const TYPES = [
         'hero' => ['Featured slider', 'Big slides of your featured competitions at the top of the page.', false, [
-            'source' => 'featured', 'limit' => 5, 'autoplay' => true,
+            'source' => 'featured', 'limit' => 5, 'autoplay' => true, 'style' => 'full', 'video' => '', 'countdown' => true,
         ]],
         'live_stats' => ['Live wins strip', 'Instant wins today and money paid out, with a button.', false, [
             'button_label' => 'Win one now',
@@ -38,7 +38,16 @@ final class Sections
             ],
         ]],
         'winners' => ['Winners wall', 'Your latest winners and the total paid out.', false, [
-            'eyebrow' => 'Our winners', 'heading' => 'Walk of fame', 'limit' => 6, 'show_total' => true,
+            'eyebrow' => 'Our winners', 'heading' => 'Walk of fame', 'limit' => 6, 'show_total' => true, 'style' => 'carousel',
+        ]],
+        'live_feed' => ['Live activity', 'Real entries and instant wins as they happen, scrolling past.', false, [
+            'eyebrow' => 'Happening now', 'heading' => 'Live activity',
+        ]],
+        'trustpilot' => ['Trustpilot reviews', 'Your Trustpilot rating and reviews, straight from Trustpilot.', false, [
+            'eyebrow' => 'Reviews', 'heading' => 'Rated by our players', 'business_unit_id' => '', 'profile_url' => '',
+        ]],
+        'daily_spin' => ['Daily free spin', 'Invites players to spin the wheel for free site credit every day.', false, [
+            'heading' => 'Spin to win, free, every day', 'body' => 'One free spin a day for site credit. No purchase needed.', 'button_label' => 'Spin now',
         ]],
         'verified' => ['Verified draws', 'Explains how draws are verified, with your latest draw certificate.', false, [
             'eyebrow' => 'Draw night', 'heading' => 'Every winner is drawn live and verified',
@@ -73,7 +82,7 @@ final class Sections
     /** @return list<array<string, mixed>> */
     public static function defaults(): array
     {
-        return array_map(fn ($type) => self::make($type), ['hero', 'live_stats', 'competitions', 'steps', 'winners', 'verified', 'faq', 'cta']);
+        return array_map(fn ($type) => self::make($type), ['hero', 'live_stats', 'competitions', 'live_feed', 'ending_soon', 'steps', 'winners', 'verified', 'faq', 'cta']);
     }
 
     /** @return array<string, mixed> */
@@ -125,7 +134,10 @@ final class Sections
         $enum = fn (string $k, array $options) => in_array($in[$k] ?? null, $options, true) ? $in[$k] : $d[$k];
 
         return match ($type) {
-            'hero' => ['source' => $enum('source', self::HERO_SOURCES), 'limit' => $int('limit', 1, 8), 'autoplay' => $bool('autoplay')],
+            'hero' => [
+                'source' => $enum('source', self::HERO_SOURCES), 'limit' => $int('limit', 1, 8), 'autoplay' => $bool('autoplay'),
+                'style' => $enum('style', ['full', 'split']), 'video' => self::video($in['video'] ?? null), 'countdown' => $bool('countdown'),
+            ],
             'live_stats' => ['button_label' => $text('button_label', 30)],
             'competitions' => [
                 'eyebrow' => $text('eyebrow', 40), 'heading' => $text('heading', 80),
@@ -137,7 +149,17 @@ final class Sections
                 'eyebrow' => $text('eyebrow', 40), 'heading' => $text('heading', 80),
                 'items' => self::items($in['items'] ?? null, ['title' => 50, 'body' => 220], 2, 4) ?? $d['items'],
             ],
-            'winners' => ['eyebrow' => $text('eyebrow', 40), 'heading' => $text('heading', 80), 'limit' => $int('limit', 3, 12), 'show_total' => $bool('show_total')],
+            'winners' => [
+                'eyebrow' => $text('eyebrow', 40), 'heading' => $text('heading', 80), 'limit' => $int('limit', 3, 12),
+                'show_total' => $bool('show_total'), 'style' => $enum('style', ['carousel', 'wall']),
+            ],
+            'live_feed' => ['eyebrow' => $text('eyebrow', 40), 'heading' => $text('heading', 80)],
+            'trustpilot' => [
+                'eyebrow' => $text('eyebrow', 40), 'heading' => $text('heading', 80),
+                'business_unit_id' => is_string($in['business_unit_id'] ?? null) && preg_match('/^[a-f0-9]{24}$/i', trim($in['business_unit_id'])) ? strtolower(trim($in['business_unit_id'])) : '',
+                'profile_url' => self::trustpilotUrl($in['profile_url'] ?? null),
+            ],
+            'daily_spin' => ['heading' => $text('heading', 80), 'body' => $text('body', 200), 'button_label' => $text('button_label', 30)],
             'verified' => ['eyebrow' => $text('eyebrow', 40), 'heading' => $text('heading', 80)],
             'trust' => [],
             'faq' => [
@@ -182,6 +204,22 @@ final class Sections
         }
 
         return filter_var($value, FILTER_VALIDATE_URL) && str_starts_with(strtolower($value), 'https://') ? mb_substr($value, 0, 255) : '';
+    }
+
+    /** A video for the hero: an https link to an .mp4 or .webm file, or empty. */
+    public static function video(mixed $value): string
+    {
+        $value = is_string($value) ? trim($value) : '';
+
+        return filter_var($value, FILTER_VALIDATE_URL) && preg_match('#^https://[^\s]+\.(mp4|webm)(\?[^\s]*)?$#i', $value) ? mb_substr($value, 0, 500) : '';
+    }
+
+    /** The operator's Trustpilot page (https://uk.trustpilot.com/review/…), or empty. */
+    public static function trustpilotUrl(mixed $value): string
+    {
+        $value = is_string($value) ? trim($value) : '';
+
+        return preg_match('#^https://([a-z]{2}\.|www\.)?trustpilot\.com/review/[A-Za-z0-9.\-]+/?$#', $value) ? $value : '';
     }
 
     /** Only this operator's own section uploads. */
