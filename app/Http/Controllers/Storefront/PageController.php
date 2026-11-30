@@ -7,8 +7,10 @@ use App\Models\Tenant\Category;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\CompetitionPrize;
 use App\Models\Tenant\Winner;
+use App\Storefront\InfoPages;
 use App\Storefront\Listing;
 use App\Storefront\StorefrontStats;
+use App\Tenancy\CurrentOperator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -152,9 +154,14 @@ class PageController extends Controller
 
     public function info(string $page): View
     {
-        abort_unless(view()->exists("storefront.info.{$page}"), 404);
+        abort_unless(isset(InfoPages::PAGES[$page]), 404);
+        [$title, $intro] = InfoPages::PAGES[$page];
+        $operator = app(CurrentOperator::class)->get();
 
-        return view("storefront.info.{$page}");
+        return view('storefront.info.page', [
+            'slug' => $page, 'title' => $title, 'intro' => $intro,
+            'custom' => InfoPages::custom($page, $operator),
+        ]);
     }
 
     /** @return Collection<int, Listing> */

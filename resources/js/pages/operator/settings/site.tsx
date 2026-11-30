@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { type SharedData } from '@/types';
-import { Head, useForm, usePage } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { type FormEvent, type ReactNode } from 'react';
 
 type Details = {
@@ -19,8 +19,6 @@ type Details = {
     tagline: string;
     announcement: string;
     socials: Record<string, string>;
-    terms: string;
-    privacy: string;
 };
 
 function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
@@ -144,29 +142,16 @@ export default function SiteSettings({ details }: { details: Details }) {
                         ))}
                     </div>
                 </section>
-                <section className="panel grid gap-4 p-5">
-                    <h2 className="font-semibold">Legal pages</h2>
-                    <p className="text-muted-foreground text-sm">
-                        Leave these blank to use RaffleLabs’ standard wording, filled in with your details. Have your own checked by a solicitor.
-                    </p>
-                    <Field id="terms" label="Terms and conditions" error={err.terms}>
-                        <textarea
-                            id="terms"
-                            rows={8}
-                            className={area}
-                            value={form.data.terms}
-                            onChange={(e) => form.setData('terms', e.target.value)}
-                        />
-                    </Field>
-                    <Field id="privacy" label="Privacy policy" error={err.privacy}>
-                        <textarea
-                            id="privacy"
-                            rows={8}
-                            className={area}
-                            value={form.data.privacy}
-                            onChange={(e) => form.setData('privacy', e.target.value)}
-                        />
-                    </Field>
+                <section className="panel flex flex-wrap items-center justify-between gap-4 p-5">
+                    <div>
+                        <h2 className="font-semibold">Terms, privacy and other pages</h2>
+                        <p className="text-muted-foreground text-sm">
+                            Edit your terms, privacy policy, FAQs, how it works, postal entry and responsible play pages.
+                        </p>
+                    </div>
+                    <Link href={`/sites/${site.slug}/pages`} className="btn btn-sm">
+                        Edit pages
+                    </Link>
                 </section>
             </form>
         </AppLayout>

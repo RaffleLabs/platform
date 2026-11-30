@@ -30,8 +30,6 @@ class SiteDetailsController extends Controller
                 'tagline' => $theme->get('tagline'),
                 'announcement' => $theme->get('announcement'),
                 'socials' => array_merge(array_fill_keys(self::SOCIALS, ''), (array) $theme->get('socials')),
-                'terms' => $operator->theme['terms'] ?? '',
-                'privacy' => $operator->theme['privacy'] ?? '',
             ],
         ]);
     }
@@ -49,16 +47,12 @@ class SiteDetailsController extends Controller
             'announcement' => ['nullable', 'string', 'max:160'],
             'socials' => ['array'],
             'socials.*' => ['nullable', 'url:https', 'max:255'],
-            'terms' => ['nullable', 'string', 'max:60000'],
-            'privacy' => ['nullable', 'string', 'max:60000'],
         ], ['socials.*.url' => 'Use the full https:// link to your page.']);
 
         $theme = (array) ($operator->theme ?? []);
         $theme['tagline'] = $data['tagline'] ?? null;
         $theme['announcement'] = $data['announcement'] ?? '';
         $theme['socials'] = array_filter(array_intersect_key($data['socials'] ?? [], array_flip(self::SOCIALS)));
-        $theme['terms'] = $data['terms'] ?? null;
-        $theme['privacy'] = $data['privacy'] ?? null;
 
         $operator->forceFill([
             'name' => $data['name'],

@@ -3,6 +3,7 @@ import {
     BadgePercent,
     BarChart3,
     Building2,
+    FileText,
     Gauge,
     Gift,
     Globe,
@@ -54,6 +55,7 @@ export function siteSections(site: Site): NavSection[] {
             label: 'Site',
             links: [
                 { title: 'Website builder', url: `${base}/design`, icon: LayoutTemplate },
+                { title: 'Pages', url: `${base}/pages`, icon: FileText },
                 { title: 'Reports', url: `${base}/reports`, icon: BarChart3 },
                 { title: 'Settings', url: `${base}/settings/site`, icon: Settings, also: [`${base}/settings`, `${base}/categories`] },
             ],

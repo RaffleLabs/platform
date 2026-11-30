@@ -14,6 +14,7 @@ use App\Http\Controllers\Operator\DomainController;
 use App\Http\Controllers\Operator\LiveDrawStatusController;
 use App\Http\Controllers\Operator\OfferController;
 use App\Http\Controllers\Operator\OrderController as OperatorOrderController;
+use App\Http\Controllers\Operator\PagesController;
 use App\Http\Controllers\Operator\PaymentSettingsController;
 use App\Http\Controllers\Operator\ReportController;
 use App\Http\Controllers\Operator\SetupController;
@@ -148,6 +149,10 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::delete('offers/codes/{code}', [OfferController::class, 'destroy'])->name('offers.destroy');
                 Route::put('offers/referrals', [OfferController::class, 'referrals'])->name('offers.referrals');
                 Route::get('reports', [ReportController::class, 'index'])->name('reports');
+                Route::get('pages', [PagesController::class, 'index'])->name('pages');
+                Route::post('pages/preview', [PagesController::class, 'preview'])->middleware('throttle:120,1')->name('pages.preview');
+                Route::get('pages/{page}', [PagesController::class, 'edit'])->name('pages.edit');
+                Route::put('pages/{page}', [PagesController::class, 'update'])->name('pages.update');
                 Route::get('design', [DesignController::class, 'edit'])->name('design');
                 Route::post('design', [DesignController::class, 'update']); // POST: may carry a logo
                 Route::post('design/preview', [DesignController::class, 'preview'])->middleware('throttle:120,1')->name('design.preview');
