@@ -362,7 +362,7 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
             <Head title="Website builder" />
             <div className="grid h-[calc(100svh-57px)] min-h-[620px] grid-rows-[auto_1fr] lg:grid-cols-[380px_1fr] lg:grid-rows-1">
                 {/* ---------- Editor ---------- */}
-                <aside className="border-border flex min-h-0 min-w-0 flex-col overflow-hidden lg:border-r">
+                <aside aria-label="Site builder settings" className="border-border flex min-h-0 min-w-0 flex-col overflow-hidden lg:border-r">
                     <div className="border-border flex items-center justify-between gap-3 border-b px-4 py-3">
                         <div>
                             <h1 className="font-display text-[19px] leading-6 font-bold">Website builder</h1>

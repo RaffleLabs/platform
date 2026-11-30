@@ -5,7 +5,7 @@
             <h2 class="hf" style="font-size:clamp(26px,3.6vw,40px)">{{ $s['heading'] }}</h2>
             <p class="mu" style="max-width:520px">Entries are sealed when a competition closes. The winning number comes from a public random source nobody controls, and every draw comes with a certificate you can check yourself.</p>
             @if ($nextLive)
-                <div class="countdown" data-countdown="{{ $nextLive->closesIso() }}" aria-label="Time to the next live draw" style="max-width:420px">
+                <div class="countdown" data-countdown="{{ $nextLive->closesIso() }}" role="timer" aria-label="Time to the next live draw" style="max-width:420px">
                     @foreach (['d' => 'Days', 'h' => 'Hrs', 'm' => 'Mins', 's' => 'Secs'] as $u => $label)
                         <div><b class="hf" data-unit="{{ $u }}">00</b><span>{{ $label }}</span></div>
                     @endforeach

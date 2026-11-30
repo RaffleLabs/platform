@@ -587,7 +587,9 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                                     <th className="w-[110px]">Value</th>
                                                     <th className="w-[80px]">Qty</th>
                                                     <th className="w-[90px] text-right">Cost</th>
-                                                    <th className="w-10" />
+                                                    <th className="w-10">
+                                                        <span className="sr-only">Actions</span>
+                                                    </th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -845,7 +847,10 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                         </div>
 
                         {/* Preview, profit and checks */}
-                        <aside className="flex flex-col gap-4 lg:col-start-2 xl:sticky xl:top-[76px] xl:col-start-auto">
+                        <aside
+                            aria-label="Image and summary"
+                            className="flex flex-col gap-4 lg:col-start-2 xl:sticky xl:top-[76px] xl:col-start-auto"
+                        >
                             <div className="panel overflow-hidden p-2.5">
                                 <label className="group relative block aspect-[4/3] cursor-pointer overflow-hidden rounded-[10px]">
                                     {preview ? (

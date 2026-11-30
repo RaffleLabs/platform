@@ -171,7 +171,9 @@ export default function CompetitionsIndex({ competitions, tab, counts, search }:
                                         <th className="w-[22%]">Sold</th>
                                         <th>Ends / draws</th>
                                         <th className="text-right">Turnover</th>
-                                        <th className="w-24" />
+                                        <th className="w-24">
+                                            <span className="sr-only">Actions</span>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody className="stagger">

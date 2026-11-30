@@ -57,7 +57,7 @@
                 @if (in_array($listing->status(), ['live', 'sold_out', 'scheduled'], true))
                     <div class="cp-box">
                         <div class="row between cp-box-head"><span class="sh-eyebrow"><x-sf.icon name="star" :size="12" />{{ $listing->status() === 'scheduled' ? 'Opens soon' : 'Entries close in' }}</span><span class="mu">{{ \App\Support\LocalTime::human($c->closes_at) }}</span></div>
-                        <div class="countdown" data-countdown="{{ $listing->closesIso() }}" aria-label="Time left to enter">
+                        <div class="countdown" data-countdown="{{ $listing->closesIso() }}" role="timer" aria-label="Time left to enter">
                             @foreach (['d' => 'Days', 'h' => 'Hours', 'm' => 'Mins', 's' => 'Secs'] as $u => $label)
                                 <div><b class="hf" data-unit="{{ $u }}">00</b><span>{{ $label }}</span></div>
                             @endforeach

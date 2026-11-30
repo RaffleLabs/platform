@@ -177,7 +177,7 @@ export default function Overview({ dashboard, firstName }: Props) {
                     {dashboard.top.length === 0 ? (
                         <EmptyState title="No operators yet" body="Sites appear here once they sign up." />
                     ) : (
-                        <div className="overflow-x-auto">
+                        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Sales by site">
                             <table className="tbl">
                                 <thead>
                                     <tr>
@@ -186,7 +186,9 @@ export default function Overview({ dashboard, firstName }: Props) {
                                         <th className="text-right">Sales (30d)</th>
                                         <th className="text-right">Growth</th>
                                         <th>Status</th>
-                                        <th />
+                                        <th>
+                                            <span className="sr-only">Actions</span>
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>

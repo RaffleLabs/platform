@@ -64,6 +64,7 @@ export function Shell({ children, breadcrumbs = [] }: { children: ReactNode; bre
         <div className="bg-background text-foreground flex min-h-svh">
             {/* Desktop sidebar */}
             <aside
+                aria-label="Sidebar"
                 className={cn(
                     'bg-sidebar border-sidebar-border sticky top-0 hidden h-svh flex-none border-r transition-[width] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] lg:block',
                     collapsed ? 'w-[68px]' : 'w-[236px]',
@@ -161,7 +162,9 @@ function Sidebar({
                 {!collapsed && (
                     <>
                         <span className="flex-1 text-left">Search</span>
-                        <kbd className="kbd">⌘K</kbd>
+                        <kbd className="kbd" aria-hidden="true">
+                            ⌘K
+                        </kbd>
                     </>
                 )}
             </button>
@@ -244,7 +247,7 @@ function SiteSwitcher({ collapsed }: { collapsed: boolean }) {
                         'border-foreground/10 bg-popover hover:bg-hover mb-2 flex h-11 items-center gap-2.5 rounded-[9px] border px-2 text-left shadow-[inset_0_1px_0_rgba(255,255,255,.04)] transition-colors',
                         collapsed && 'justify-center px-0',
                     )}
-                    aria-label="Switch site"
+                    aria-label={collapsed ? `${site.name}: switch site` : undefined}
                 >
                     <span
                         className="grid size-[26px] flex-none place-items-center rounded-[7px] text-xs font-extrabold text-[#0b0d10]"
@@ -259,6 +262,7 @@ function SiteSwitcher({ collapsed }: { collapsed: boolean }) {
                                 <span className="text-subtle block truncate text-[11px]">
                                     {site.plan ? `${site.plan} plan` : statusLabel(site.status)}
                                 </span>
+                                <span className="sr-only">(switch site)</span>
                             </span>
                             <ChevronsUpDown className="text-subtle size-3.5 flex-none" />
                         </>

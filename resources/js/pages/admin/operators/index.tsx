@@ -263,7 +263,9 @@ export default function OperatorsIndex({
                                 <th className="text-right">Sales (30 days)</th>
                                 <th className="text-right">Team</th>
                                 <th>Joined</th>
-                                <th className="w-10" />
+                                <th className="w-10">
+                                    <span className="sr-only">Actions</span>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>

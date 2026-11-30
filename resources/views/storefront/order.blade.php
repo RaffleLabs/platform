@@ -53,7 +53,7 @@
                                     <p class="mu" style="font-size:12px">Results were fixed when you paid. The reveal just shows them.</p>
                                 </div>
                             @endif
-                            <div class="tickets" aria-label="Your ticket numbers">
+                            <div class="tickets" role="group" aria-label="Your ticket numbers">
                                 @foreach ($item['entries'] as $e)
                                     <span @class(['ticket', 'won' => $e['won'] === true, 'lost' => $e['won'] === false])>#{{ $e['ticket'] }}@if ($e['won']) · {{ $e['prize']['name'] }}@endif</span>
                                 @endforeach

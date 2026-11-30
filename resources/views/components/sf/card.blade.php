@@ -1,4 +1,4 @@
-@props(['listing'])
+@props(['listing', 'level' => 3])
 @php
     $c = $listing->competition;
     $ending = \App\Storefront\Listing::isEndingSoon($listing);
@@ -30,7 +30,7 @@
                 <span class="cc-chip"><x-sf.icon name="bolt" :size="12" />{{ number_format($listing->instantWinCount()) }} <span class="hide-xs">instant wins</span></span>
             @endif
         </div>
-        <h3 class="hf cc-title"><a href="{{ $listing->url() }}">{{ $c->title }}</a></h3>
+        <h{{ $level }} class="hf cc-title"><a href="{{ $listing->url() }}">{{ $c->title }}</a></h{{ $level }}>
         @if ($endPrize)
             <p class="cc-plus"><x-sf.icon name="star" :size="12" />Plus {{ $endPrize->value_pence ? \App\Pricing\Money::format($endPrize->value_pence).' ' : '' }}end prize</p>
         @endif

@@ -48,7 +48,6 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                             type="email"
                             required
                             autoFocus
-                            tabIndex={1}
                             autoComplete="email"
                             value={data.email}
                             onChange={(e) => setData('email', e.target.value)}
@@ -61,7 +60,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         <div className="flex items-center">
                             <Label htmlFor="password">Password</Label>
                             {canResetPassword && (
-                                <TextLink href={route('password.request')} className="ml-auto text-sm" tabIndex={5}>
+                                <TextLink href={route('password.request')} className="ml-auto text-sm">
                                     Forgot password?
                                 </TextLink>
                             )}
@@ -70,7 +69,6 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                             id="password"
                             type="password"
                             required
-                            tabIndex={2}
                             autoComplete="current-password"
                             value={data.password}
                             onChange={(e) => setData('password', e.target.value)}
@@ -80,27 +78,18 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     </div>
 
                     <div className="flex items-center space-x-3">
-                        <Checkbox
-                            id="remember"
-                            name="remember"
-                            tabIndex={3}
-                            checked={data.remember}
-                            onCheckedChange={(v) => setData('remember', v === true)}
-                        />
+                        <Checkbox id="remember" name="remember" checked={data.remember} onCheckedChange={(v) => setData('remember', v === true)} />
                         <Label htmlFor="remember">Keep me logged in</Label>
                     </div>
 
-                    <Button type="submit" size="lg" className="mt-2 h-11 w-full text-[15px]" tabIndex={4} disabled={processing}>
+                    <Button type="submit" size="lg" className="mt-2 h-11 w-full text-[15px]" disabled={processing}>
                         {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
                         Log in
                     </Button>
                 </div>
 
                 <div className="text-muted-foreground text-sm">
-                    New to RaffleLabs?{' '}
-                    <TextLink href={route('register')} tabIndex={5}>
-                        Start building free
-                    </TextLink>
+                    New to RaffleLabs? <TextLink href={route('register')}>Start building free</TextLink>
                 </div>
             </form>
 

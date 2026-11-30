@@ -506,6 +506,17 @@ button {
 .footer-cols li + li {
     margin-top: 8px;
 }
+/* Bigger tap targets for footer links on touch screens. */
+@media (pointer: coarse) {
+    .footer-cols li + li {
+        margin-top: 0;
+    }
+    .footer-cols a,
+    .footer-cols button {
+        display: inline-block;
+        padding: 6px 0;
+    }
+}
 .footer-base {
     border-top: 1px solid var(--fr);
     padding: 18px 0 26px;
@@ -2469,7 +2480,7 @@ a:hover .art-text {
     justify-content: center;
     gap: 8px;
     padding: 8px;
-    background: var(--bad);
+    background: #d0193f;
     color: #fff;
     font-size: 11px;
     font-weight: 800;
@@ -3636,7 +3647,7 @@ a.banner:hover img {
     box-shadow: 0 0 24px -8px var(--b);
 }
 .tix button.on span {
-    color: color-mix(in srgb, var(--bink) 72%, transparent);
+    color: color-mix(in srgb, var(--bink) 88%, transparent);
 }
 .cp-box .qty {
     grid-template-columns: 52px 1fr 52px;

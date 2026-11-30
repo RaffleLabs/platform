@@ -79,7 +79,9 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                                 <th>Offer</th>
                                 <th>Used</th>
                                 <th>Given away</th>
-                                <th className="p-3" />
+                                <th className="p-3">
+                                    <span className="sr-only">Actions</span>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>

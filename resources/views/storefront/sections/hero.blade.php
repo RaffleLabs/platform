@@ -24,7 +24,7 @@
                             <h2 class="hf hero-title">@if (count($words) > 1){{ implode(' ', array_slice($words, 0, -1)) }} <span class="bc">{{ end($words) }}</span>@else{{ $c->title }}@endif</h2>
                             @if ($c->subtitle)<p class="hero-sub">{{ $c->subtitle }}</p>@endif
                             @if ($full && ($s['countdown'] ?? true) && $l->closesIso())
-                                <div class="countdown hero-count" data-countdown="{{ $l->closesIso() }}" aria-label="Time left to enter">
+                                <div class="countdown hero-count" data-countdown="{{ $l->closesIso() }}" role="timer" aria-label="Time left to enter">
                                     @foreach (['d' => 'Days', 'h' => 'Hours', 'm' => 'Mins', 's' => 'Secs'] as $u => $label)
                                         <div><b class="hf" data-unit="{{ $u }}">00</b><span>{{ $label }}</span></div>
                                     @endforeach

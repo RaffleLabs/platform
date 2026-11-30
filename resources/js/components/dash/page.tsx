@@ -70,7 +70,7 @@ export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; ti
                     {icon}
                 </div>
             )}
-            <h3 className="text-[15px] font-semibold">{title}</h3>
+            <h2 className="text-[15px] font-semibold">{title}</h2>
             {body && <p className="text-muted-foreground mt-1.5 max-w-sm text-[13px] leading-5">{body}</p>}
             {action && <div className="mt-5">{action}</div>}
         </div>

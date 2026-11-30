@@ -26,7 +26,7 @@ const POINTS = [
  */
 export default function AuthSimpleLayout({ children, title, description }: AuthLayoutProps) {
     return (
-        <div className="bg-background grid min-h-svh lg:grid-cols-2">
+        <main className="bg-background grid min-h-svh lg:grid-cols-2">
             <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-[110px]">
                 <div className="rise mx-auto w-full max-w-[500px] lg:mx-0">
                     <Link href={route('home')} className="inline-block">
@@ -48,7 +48,7 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                             <span className="size-2.5 rounded-full bg-white/10" />
                             <span className="size-2.5 rounded-full bg-white/10" />
                             <span className="size-2.5 rounded-full bg-white/10" />
-                            <span className="bg-foreground/[.04] mx-auto rounded-md px-3 py-0.5 font-mono text-[11px] text-white/40">
+                            <span className="bg-foreground/[.04] mx-auto rounded-md px-3 py-0.5 font-mono text-[11px] text-white/60">
                                 yourcomps.co.uk
                             </span>
                         </div>
@@ -92,7 +92,7 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                                         <div className="mt-2 flex items-center justify-between">
                                             <span className="text-[12px] font-bold text-[#b9a8ff]">
                                                 {c.price}
-                                                <span className="text-[9px] font-normal text-white/40"> / entry</span>
+                                                <span className="text-[9px] font-normal text-white/60"> / entry</span>
                                             </span>
                                             <span className="rounded bg-[#7c5cff] px-2 py-0.5 text-[9px] font-semibold text-white">Enter</span>
                                         </div>
@@ -113,6 +113,6 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
     );
 }

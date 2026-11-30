@@ -34,16 +34,16 @@
      @if ($previewing) data-preview-from="{{ config('platform.app_host') }}" data-preview-token="{{ $previewToken }}" data-site-name="{{ $operator->name }}" @endif>
     <a href="#main" class="sr-only">Skip to content</a>
     @if ($previewing)
-        <div class="announce" style="background:#111;color:#fff">Design preview: only you can see this</div>
+        <div class="announce" role="region" aria-label="Site notice" style="background:#111;color:#fff">Design preview: only you can see this</div>
     @elseif ($operator->status === 'onboarding')
-        <div class="announce" style="background:#111;color:#fff">Preview: this site isn’t live yet.</div>
+        <div class="announce" role="region" aria-label="Site notice" style="background:#111;color:#fff">Preview: this site isn’t live yet.</div>
     @endif
     @if ($operator->payment_provider === 'test')
-        <div class="announce" style="background:#f59e0b;color:#111">Test mode: payments are simulated and no money is taken.</div>
+        <div class="announce" role="region" aria-label="Site notice" style="background:#f59e0b;color:#111">Test mode: payments are simulated and no money is taken.</div>
     @endif
 
     @if ($ticker)
-        <div @class(['ticker', 'is-scrolling' => $theme->get('ticker_scroll') && (count($ticker) > 1 || mb_strlen($ticker[0]) > 40)]) aria-label="Announcements">
+        <div @class(['ticker', 'is-scrolling' => $theme->get('ticker_scroll') && (count($ticker) > 1 || mb_strlen($ticker[0]) > 40)]) role="region" aria-label="Announcements">
             <div class="ticker-track">
                 @foreach ($theme->get('ticker_scroll') ? [0, 1] : [0] as $copy)
                     <div class="ticker-set" @if ($copy) aria-hidden="true" @endif>
@@ -170,7 +170,7 @@
     @endif
 
     @if ($theme->get('activity_toasts') && ! $previewing)
-        <div class="toasts" data-activity="{{ url('/activity') }}" aria-live="polite" aria-label="Recent activity"></div>
+        <div class="toasts" data-activity="{{ url('/activity') }}" role="region" aria-live="polite" aria-label="Recent activity"></div>
     @endif
 
     @if ($theme->get('mobile_bar'))

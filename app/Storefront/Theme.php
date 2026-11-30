@@ -317,9 +317,24 @@ final class Theme
         if (! preg_match('/^[0-9a-f]{6}$/i', $h)) {
             return '#ffffff';
         }
-        [$r, $g, $b] = array_map(fn ($i) => hexdec(substr($h, $i, 2)) / 255, [0, 2, 4]);
+        // WCAG contrast: keep white text whenever it's readable (4.5:1), otherwise use whichever reads better.
+        $l = self::luminance($h);
+        $onWhite = 1.05 / ($l + 0.05);
+        $onDark = ($l + 0.05) / (self::luminance('05070a') + 0.05);
 
-        return (0.2126 * $r + 0.7152 * $g + 0.0722 * $b) > 0.55 ? '#05070a' : '#ffffff';
+        return $onWhite >= 4.5 || $onWhite >= $onDark ? '#ffffff' : '#05070a';
+    }
+
+    /** WCAG relative luminance of a six-digit hex colour. */
+    private static function luminance(string $hex): float
+    {
+        [$r, $g, $b] = array_map(function ($i) use ($hex) {
+            $c = hexdec(substr($hex, $i, 2)) / 255;
+
+            return $c <= 0.04045 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4;
+        }, [0, 2, 4]);
+
+        return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
     }
 
     public static function isColour(mixed $value): bool

@@ -28,7 +28,7 @@
         @else
             <div class="grid-cards" data-search-list>
                 @foreach ($listings as $i => $l)
-                    <div data-in style="--d:{{ min($i, 7) * 0.05 }}s" data-search-text="{{ \Illuminate\Support\Str::lower($l->competition->title.' '.($l->topPrize()?->name ?? '')) }}"><x-sf.card :listing="$l" /></div>
+                    <div data-in style="--d:{{ min($i, 7) * 0.05 }}s" data-search-text="{{ \Illuminate\Support\Str::lower($l->competition->title.' '.($l->topPrize()?->name ?? '')) }}"><x-sf.card :listing="$l" :level="2" /></div>
                 @endforeach
             </div>
             <p class="mu" style="text-align:center;padding:40px 0" data-search-empty hidden>No competitions match that search.</p>
