@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { BadgeCheck, Sparkles, Zap } from 'lucide-react';
 
 interface AuthLayoutProps {
@@ -25,6 +25,7 @@ const POINTS = [
  * The preview is decoration only, so it is hidden from screen readers and from small screens.
  */
 export default function AuthSimpleLayout({ children, title, description }: AuthLayoutProps) {
+    const expired = (usePage().props as { errors?: Record<string, string> }).errors?.session;
     return (
         <main className="bg-background grid min-h-svh lg:grid-cols-2">
             <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-[110px]">
@@ -34,6 +35,11 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                     </Link>
                     <h1 className="font-display mt-12 text-[34px] leading-[1.1] font-bold tracking-[-0.02em] sm:text-[38px]">{title}</h1>
                     {description && <p className="text-muted-foreground mt-3 text-[15px]">{description}</p>}
+                    {expired && (
+                        <div role="alert" className="mt-6 rounded-[10px] border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">
+                            {expired}
+                        </div>
+                    )}
                     <div className="mt-8">{children}</div>
                 </div>
             </div>

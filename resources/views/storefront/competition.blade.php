@@ -155,6 +155,12 @@
                         @endforelse
                         <a href="{{ url('/verify/'.$c->verity_ref) }}" class="btn btn-block"><x-sf.icon name="shield" :size="16" />Check the draw</a>
                     </div>
+                @elseif ($listing->status() === 'paused')
+                    <div class="notice">Entries are paused for now. Check back soon.</div>
+                @elseif ($listing->status() === 'void')
+                    <div class="notice">This competition closed with no entries, so there was no draw.</div>
+                @elseif ($listing->status() === 'carried')
+                    <div class="notice">This competition didn’t reach its minimum, so every entry has moved into the next round.</div>
                 @else
                     <div class="notice">Entries are closed. The winner is drawn in a moment.</div>
                 @endif

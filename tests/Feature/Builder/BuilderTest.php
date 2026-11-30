@@ -71,7 +71,7 @@ class BuilderTest extends StorefrontTestCase
         $other = $this->makeOperator(['name' => 'Vault Nine', 'slug' => 'vaultnine']);
         $url = $this->actingAs($this->owner)->postJson('/sites/northstar/design/preview', ['design' => json_encode(['brand' => '#19d3e0'])])->json('url');
         $this->get('http://vaultnine.rafflelabs.test/?sf_preview='.substr($url, -40))->assertOk()->assertDontSee('--b:#19d3e0', false);
-        $this->actingAs($this->owner)->postJson('/sites/vaultnine/design/preview', ['design' => '{}'])->assertNotFound();
+        $this->actingAs($this->owner)->postJson('http://'.config('platform.app_host').'/sites/vaultnine/design/preview', ['design' => '{}'])->assertForbidden();
         $this->assertNotNull($other);
     }
 

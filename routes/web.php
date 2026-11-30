@@ -259,4 +259,7 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::post('account/break', [AccountController::class, 'takeABreak'])->name('account.break');
         Route::post('spin', [EngageController::class, 'spin'])->middleware('throttle:10,1')->name('spin.go');
     });
+
+    // Unknown addresses on an operator's site get the site's own "page not found".
+    Route::fallback(fn () => abort(404))->name('fallback');
 });

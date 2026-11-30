@@ -6,6 +6,7 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\KeepOutOfSearch;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use App\Http\Middleware\SecurityHeaders;
+use App\Tenancy\CurrentOperator;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -13,6 +14,8 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
+use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -43,5 +46,25 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: ['payments/cashflows']);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // A form left open until its session expired: go back to it with what was typed, rather than "Page Expired".
+        $exceptions->render(function (HttpException $e, Request $request) {
+            if ($e->getStatusCode() !== 419 || ($request->expectsJson() && ! $request->header('X-Inertia'))) {
+                return null;
+            }
+            $message = 'That page timed out, so nothing was sent. Please try again.';
+
+            return back()->withInput($request->except(['password', 'password_confirmation', 'current_password', '_token']))
+                ->withErrors(['session' => $message])->with('error', $message);
+        });
+        // On an operator's site, a missing page keeps the site's own look, with a way back to its competitions.
+        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
+            if ($request->expectsJson() || ! app(CurrentOperator::class)->has()) {
+                return null;
+            }
+            try {
+                return response()->view('storefront.not-found', [], 404);
+            } catch (Throwable) {
+                return null;
+            }
+        });
     })->create();

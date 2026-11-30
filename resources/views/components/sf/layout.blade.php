@@ -113,6 +113,9 @@
     </div>
 
     <main id="main">
+        @if (session('error'))
+            <div class="w" style="margin-top:20px"><div class="notice bad" role="alert">{{ session('error') }}</div></div>
+        @endif
         @if (session('status'))
             <div class="w" style="margin-top:20px"><div class="notice ok" role="status">{{ session('status') }}</div></div>
         @endif

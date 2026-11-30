@@ -580,6 +580,8 @@
 
     /* Tables */
     table.tbl {
+        /* Keeps screen-reader-only header text inside the scrolling table on small screens. */
+        position: relative;
         width: 100%;
         border-collapse: collapse;
         font-size: 13px;

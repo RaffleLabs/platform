@@ -14,9 +14,9 @@ export function Flash() {
                     {flash.success}
                 </div>
             )}
-            {errors?.competition && (
+            {(errors?.competition || errors?.session) && (
                 <div role="alert" className="rise rounded-[10px] border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">
-                    {errors.competition}
+                    {errors.competition ?? errors.session}
                 </div>
             )}
         </>
