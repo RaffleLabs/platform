@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Operator;
 
 use App\Http\Controllers\Controller;
+use App\Media\Uploads;
 use App\Models\Operator;
 use App\Models\Tenant\Category;
 use App\Storefront\Sections;
@@ -74,7 +75,7 @@ class DesignController extends Controller
             if (! empty($theme['logo_path'])) {
                 $disk->delete($theme['logo_path']);
             }
-            $theme['logo_path'] = $request->hasFile('logo') ? $request->file('logo')->store("operators/{$operator->id}/brand", config('platform.media_disk')) : null;
+            $theme['logo_path'] = $request->hasFile('logo') ? Uploads::image($request->file('logo'), "operators/{$operator->id}/brand", 800) : null;
         }
         $operator->forceFill(['theme' => $theme])->save();
 
@@ -95,7 +96,7 @@ class DesignController extends Controller
     public function media(Request $request, Operator $operator): JsonResponse
     {
         $request->validate(['image' => ['required', 'image', 'mimes:png,jpg,jpeg,webp,gif', 'max:4096']]);
-        $path = $request->file('image')->store("operators/{$operator->id}/sections", config('platform.media_disk'));
+        $path = Uploads::image($request->file('image'), "operators/{$operator->id}/sections", 2000);
 
         return response()->json(['path' => $path, 'url' => Storage::disk(config('platform.media_disk'))->url($path)]);
     }

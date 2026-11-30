@@ -62,8 +62,17 @@ class User extends Authenticatable
         return $this->belongsToMany(Operator::class)->withPivot('role')->withTimestamps();
     }
 
+    /** Looked up once per request (a page checks it several times). */
     public function roleAt(Operator $operator): ?string
     {
-        return $this->operators()->whereKey($operator->id)->first()?->pivot->role;
+        $key = "role-at:{$this->id}:{$operator->id}";
+        $bag = app()->bound('request') ? request()->attributes : null;
+        if ($bag?->has($key)) {
+            return $bag->get($key);
+        }
+        $role = $this->operators()->whereKey($operator->id)->first()?->pivot->role;
+        $bag?->set($key, $role);
+
+        return $role;
     }
 }

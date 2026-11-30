@@ -65,20 +65,33 @@ final class Dashboard
         $monthTakings = $takings($monthStart, $this->now);
         $monthPrizes = (int) Winner::whereBetween('won_at', [$monthStart->utc(), $this->now->utc()])->where('claim_status', '!=', 'forfeited')->sum('prize_value_pence');
 
-        $spark = function (callable $metric): array {
-            $points = [];
-            for ($i = 13; $i >= 0; $i--) {
-                $day = $this->now->startOfDay()->subDays($i);
-                $points[] = $metric($day, $day->endOfDay());
+        // Fourteen days of sparkline points per metric, from one query each rather than one per day.
+        $from = $this->now->startOfDay()->subDays(13);
+        $zone = $this->now->getTimezone();
+        $days = [];
+        for ($i = 0; $i < 14; $i++) {
+            $days[$from->addDays($i)->format('Y-m-d')] = 0;
+        }
+        $sparks = ['takings' => $days, 'orders' => $days, 'customers' => $days];
+        foreach (Order::where('status', 'fulfilled')->where('created_at', '>=', $from->utc())->toBase()->select(['created_at', 'subtotal_pence', 'discount_pence'])->cursor() as $o) {
+            $key = CarbonImmutable::parse($o->created_at, 'UTC')->setTimezone($zone)->format('Y-m-d');
+            if (isset($days[$key])) {
+                $sparks['takings'][$key] += (int) $o->subtotal_pence - (int) $o->discount_pence;
+                $sparks['orders'][$key]++;
             }
-
-            return $points;
-        };
+        }
+        foreach (Customer::where('created_at', '>=', $from->utc())->toBase()->select(['created_at'])->cursor() as $c) {
+            $key = CarbonImmutable::parse($c->created_at, 'UTC')->setTimezone($zone)->format('Y-m-d');
+            if (isset($days[$key])) {
+                $sparks['customers'][$key]++;
+            }
+        }
+        $spark = fn (string $metric): array => array_values($sparks[$metric]);
 
         return [
-            $this->kpi('takings', 'Takings today', $takings($today, $soFar), $takings($lastWeek, $sameTimeLastWeek), "vs last {$dayName}", true, $spark($takings)),
-            $this->kpi('orders', 'Orders', $orders($today, $soFar), $orders($lastWeek, $sameTimeLastWeek), "vs last {$dayName}", false, $spark($orders)),
-            $this->kpi('customers', 'New customers', $customers($today, $soFar), $customers($lastWeek, $sameTimeLastWeek), "vs last {$dayName}", false, $spark($customers)),
+            $this->kpi('takings', 'Takings today', $takings($today, $soFar), $takings($lastWeek, $sameTimeLastWeek), "vs last {$dayName}", true, $spark('takings')),
+            $this->kpi('orders', 'Orders', $orders($today, $soFar), $orders($lastWeek, $sameTimeLastWeek), "vs last {$dayName}", false, $spark('orders')),
+            $this->kpi('customers', 'New customers', $customers($today, $soFar), $customers($lastWeek, $sameTimeLastWeek), "vs last {$dayName}", false, $spark('customers')),
             [
                 'key' => 'profit',
                 'label' => 'Profit this month',

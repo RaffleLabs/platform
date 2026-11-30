@@ -65,7 +65,24 @@ class Operator extends Model
     /** The address the site is served on: its verified primary domain, or the free address. */
     public function primaryHost(): string
     {
-        return $this->domains()->whereNotNull('verified_at')->orderByDesc('is_primary')->value('host') ?? $this->freeHost();
+        return $this->primaryHost ??= $this->domains()->whereNotNull('verified_at')->orderByDesc('is_primary')->value('host') ?? $this->freeHost();
+    }
+
+    /** Looked up once per request; cleared by refresh() and when domains change. */
+    private ?string $primaryHost = null;
+
+    public function refresh()
+    {
+        $this->primaryHost = null;
+
+        return parent::refresh();
+    }
+
+    public function forgetPrimaryHost(): static
+    {
+        $this->primaryHost = null;
+
+        return $this;
     }
 
     /** A link to the operator's site: url('/competitions/x'). */

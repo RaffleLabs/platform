@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Operator;
 use App\Competitions\CompetitionPresenter;
 use App\Competitions\PublishCompetition;
 use App\Http\Controllers\Controller;
+use App\Media\Uploads;
 use App\Models\Operator;
 use App\Models\Tenant\Category;
 use App\Models\Tenant\Competition;
@@ -362,7 +363,7 @@ class CompetitionController extends Controller
         }
         $disk = Storage::disk(config('platform.media_disk'));
         $old = $competition->image_path;
-        $path = $request->file('image')->store("operators/{$operator->id}/competitions", config('platform.media_disk'));
+        $path = Uploads::image($request->file('image'), "operators/{$operator->id}/competitions", 1600);
         $competition->forceFill(['image_path' => $path])->save();
         if ($old) {
             $disk->delete($old);

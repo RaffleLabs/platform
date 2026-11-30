@@ -18,14 +18,15 @@ class PagesController extends Controller
 {
     public function index(Operator $operator): Response
     {
-        $saved = Page::pluck('updated_at', 'slug');
+        $saved = Page::whereNotNull('body')->where('body', '!=', '')->pluck('updated_at', 'slug');
+        $base = $operator->url();
 
         return Inertia::render('operator/pages/index', [
             'pages' => collect(InfoPages::PAGES)->map(fn ($p, $slug) => [
                 'slug' => $slug, 'title' => $p[0], 'about' => $p[2],
-                'custom' => InfoPages::custom($slug, $operator) !== null,
+                'custom' => $saved->has($slug) || (in_array($slug, ['terms', 'privacy'], true) && trim((string) (($operator->theme ?? [])[$slug] ?? '')) !== ''),
                 'updated_at' => ($at = $saved->get($slug)) ? Carbon::parse($at)->toIso8601String() : null,
-                'url' => $operator->url().'/'.$slug,
+                'url' => rtrim($base, '/').'/'.$slug,
             ])->values(),
         ]);
     }
@@ -39,7 +40,7 @@ class PagesController extends Controller
                 'slug' => $page, 'title' => InfoPages::PAGES[$page][0], 'about' => InfoPages::PAGES[$page][2],
                 'body' => InfoPages::custom($page, $operator),
                 'standard' => InfoPages::standardMarkdown($page, $operator),
-                'url' => $operator->url().'/'.$page,
+                'url' => $operator->url($page),
             ],
         ]);
     }
