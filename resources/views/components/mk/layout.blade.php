@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
     <script>document.documentElement.classList.add('js');setTimeout(function(){if(window.mkReady)return;document.querySelectorAll('[data-in]').forEach(function(e){e.classList.add('in')})},2500)</script>
     @vite(['resources/css/marketing.css', 'resources/js/marketing.ts'])
+    @stack('head')
     <script type="application/ld+json">{!! \App\Marketing\MarketingContent::jsonLd($graph) !!}</script>
 </head>
 <body>

@@ -40,6 +40,12 @@ class MarketingController extends Controller
         return view('marketing.'.self::PAGES[$path], ['path' => $path]);
     }
 
+    /** Every instant-win game, playable with sample results (resources/js/games-showcase.tsx). */
+    public function games(): View
+    {
+        return view('marketing.games', ['path' => '/games/']);
+    }
+
     public function caseStudy(string $slug): View
     {
         $study = $this->content->get("portfolio.{$slug}");
