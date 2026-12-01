@@ -67,7 +67,7 @@ class MarketingSiteTest extends TestCase
 
     public function test_new_pages_are_served(): void
     {
-        foreach (['/platform/', '/verity/', '/migrate-from-rafflex/', '/portfolio/vaultnine/'] as $path) {
+        foreach (['/platform/', '/verity/', '/migrate/', '/compare/', '/guides/', '/portfolio/vaultnine/'] as $path) {
             $this->browse(self::BASE.$path)->assertOk();
         }
         $this->browse(self::BASE.'/portfolio/not-a-site/')->assertNotFound();

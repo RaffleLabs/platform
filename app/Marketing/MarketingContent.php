@@ -3,6 +3,7 @@
 namespace App\Marketing;
 
 use App\Pricing\Catalog;
+use Illuminate\Support\HtmlString;
 
 /** The website's words (resources/content/marketing.php) with today's prices filled in from the catalogue. */
 class MarketingContent
@@ -16,6 +17,48 @@ class MarketingContent
         $value = require resource_path('content/marketing.php');
 
         return $this->fill(data_get($value, $key));
+    }
+
+    /** Moving to RaffleLabs (resources/content/migrations.php), with today's prices filled in. */
+    public function migrations(?string $key = null): mixed
+    {
+        $value = require resource_path('content/migrations.php');
+
+        return $this->fill($key === null ? $value : data_get($value, $key));
+    }
+
+    /** Guides (resources/content/guides.php): slug => title, description, dates and sections. */
+    public function guides(?string $slug = null): mixed
+    {
+        $value = require resource_path('content/guides.php');
+
+        return $this->fill($slug === null ? $value : ($value[$slug] ?? null));
+    }
+
+    /**
+     * Monthly fees (pence, including VAT at 20%) at each order volume: RaffleLabs from the catalogue, others as published.
+     *
+     * @return array{volumes: list<int>, rows: list<array{label: string, ours: bool, costs: list<int>}>}
+     */
+    public function feeTable(): array
+    {
+        $compare = $this->migrations('compare');
+        $gross = fn (int $pence, ?string $vat) => $vat === 'ex' ? (int) round($pence * 1.2) : $pence;
+        $plan = $this->plan();
+        $vat = $this->catalog()['vat_inclusive'] ? 'inc' : 'ex';
+        $models = [];
+        if ($plan && $plan['monthly_price_pence'] !== null && $plan['per_order_fee_pence'] !== null) {
+            $models[] = ['label' => 'RaffleLabs', 'ours' => true, 'monthly' => $plan['monthly_price_pence'], 'monthly_vat' => $vat, 'per_order' => $plan['per_order_fee_pence'], 'per_order_vat' => $vat];
+        }
+        foreach ($compare['models'] as $m) {
+            $models[] = $m + ['ours' => false];
+        }
+
+        return ['volumes' => $compare['volumes'], 'rows' => array_map(fn ($m) => [
+            'label' => $m['label'],
+            'ours' => $m['ours'],
+            'costs' => array_map(fn ($n) => $gross($m['monthly'], $m['monthly_vat']) + $gross($n * $m['per_order'], $m['per_order_vat']), $compare['volumes']),
+        ], $models)];
     }
 
     /** @return array<string, mixed> */
@@ -48,7 +91,6 @@ class MarketingContent
         ];
     }
 
-    /** @param list<array{0:string, 1:string}> $faqs */
     /**
      * The page's structured data, ready for a <script type="application/ld+json">. Built here rather than in Blade:
      * Blade reads "@context" as its own directive.
@@ -63,8 +105,57 @@ class MarketingContent
     public static function faqSchema(array $faqs): array
     {
         return ['@type' => 'FAQPage', 'mainEntity' => array_map(fn ($f) => [
-            '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]],
+            '@type' => 'Question', 'name' => self::plain($f[0]), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => self::plain($f[1])],
         ], $faqs)];
+    }
+
+    /** Content text with **bold** and [links](/url), escaped and ready to print. External links open safely. */
+    public static function inline(string $text): HtmlString
+    {
+        $html = e($text);
+        $html = preg_replace('/\*\*(.+?)\*\*/u', '<strong>$1</strong>', $html);
+        $html = preg_replace_callback('/\[([^\]]+)\]\(([^)\s]+)\)/u', function (array $m) {
+            $external = str_starts_with($m[2], 'http');
+
+            return '<a class="link" href="'.$m[2].'"'.($external ? ' rel="noopener" target="_blank"' : '').'>'.$m[1].'</a>';
+        }, $html);
+
+        return new HtmlString($html);
+    }
+
+    /** The same text without markup, for titles, meta tags and structured data. */
+    public static function plain(string $text): string
+    {
+        return preg_replace(['/\*\*(.+?)\*\*/u', '/\[([^\]]+)\]\([^)\s]+\)/u'], ['$1', '$1'], $text);
+    }
+
+    /** The platform itself, as a web application with its monthly price (from the catalogue). */
+    public function platformSchema(): array
+    {
+        $plan = $this->plan();
+        $site = 'https://'.config('platform.marketing_host');
+        $offer = $plan && $plan['monthly_price_pence'] !== null ? [
+            '@type' => 'Offer',
+            'price' => number_format($plan['monthly_price_pence'] / 100, 2, '.', ''),
+            'priceCurrency' => 'GBP',
+            'url' => $site.'/pricing/#monthly',
+            'description' => 'Per month, plus '.($plan['per_order_fee'] ?? '').' per paid order. Every feature included.',
+            'priceSpecification' => ['@type' => 'UnitPriceSpecification', 'price' => number_format($plan['monthly_price_pence'] / 100, 2, '.', ''), 'priceCurrency' => 'GBP', 'unitText' => 'MONTH', 'valueAddedTaxIncluded' => $this->catalog()['vat_inclusive']],
+        ] : null;
+
+        return array_filter([
+            '@type' => 'SoftwareApplication',
+            '@id' => $site.'/#platform',
+            'name' => 'RaffleLabs',
+            'applicationCategory' => 'BusinessApplication',
+            'applicationSubCategory' => 'Prize competition and raffle website platform',
+            'operatingSystem' => 'Web',
+            'url' => $site.'/platform/',
+            'description' => 'A pay-monthly platform for UK prize competition and raffle websites: website builder, instant-win games, verifiable draws, site credit, card payments and responsible-play controls.',
+            'featureList' => ['Website builder', 'Unlimited competitions', 'Instant wins and mini games', 'Verifiable draws (Verity)', 'Site credit and player wallets', 'Free postal entry', 'Spending limits and self-exclusion', 'Cashflows and DNA Payments', 'Discount codes and referrals', 'Reports'],
+            'provider' => ['@id' => $site.'/#organization'],
+            'offers' => $offer,
+        ]);
     }
 
     /** Service + Offer markup for the setup options (prices from the catalogue). */

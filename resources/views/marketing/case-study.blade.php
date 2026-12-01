@@ -1,5 +1,5 @@
-<x-mk.layout :title="$study['name'].' - Competition Website Portfolio | RaffleLabs'"
-    :description="$study['name'].': '.$study['summary']" :path="$path" :breadcrumbs="[['Portfolio', '/portfolio/'], [$study['name'], $path]]">
+<x-mk.layout :title="$study['name'].': Competition Website Case Study'"
+    :description="$study['name'].': '.$study['summary'].(mb_strlen($study['summary']) < 90 ? ' A competition website built by RaffleLabs.' : '')" :path="$path" :breadcrumbs="[['Portfolio', '/portfolio/'], [$study['name'], $path]]">
     <x-mk.page-hero eyebrow="Case study" :title="$study['name']" :lead="$study['summary']">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">@foreach ($study['services'] as $s)<span class="pill">{{ $s }}</span>@endforeach</div>
         @if ($study['url'])<p style="margin-top:18px"><a class="link" href="{{ $study['url'] }}" rel="noopener" target="_blank">Visit {{ $study['name'] }} →</a></p>@endif

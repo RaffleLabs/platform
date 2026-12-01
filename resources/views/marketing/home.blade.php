@@ -1,8 +1,8 @@
 @php($faqs = $content->get('faqs'))
 @php($packages = $content->catalog()['packages'])
 <x-mk.layout title="Prize Competition & Raffle Website Development | RaffleLabs"
-    description="Prize competition & raffle websites for {{ $content->plan()['monthly_price'] ?? '£80' }} a month: instant wins, payments, verified draws and every feature included. Build it yourself or we’ll build it for you."
-    :path="$path" :schema="[$content->packagesSchema(), \App\Marketing\MarketingContent::faqSchema($faqs)]">
+    description="Prize competition & raffle websites for {{ $content->plan()['monthly_price'] ?? '£80' }} a month: instant wins, verified draws, payments and every feature. Build it yourself or we’ll build it for you."
+    :path="$path" :schema="[$content->platformSchema(), $content->packagesSchema(), \App\Marketing\MarketingContent::faqSchema($faqs)]">
     <section class="hero">
         <div class="w">
             <span class="pill">Prize competition &amp; raffle websites · built in the UK</span>
@@ -99,7 +99,7 @@
     <section class="s">
         <div class="w g2">
             <div class="cd pad"><span class="pill">For influencers</span><h2 class="d" style="font-size:26px;margin-top:12px">Turn your following into a competition business</h2><p class="mu" style="margin-top:8px">A managed competition site with custom mini games, built around your audience. Callum Abroad’s site was live within a week, and his first competition sold out.</p><p style="margin-top:14px"><a class="link" href="/influencers/">Competition websites for influencers →</a></p></div>
-            <div class="cd pad"><span class="pill">Startups or migrations</span><h2 class="d" style="font-size:26px;margin-top:12px">Launching, or moving from another platform?</h2><p class="mu" style="margin-top:8px">We help new competition businesses launch from scratch and move existing ones across, planned around your draws, customers and data.</p><p style="margin-top:14px"><a class="link" href="/migrate-from-rafflex/">Moving from RaffleX →</a></p></div>
+            <div class="cd pad"><span class="pill">Startups or migrations</span><h2 class="d" style="font-size:26px;margin-top:12px">Launching, or moving from another platform?</h2><p class="mu" style="margin-top:8px">We help new competition businesses launch from scratch and move existing ones across, planned around your draws, customers and data.</p><p style="margin-top:14px"><a class="link" href="/migrate/">See how moving to RaffleLabs works →</a></p></div>
         </div>
     </section>
 

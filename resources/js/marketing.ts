@@ -1,3 +1,48 @@
+/**
+ * Mega menus. CSS opens them on hover and keyboard focus without any script; this adds click/tap to toggle,
+ * Escape to close, closing when you click elsewhere, and keeps aria-expanded truthful.
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    const items = [...document.querySelectorAll<HTMLElement>('[data-mega]')];
+    const trigger = (li: HTMLElement) => li.querySelector<HTMLButtonElement>('.mega-trigger')!;
+    const set = (li: HTMLElement, open: boolean) => {
+        li.classList.toggle('open', open);
+        trigger(li).setAttribute('aria-expanded', String(open));
+    };
+    const closeAll = (except?: HTMLElement) => items.forEach((li) => li !== except && set(li, false));
+
+    items.forEach((li) => {
+        trigger(li).addEventListener('click', () => {
+            const open = !li.classList.contains('open');
+            closeAll(li);
+            li.classList.remove('closed');
+            set(li, open);
+            if (!open) li.classList.add('closed');
+        });
+        li.addEventListener('mouseenter', () => trigger(li).setAttribute('aria-expanded', 'true'));
+        li.addEventListener('mouseleave', () => {
+            li.classList.remove('closed');
+            set(li, false);
+        });
+        li.addEventListener('focusout', (e) => {
+            if (li.contains(e.relatedTarget as Node)) return;
+            set(li, false);
+            li.classList.remove('closed');
+        });
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const li = items.find((i) => i.classList.contains('open') || i.matches(':hover') || i.contains(document.activeElement));
+        if (!li) return;
+        set(li, false);
+        trigger(li).focus();
+        li.classList.add('closed');
+    });
+    document.addEventListener('click', (e) => {
+        if (!items.some((li) => li.contains(e.target as Node))) closeAll();
+    });
+});
+
 /** rafflelabs.co.uk: the mobile menu and the pricing tabs. Both tabs' content is in the HTML already. */
 document.addEventListener('DOMContentLoaded', () => {
     const burger = document.querySelector<HTMLButtonElement>('[data-burger]');

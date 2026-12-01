@@ -1,5 +1,5 @@
 @php($c = $content->get('company'))
-<x-mk.legal title="Terms of Use" updated="30 May 2026" :path="$path" description="The terms for using the RaffleLabs website, run by StartPoint Web Design Ltd.">
+<x-mk.legal title="Terms of Use" updated="30 May 2026" :path="$path" description="The terms for using the RaffleLabs website, run by StartPoint Web Design Ltd: using our content, links, enquiries, liability and the law that applies.">
     <h2>Who we are</h2>
     <p>This website is run by {{ $c['legal_name'] }}, trading as RaffleLabs, registered in England and Wales (company no. {{ $c['company_number'] }}), registered office {{ $c['address'] }}.</p>
     <h2>Acceptance of these terms</h2>

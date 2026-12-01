@@ -1,9 +1,8 @@
 @push('head')
-    {{-- An unlisted demo link for prospective clients: kept out of search results. --}}
-    <meta name="robots" content="noindex, nofollow">
     @vite(['resources/js/games-showcase.tsx'])
 @endpush
-<x-mk.layout title="Try our instant-win games | RaffleLabs"
+{{-- An unlisted demo link for prospective clients: kept out of search results. --}}
+<x-mk.layout robots="noindex, nofollow" title="Try our instant-win games | RaffleLabs"
     description="Play every RaffleLabs instant-win game with sample results: scratch cards, wheels, slots and more, in your own brand colour."
     :path="$path">
     <section class="s gs-page">

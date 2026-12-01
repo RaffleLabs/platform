@@ -1,28 +1,41 @@
 @php($site = 'https://'.config('platform.marketing_host'))
 @php($c = $content->get('company'))
 @php($plan = $content->plan())
+@php($m = $content->migrations())
 # RaffleLabs
 
 > {{ $c['definition'] }}
 
 RaffleLabs is a trading name of {{ $c['legal_name'] }} (company no. {{ $c['company_number'] }}), England & Wales. Contact: {{ $c['email'] }}.
 
-## Pricing
-- [Pricing]({{ $site }}/pricing/): every site is {{ $plan['monthly_price'] ?? '' }}/month plus {{ $plan['per_order_fee'] ?? '' }} per paid order. Setup: do it yourself (free), we build it ({{ $content->package('we_build')['setup_price'] ?? '' }}), bespoke design ({{ $content->package('bespoke_design')['setup_price'] ?? '' }}), bespoke features (quoted).
+## Key facts
+- Price: every site is {{ $plan['monthly_price'] ?? '' }} a month plus {{ $plan['per_order_fee'] ?? '' }} per paid order, every feature included ({{ $content->catalog()['vat_inclusive'] ? 'including VAT' : 'excluding VAT' }}). Free postal entries and orders paid with site credit don't count. Rolling monthly, 30 days' notice. No monthly charge until a site goes live.
+- Setup: build it yourself (free), we build it from our template ({{ $content->package('we_build')['setup_price'] ?? '' }}), bespoke design ({{ $content->package('bespoke_design')['setup_price'] ?? '' }}), bespoke features (quoted).
+- Draws: every draw runs on Verity, which locks the entries before the draw and picks the winner from a public random beacon, so players can verify results.
+- Payments: Cashflows or DNA Payments, embedded checkout, Apple Pay and Google Pay. Credit cards are refused on instant-win competitions and capped at £250 per player per month, as the government's Voluntary Code asks.
+- Compliance: free postal entry on every competition, 18+ checks, spending limits, cool-off periods and self-exclusion.
+- Extras: help with payment gateway approval, Meta RMG licensing (advertising on Facebook and Instagram) and funding.
+
+## Pages
+- [Pricing]({{ $site }}/pricing/)
+- [Competition website builder (platform)]({{ $site }}/platform/)
 - [Features]({{ $site }}/features/): instant wins, player wallets and site credit, secure payments, admin, analytics, play-safe limits.
-- [Mini games]({{ $site }}/mini-games/): eight instant-win reveal games, results settled at checkout.
-- [Portfolio]({{ $site }}/portfolio/): competition sites RaffleLabs has launched.
+- [Instant-win mini games]({{ $site }}/mini-games/)
+- [Verifiable draws (Verity)]({{ $site }}/verity/)
+- [Portfolio]({{ $site }}/portfolio/)
+- [Payment gateway]({{ $site }}/payment-gateway/), [META RMG licensing]({{ $site }}/licensing/), [Funding]({{ $site }}/funding/), [For influencers]({{ $site }}/influencers/)
 
-## Pay-monthly platform
-- [Platform]({{ $site }}/platform/): build your own competition site, pay monthly.
-- [Verifiable draws]({{ $site }}/verity/): how Verity draws winners from a public random beacon that anyone can check.
-- [Moving from RaffleX]({{ $site }}/migrate-from-rafflex/)
+## Moving to RaffleLabs
+- [How migration works]({{ $site }}/migrate/): customers, site-credit balances and domain moved for you; live competitions finish on the old platform; switch between draws; usually live within one to two weeks.
+@foreach ($m['providers'] as $slug => $p)
+- [Moving from {{ $p['name'] }}]({{ $site }}/migrate/{{ $slug }}/): {{ \App\Marketing\MarketingContent::plain($p['lead']) }}
+@endforeach
+- [Competition website platforms compared]({{ $site }}/compare/): RaffleLabs, RaffleX, CompEngine, Nera Marketing, Zap and WordPress, from published prices (checked {{ $m['checked'] }}).
 
-## Services for any competition business
-- [Payment gateway]({{ $site }}/payment-gateway/): merchant accounts for prize competitions.
-- [META RMG licensing]({{ $site }}/licensing/): approval to advertise on Facebook and Instagram, done for you.
-- [Funding]({{ $site }}/funding/): revenue-based funding repaid from card sales.
-- [For influencers]({{ $site }}/influencers/)
+## Guides
+@foreach ($content->guides() as $slug => $g)
+- [{{ $g['h1'] }}]({{ $site }}/guides/{{ $slug }}/): {{ \App\Marketing\MarketingContent::plain($g['answer']) }}
+@endforeach
 
 ## Contact
 - [Book a live demo]({{ $site }}/book-a-demo/)

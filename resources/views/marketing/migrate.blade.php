@@ -1,36 +1,143 @@
-@php($faqs = [
-    ['Can I move my competition site from RaffleX to RaffleLabs?', 'Yes. We plan the move around your live competitions, so nothing is cut off mid-draw, and bring your customers across where we can.'],
-    ['Do I have to wait for my current competitions to finish?', 'No. Competitions already on sale can finish where they are while new ones launch on your RaffleLabs site.'],
-    ['Will I keep my domain?', 'Yes. We point your domain at your new site when you’re ready to switch.'],
-    ['Can I move onto the pay-monthly platform rather than a done-for-you build?', 'Yes. Choose the platform if you’d rather run the site yourself, or a done-for-you package if you’d like us to build and look after it.'],
-])
-<x-mk.layout title="Move from RaffleX to RaffleLabs | Competition Website Migration"
-    description="Moving your prize competition site from RaffleX? How a migration to RaffleLabs works: your domain, live competitions and customers, done for you or pay monthly."
-    :path="$path" :schema="[\App\Marketing\MarketingContent::faqSchema($faqs)]" :breadcrumbs="[['Move from RaffleX', '/migrate-from-rafflex/']]">
-    <x-mk.page-hero eyebrow="Migration" title="Move from RaffleX"
-        lead="Thinking of moving your competition site? We plan the switch around your live competitions, your customers and your domain, so your players barely notice." >
-        <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><a href="/book-a-demo/" class="btn btn-lime btn-lg">Book a live demo</a><a href="/contact/" class="btn btn-lg">Ask about migrating</a></div>
-    </x-mk.page-hero>
-    <section class="s">
+@php
+    use App\Marketing\MarketingContent as MC;
+    $m = $content->migrations();
+    $p = $hub ? null : $providers[$current];
+    $plan = $content->plan();
+    $monthly = $plan['monthly_price'] ?? 'Price coming soon';
+    $perOrder = $plan['per_order_fee'] ?? 'Price coming soon';
+    $faqs = $hub ? $m['faqs'] : array_merge($p['faqs'], $m['faqs']);
+    $title = $hub ? 'Migrate Your Competition Website to RaffleLabs' : $p['title'];
+    $description = $hub
+        ? 'Switch your competition site to RaffleLabs from RaffleX, CompEngine, WordPress, Nera Marketing or Zap. Customers, credit and domain moved, between draws.'
+        : $p['description'];
+    $crumbs = $hub ? [['Migrate to RaffleLabs', '/migrate/']] : [['Migrate to RaffleLabs', '/migrate/'], ['From '.$p['name'], $path]];
+    $theirs = $p ? collect($content->feeTable()['rows'])->filter(fn ($r) => ! $r['ours'] && str_starts_with($r['label'], $p['name']))->pluck('label')->all() : [];
+    $ours = collect($content->feeTable()['rows'])->firstWhere('ours', true);
+    $howTo = [
+        '@type' => 'HowTo',
+        'name' => $hub ? 'How to move your competition website to RaffleLabs' : 'How to move from '.$p['name'].' to RaffleLabs',
+        'step' => array_map(fn ($s, $i) => ['@type' => 'HowToStep', 'position' => $i + 1, 'name' => $s[0], 'text' => $s[1]], $m['steps'], array_keys($m['steps'])),
+    ];
+@endphp
+<x-mk.layout :title="$title" :description="$description" :path="$path" :breadcrumbs="$crumbs"
+    :schema="[$howTo, MC::faqSchema($faqs)]">
+    <section class="page-hero mig-hero">
         <div class="w">
-            <div class="sh"><h2 class="d">How the move works</h2></div>
-            <div class="g4">
-                @foreach ([['Review', 'We look at your current site, competitions and customer list.'], ['Build', 'Your new site is built and tested on a preview address.'], ['Overlap', 'Live competitions finish where they are; new ones launch on RaffleLabs.'], ['Switch', 'We point your domain at the new site and you’re moved.']] as $i => [$t, $d])
-                    <div class="cd pad tile"><span class="num d">0{{ $i + 1 }}</span><h3>{{ $t }}</h3><p class="mu">{{ $d }}</p></div>
-                @endforeach
-            </div>
+            <span class="pill">Migration</span>
+            <h1 class="d">{{ $hub ? 'Move your competition site to RaffleLabs' : $p['h1'] }}</h1>
+            <p class="lead mu">{{ $hub ? 'Switch from RaffleX, CompEngine, WordPress, Nera Marketing, Zap or anywhere else. We move your customers, site credit and domain for you, and your live competitions are never interrupted.' : $p['lead'] }}</p>
+            <div class="ctas-left"><a href="/book-a-demo/" class="btn btn-lime btn-lg">Book a free migration call</a><a href="#steps" class="btn btn-lg">How the move works</a></div>
+            <ul class="assure">
+                <li class="check">Live competitions untouched</li>
+                <li class="check">Your domain stays yours</li>
+                <li class="check">No monthly charge until you’re live</li>
+                <li class="check">Rolling monthly, 30 days’ notice</li>
+            </ul>
         </div>
     </section>
+
+    <section class="s mig-tabs-wrap" id="tabs" aria-label="Choose where you’re moving from">
+        <div class="w">
+            <nav class="mig-tabs" aria-label="Moving from">
+                <a href="/migrate/#tabs" @if ($hub) aria-current="page" @endif>Overview</a>
+                @foreach ($providers as $slug => $prov)
+                    <a href="/migrate/{{ $slug }}/#tabs" @if ($current === $slug) aria-current="page" @endif>{{ $prov['name'] }}</a>
+                @endforeach
+            </nav>
+
+            @if ($hub)
+                <div class="g3 mig-cards">
+                    @foreach ($providers as $slug => $prov)
+                        <a href="/migrate/{{ $slug }}/#tabs" class="cd pad tile">
+                            <span class="pill">From {{ $prov['name'] }}</span>
+                            <h2 class="d" style="font-size:22px;margin-top:12px">{{ $prov['h1'] }}</h2>
+                            <p class="mu">{{ $prov['lead'] }}</p>
+                            <p class="link" style="margin-top:10px;font-size:14px">See the move →</p>
+                        </a>
+                    @endforeach
+                    <a href="/contact/" class="cd pad tile">
+                        <span class="pill">Anywhere else</span>
+                        <h2 class="d" style="font-size:22px;margin-top:12px">Moving from another platform</h2>
+                        <p class="mu">A custom build, Shopify, a developer who’s gone quiet? If you can export your customers, we can move you.</p>
+                        <p class="link" style="margin-top:10px;font-size:14px">Tell us about your site →</p>
+                    </a>
+                </div>
+            @else
+                <div class="mig-panel g2">
+                    <div class="cd pad">
+                        <h2 class="d" style="font-size:24px">About {{ $p['name'] }}</h2>
+                        <p class="mu" style="margin-top:8px">{{ $p['about'] }}</p>
+                        <h3 style="margin-top:18px;font-size:16px">{{ $current === 'wordpress' ? 'What it costs to run' : 'Its published pricing' }}</h3>
+                        <dl class="kv">
+                            @foreach ($p['published'] as [$k, $v])<div><dt>{{ $k }}</dt><dd>{{ $v }}</dd></div>@endforeach
+                        </dl>
+                        @if ($current === 'wordpress')
+                        <p class="su" style="font-size:13px;margin-top:12px">Costs depend on your plugin, hosting and developer. Example plugin: <a class="link" href="{{ $p['site'] }}" rel="noopener nofollow" target="_blank">Competitions for WooCommerce</a>.</p>
+                        @else
+                        <p class="su" style="font-size:13px;margin-top:12px">As published on <a class="link" href="{{ $p['site'] }}" rel="noopener nofollow" target="_blank">{{ parse_url($p['site'], PHP_URL_HOST) }}</a>, checked {{ $m['checked'] }}. Prices can change, so check their site for the latest.</p>
+                        @endif
+                    </div>
+                    <div class="cd pad mig-ours">
+                        <h2 class="d" style="font-size:24px">On RaffleLabs</h2>
+                        <p style="margin-top:8px"><span class="price d" style="font-size:40px">{{ $monthly }}</span><span class="mu"> /month</span></p>
+                        <p class="mu">plus {{ $perOrder }} per paid order. Free postal entries and site-credit orders don’t count.</p>
+                        <ul style="margin-top:14px" class="stack-s">
+                            <li class="check">Free to set up yourself, or {{ $content->package('we_build')['setup_price'] ?? 'quoted' }} for us to build it</li>
+                            <li class="check">Every feature on every site</li>
+                            <li class="check">Cashflows or DNA Payments</li>
+                            <li class="check">Draws your players can verify</li>
+                        </ul>
+                        <p class="su" style="font-size:13px;margin-top:12px">{{ $content->catalog()['vat_inclusive'] ? 'Our prices include VAT.' : 'Our prices exclude VAT.' }}</p>
+                    </div>
+                </div>
+
+                @if ($theirs && $ours)
+                    <div class="cd pad" style="margin-top:20px">
+                        <h2 class="d" style="font-size:22px">What you’d pay each month</h2>
+                        <p class="mu" style="margin-top:6px">Platform fees at different numbers of paid orders.</p>
+                        <x-mk.fee-table :only="$theirs" :caption="'Monthly platform fees: RaffleLabs and '.$p['name']" />
+                        <p style="margin-top:8px"><a class="link" href="/compare/">Compare every platform →</a></p>
+                    </div>
+                @endif
+
+                <div class="sh left" style="margin:48px 0 20px"><h2 class="d">Why operators move from {{ $p['name'] }}</h2></div>
+                <div class="g4">
+                    @foreach ($p['reasons'] as [$t, $d])<div class="cd pad tile"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p></div>@endforeach
+                </div>
+            @endif
+        </div>
+    </section>
+
     <section class="s">
         <div class="w">
-            <div class="sh"><h2 class="d">What you get on RaffleLabs</h2></div>
+            <div class="sh"><h2 class="d">What we bring across</h2>@if (! $hub)<p class="mu">{{ $p['export'] }}</p>@endif</div>
+            <div class="g3">@foreach ($m['moves'] as [$t, $d])<div class="cd pad tile"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p></div>@endforeach</div>
+        </div>
+    </section>
+
+    <section class="s" id="steps" style="scroll-margin-top:90px">
+        <div class="w">
+            <div class="sh"><span class="pill">The switch</span><h2 class="d">How the move works</h2><p class="mu">Planned around your draws, so your players barely notice.</p></div>
+            <ol class="timeline">
+                @foreach ($m['steps'] as $i => [$t, $d, $when])
+                    <li class="cd pad"><span class="num d">0{{ $i + 1 }}</span><div><p class="when">{{ $when }}</p><h3>{{ $t }}</h3><p class="mu">{{ $d }}</p></div></li>
+                @endforeach
+            </ol>
+        </div>
+    </section>
+
+    <section class="s">
+        <div class="w">
+            <div class="sh"><h2 class="d">Why competition businesses choose RaffleLabs</h2></div>
             <div class="g3">
-                @foreach ([['Verifiable draws', 'Every draw checkable by your players.', '/verity/'], ['Instant-win mini games', 'Eight branded ways to reveal a win.', '/mini-games/'], ['Done for you or pay monthly', 'A one-off build we host, or run it yourself monthly.', '/pricing/']] as [$t, $d, $href])
-                    <a href="{{ $href }}" class="cd pad tile"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p></a>
+                @foreach ($m['why'] as [$t, $d, $href])
+                    <a href="{{ $href }}" class="cd pad tile"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p><p class="link" style="margin-top:10px;font-size:14px">Learn more →</p></a>
                 @endforeach
             </div>
+            <p style="text-align:center;margin-top:20px"><a class="link" href="/portfolio/pitlane-comps/">See how we rebuilt Pitlane Comps after a poor experience elsewhere →</a></p>
         </div>
     </section>
-    <x-mk.faq :faqs="$faqs" :open="0" />
-    <x-mk.cta />
+
+    <x-mk.faq :faqs="$faqs" :open="0" :title="$hub ? 'Migration questions' : 'Moving from '.$p['name'].': your questions'" />
+    <x-mk.cta :title="$hub ? 'Ready to make the move?' : 'Ready to move from '.$p['name'].'?'" text="Book a free 30-minute migration call. We’ll look at your current site and give you a plan and a go-live date." />
 </x-mk.layout>

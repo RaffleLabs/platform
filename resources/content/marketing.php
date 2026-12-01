@@ -79,5 +79,79 @@ return [
         'vaultnine' => ['name' => 'VaultNine Competitions', 'url' => 'https://vaultninecompetitions.co.uk', 'summary' => 'A competition platform built from the ground up, with instant wins and site credit, that handles busy draw days.', 'services' => ['Website build', 'Instant wins', 'Site credit']],
     ],
 
+    // The header's mega menus: label => columns of [title, href, one-line description, icon], plus a featured card.
+    'nav' => [
+        'Platform' => [
+            'columns' => [
+                ['Build your site', [
+                    ['Competition website builder', '/platform/', 'Build and run your own site, pay monthly', 'layout'],
+                    ['All features', '/features/', 'Everything a competition business needs', 'sparkles'],
+                    ['Instant-win games', '/mini-games/', 'Branded games that reveal every win', 'gamepad'],
+                    ['Verifiable draws', '/verity/', 'Results any player can check', 'shield'],
+                    ['Pricing', '/pricing/', '{monthly} a month plus {per_order} per order', 'tag'],
+                ]],
+                ['Run your competitions', [
+                    ['Instant wins', '/features/#instant-wins', 'Prizes won the moment tickets are bought', 'gift'],
+                    ['Wallets & site credit', '/features/#site-credit', 'Credit that brings winners back', 'wallet'],
+                    ['Admin & analytics', '/features/#admin', 'Sales, draws and customers in one place', 'chart'],
+                    ['Play-safe limits', '/features/#play-safe', 'Spending limits and breaks for players', 'heart'],
+                    ['Hosting & support', '/features/#hosting-support', 'Servers, updates and backups handled', 'server'],
+                ]],
+            ],
+            'feature' => ['Start free', 'Build your site today', 'Free to set up, with no monthly charge until your site goes live.', 'app:/get-started', 'Start your site'],
+        ],
+        'Services' => [
+            'columns' => [
+                ['We build it for you', [
+                    ['Done-for-you build', '/pricing/#we_build', '{we_build}, built from our template', 'briefcase'],
+                    ['Bespoke design', '/pricing/#bespoke_design', '{bespoke_design}, designed around your brand', 'brush'],
+                    ['Bespoke features', '/pricing/#bespoke_build', 'New features built to your brief', 'code'],
+                    ['Portfolio', '/portfolio/', 'Competition sites we’ve launched', 'layout'],
+                ]],
+                ['Grow your business', [
+                    ['Payment gateway', '/payment-gateway/', 'Card payments approved for competitions', 'card'],
+                    ['Meta RMG licensing', '/licensing/', 'Advertise on Facebook and Instagram', 'megaphone'],
+                    ['Funding', '/funding/', 'Revenue-based funding to scale', 'growth'],
+                    ['For influencers', '/influencers/', 'Turn your following into a business', 'users'],
+                ]],
+            ],
+            'feature' => ['Live demo', 'See it in action', 'A free 30-minute walkthrough, tailored to your competitions.', '/book-a-demo/', 'Book a live demo'],
+        ],
+        'Migrate' => [
+            'columns' => [
+                ['Moving from', [
+                    ['RaffleX', '/migrate/rafflex/', 'Lower fees and two payment providers', 'switch'],
+                    ['CompEngine', '/migrate/compengine/', 'No £200 monthly charge', 'switch'],
+                    ['WordPress', '/migrate/wordpress/', 'No plugins, updates or servers', 'wordpress'],
+                    ['Nera Marketing', '/migrate/nera-marketing/', 'Updates included, one monthly price', 'switch'],
+                    ['Zap', '/migrate/zap/', 'Published prices, every feature', 'zap'],
+                ]],
+                ['Plan your move', [
+                    ['How migration works', '/migrate/', 'Customers, credit and domain moved for you', 'box'],
+                    ['Compare platforms', '/compare/', 'Published prices side by side', 'scale'],
+                    ['Competition website costs', '/guides/competition-website-cost/', 'What to budget for in 2026', 'pound'],
+                ]],
+            ],
+            'feature' => ['Switch between draws', 'Your live competitions stay untouched', 'Book a free migration call and get a plan and a go-live date.', '/book-a-demo/', 'Book a migration call'],
+        ],
+        'Resources' => [
+            'columns' => [
+                ['Guides', [
+                    ['How to start a competition website', '/guides/start-a-competition-website/', 'Step by step, from company to launch', 'book'],
+                    ['What a competition website costs', '/guides/competition-website-cost/', 'Setup, monthly fees and extras', 'pound'],
+                    ['The prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What UK sites must do, in plain English', 'shield'],
+                    ['WordPress vs a platform', '/guides/wordpress-vs-competition-platform/', 'When it’s time to move', 'wordpress'],
+                ]],
+                ['Company', [
+                    ['All guides', '/guides/', 'Answers for competition businesses', 'book'],
+                    ['Compare platforms', '/compare/', 'RaffleLabs and the alternatives', 'scale'],
+                    ['Contact us', '/contact/', 'Tell us what you’re planning', 'mail'],
+                    ['Book a live demo', '/book-a-demo/', 'Free, 30 minutes, with Liam', 'calendar'],
+                ]],
+            ],
+            'feature' => ['Compare', 'How RaffleLabs stacks up', 'Monthly fees, per-order fees, payments and draws, from published prices.', '/compare/', 'See the comparison'],
+        ],
+    ],
+
     'volumes' => ['Startup business', '£0 – £5,000', '£5,000 – £20,000', '£20,000 – £50,000', '£50,000+'],
 ];

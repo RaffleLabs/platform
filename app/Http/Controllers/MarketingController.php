@@ -26,7 +26,7 @@ class MarketingController extends Controller
         '/funding/' => 'funding', '/influencers/' => 'influencers', '/contact/' => 'contact', '/book-a-demo/' => 'book-a-demo',
         '/lets-talk/' => 'lets-talk', '/privacy-policy/' => 'legal.privacy', '/terms-of-use/' => 'legal.terms',
         '/complaints-policy/' => 'legal.complaints', '/platform/' => 'platform', '/verity/' => 'verity',
-        '/migrate-from-rafflex/' => 'migrate',
+        '/compare/' => 'compare', '/guides/' => 'guides.index',
     ];
 
     public function __construct(private MarketingContent $content) {}
@@ -52,6 +52,26 @@ class MarketingController extends Controller
         abort_if($study === null, 404);
 
         return view('marketing.case-study', ['slug' => $slug, 'study' => $study, 'path' => "/portfolio/{$slug}/"]);
+    }
+
+    /** /migrate/ (the hub, RaffleX tab first) and /migrate/{provider}/: one page per provider, same tabs on each. */
+    public function migrate(?string $provider = null): View
+    {
+        $providers = $this->content->migrations('providers');
+        abort_if($provider !== null && ! isset($providers[$provider]), 404);
+
+        return view('marketing.migrate', [
+            'providers' => $providers, 'current' => $provider, 'hub' => $provider === null,
+            'path' => $provider === null ? '/migrate/' : "/migrate/{$provider}/",
+        ]);
+    }
+
+    public function guide(string $slug): View
+    {
+        $guide = $this->content->guides($slug);
+        abort_if($guide === null, 404);
+
+        return view('marketing.guides.show', ['slug' => $slug, 'guide' => $guide, 'path' => "/guides/{$slug}/"]);
     }
 
     public function enquire(Request $request): RedirectResponse
@@ -86,9 +106,13 @@ class MarketingController extends Controller
     {
         $urls = array_merge(
             array_keys(self::PAGES),
+            ['/migrate/'],
+            array_map(fn ($slug) => "/migrate/{$slug}/", array_keys($this->content->migrations('providers'))),
+            array_map(fn ($slug) => "/guides/{$slug}/", array_keys($this->content->guides())),
             array_map(fn ($slug) => "/portfolio/{$slug}/", array_keys($this->content->get('portfolio'))),
         );
-        $xml = view('marketing.sitemap', ['urls' => $urls, 'base' => 'https://'.config('platform.marketing_host')])->render();
+        $modified = collect($this->content->guides())->mapWithKeys(fn ($g, $slug) => ["/guides/{$slug}/" => $g['updated']])->all();
+        $xml = view('marketing.sitemap', ['urls' => $urls, 'modified' => $modified, 'base' => 'https://'.config('platform.marketing_host')])->render();
 
         return response($xml, 200, ['Content-Type' => 'application/xml']);
     }

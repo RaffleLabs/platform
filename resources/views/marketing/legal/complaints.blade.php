@@ -1,5 +1,5 @@
 @php($c = $content->get('company'))
-<x-mk.legal title="Complaints Policy" updated="31 July 2026" :path="$path" description="How to make a complaint to RaffleLabs, what happens next, and how long it takes.">
+<x-mk.legal title="Complaints Policy" updated="31 July 2026" :path="$path" description="How to make a complaint to RaffleLabs (StartPoint Web Design Ltd), what happens next, how long it takes, and where to go if you’re not happy with our answer.">
     <h2>Who we are</h2>
     <p>RaffleLabs is a trading name of {{ $c['legal_name'] }} (company no. {{ $c['company_number'] }}), registered in England and Wales.</p>
     <h2>What this policy covers</h2>
