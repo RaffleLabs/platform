@@ -5,8 +5,8 @@
         <div class="faq"><div class="stack">
             @foreach ($faqs as $i => [$q, $a])
                 <details class="cd" @if ($i === $open) open @endif>
-                    <summary><h3>{{ $q }}</h3></summary>
-                    <p>{{ $a }}</p>
+                    <summary><h3>{{ \App\Marketing\MarketingContent::plain($q) }}</h3></summary>
+                    <p>{{ \App\Marketing\MarketingContent::inline($a) }}</p>
                 </details>
             @endforeach
         </div></div>

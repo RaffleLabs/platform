@@ -8,7 +8,7 @@
 ])
 <x-mk.layout title="Prize Competition Website Builder | Pay Monthly | RaffleLabs"
     description="Build your own prize competition website and pay monthly: your brand, verified draws, instant wins, discount codes and card payments. Start free."
-    :path="$path" :schema="[\App\Marketing\MarketingContent::faqSchema($faqs)]" :breadcrumbs="[['Platform', '/platform/']]">
+    :path="$path" :schema="[$content->platformSchema(), \App\Marketing\MarketingContent::faqSchema($faqs)]" :breadcrumbs="[['Platform', '/platform/']]">
     <section class="hero">
         <div class="w">
             <span class="pill">New · Pay monthly</span>

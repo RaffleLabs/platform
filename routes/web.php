@@ -206,6 +206,10 @@ foreach ([config('platform.marketing_host'), 'www.'.config('platform.marketing_h
         // The games demo: an unlisted page for sending to prospective clients (not in the menu or sitemap).
         Route::get('games', [MarketingController::class, 'games'])->name('marketing.games');
         Route::get('portfolio/{slug}', [MarketingController::class, 'caseStudy'])->where('slug', '[a-z0-9-]+')->name('marketing.case-study');
+        Route::get('migrate', [MarketingController::class, 'migrate'])->name('marketing.migrate');
+        Route::get('migrate/{provider}', [MarketingController::class, 'migrate'])->where('provider', '[a-z0-9-]+')->name('marketing.migrate.provider');
+        Route::permanentRedirect('migrate-from-rafflex', '/migrate/rafflex/');
+        Route::get('guides/{slug}', [MarketingController::class, 'guide'])->where('slug', '[a-z0-9-]+')->name('marketing.guide');
         foreach (array_keys(MarketingController::PAGES) as $page) {
             Route::get($page === '/' ? '/' : trim($page, '/'), [MarketingController::class, 'page'])->name('marketing.'.(trim($page, '/') ?: 'home'));
         }

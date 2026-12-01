@@ -1,4 +1,4 @@
-@props(['title', 'description', 'path' => '/', 'schema' => [], 'breadcrumbs' => []])
+@props(['title', 'description', 'path' => '/', 'schema' => [], 'breadcrumbs' => [], 'type' => 'website', 'image' => '/images/og/rafflelabs.png', 'robots' => 'index, follow, max-image-preview:large, max-snippet:-1'])
 @php
     $company = $content->get('company');
     $site = 'https://'.config('platform.marketing_host');
@@ -15,17 +15,25 @@
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => '75 Pinders Road', 'addressLocality' => 'Hastings', 'postalCode' => 'TN35 5HE', 'addressCountry' => 'GB'],
         'identifier' => ['@type' => 'PropertyValue', 'propertyID' => 'Companies House', 'value' => $company['company_number']],
         'areaServed' => 'GB',
+    ], [
+        '@type' => 'WebSite',
+        '@id' => $site.'/#website',
+        'name' => 'RaffleLabs',
+        'url' => $site.'/',
+        'inLanguage' => 'en-GB',
+        'publisher' => ['@id' => $site.'/#organization'],
     ]], $schema);
+    $description = \App\Marketing\MarketingContent::plain($description);
+    $imageUrl = str_starts_with($image, 'http') ? $image : $site.$image;
+    $nav = $content->get('nav');
+    $app = 'https://'.config('platform.app_host');
+    $href = fn (string $h) => str_starts_with($h, 'app:') ? $app.substr($h, 4) : $h;
+    $section = str_starts_with($path, '/guides/') ? 'Resources' : collect($nav)->search(fn ($menu) => collect($menu['columns'])->flatMap(fn ($c) => $c[1])->contains(fn ($i) => strtok($i[1], '#') === $path));
     if ($breadcrumbs) {
         $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => collect([['Home', '/'], ...$breadcrumbs])->values()->map(fn ($b, $i) => [
             '@type' => 'ListItem', 'position' => $i + 1, 'name' => $b[0], 'item' => $site.$b[1],
         ])->all()];
     }
-    $menus = [
-        'Web Development' => [['Features', '/features/'], ['Instant wins', '/features/#instant-wins'], ['Wallets & site credit', '/features/#site-credit'], ['Admin & analytics', '/features/#admin'], ['Hosting & support', '/features/#hosting-support'], ['Mini Games', '/mini-games/'], ['Pricing', '/pricing/'], ['Portfolio', '/portfolio/'], ['Verifiable draws', '/verity/']],
-        'Platform' => [['Pay-monthly platform', '/platform/'], ['Pay-monthly pricing', '/pricing/#monthly'], ['Move from RaffleX', '/migrate-from-rafflex/'], ['Start your site', 'https://'.config('platform.app_host').'/get-started']],
-    ];
-    $links = [['Payment Gateway', '/payment-gateway/'], ['RMG Licensing', '/licensing/'], ['Funding', '/funding/'], ['Contact', '/contact/']];
 @endphp
 <!DOCTYPE html>
 <html lang="en-GB">
@@ -35,13 +43,21 @@
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
     <link rel="canonical" href="{{ $canonical }}">
-    <meta property="og:type" content="website">
+    <meta name="robots" content="{{ $robots }}">
+    <meta property="og:type" content="{{ $type }}">
     <meta property="og:site_name" content="RaffleLabs">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:locale" content="en_GB">
+    <meta property="og:image" content="{{ $imageUrl }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="RaffleLabs: prize competition websites">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+    <meta name="twitter:image" content="{{ $imageUrl }}">
     <meta name="theme-color" content="#09090b">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,14 +75,34 @@
         <a href="/" class="logo" aria-label="RaffleLabs home"><img src="/images/rafflelabs-logo-white.svg" alt="RaffleLabs" width="120" height="22"></a>
         <nav aria-label="Main">
             <ul class="menu">
-                @foreach ($menus as $label => $items)
-                    <li><span tabindex="0">{{ $label }}</span>
-                        <div class="sub"><ul>@foreach ($items as [$t, $href])<li><a href="{{ $href }}">{{ $t }}</a></li>@endforeach</ul></div>
+                @foreach ($nav as $label => $menu)
+                    @php($id = 'mega-'.\Illuminate\Support\Str::slug($label))
+                    <li class="mega-item" data-mega>
+                        <button type="button" class="mega-trigger" aria-expanded="false" aria-controls="{{ $id }}" @if ($section === $label) data-current @endif>{{ $label }}<x-mk.icon name="chevron" :size="14" class="chev" /></button>
+                        <div class="mega" id="{{ $id }}">
+                            <div class="w mega-grid">
+                                @foreach ($menu['columns'] as [$heading, $items])
+                                    <div class="mega-col">
+                                        <p class="mega-h">{{ $heading }}</p>
+                                        <ul>
+                                            @foreach ($items as [$t, $h, $d, $ico])
+                                                <li><a href="{{ $href($h) }}" class="mega-link" @if ($h === $path) aria-current="page" @endif><span class="mega-ico"><x-mk.icon :name="$ico" /></span><span><span class="mega-t">{{ $t }}</span><span class="mega-d">{{ $d }}</span></span></a></li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endforeach
+                                @php([$eyebrow, $ft, $fd, $fh, $fcta] = $menu['feature'])
+                                <a href="{{ $href($fh) }}" class="mega-feature">
+                                    <span class="pill">{{ $eyebrow }}</span>
+                                    <span class="mega-ft d">{{ $ft }}</span>
+                                    <span class="mega-fd">{{ $fd }}</span>
+                                    <span class="mega-fcta">{{ $fcta }} <x-mk.icon name="arrow" :size="16" /></span>
+                                </a>
+                            </div>
+                        </div>
                     </li>
                 @endforeach
-                @foreach ($links as [$t, $href])
-                    <li><a href="{{ $href }}" @if ($path === $href) aria-current="page" @endif>{{ $t }}</a></li>
-                @endforeach
+                <li><a href="/pricing/" class="menu-link" @if ($path === '/pricing/') aria-current="page" @endif>Pricing</a></li>
             </ul>
         </nav>
         <div class="top-actions">
@@ -76,12 +112,17 @@
         </div>
     </div>
     <nav id="mobile-menu" class="mobile" hidden aria-label="Mobile">
-        @foreach ($menus as $label => $items)
-            <p class="group">{{ $label }}</p>
-            @foreach ($items as [$t, $href])<a href="{{ $href }}">{{ $t }}</a>@endforeach
+        @foreach ($nav as $label => $menu)
+            <details class="m-group" @if ($section === $label) open @endif>
+                <summary>{{ $label }}<x-mk.icon name="chevron" :size="16" /></summary>
+                @foreach ($menu['columns'] as [$heading, $items])
+                    <p class="group">{{ $heading }}</p>
+                    @foreach ($items as [$t, $h, $d, $ico])<a href="{{ $href($h) }}">{{ $t }}</a>@endforeach
+                @endforeach
+            </details>
         @endforeach
-        <p class="group">More</p>
-        @foreach ($links as [$t, $href])<a href="{{ $href }}">{{ $t }}</a>@endforeach
+        <a href="/pricing/" class="m-top">Pricing</a>
+        <a href="{{ $app }}/login" class="m-top">Sign in</a>
     </nav>
 </header>
 
@@ -102,6 +143,14 @@
             <div><h2>Development Features</h2><ul>
                 <li><a href="/features/#instant-wins">Instant Wins</a></li><li><a href="/mini-games/">Mini Games</a></li><li><a href="/features/#site-credit">Player Wallets &amp; Site Credit</a></li>
                 <li><a href="/features/#payments">Secure Payment Gateway</a></li><li><a href="/features/#analytics">Built-in Analytics</a></li><li><a href="/features/#play-safe">Play-Safe Limits</a></li><li><a href="/verity/">Verifiable Draws</a></li>
+            </ul></div>
+            <div><h2>Migrate to RaffleLabs</h2><ul>
+                <li><a href="/migrate/">How migration works</a></li><li><a href="/migrate/rafflex/">From RaffleX</a></li><li><a href="/migrate/compengine/">From CompEngine</a></li>
+                <li><a href="/migrate/wordpress/">From WordPress</a></li><li><a href="/migrate/nera-marketing/">From Nera Marketing</a></li><li><a href="/migrate/zap/">From Zap</a></li><li><a href="/compare/">Compare platforms</a></li>
+            </ul></div>
+            <div><h2>Guides</h2><ul>
+                <li><a href="/guides/start-a-competition-website/">Start a competition website</a></li><li><a href="/guides/competition-website-cost/">Competition website costs</a></li>
+                <li><a href="/guides/prize-draw-voluntary-code/">The Voluntary Code</a></li><li><a href="/guides/wordpress-vs-competition-platform/">WordPress vs a platform</a></li><li><a href="/guides/">All guides</a></li>
             </ul></div>
             <div><h2>Legal</h2><ul>
                 <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-of-use/">Terms of Use</a></li><li><a href="/complaints-policy/">Complaints Policy</a></li><li><a href="/privacy-policy/#cookies">Cookie Settings</a></li>
