@@ -3,6 +3,7 @@ import {
     BadgePercent,
     BarChart3,
     Building2,
+    CreditCard,
     FileText,
     Gauge,
     Gift,
@@ -18,6 +19,7 @@ import {
     ShoppingCart,
     Trophy,
     Users,
+    Wallet,
 } from 'lucide-react';
 
 export type NavLink = {
@@ -57,6 +59,7 @@ export function siteSections(site: Site): NavSection[] {
                 { title: 'Website builder', url: `${base}/design`, icon: LayoutTemplate },
                 { title: 'Pages', url: `${base}/pages`, icon: FileText },
                 { title: 'Reports', url: `${base}/reports`, icon: BarChart3 },
+                ...(site.role === 'owner' || site.role === 'rafflelabs' ? [{ title: 'Billing', url: `${base}/billing`, icon: CreditCard }] : []),
                 { title: 'Settings', url: `${base}/settings/site`, icon: Settings, also: [`${base}/settings`, `${base}/categories`] },
             ],
         },
@@ -70,6 +73,7 @@ export const adminSection: NavSection = {
         { title: 'Operators', url: '/admin/operators', icon: Building2 },
         { title: 'Reports', url: '/admin/reports', icon: Gauge },
         { title: 'Enquiries', url: '/admin/enquiries', icon: Inbox },
+        { title: 'Billing', url: '/admin/billing', icon: Wallet },
         { title: 'Plans & add-ons', url: '/admin/catalog', icon: Receipt },
     ],
 };

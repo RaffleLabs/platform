@@ -3,7 +3,8 @@
 namespace App\Payments\Cashflows;
 
 use App\Payments\PaymentFailed;
-use Illuminate\Http\Client\ConnectionException;
+use GuzzleHttp\Exception\TransferException;
+use Illuminate\Http\Client\HttpClientException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -41,7 +42,7 @@ class CashflowsClient
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
             ])->timeout(20)->withBody($json, 'application/json')->send($method, $host.'/'.ltrim($path, '/'));
-        } catch (ConnectionException $e) {
+        } catch (HttpClientException|TransferException $e) {
             Log::warning('Cashflows unreachable', ['path' => $path, 'error' => $e->getMessage()]);
             throw new PaymentFailed('The payment provider isn’t responding. Please try again in a moment.');
         }

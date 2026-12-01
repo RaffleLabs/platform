@@ -57,7 +57,7 @@ export default function PaymentSettings({ provider, settings, webhookUrl, dnaCal
     const option = (value: Provider, title: string, body: string) => (
         <label
             className={cn(
-                'grid cursor-pointer gap-1 rounded-xl border p-4',
+                'grid cursor-pointer content-start gap-1 rounded-xl border p-4',
                 form.data.provider === value && 'border-foreground ring-foreground/10 ring-4',
             )}
         >

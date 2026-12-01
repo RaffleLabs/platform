@@ -10,3 +10,7 @@ Verity::schedule(app(Schedule::class));
 
 // Unpaid orders: a last check with the payment provider, then cancel and return reserved credit.
 Scheduler::command('orders:expire')->everyFiveMinutes()->withoutOverlapping();
+
+// RaffleLabs billing: last month's invoices on the 1st, then payment from saved cards (retried every hour).
+Scheduler::command('billing:invoice')->monthlyOn(1, '06:10')->timezone('Europe/London')->withoutOverlapping();
+Scheduler::command('billing:charge')->hourly()->withoutOverlapping();

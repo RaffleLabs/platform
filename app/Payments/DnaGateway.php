@@ -5,7 +5,8 @@ namespace App\Payments;
 use App\Models\Operator;
 use App\Models\Tenant\Order;
 use App\Payments\Cards\CardDetails;
-use Illuminate\Http\Client\ConnectionException;
+use GuzzleHttp\Exception\TransferException;
+use Illuminate\Http\Client\HttpClientException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -157,7 +158,7 @@ class DnaGateway implements Gateway
         try {
             $response = Http::withToken($token['access_token'])->acceptJson()->timeout(20)
                 ->get($this->api($operator).'/transaction/'.rawurlencode($order->reference).'/search', ['field' => 'invoiceId']);
-        } catch (ConnectionException) {
+        } catch (HttpClientException|TransferException) {
             return null;
         }
         if (! $response->successful() || ! is_array($response->json())) {
@@ -184,7 +185,7 @@ class DnaGateway implements Gateway
         try {
             $response = Http::withToken($token['access_token'])->acceptJson()->asJson()->timeout(20)
                 ->post($this->api($operator).'/transaction/operation/'.$operation, ['id' => $order->gateway_payment_reference] + $extra);
-        } catch (ConnectionException) {
+        } catch (HttpClientException|TransferException) {
             return false;
         }
         if (! $response->successful()) {
@@ -212,7 +213,7 @@ class DnaGateway implements Gateway
                     'client_id' => (string) ($settings['client_id'] ?? ''),
                     'client_secret' => (string) ($settings['client_secret'] ?? ''),
                 ] + $extra);
-            } catch (ConnectionException) {
+            } catch (HttpClientException|TransferException) {
                 return null;
             }
             if (! $response->successful() || ! $response->json('access_token')) {

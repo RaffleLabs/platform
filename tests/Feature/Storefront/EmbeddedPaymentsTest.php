@@ -7,6 +7,7 @@ use App\Models\Tenant\Order;
 use App\Models\User;
 use App\Payments\Cashflows\CashflowsClient;
 use App\Payments\DnaGateway;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use RaffleLabs\Verity\Facades\Verity;
@@ -170,5 +171,17 @@ class EmbeddedPaymentsTest extends StorefrontTestCase
             'provider' => 'dna', 'environment' => 'integration', 'client_id' => 'shop', 'terminal_id' => 'T2', 'client_secret' => '', 'card_rules' => false,
         ])->assertSessionHasNoErrors();
         $this->assertSame(['sek', 'T2', false], [$this->operator->refresh()->payment_settings['client_secret'], $this->operator->payment_settings['terminal_id'], $this->operator->payment_settings['card_rules']]);
+    }
+
+    public function test_when_the_provider_cannot_be_reached_the_customer_sees_a_checking_page_not_an_error(): void
+    {
+        $this->cashflows([]);
+        $c = $this->competition();
+        $order = $this->checkout($c->id);
+        Http::fake(['*' => fn () => throw new ConnectionException('unreachable')]);
+
+        $this->get($this->url("/checkout/return/{$order->reference}"))->assertRedirect($this->url("/orders/{$order->reference}"));
+        $this->get($this->url("/orders/{$order->reference}"))->assertOk()->assertSee('Total');
+        $this->inOperator($this->operator, fn () => $this->assertSame('pending', $order->refresh()->status));
     }
 }

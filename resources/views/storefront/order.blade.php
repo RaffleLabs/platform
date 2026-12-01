@@ -68,7 +68,7 @@
                     <div><span class="mu">Tickets</span><span>{{ $M::format($order->subtotal_pence) }}</span></div>
                     @if ($order->discount_pence)<div><span class="mu">Discount</span><span>−{{ $M::format($order->discount_pence) }}</span></div>@endif
                     @if ($order->credit_applied_pence)<div><span class="mu">Site credit</span><span>−{{ $M::format($order->credit_applied_pence) }}</span></div>@endif
-                    <div class="grand"><span>Paid</span><span>{{ $M::format($order->total_pence) }}</span></div>
+                    <div class="grand"><span>{{ $order->isPending() ? 'Total' : 'Paid' }}</span><span>{{ $M::format($order->total_pence) }}</span></div>
                 </div>
                 <a href="{{ url('/account') }}" class="ghost btn-block">My tickets</a>
                 <a href="{{ url('/competitions') }}" class="btn btn-block">More competitions</a>

@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\Admin\BillingController as AdminBillingController;
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\OperatorController;
 use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\MarketingController;
+use App\Http\Controllers\Operator\BillingController;
 use App\Http\Controllers\Operator\CategoryController;
 use App\Http\Controllers\Operator\CompetitionController;
 use App\Http\Controllers\Operator\CustomerController;
@@ -95,6 +97,8 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::put('catalog/settings', [CatalogController::class, 'updateSettings'])->name('catalog.settings.update');
             Route::get('reports', [AdminReportController::class, 'index'])->name('reports');
             Route::get('reports/fees.csv', [AdminReportController::class, 'export'])->name('reports.export');
+            Route::get('billing', [AdminBillingController::class, 'index'])->name('billing');
+            Route::put('billing/{invoice}', [AdminBillingController::class, 'update'])->name('billing.update');
             Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
             Route::put('enquiries/{enquiry}', [EnquiryController::class, 'update'])->name('enquiries.update');
             Route::get('operators', [OperatorController::class, 'index'])->name('operators.index');
@@ -136,6 +140,10 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::get('settings/team', [TeamController::class, 'index'])->name('settings.team');
 
             Route::middleware('operator.admin:owner')->group(function () {
+                Route::get('billing', [BillingController::class, 'show'])->name('billing');
+                Route::post('billing/card', [BillingController::class, 'addCard'])->middleware('throttle:10,1')->name('billing.card');
+                Route::get('billing/card', [BillingController::class, 'cardReturn'])->name('billing.card.return');
+                Route::get('billing/invoices/{invoice}', [BillingController::class, 'invoice'])->whereNumber('invoice')->name('billing.invoice');
                 Route::post('settings/team', [TeamController::class, 'store'])->name('settings.team.store');
                 Route::put('settings/team/{user}', [TeamController::class, 'update'])->name('settings.team.update');
                 Route::delete('settings/team/{user}', [TeamController::class, 'destroy'])->name('settings.team.destroy');

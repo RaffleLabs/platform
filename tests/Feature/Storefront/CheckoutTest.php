@@ -102,6 +102,7 @@ class CheckoutTest extends StorefrontTestCase
         $order = $this->inOperator($this->operator, fn () => Order::sole());
         $response->assertRedirect($this->url("/orders/{$order->reference}"));
         $this->assertSame(['fulfilled', 'credit', 300], [$order->status, $order->gateway, $this->inOperator($this->operator, fn () => $customer->refresh()->credit_pence)]);
+        $this->assertSame(0, PlatformFee::count(), 'orders paid entirely with site credit carry no RaffleLabs fee');
     }
 
     public function test_the_per_person_limit_is_checked_before_payment(): void

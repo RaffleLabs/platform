@@ -17,6 +17,7 @@ use App\Payments\PaymentFailed;
 use App\Payments\TestGateway;
 use App\Storefront\Basket;
 use App\Tenancy\CurrentOperator;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -115,7 +116,13 @@ class CheckoutController extends Controller
     public function return(Request $request, Order $order, ConfirmPayment $confirm): RedirectResponse
     {
         $this->authorizeOrder($request, $order);
-        $order = $confirm($order, $this->current->get());
+        try {
+            $order = $confirm($order, $this->current->get());
+        } catch (PaymentFailed|LockTimeoutException) {
+            // The provider can't be reached right now (or another check is still running): the order stays pending and is checked again by its
+            // notification or the order expiry job. The order page says the payment is being checked.
+            return to_route('store.orders.show', $order);
+        }
 
         if ($order->status === 'failed') {
             $message = $order->card_funding !== null && $order->failure_reason

@@ -19,11 +19,11 @@ class Operator extends Model
 
     protected $guarded = ['id'];
 
-    protected $hidden = ['payment_settings'];
+    protected $hidden = ['payment_settings', 'billing_card_job', 'billing_card_pending_job'];
 
     protected function casts(): array
     {
-        return ['theme' => 'array', 'payment_settings' => 'encrypted:array', 'went_live_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
+        return ['theme' => 'array', 'payment_settings' => 'encrypted:array', 'went_live_at' => 'datetime', 'billing_card_added_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
     }
 
     /** URLs use the slug: /sites/northstar, /admin/operators/northstar. */
@@ -40,6 +40,16 @@ class Operator extends Model
     public function package(): BelongsTo
     {
         return $this->belongsTo(Package::class);
+    }
+
+    public function platformFees(): HasMany
+    {
+        return $this->hasMany(PlatformFee::class);
+    }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
     }
 
     public function domains(): HasMany
