@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\Admin\BillingController as AdminBillingController;
 use App\Http\Controllers\Admin\CatalogController;
+use App\Http\Controllers\Admin\DemoController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\OperatorController;
 use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Admin\ReportController as AdminReportController;
+use App\Http\Controllers\DemoBookingController;
 use App\Http\Controllers\MarketingController;
 use App\Http\Controllers\Operator\BillingController;
 use App\Http\Controllers\Operator\CategoryController;
@@ -100,6 +102,9 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::get('reports/fees.csv', [AdminReportController::class, 'export'])->name('reports.export');
             Route::get('billing', [AdminBillingController::class, 'index'])->name('billing');
             Route::put('billing/{invoice}', [AdminBillingController::class, 'update'])->name('billing.update');
+            Route::get('demos', [DemoController::class, 'index'])->name('demos.index');
+            Route::put('demos/settings', [DemoController::class, 'updateSettings'])->name('demos.settings');
+            Route::put('demos/{booking}', [DemoController::class, 'update'])->name('demos.update');
             Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
             Route::put('enquiries/{enquiry}', [EnquiryController::class, 'update'])->name('enquiries.update');
             Route::get('operators', [OperatorController::class, 'index'])->name('operators.index');
@@ -207,6 +212,10 @@ foreach ([config('platform.marketing_host'), 'www.'.config('platform.marketing_h
         // The games demo: an unlisted page for sending to prospective clients (not in the menu or sitemap).
         Route::get('games', [MarketingController::class, 'games'])->name('marketing.games');
         Route::get('portfolio/{slug}', [MarketingController::class, 'caseStudy'])->where('slug', '[a-z0-9-]+')->name('marketing.case-study');
+        Route::post('book-a-demo', [DemoBookingController::class, 'store'])->middleware('throttle:10,1')->name('marketing.demo.book');
+        Route::get('book-a-demo/booked/{token}', [DemoBookingController::class, 'booked'])->where('token', '[A-Za-z0-9]{48}')->name('marketing.demo.booked');
+        Route::get('book-a-demo/booked/{token}/invite.ics', [DemoBookingController::class, 'invite'])->where('token', '[A-Za-z0-9]{48}')->name('marketing.demo.invite');
+        Route::post('book-a-demo/booked/{token}/cancel', [DemoBookingController::class, 'cancel'])->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:10,1')->name('marketing.demo.cancel');
         Route::get('migrate', [MarketingController::class, 'migrate'])->name('marketing.migrate');
         Route::get('migrate/{provider}', [MarketingController::class, 'migrate'])->where('provider', '[a-z0-9-]+')->name('marketing.migrate.provider');
         // Old addresses from the previous rafflelabs.co.uk: one hop straight to the right page (with its trailing slash).

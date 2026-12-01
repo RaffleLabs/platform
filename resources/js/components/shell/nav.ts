@@ -3,6 +3,7 @@ import {
     BadgePercent,
     BarChart3,
     Building2,
+    CalendarDays,
     CreditCard,
     FileText,
     Gauge,
@@ -12,7 +13,6 @@ import {
     Inbox,
     LayoutTemplate,
     ListChecks,
-    type LucideIcon,
     Receipt,
     Settings,
     ShieldCheck,
@@ -20,6 +20,7 @@ import {
     Trophy,
     Users,
     Wallet,
+    type LucideIcon,
 } from 'lucide-react';
 
 export type NavLink = {
@@ -73,6 +74,7 @@ export const adminSection: NavSection = {
         { title: 'Operators', url: '/admin/operators', icon: Building2 },
         { title: 'Reports', url: '/admin/reports', icon: Gauge },
         { title: 'Enquiries', url: '/admin/enquiries', icon: Inbox },
+        { title: 'Demo bookings', url: '/admin/demos', icon: CalendarDays },
         { title: 'Billing', url: '/admin/billing', icon: Wallet },
         { title: 'Plans & add-ons', url: '/admin/catalog', icon: Receipt },
     ],

@@ -217,3 +217,52 @@ document.addEventListener('DOMContentLoaded', () => {
         if (a.pathname.endsWith('/get-started')) return tw.rlTrack!('Start your site click', { page, text: a.innerText.trim() });
     });
 });
+
+/**
+ * Demo booking (/book-a-demo/): each step is a normal page, so it all works without JavaScript. Here, clicking a
+ * day, time or month swaps the booking panel in place instead of reloading, and Back/Forward follow along.
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('[data-booking]')) return;
+    const swap = async (url: string, push: boolean) => {
+        const current = document.querySelector<HTMLElement>('[data-booking]');
+        if (!current) return (location.href = url);
+        current.classList.add('loading');
+        try {
+            const res = await fetch(url, { headers: { Accept: 'text/html' }, credentials: 'same-origin' });
+            if (!res.ok) throw new Error(String(res.status));
+            const next = new DOMParser().parseFromString(await res.text(), 'text/html').querySelector('[data-booking]');
+            if (!next) throw new Error('missing');
+            current.replaceWith(next);
+            if (push) history.pushState({ booking: true }, '', url);
+            next.querySelector<HTMLElement>('[data-bk-focus]')?.focus({ preventScroll: true });
+            const top = document.getElementById('book')!.getBoundingClientRect().top;
+            if (top < 0) document.getElementById('book')!.scrollIntoView({ behavior: 'smooth' });
+        } catch {
+            location.href = url;
+        }
+    };
+    document.addEventListener('click', (e) => {
+        const a = (e.target as Element | null)?.closest?.('a[data-bk]') as HTMLAnchorElement | null;
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        swap(a.href, true);
+    });
+    window.addEventListener('popstate', () => swap(location.href, false));
+});
+
+/** "Cancel this booking": a quick confirmation without a browser dialog. */
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector<HTMLFormElement>('[data-confirm-cancel]');
+    const button = form?.querySelector<HTMLButtonElement>('button');
+    if (!form || !button) return;
+    let armed = false;
+    form.addEventListener('submit', (e) => {
+        if (armed) return;
+        e.preventDefault();
+        armed = true;
+        button.textContent = 'Yes, cancel it';
+        button.classList.add('btn-lime');
+        button.focus();
+    });
+});
