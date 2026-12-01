@@ -195,6 +195,8 @@ foreach ([config('platform.marketing_host'), 'www.'.config('platform.marketing_h
         Route::get('robots.txt', [MarketingController::class, 'robots'])->name('marketing.robots');
         Route::get('llms.txt', [MarketingController::class, 'llms'])->name('marketing.llms');
         Route::post('enquiries', [MarketingController::class, 'enquire'])->middleware('throttle:10,1')->name('marketing.enquire');
+        // The games demo: an unlisted page for sending to prospective clients (not in the menu or sitemap).
+        Route::get('games', [MarketingController::class, 'games'])->name('marketing.games');
         Route::get('portfolio/{slug}', [MarketingController::class, 'caseStudy'])->where('slug', '[a-z0-9-]+')->name('marketing.case-study');
         foreach (array_keys(MarketingController::PAGES) as $page) {
             Route::get($page === '/' ? '/' : trim($page, '/'), [MarketingController::class, 'page'])->name('marketing.'.(trim($page, '/') ?: 'home'));

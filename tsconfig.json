@@ -110,7 +110,8 @@
         "baseUrl": ".",
         "paths": {
             "@/*": ["./resources/js/*"],
-            "ziggy-js": ["./vendor/tightenco/ziggy"]
+            "ziggy-js": ["./vendor/tightenco/ziggy"],
+            "@rafflelabs/iw-games": ["./packages/iw-games/src/index.ts"]
         },
         "jsx": "react-jsx"
     },
