@@ -19,6 +19,7 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <env name="BIN_LOOKUP_DRIVER" value="none"/>
         <env name="APP_URL" value="http://localhost" force="true"/>
         <env name="PLATFORM_APP_HOST" value="localhost" force="true"/>
         <env name="PLATFORM_SITE_SCHEME" value="https" force="true"/>

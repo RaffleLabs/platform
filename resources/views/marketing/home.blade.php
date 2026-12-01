@@ -1,14 +1,14 @@
 @php($faqs = $content->get('faqs'))
 @php($packages = $content->catalog()['packages'])
 <x-mk.layout title="Prize Competition & Raffle Website Development | RaffleLabs"
-    description="Prize competition & raffle websites from {{ $content->package('starter')['setup_price'] ?? '£1,995' }}: instant wins, payments, RMG licensing and verified draws. Done for you or pay monthly."
+    description="Prize competition & raffle websites for {{ $content->plan()['monthly_price'] ?? '£80' }} a month: instant wins, payments, verified draws and every feature included. Build it yourself or we’ll build it for you."
     :path="$path" :schema="[$content->packagesSchema(), \App\Marketing\MarketingContent::faqSchema($faqs)]">
     <section class="hero">
         <div class="w">
             <span class="pill">Prize competition &amp; raffle websites · built in the UK</span>
             <h1 class="d">Experts in raffle web design <span class="lime">&amp; development.</span></h1>
-            <p class="lead mu">Prize competition websites, payment gateways, META RMG licensing and funding, as ready-made packages or fully bespoke builds. Or build your own on our pay-monthly platform.</p>
-            <div class="ctas"><a href="/book-a-demo/" class="btn btn-lime btn-lg btn-shine">Book a live demo</a><a href="#packages" class="btn btn-lg">View our packages</a></div>
+            <p class="lead mu">Prize competition websites on one simple monthly price, with every feature included. Build it yourself in our builder, or have us build it for you.</p>
+            <div class="ctas"><a href="/book-a-demo/" class="btn btn-lime btn-lg btn-shine">Book a live demo</a><a href="#packages" class="btn btn-lg">See pricing</a></div>
             <div class="dash" aria-hidden="true" data-in>
                 <div class="dash-bar"><i></i><i></i><i></i><span>app.rafflelabs.co.uk</span></div>
                 <div class="dash-body">
@@ -66,9 +66,9 @@
 
     <section class="s" id="packages">
         <div class="w">
-            <div class="sh"><span class="pill">Done for you</span><h2 class="d">Pick the package that fits your business</h2><p class="mu">We design, build, host and support your site. One setup fee, then a monthly fee, with no per-order charges.</p></div>
+            <div class="sh"><span class="pill">Pricing</span><h2 class="d">One price, four ways to get started</h2><p class="mu">Every site is {{ $content->plan()['monthly_price'] ?? '' }} a month plus {{ $content->plan()['per_order_fee'] ?? '' }} per paid order. Choose how you’d like it set up.</p></div>
             <x-mk.packages :packages="$packages" />
-            <p class="su" style="text-align:center;margin-top:18px;font-size:14px">Optional bolt-ons available on every package. <a class="link" href="/pricing/#bolt-ons">See bolt-ons</a></p>
+            <p class="su" style="text-align:center;margin-top:18px;font-size:14px">Optional extras available on every site. <a class="link" href="/pricing/#bolt-ons">See extras</a></p>
         </div>
     </section>
 

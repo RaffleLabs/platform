@@ -43,7 +43,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Both the dashboard and every storefront sign people in at /login on their own host.
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo(fn (Request $request) => $request->getHost() === config('platform.app_host') ? '/dashboard' : '/account');
-        $middleware->validateCsrfTokens(except: ['payments/cashflows']);
+        $middleware->validateCsrfTokens(except: ['payments/cashflows', 'payments/dna']);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // A form left open until its session expired: go back to it with what was typed, rather than "Page Expired".

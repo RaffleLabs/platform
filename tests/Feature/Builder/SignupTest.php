@@ -23,7 +23,7 @@ class SignupTest extends TestCase
 
     public function test_the_sign_up_page_lists_the_live_plans(): void
     {
-        $this->get('/get-started')->assertOk()->assertInertia(fn (Assert $p) => $p->component('onboarding/start')->has('plans', 3));
+        $this->get('/get-started')->assertOk()->assertInertia(fn (Assert $p) => $p->component('onboarding/start')->has('plans', 1));
     }
 
     public function test_the_address_check_says_what_is_wrong(): void
@@ -37,7 +37,7 @@ class SignupTest extends TestCase
     public function test_a_new_business_gets_an_account_a_site_and_a_database(): void
     {
         $this->post('/get-started', [
-            'business_name' => 'Northstar Prizes', 'slug' => 'northstar-prizes', 'plan' => 'growth',
+            'business_name' => 'Northstar Prizes', 'slug' => 'northstar-prizes', 'plan' => 'platform',
             'name' => 'Sam Turner', 'email' => 'Sam@Northstar.test', 'password' => 'correct-horse', 'password_confirmation' => 'correct-horse', 'terms' => '1',
         ])->assertRedirect('/sites/northstar-prizes/setup');
 
@@ -46,7 +46,7 @@ class SignupTest extends TestCase
         $this->assertAuthenticatedAs($user);
         $this->assertSame('owner', $user->roleAt($operator));
         $this->assertSame('onboarding', $operator->status);
-        $this->assertSame(Plan::where('key', 'growth')->value('id'), $operator->plan_id);
+        $this->assertSame(Plan::where('key', 'platform')->value('id'), $operator->plan_id);
         $this->assertTrue($operator->hasDatabase());
 
         $this->get('/sites/northstar-prizes/setup')->assertOk()->assertInertia(fn (Assert $p) => $p->component('operator/setup')->has('steps', 5));

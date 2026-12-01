@@ -3,7 +3,7 @@
 /*
 | The RaffleLabs website's words, in one place, so every page states the same facts (SEO plan: "use the same
 | facts everywhere"). Prices are NOT here: they come from the live catalogue (Plans & add-ons in the admin).
-| Placeholders like {starter_price} are filled in from the catalogue by App\Marketing\MarketingContent.
+| Placeholders like {monthly} and {we_build} are filled in from the catalogue by App\Marketing\MarketingContent.
 */
 
 return [
@@ -13,21 +13,21 @@ return [
         'company_number' => '15611247',
         'address' => '75 Pinders Road, Hastings, England, TN35 5HE',
         'email' => 'info@rafflelabs.co.uk',
-        'definition' => 'RaffleLabs builds prize competition and raffle websites for UK operators, either done for you or on a pay-monthly platform.',
+        'definition' => 'RaffleLabs is a pay-monthly platform for UK prize competition and raffle websites: build it yourself, or have us build it for you.',
         'socials' => [],
     ],
 
     // The nine questions repeated on the home, features and pricing pages (the site's strongest long-tail content).
     'faqs' => [
-        ['What does RaffleLabs build?', 'We build prize competition and raffle websites. Choose the Starter package for a proven template, Growth for instant wins and player wallets from day one, a fully bespoke platform designed around your business, or build it yourself on our pay-monthly platform.'],
-        ['How much does a competition website cost?', 'Starter is {starter_price} setup, then {hosting} a month. Growth is {growth_price} setup{growth_was}, then {hosting} a month, and adds instant wins and player wallets. Bespoke is priced to your requirements, then {hosting} a month. There are no per-order fees on our done-for-you packages.'],
-        ['I’m starting a brand-new competition business – can you help me launch from scratch?', 'Yes. Starter is built for new businesses and we guide you through the features and going live. If you want instant wins and site credit from the start, choose Growth.'],
-        ['Can you migrate my existing competition site to a new platform?', 'Yes. We plan the move around your existing draws, customers and data, onto Starter, Growth or a bespoke build.'],
-        ['What features come as standard?', 'Starter includes a template design and build, live draw winner reveal, auto draws, discount codes, responsible-play controls, an admin dashboard with reporting, payment gateway setup and a Facebook (Meta) RMG licence application. Growth adds instant wins, site credit and player wallets, and bolt-ons are available as you grow.'],
+        ['What does RaffleLabs build?', 'Prize competition and raffle websites on our own platform. Build your site yourself in our builder, have us build it from our template, commission a bespoke design, or have new features built to your brief. Every site gets every platform feature.'],
+        ['How much does a competition website cost?', 'Every site is {monthly} a month plus {per_order} per paid order. Setting it up yourself is free. If you’d like us to build it from our template it’s {we_build}, a bespoke design is {bespoke_design}, and new features built to your brief are quoted.'],
+        ['I’m starting a brand-new competition business – can you help me launch from scratch?', 'Yes. Every site includes instant wins, site credit and live draws from day one. Build it yourself with our setup guide, or have us build it for you so you can launch quickly.'],
+        ['Can you migrate my existing competition site to a new platform?', 'Yes. We plan the move around your existing draws, customers and data, onto our platform with our template or a bespoke design.'],
+        ['What features come as standard?', 'Every site gets the full platform: the website builder, unlimited competitions, instant wins and games, live and auto draws with Verity, site credit and VIP levels, discount codes, responsible-play controls, card payments, your own domain, team accounts and reports. Credit card rules from the government’s prize draw code are built in.'],
         ['How are draws and winners chosen?', 'Draws run from your admin dashboard: scheduled auto draws, live winner reveals on stream, or instant wins. Every draw is made by Verity, our verifiable draw engine, so players can check any result for themselves.'],
-        ['How long does it take to build and launch?', 'Starter and Growth sites usually go live within a few weeks. Bespoke builds take longer, and we give you a timeline once we’ve reviewed your requirements. Priority Build is available if you need to launch sooner.'],
-        ['Do you host the website, or do I?', 'We host and manage Starter and Growth sites for you. Hosting it yourself is only available with a bespoke build.'],
-        ['Will my platform be compliant with UK prize-competition rules?', 'Our platforms support compliant models, including free postal entry routes and responsible-play limits, and every package includes a Meta RMG licence application. Take your own legal advice on your specific competitions.'],
+        ['How long does it take to build and launch?', 'You can build your own site in a day. Sites we build from our template usually go live within a few weeks. Bespoke designs and features take longer, and we give you a timeline once we’ve reviewed your brief.'],
+        ['Do you host the website, or do I?', 'We host and manage every site on our platform, so you never have to worry about servers, updates or security.'],
+        ['Will my platform be compliant with UK prize-competition rules?', 'The platform is built around the government’s Voluntary Code of Good Practice for Prize Draw Operators: free postal entry on every competition, spending limits and breaks, 18+ checks, no credit cards on instant wins and a £250 monthly credit card limit per player. If we build your site, we also apply for your Meta RMG licence. Take your own legal advice on your specific competitions.'],
     ],
 
     'features' => [
@@ -65,7 +65,7 @@ return [
         ['Contact our team', 'Tell us about your competition business, or book a live demo.'],
         ['Discuss your requirements', 'We agree the package, features, payments and licensing you need.'],
         ['We bring your ideas to life', 'We design and build your site, set up payments and apply for your RMG licence.'],
-        ['Launch', 'We host and manage Starter and Growth sites. Bespoke builds can be self-hosted.'],
+        ['Launch', 'We host and manage your site, and you run it from your dashboard.'],
     ],
 
     // Case studies: /portfolio/{slug}/. Add a screenshot at public/images/portfolio/{slug}.jpg to show it.

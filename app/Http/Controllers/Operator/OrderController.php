@@ -38,6 +38,8 @@ class OrderController extends Controller
                 'gateway' => $order->gateway,
                 'gateway_reference' => $order->gateway_reference,
                 'failure_reason' => $order->failure_reason,
+                'card' => $order->card_last4 || $order->card_funding ? ['funding' => $order->card_funding, 'last4' => $order->card_last4] : null,
+                'refund_status' => $order->refund_status,
                 'paid_at' => LocalTime::iso($order->paid_at),
                 'lines' => $order->lines->map(fn (OrderLine $l) => [
                     'id' => $l->id,

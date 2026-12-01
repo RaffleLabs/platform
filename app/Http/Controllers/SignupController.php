@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Operator;
+use App\Models\Package;
 use App\Models\Plan;
 use App\Models\User;
 use App\Operators\CreateOperator;
@@ -63,7 +64,9 @@ class SignupController extends Controller
 
         $operator = $create(
             ['name' => $data['business_name'], 'slug' => $data['slug'], 'billing_model' => 'monthly',
-                'plan_id' => ! empty($data['plan']) ? Plan::where('key', $data['plan'])->value('id') : null,
+                'plan_id' => Plan::where('key', ($data['plan'] ?? null) ?: 'platform')->where('is_active', true)->value('id')
+                    ?? Plan::where('is_active', true)->orderBy('sort_order')->value('id'),
+                'package_id' => Package::where('key', 'diy')->value('id'),
                 'contact_email' => $signedIn?->email ?? Str::lower($data['email'])],
             $signedIn
                 ? ['name' => $signedIn->name, 'email' => $signedIn->email]

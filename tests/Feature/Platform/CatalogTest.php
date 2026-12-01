@@ -39,56 +39,60 @@ class CatalogTest extends TestCase
         $this->assertSame('Price coming soon', Money::format(null));
     }
 
-    public function test_seeded_catalogue_has_upfront_packages_and_unset_monthly_plans(): void
+    public function test_seeded_catalogue_has_one_plan_and_four_setup_options(): void
     {
         $c = app(Catalog::class)->public();
-        $this->assertSame('£1,995', collect($c['packages'])->firstWhere('key', 'starter')['setup_price']);
-        $this->assertSame('£2,999', collect($c['packages'])->firstWhere('key', 'growth')['was_price']);
-        $this->assertSame('Let’s talk', collect($c['packages'])->firstWhere('key', 'bespoke')['setup_price']);
-        $this->assertSame('Price coming soon', collect($c['plans'])->firstWhere('key', 'growth')['monthly_price']);
+        $this->assertSame(['platform'], array_column($c['plans'], 'key'));
+        $this->assertSame('£80', $c['plans'][0]['monthly_price']);
+        $this->assertSame('10p', $c['plans'][0]['per_order_fee']);
+        $this->assertSame(['diy', 'we_build', 'bespoke_design', 'bespoke_build'], array_column($c['packages'], 'key'));
+        $this->assertSame(0, collect($c['packages'])->firstWhere('key', 'diy')['setup_price_pence']);
+        $this->assertSame('£1,750', collect($c['packages'])->firstWhere('key', 'we_build')['setup_price']);
+        $this->assertSame('£3,999', collect($c['packages'])->firstWhere('key', 'bespoke_design')['setup_price']);
+        $this->assertSame('Let’s talk', collect($c['packages'])->firstWhere('key', 'bespoke_build')['setup_price']);
     }
 
     public function test_reseeding_never_overwrites_an_edited_price(): void
     {
-        Plan::where('key', 'growth')->update(['monthly_price_pence' => 4900]);
+        Plan::where('key', 'platform')->update(['monthly_price_pence' => 4900]);
         $this->seed(CatalogSeeder::class);
-        $this->assertSame(4900, Plan::where('key', 'growth')->value('monthly_price_pence'));
+        $this->assertSame(4900, Plan::where('key', 'platform')->value('monthly_price_pence'));
     }
 
     public function test_only_platform_admins_can_see_or_change_prices(): void
     {
         $user = User::factory()->create();
         $this->actingAs($user)->get('/admin/catalog')->assertForbidden();
-        $plan = Plan::where('key', 'growth')->first();
-        $this->actingAs($user)->put("/admin/catalog/plans/{$plan->id}", ['name' => 'Growth', 'is_active' => true, 'monthly_price' => '1'])->assertForbidden();
-        $this->assertNull($plan->fresh()->monthly_price_pence);
+        $plan = Plan::where('key', 'platform')->first();
+        $this->actingAs($user)->put("/admin/catalog/plans/{$plan->id}", ['name' => 'RaffleLabs Platform', 'is_active' => true, 'monthly_price' => '1'])->assertForbidden();
+        $this->assertSame(8000, $plan->fresh()->monthly_price_pence);
     }
 
     public function test_admin_changes_a_plan_price_and_it_shows_everywhere_with_an_audit_entry(): void
     {
         $admin = $this->admin();
         app(Catalog::class)->public(); // warm the cache
-        $plan = Plan::where('key', 'growth')->first();
+        $plan = Plan::where('key', 'platform')->first();
 
         $this->actingAs($admin)->put("/admin/catalog/plans/{$plan->id}", [
-            'name' => 'Growth', 'is_active' => true, 'monthly_price' => '£49.99', 'per_order_fee' => '0.05', 'features' => ['Everything'],
+            'name' => 'RaffleLabs Platform', 'is_active' => true, 'monthly_price' => '£49.99', 'per_order_fee' => '0.05', 'features' => ['Everything'],
         ])->assertRedirect()->assertSessionHasNoErrors();
 
         $this->assertSame(4999, $plan->fresh()->monthly_price_pence);
-        $this->assertSame('£49.99', collect(app(Catalog::class)->public()['plans'])->firstWhere('key', 'growth')['monthly_price']);
-        $this->getJson('http://rafflelabs.test/api/pricing')->assertOk()->assertJsonPath('plans.1.monthly_price', '£49.99');
+        $this->assertSame('£49.99', collect(app(Catalog::class)->public()['plans'])->firstWhere('key', 'platform')['monthly_price']);
+        $this->getJson('http://rafflelabs.test/api/pricing')->assertOk()->assertJsonPath('plans.0.monthly_price', '£49.99');
 
         $log = AuditLog::latest('id')->first();
         $this->assertSame('Plan.updated', $log->action);
         $this->assertSame($admin->id, $log->user_id);
-        $this->assertSame(['from' => null, 'to' => 4999], $log->changes['monthly_price_pence']);
+        $this->assertSame(['from' => 8000, 'to' => 4999], $log->changes['monthly_price_pence']);
     }
 
     public function test_admin_edits_package_and_addon_prices_and_can_clear_them(): void
     {
         $admin = $this->admin();
-        $pkg = Package::where('key', 'starter')->first();
-        $this->actingAs($admin)->put("/admin/catalog/packages/{$pkg->id}", ['name' => 'Starter', 'is_active' => true, 'setup_price' => '2,195', 'hosting_monthly' => '99'])->assertSessionHasNoErrors();
+        $pkg = Package::where('key', 'we_build')->first();
+        $this->actingAs($admin)->put("/admin/catalog/packages/{$pkg->id}", ['name' => 'We build it', 'is_active' => true, 'setup_price' => '2,195', 'hosting_monthly' => '99'])->assertSessionHasNoErrors();
         $this->assertSame(219500, $pkg->fresh()->setup_price_pence);
 
         $addon = Addon::where('key', 'extra_game')->first();

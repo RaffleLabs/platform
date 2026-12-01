@@ -39,9 +39,12 @@ class SetupController extends Controller
     private function steps(Operator $operator): array
     {
         $base = "/sites/{$operator->slug}";
-        $payments = $operator->payment_provider === 'cashflows'
-            && ($operator->payment_settings['environment'] ?? null) === 'production'
-            && ! empty($operator->payment_settings['api_key']);
+        $settings = $operator->payment_settings ?? [];
+        $payments = ($settings['environment'] ?? null) === 'production' && match ($operator->payment_provider) {
+            'cashflows' => ! empty($settings['api_key']),
+            'dna' => ! empty($settings['client_secret']) && ! empty($settings['terminal_id']),
+            default => false,
+        };
 
         return [
             ['key' => 'details', 'title' => 'Business details', 'body' => 'Your company name, postal address (for free entries) and contact email.',
@@ -50,7 +53,7 @@ class SetupController extends Controller
                 'done' => ! empty($operator->theme['brand']) || ! empty($operator->theme['logo_path']), 'required' => false, 'href' => "{$base}/design"],
             ['key' => 'competition', 'title' => 'Publish a competition', 'body' => 'At least one competition on sale or ready to launch.',
                 'done' => Competition::whereNotNull('verity_ref')->exists(), 'required' => true, 'href' => "{$base}/competitions/create"],
-            ['key' => 'payments', 'title' => 'Take payments', 'body' => 'Connect your live Cashflows account.',
+            ['key' => 'payments', 'title' => 'Take payments', 'body' => 'Connect your live Cashflows or DNA Payments account.',
                 'done' => $payments, 'required' => true, 'href' => "{$base}/settings/payments"],
             ['key' => 'domain', 'title' => 'Your own domain', 'body' => 'Optional: use your own web address instead of '.$operator->freeHost().'.',
                 'done' => $operator->domains()->whereNotNull('verified_at')->exists(), 'required' => false, 'href' => "{$base}/settings/domains"],

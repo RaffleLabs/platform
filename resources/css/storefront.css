@@ -4789,3 +4789,17 @@ a.banner:hover img {
     font: inherit;
     cursor: pointer;
 }
+
+/* Payment page: Cashflows swaps each card input for an iframe, copying the input's size and style. */
+.pay iframe.cf-card {
+    width: 100%;
+    min-height: 46px;
+    border-radius: var(--rs);
+    border: 1px solid var(--fr2);
+}
+.pay .field > span {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}

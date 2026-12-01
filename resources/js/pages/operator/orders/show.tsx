@@ -11,6 +11,8 @@ interface OrderDetail extends OrderRow {
     gateway: string | null;
     gateway_reference: string | null;
     failure_reason: string | null;
+    card: { funding: string | null; last4: string | null } | null;
+    refund_status: 'refunded' | 'due' | null;
     paid_at: string | null;
     lines: {
         id: number;
@@ -23,7 +25,8 @@ interface OrderDetail extends OrderRow {
     }[];
 }
 
-const gatewayLabels: Record<string, string> = { test: 'Test checkout', cashflows: 'Cashflows', credit: 'Site credit' };
+const gatewayLabels: Record<string, string> = { test: 'Test checkout', cashflows: 'Cashflows', dna: 'DNA Payments', credit: 'Site credit' };
+const fundingLabels: Record<string, string> = { credit: 'Credit card', debit: 'Debit card', prepaid: 'Prepaid card', charge: 'Charge card' };
 
 export default function OrderShow({ order }: { order: OrderDetail }) {
     const site = usePage<SharedData>().props.site!;
@@ -109,7 +112,22 @@ export default function OrderShow({ order }: { order: OrderDetail }) {
                         {order.gateway_reference && (
                             <div className="text-muted-foreground font-mono text-xs break-all">{order.gateway_reference}</div>
                         )}
+                        {order.card && (
+                            <div className="flex justify-between">
+                                <span className="text-muted-foreground">Card</span>
+                                <span>
+                                    {order.card.funding ? fundingLabels[order.card.funding] : 'Card type unknown'}
+                                    {order.card.last4 ? ` ending ${order.card.last4}` : ''}
+                                </span>
+                            </div>
+                        )}
                         {order.failure_reason && <p className="text-destructive">{order.failure_reason}</p>}
+                        {order.refund_status === 'due' && (
+                            <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-sm">
+                                Refund needed: we couldn’t refund this payment automatically. Please refund it from your payment provider’s portal.
+                            </p>
+                        )}
+                        {order.refund_status === 'refunded' && <p className="text-muted-foreground text-sm">Refunded to the customer’s card.</p>}
                     </aside>
                 </div>
             </div>

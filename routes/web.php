@@ -228,6 +228,7 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
 
     // Cashflows' status notifications (no CSRF: see bootstrap/app.php). Only a prompt to check the payment.
     Route::post('payments/cashflows', [CheckoutController::class, 'cashflowsWebhook'])->middleware('throttle:120,1')->name('payments.cashflows');
+    Route::post('payments/dna', [CheckoutController::class, 'dnaCallback'])->middleware('throttle:120,1')->name('payments.dna');
 
     Route::middleware('guest:customer')->group(function () {
         Route::get('login', [AuthController::class, 'showLogin'])->name('login');
@@ -244,6 +245,7 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('checkout', [CheckoutController::class, 'show'])->name('checkout');
         Route::post('checkout', [CheckoutController::class, 'start'])->middleware('throttle:20,1')->name('checkout.start');
+        Route::get('checkout/pay/{order}', [CheckoutController::class, 'pay'])->name('checkout.pay');
         Route::get('checkout/return/{order}', [CheckoutController::class, 'return'])->name('checkout.return');
         Route::get('checkout/test-payment/{order}', [CheckoutController::class, 'testPayment'])->name('checkout.test');
         Route::post('checkout/test-payment/{order}', [CheckoutController::class, 'completeTestPayment']);

@@ -5,7 +5,7 @@
     ['How quickly can I launch?', 'It depends how much you want customised. Callum Abroad’s site was live within a week; you’ll get a timeline at your consultation.'],
     ['Can I advertise my competitions on Instagram and Facebook?', 'Yes, once you have Meta’s RMG approval, and we can get you licensed.'],
     ['Can you build a game around my content?', 'Yes. Use our mini games styled to your brand, or have a custom game built for your audience.'],
-    ['What does it cost?', 'Our Starter, Growth and Bespoke packages are on the pricing page. Book a call and we’ll help you pick the right one.'],
+    ['What does it cost?', 'Everything’s on the pricing page: one monthly price for the platform, and a choice of how your site is set up. Book a call and we’ll help you pick.'],
     ['What happens after launch?', 'We stay on hand for admin questions, new competition formats and growing your site.'],
 ])
 <x-mk.layout title="Prize Competition Websites for Influencers | RaffleLabs"

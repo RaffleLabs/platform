@@ -3,7 +3,6 @@
 namespace App\Marketing;
 
 use App\Pricing\Catalog;
-use App\Pricing\Money;
 
 /** The website's words (resources/content/marketing.php) with today's prices filled in from the catalogue. */
 class MarketingContent
@@ -30,17 +29,22 @@ class MarketingContent
         return collect($this->catalog()['packages'])->firstWhere('key', $key);
     }
 
+    /** The platform plan (one for every site), from the catalogue. */
+    public function plan(): ?array
+    {
+        return collect($this->catalog()['plans'])->firstWhere('key', 'platform') ?? ($this->catalog()['plans'][0] ?? null);
+    }
+
     /** @return array<string, string> */
     public function prices(): array
     {
-        $starter = $this->package('starter');
-        $growth = $this->package('growth');
+        $plan = $this->plan();
 
         return [
-            '{starter_price}' => $starter['setup_price'] ?? 'Price coming soon',
-            '{growth_price}' => $growth['setup_price'] ?? 'Price coming soon',
-            '{growth_was}' => ! empty($growth['was_price']) ? ' (reduced from '.$growth['was_price'].')' : '',
-            '{hosting}' => $starter['hosting_monthly'] ?? Money::format(9900),
+            '{monthly}' => $plan['monthly_price'] ?? 'Price coming soon',
+            '{per_order}' => $plan['per_order_fee'] ?? 'Price coming soon',
+            '{we_build}' => $this->package('we_build')['setup_price'] ?? 'Price coming soon',
+            '{bespoke_design}' => $this->package('bespoke_design')['setup_price'] ?? 'Price coming soon',
         ];
     }
 
@@ -63,7 +67,7 @@ class MarketingContent
         ], $faqs)];
     }
 
-    /** Service + Offer markup for the done-for-you packages (prices from the catalogue). */
+    /** Service + Offer markup for the setup options (prices from the catalogue). */
     public function packagesSchema(): array
     {
         $offers = collect($this->catalog()['packages'])->filter(fn ($p) => $p['setup_price_pence'] !== null)->map(fn ($p) => [

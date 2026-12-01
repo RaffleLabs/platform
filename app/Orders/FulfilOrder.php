@@ -2,6 +2,7 @@
 
 namespace App\Orders;
 
+use App\Billing\Terms;
 use App\Customers\Wallet;
 use App\Mail\OrderConfirmed;
 use App\Models\PlatformFee;
@@ -100,19 +101,19 @@ class FulfilOrder
         }
     }
 
-    /** RaffleLabs' per-order fee (the operator's plan or package), for monthly billing. Not for test orders. */
+    /**
+     * RaffleLabs' per-order fee, for monthly billing. Only orders a customer actually paid for count: not test
+     * orders, and not orders paid entirely with site credit.
+     */
     private function recordPlatformFee(Order $order): void
     {
         $operator = app(CurrentOperator::class)->get();
-        if ($operator === null || $order->gateway === 'test') {
+        if ($operator === null || $order->gateway === 'test' || $order->total_pence <= 0) {
             return;
         }
-        $fee = $operator->billing_model === 'done_for_you'
-            ? (int) ($operator->package?->per_order_fee_pence ?? 0)
-            : (int) ($operator->plan?->per_order_fee_pence ?? 0);
         PlatformFee::firstOrCreate(
             ['operator_id' => $operator->id, 'order_reference' => $order->reference],
-            ['order_total_pence' => $order->subtotal_pence, 'fee_pence' => $fee, 'charged_at' => $order->fulfilled_at ?? now()],
+            ['order_total_pence' => $order->subtotal_pence, 'fee_pence' => Terms::for($operator)->perOrderPence, 'charged_at' => $order->fulfilled_at ?? now()],
         );
     }
 }

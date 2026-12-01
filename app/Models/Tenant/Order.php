@@ -14,6 +14,9 @@ class Order extends Model
 {
     protected $guarded = ['id'];
 
+    /** Payment-page tokens from the provider: never sent to the browser or the dashboard. */
+    protected $hidden = ['gateway_data'];
+
     protected $attributes = ['status' => 'pending', 'credit_applied_pence' => 0, 'discount_pence' => 0];
 
     protected function casts(): array
@@ -25,6 +28,7 @@ class Order extends Model
             'total_pence' => 'integer',
             'paid_at' => 'datetime',
             'fulfilled_at' => 'datetime',
+            'gateway_data' => 'encrypted:array',
         ];
     }
 

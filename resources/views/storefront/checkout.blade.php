@@ -32,7 +32,10 @@
                     <div class="grand"><span>To pay</span><span>{{ $M::format($due - $useCredit) }}</span></div>
                 </div>
                 <button class="btn btn-lg btn-block">{{ $due - $useCredit > 0 ? 'Pay securely' : 'Confirm entry' }}</button>
-                <p class="mu" style="font-size:12px;text-align:center"><x-sf.icon name="lock" :size="12" /> {{ $testMode ? 'Test mode: no money is taken.' : 'You’ll pay on our payment provider’s secure page.' }}</p>
+                @if ($debitOnly && $due - $useCredit > 0)
+                    <p class="notice" style="font-size:13px">Your basket has a competition with instant wins, so please pay with a <b>debit card</b>. Credit cards can’t be used for instant wins.</p>
+                @endif
+                <p class="mu" style="font-size:12px;text-align:center"><x-sf.icon name="lock" :size="12" /> {{ $testMode ? 'Test mode: no money is taken.' : 'Card details go straight to our payment provider, never to us.' }}</p>
             </div>
         </form>
     </div>

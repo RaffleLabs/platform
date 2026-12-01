@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Admin\PlatformDashboard;
+use App\Billing\Terms;
 use App\Http\Controllers\Controller;
 use App\Models\Operator;
 use App\Models\Package;
@@ -87,7 +88,7 @@ class OperatorController extends Controller
             'siteUrl' => $operator->url(),
             'brand' => ['colour' => $theme->get('brand'), 'logo' => $theme->logoUrl()],
             'stats' => (new PlatformDashboard)->operator($operator),
-            'monthlyPence' => $operator->billing_model === 'done_for_you' ? $operator->package?->hosting_monthly_pence : $operator->plan?->monthly_price_pence,
+            'monthlyPence' => Terms::for($operator)->monthlyPence,
             'plans' => Plan::orderBy('sort_order')->get(['id', 'name']),
         ]);
     }

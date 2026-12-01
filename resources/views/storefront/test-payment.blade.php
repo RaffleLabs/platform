@@ -6,7 +6,8 @@
             <p class="mu">This site is in test mode, so no card is charged. Choose what happens to order {{ $order->reference }} ({{ \App\Pricing\Money::format($order->total_pence) }}).</p>
             <form method="POST" class="stack" style="--gap:10px">
                 @csrf
-                <button name="outcome" value="pay" class="btn btn-lg btn-block">Pay {{ \App\Pricing\Money::format($order->total_pence) }}</button>
+                <button name="outcome" value="pay" class="btn btn-lg btn-block">Pay {{ \App\Pricing\Money::format($order->total_pence) }} by debit card</button>
+                <button name="outcome" value="pay_credit" class="ghost btn-block">Pay by credit card</button>
                 <button name="outcome" value="decline" class="ghost btn-block">Decline the payment</button>
             </form>
         </div>

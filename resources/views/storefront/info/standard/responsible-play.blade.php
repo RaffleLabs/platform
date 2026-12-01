@@ -4,6 +4,14 @@
     <li>Remember there’s always a <a class="link" href="{{ url('/postal-entry') }}">free way to enter</a>.</li>
     <li>You must be 18 or over to enter.</li>
 </ul>
+@if (app(\App\Payments\CardPolicy::class)->applies($operator))
+<h2 class="hf">Paying by card</h2>
+<ul>
+    <li>Credit cards can’t be used for competitions with instant wins. Please use a debit card.</li>
+    <li>You can spend up to {{ \App\Pricing\Money::format(app(\App\Payments\CardPolicy::class)->monthlyLimit()) }} a month by credit card on other competitions.</li>
+    <li>You can set your own monthly spending limit, or take a break, from your account.</li>
+</ul>
+@endif
 <h2 class="hf">Need a break?</h2>
 @if ($operator->contact_email)
     <p>Email <a class="link" href="mailto:{{ $operator->contact_email }}">{{ $operator->contact_email }}</a> and we’ll close your account or stop you entering for as long as you ask.</p>

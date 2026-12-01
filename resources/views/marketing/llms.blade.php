@@ -1,15 +1,14 @@
 @php($site = 'https://'.config('platform.marketing_host'))
 @php($c = $content->get('company'))
-@php($starter = $content->package('starter'))
-@php($growth = $content->package('growth'))
+@php($plan = $content->plan())
 # RaffleLabs
 
 > {{ $c['definition'] }}
 
 RaffleLabs is a trading name of {{ $c['legal_name'] }} (company no. {{ $c['company_number'] }}), England & Wales. Contact: {{ $c['email'] }}.
 
-## Done-for-you websites (paid upfront)
-- [Pricing]({{ $site }}/pricing/): Starter {{ $starter['setup_price'] ?? '' }} setup, Growth {{ $growth['setup_price'] ?? '' }} setup, Bespoke quoted; then {{ $starter['hosting_monthly'] ?? '' }}/month and 0p per order.
+## Pricing
+- [Pricing]({{ $site }}/pricing/): every site is {{ $plan['monthly_price'] ?? '' }}/month plus {{ $plan['per_order_fee'] ?? '' }} per paid order. Setup: do it yourself (free), we build it ({{ $content->package('we_build')['setup_price'] ?? '' }}), bespoke design ({{ $content->package('bespoke_design')['setup_price'] ?? '' }}), bespoke features (quoted).
 - [Features]({{ $site }}/features/): instant wins, player wallets and site credit, secure payments, admin, analytics, play-safe limits.
 - [Mini games]({{ $site }}/mini-games/): eight instant-win reveal games, results settled at checkout.
 - [Portfolio]({{ $site }}/portfolio/): competition sites RaffleLabs has launched.

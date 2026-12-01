@@ -10,6 +10,8 @@ use App\Orders\DiscountCalculator;
 use App\Orders\FulfilOrder;
 use App\Orders\ReleaseOrder;
 use App\Orders\StartCheckout;
+use App\Payments\CardPolicy;
+use App\Payments\DnaGateway;
 use App\Payments\Gateways;
 use App\Payments\PaymentFailed;
 use App\Payments\TestGateway;
@@ -47,6 +49,8 @@ class CheckoutController extends Controller
             'subtotal' => (int) $lines->sum('total_pence'),
             'credit' => $customer->credit_pence,
             'testMode' => $this->current->get()->payment_provider === 'test',
+            'debitOnly' => app(CardPolicy::class)->applies($this->current->get())
+                && $lines->contains(fn ($line) => $line['competition']->instantPrizes()->exists()),
         ]);
     }
 
@@ -80,6 +84,33 @@ class CheckoutController extends Controller
         return redirect()->away($url);
     }
 
+    /**
+     * The payment page on the operator's own site: card fields hosted by Cashflows, or DNA's payment window. The
+     * customer never leaves the site. When they finish, the page sends them to checkout/return to be checked.
+     */
+    public function pay(Request $request, Order $order, Gateways $gateways): View|RedirectResponse
+    {
+        $this->authorizeOrder($request, $order);
+        $data = $order->gateway_data ?? [];
+        if (! $order->isPending() || ($data['mode'] ?? null) !== 'embedded' || ! in_array($order->gateway, ['cashflows', 'dna'], true)) {
+            return to_route('store.checkout.return', $order);
+        }
+        $operator = $this->current->get();
+
+        return view('storefront.pay', [
+            'order' => $order->load('lines.competition'),
+            'provider' => $order->gateway,
+            'returnUrl' => url('/checkout/return/'.$order->reference),
+            'cashflows' => $order->gateway === 'cashflows' ? ['token' => $data['token'] ?? '', 'integration' => (bool) ($data['integration'] ?? true)] : null,
+            'dna' => $order->gateway === 'dna' ? [
+                'script' => app(DnaGateway::class)->script($operator),
+                'test' => (bool) ($data['test'] ?? true),
+                'payment' => $data['payment'] ?? [],
+            ] : null,
+            'debitOnly' => app(CardPolicy::class)->applies($operator) && app(CardPolicy::class)->hasInstantWins($order),
+        ]);
+    }
+
     /** The customer is back from the payment page: check with the provider (never trust the redirect alone). */
     public function return(Request $request, Order $order, ConfirmPayment $confirm): RedirectResponse
     {
@@ -87,7 +118,11 @@ class CheckoutController extends Controller
         $order = $confirm($order, $this->current->get());
 
         if ($order->status === 'failed') {
-            return to_route('store.basket')->withErrors(['basket' => 'Your payment didn’t go through, so you haven’t been charged. Please try again.']);
+            $message = $order->card_funding !== null && $order->failure_reason
+                ? $order->failure_reason // refused under the credit card rules: say why
+                : 'Your payment didn’t go through, so you haven’t been charged. Please try again.';
+
+            return to_route('store.basket')->withErrors(['basket' => $message]);
         }
 
         return to_route('store.orders.show', $order);
@@ -105,8 +140,12 @@ class CheckoutController extends Controller
     {
         $this->authorizeOrder($request, $order);
         abort_unless($order->gateway === 'test' && $this->current->get()->payment_provider === 'test' && $order->isPending(), 404);
-        $paid = $request->input('outcome') === 'pay';
-        $order->forceFill(['gateway_payment_reference' => $paid ? TestGateway::PAID : TestGateway::DECLINED])->save();
+        $reference = match ($request->input('outcome')) {
+            'pay' => TestGateway::PAID,
+            'pay_credit' => TestGateway::PAID_CREDIT,
+            default => TestGateway::DECLINED,
+        };
+        $order->forceFill(['gateway_payment_reference' => $reference])->save();
 
         return to_route('store.checkout.return', $order);
     }
@@ -131,6 +170,35 @@ class CheckoutController extends Controller
         }
 
         return response()->json(['paymentJobReference' => $job, 'paymentReference' => $payment]);
+    }
+
+    /**
+     * DNA's payment result. Its signature is checked, and even then it is only a prompt: the status comes from
+     * asking DNA (ConfirmPayment), so a forged result can't fulfil anything.
+     */
+    public function dnaCallback(Request $request, ConfirmPayment $confirm, DnaGateway $dna): JsonResponse
+    {
+        $operator = $this->current->get();
+        $result = $request->json()->all() ?: $request->all();
+        preg_match('/"amount"\s*:\s*"?([0-9.]+)"?/', (string) $request->getContent(), $m);
+        $amount = $m[1] ?? (string) ($result['amount'] ?? '');
+        if (! $dna->validSignature($operator, $result, $amount)) {
+            Log::warning('DNA payment result with a bad signature', ['invoiceId' => $result['invoiceId'] ?? null]);
+
+            return response()->json(['error' => 'signature'], 400);
+        }
+        $order = Order::where('gateway', 'dna')->where('reference', (string) ($result['invoiceId'] ?? ''))->first();
+        if ($order !== null) {
+            try {
+                $confirm($order, $operator);
+            } catch (\Throwable $e) {
+                Log::error('DNA payment result not processed', ['order' => $order->reference, 'error' => $e->getMessage()]);
+
+                return response()->json(['error' => 'retry'], 503);
+            }
+        }
+
+        return response()->json(['ok' => true]);
     }
 
     private function authorizeOrder(Request $request, Order $order): void

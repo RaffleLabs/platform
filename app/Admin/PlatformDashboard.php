@@ -2,6 +2,7 @@
 
 namespace App\Admin;
 
+use App\Billing\Terms;
 use App\Models\Enquiry;
 use App\Models\Operator;
 use App\Models\PlatformFee;
@@ -34,9 +35,7 @@ final class PlatformDashboard
         $fees = PlatformFee::where('charged_at', '>=', $from60->utc())->get(['operator_id', 'order_total_pence', 'fee_pence', 'charged_at']);
         [$recent, $before] = $fees->partition(fn ($f) => $f->charged_at->gte($from30));
 
-        $mrr = $live->sum(fn (Operator $o) => $o->billing_model === 'done_for_you'
-            ? (int) ($o->package?->hosting_monthly_pence ?? 0)
-            : (int) ($o->plan?->monthly_price_pence ?? 0));
+        $mrr = $live->sum(fn (Operator $o) => (int) (Terms::for($o)->monthlyPence ?? 0));
         $monthStart = $this->now->startOfMonth()->utc();
         $newLive = $live->filter(fn (Operator $o) => $o->created_at?->gte($monthStart))->count();
 

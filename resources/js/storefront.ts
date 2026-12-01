@@ -7,6 +7,7 @@
 import { activityToasts, feedTimes } from './sf/activity';
 import { liveDraw } from './sf/live-draw';
 import { motion } from './sf/motion';
+import { payPage } from './sf/pay';
 import { reveal } from './sf/reveal';
 import { dailySpin } from './sf/spin';
 import { tracking } from './sf/tracking';
@@ -454,4 +455,5 @@ document.addEventListener('DOMContentLoaded', () => {
     motion();
     dailySpin();
     tracking();
+    payPage();
 });

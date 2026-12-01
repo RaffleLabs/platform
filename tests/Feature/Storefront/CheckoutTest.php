@@ -12,7 +12,7 @@ use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
 use App\Models\Tenant\Winner;
 use App\Orders\ConfirmPayment;
-use App\Payments\CashflowsGateway;
+use App\Payments\Cashflows\CashflowsClient;
 use App\Payments\TestGateway;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -176,13 +176,14 @@ class CheckoutTest extends StorefrontTestCase
     public function test_cashflows_payments_are_confirmed_with_cashflows_not_the_redirect(): void
     {
         $plan = Plan::create(['key' => 'growth', 'name' => 'Growth', 'per_order_fee_pence' => 5]);
-        $this->operator->forceFill(['plan_id' => $plan->id, 'payment_provider' => 'cashflows', 'payment_settings' => ['configuration_id' => 'CFG1', 'api_key' => 'secret', 'environment' => 'integration']])->save();
-        $base = CashflowsGateway::HOSTS['integration'];
+        $this->operator->forceFill(['plan_id' => $plan->id, 'payment_provider' => 'cashflows', 'payment_settings' => ['configuration_id' => 'CFG1', 'api_key' => 'secret', 'environment' => 'integration', 'checkout' => 'hosted']])->save();
+        $base = CashflowsClient::HOSTS['integration'];
         Http::fake([
             "{$base}/payment-jobs" => Http::response(['data' => ['reference' => 'JOB1', 'payments' => [['reference' => 'PAY1']]], 'links' => ['action' => ['url' => 'https://secure-int.cashflows.com/hpp/JOB1']]], 201),
             "{$base}/payment-jobs/JOB1/payments/PAY1" => Http::sequence()
                 ->push(['data' => ['status' => 'Pending', 'amountToCollect' => '3.98']])
-                ->push(['data' => ['status' => 'Paid', 'amountToCollect' => '3.98']]),
+                ->push(['data' => ['status' => 'Paid', 'amountToCollect' => '3.98']])
+                ->push(['data' => ['status' => 'Paid', 'amountToCollect' => '3.98', 'attributes' => ['cashFlowsAcquiringDetails' => '{"TruncatedCardNumber":"424242******4242"}']]]),
         ]);
         $c = $this->competition();
         $customer = $this->customer();
@@ -191,7 +192,7 @@ class CheckoutTest extends StorefrontTestCase
 
         Http::assertSent(fn ($request) => $request->url() === "{$base}/payment-jobs"
             && $request->header('ConfigurationId')[0] === 'CFG1'
-            && $request->header('Hash')[0] === hash('sha512', 'secret'.$request->body())
+            && $request->header('Hash')[0] === strtoupper(hash('sha512', 'secret'.$request->body()))
             && $request['amountToCollect'] === '3.98');
 
         // The shopper is back but Cashflows still says pending: nothing entered yet.
@@ -207,6 +208,9 @@ class CheckoutTest extends StorefrontTestCase
             $this->assertCount(2, Verity::entriesFor($c->verity_ref, $customer->ownerRef()));
         });
 
+        // The card's first six and last four digits are kept (type unknown here: no lookup configured).
+        $this->inOperator($this->operator, fn () => $this->assertSame(['424242', '4242', null], [$order->refresh()->card_bin, $order->card_last4, $order->card_funding]));
+
         // RaffleLabs' per-order fee is recorded for billing (the plan's fee: 5p here).
         $fee = PlatformFee::sole();
         $this->assertSame([$this->operator->id, $order->reference, 398, 5], [$fee->operator_id, $fee->order_reference, $fee->order_total_pence, $fee->fee_pence]);
@@ -214,8 +218,8 @@ class CheckoutTest extends StorefrontTestCase
 
     public function test_a_paid_amount_that_does_not_match_is_never_fulfilled(): void
     {
-        $this->operator->forceFill(['payment_provider' => 'cashflows', 'payment_settings' => ['configuration_id' => 'C', 'api_key' => 'k']])->save();
-        $base = CashflowsGateway::HOSTS['integration'];
+        $this->operator->forceFill(['payment_provider' => 'cashflows', 'payment_settings' => ['configuration_id' => 'C', 'api_key' => 'k', 'checkout' => 'hosted']])->save();
+        $base = CashflowsClient::HOSTS['integration'];
         Http::fake([
             "{$base}/payment-jobs" => Http::response(['data' => ['reference' => 'J', 'payments' => [['reference' => 'P']]], 'links' => ['action' => ['url' => 'https://pay.example/J']]], 201),
             "{$base}/payment-jobs/J/payments/P" => Http::response(['data' => ['status' => 'Paid', 'amountToCollect' => '0.01']]),
@@ -263,8 +267,8 @@ class CheckoutTest extends StorefrontTestCase
         $this->travel(61)->minutes();
         $this->artisan('orders:expire')->assertSuccessful();
 
-        // The provider now says it was paid (the customer finished paying late, or a notification was missed).
-        $this->inOperator($this->operator, fn () => $order->refresh()->forceFill(['gateway_payment_reference' => TestGateway::PAID])->save());
+        // The provider now says the money was taken (the customer finished paying late, or a notification was missed).
+        $this->inOperator($this->operator, fn () => $order->refresh()->forceFill(['gateway_payment_reference' => TestGateway::PAID, 'gateway_data' => ['state' => 'captured']])->save());
         $confirm = fn () => $this->inOperator($this->operator, fn () => app(ConfirmPayment::class)($order->refresh(), $this->operator));
         $confirm();
         $confirm(); // a retried notification changes nothing
