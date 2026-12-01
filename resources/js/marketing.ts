@@ -130,3 +130,90 @@ document.addEventListener('DOMContentLoaded', () => {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 });
+
+/**
+ * Measurement. Every event goes through window.rlTrack, which keeps a list (window.rlEvents, handy for checking)
+ * and passes it to the analytics provider when one is set up and allowed (config: platform.analytics). With no
+ * provider, nothing is loaded and nothing leaves the browser.
+ *  - Clicks: "Book a live demo click", "Start your site click", "Email click" (any link to those places).
+ *  - Enquiries: "Enquiry sent: {type}" once the form has gone through (demo, contact, payments, licensing, funding).
+ * Consent: 'optin' waits for "Allow statistics"; 'optout' runs until "Turn off statistics". The choice is kept
+ * in the rl_stats cookie for a year, and the footer's Cookie Settings link reopens the panel.
+ */
+type AnalyticsConfig = { provider: 'plausible'; consent: 'optin' | 'optout'; domain?: string; script?: string };
+type TrackWindow = Window & {
+    rlAnalytics?: AnalyticsConfig;
+    rlEvents?: { name: string; props: Record<string, string> }[];
+    rlTrack?: (name: string, props?: Record<string, string>) => void;
+    plausible?: ((name: string, options?: { props?: Record<string, string> }) => void) & { q?: unknown[] };
+};
+const tw = window as TrackWindow;
+const statsChoice = (): 'on' | 'off' | null => (document.cookie.match(/(?:^|; )rl_stats=(on|off)/)?.[1] as 'on' | 'off') ?? null;
+const statsAllowed = (): boolean => {
+    const c = tw.rlAnalytics;
+    if (!c) return false;
+    return c.consent === 'optin' ? statsChoice() === 'on' : statsChoice() !== 'off';
+};
+let statsLoaded = false;
+const loadStats = () => {
+    const c = tw.rlAnalytics;
+    if (!c || statsLoaded || !statsAllowed()) return;
+    statsLoaded = true;
+    if (c.provider === 'plausible' && c.domain && c.script) {
+        tw.plausible =
+            tw.plausible ||
+            Object.assign(
+                function (...args: unknown[]) {
+                    (tw.plausible!.q = tw.plausible!.q || []).push(args);
+                },
+                { q: [] as unknown[] },
+            );
+        const s = document.createElement('script');
+        s.defer = true;
+        s.src = c.script;
+        s.dataset.domain = c.domain;
+        document.head.appendChild(s);
+    }
+};
+tw.rlEvents = tw.rlEvents || [];
+tw.rlTrack = (name, props = {}) => {
+    tw.rlEvents!.push({ name, props });
+    if (statsAllowed() && tw.plausible) tw.plausible(name, { props });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadStats();
+
+    const panel = document.querySelector<HTMLElement>('[data-cookie-panel]');
+    if (panel) {
+        if (tw.rlAnalytics?.consent === 'optin' && statsChoice() === null) panel.hidden = false;
+        document.querySelectorAll<HTMLElement>('[data-cookie-settings]').forEach((link) =>
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                panel.hidden = false;
+                panel.querySelector<HTMLButtonElement>('[data-cookie-choice="on"]')?.focus();
+            }),
+        );
+        panel.querySelectorAll<HTMLButtonElement>('[data-cookie-choice]').forEach((b) =>
+            b.addEventListener('click', () => {
+                const secure = location.protocol === 'https:' ? '; Secure' : '';
+                document.cookie = `rl_stats=${b.dataset.cookieChoice}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
+                panel.hidden = true;
+                loadStats();
+            }),
+        );
+    }
+
+    const sent = document.body.dataset.enquirySent;
+    if (sent) tw.rlTrack!(`Enquiry sent: ${sent}`, { type: sent, page: location.pathname });
+
+    document.addEventListener('click', (e) => {
+        const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+        if (!a) return;
+        const page = location.pathname;
+        if (a.protocol === 'mailto:') return tw.rlTrack!('Email click', { page });
+        if (a.pathname === '/book-a-demo/' && a.host === location.host)
+            return tw.rlTrack!('Book a live demo click', { page, text: a.innerText.trim() });
+        if (a.pathname.endsWith('/get-started')) return tw.rlTrack!('Start your site click', { page, text: a.innerText.trim() });
+    });
+});

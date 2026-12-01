@@ -25,7 +25,7 @@
             </div>
         </div>
     </section>
-    <section class="s">
+    <section class="s" id="case-study" style="scroll-margin-top:90px">
         <div class="w">
             <div class="band">
                 <div><span class="pill">Case study</span><h2 class="d">Callum Abroad: live in a week, first competition sold out</h2><p class="mu" style="margin-top:8px">After years promoting other people’s competitions, Callum came to us to launch his own. His site was live about a week after our first call, and his first competition sold out.</p></div>

@@ -41,6 +41,7 @@ use App\Http\Middleware\CaptureReferral;
 use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\MarketingTrailingSlash;
 use App\Http\Middleware\ResolveOperatorFromHost;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -208,7 +209,10 @@ foreach ([config('platform.marketing_host'), 'www.'.config('platform.marketing_h
         Route::get('portfolio/{slug}', [MarketingController::class, 'caseStudy'])->where('slug', '[a-z0-9-]+')->name('marketing.case-study');
         Route::get('migrate', [MarketingController::class, 'migrate'])->name('marketing.migrate');
         Route::get('migrate/{provider}', [MarketingController::class, 'migrate'])->where('provider', '[a-z0-9-]+')->name('marketing.migrate.provider');
-        Route::permanentRedirect('migrate-from-rafflex', '/migrate/rafflex/');
+        // Old addresses from the previous rafflelabs.co.uk: one hop straight to the right page (with its trailing slash).
+        Route::get('migrate-from-rafflex', fn (Request $request) => redirect()->away($request->getSchemeAndHttpHost().'/migrate/rafflex/', 301));
+        Route::get('videos/mini-games/{game}.mp4', fn (Request $request) => redirect()->away($request->getSchemeAndHttpHost().'/mini-games/', 301))
+            ->where('game', 'scratch|slots|plinko|wheel');
         Route::get('guides/{slug}', [MarketingController::class, 'guide'])->where('slug', '[a-z0-9-]+')->name('marketing.guide');
         foreach (array_keys(MarketingController::PAGES) as $page) {
             Route::get($page === '/' ? '/' : trim($page, '/'), [MarketingController::class, 'page'])->name('marketing.'.(trim($page, '/') ?: 'home'));

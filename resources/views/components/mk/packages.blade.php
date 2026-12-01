@@ -6,6 +6,8 @@
         @php($pop = $p['key'] === 'we_build')
         @php($self = $p['key'] === 'diy')
         <div id="{{ $p['key'] }}" @class(['cd', 'pkg', 'pop' => $pop])>
+            {{-- Old rafflelabs.co.uk pricing anchors land on the nearest package today. --}}
+            @if ($legacy = ['we_build' => 'starter', 'bespoke_design' => 'bespoke'][$p['key']] ?? null)<span id="{{ $legacy }}" class="anchor" aria-hidden="true"></span>@endif
             @if ($pop)<span class="pill badge">Most popular</span>@endif
             <div>
                 <{{ $headingLevel }} class="d">{{ $p['name'] }}</{{ $headingLevel }}>

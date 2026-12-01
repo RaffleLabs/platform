@@ -18,7 +18,14 @@
     <h2>Your rights</h2>
     <p>You can ask to access, correct or delete your information, object to or restrict how we use it, ask for a copy to take elsewhere, and withdraw consent at any time. You can complain to the Information Commissioner’s Office (ico.org.uk), but please contact us first so we can help.</p>
     <h2 id="cookies">Cookies</h2>
+    @if ($analytics = \App\Marketing\Analytics::config())
+        {{-- FOR REVIEW (Liam / solicitor): this wording only shows once analytics are switched on. Update the date at the top when it goes live. --}}
+        <p>This website uses cookies that are needed for it to work: a session cookie and a security token that protects our forms.</p>
+        <p>We also measure how the site is used: which pages are visited, where visitors came from, and which buttons and forms are used. That tells us what to improve. We use Plausible Analytics, which is run by an Estonian company and stores data in the EU. It doesn’t use cookies, doesn’t collect information that identifies you, and doesn’t follow you across other websites, and we don’t use the statistics for advertising.</p>
+        <p>@if ($analytics['consent'] === 'optin')These statistics are only collected if you choose “Allow statistics”.@else These statistics are anonymous and collected for every visit unless you switch them off.@endif You can change your choice at any time in <a href="/privacy-policy/#cookies" data-cookie-settings>Cookie settings</a>. We remember your choice for 12 months in a small cookie called rl_stats.</p>
+    @else
     <p>This website only uses cookies that are needed for it to work: a session cookie and a security token that protects our forms. We don’t use advertising or analytics cookies, so there is nothing to switch off. If that changes, we’ll ask for your consent first.</p>
+    @endif
     <h2>Data security</h2>
     <p>We use appropriate technical and organisational measures to protect your information.</p>
     <h2>Third-party links</h2>

@@ -13,6 +13,27 @@ return [
     // Staging and test copies: ask search engines not to index anything (see KeepOutOfSearch).
     'noindex' => (bool) env('PLATFORM_NOINDEX', false),
 
+    // The marketing site's real address. `php artisan platform:launch-check` fails in production if
+    // marketing_host isn't this, or if noindex is on.
+    'live_marketing_host' => 'rafflelabs.co.uk',
+
+    // Google Search Console's HTML-tag verification code (the content="…" value), printed on the marketing site.
+    'google_site_verification' => env('GOOGLE_SITE_VERIFICATION'),
+
+    /*
+    | Analytics for the marketing site (never storefronts or the dashboard). Off until a provider is set.
+    |  - provider: null (off) or 'plausible'. Events are sent through window.rlTrack in marketing.ts, so another
+    |    provider only needs an adapter there.
+    |  - consent: 'optin' (nothing loads until the visitor accepts) or 'optout' (cookieless statistics run until
+    |    the visitor switches them off in Cookie settings). Check with your solicitor which applies.
+    */
+    'analytics' => [
+        'provider' => env('ANALYTICS_PROVIDER'),
+        'consent' => env('ANALYTICS_CONSENT', 'optin'),
+        'plausible_domain' => env('PLAUSIBLE_DOMAIN'),
+        'plausible_script' => env('PLAUSIBLE_SCRIPT', 'https://plausible.io/js/script.js'),
+    ],
+
     // How operators' sites are addressed in links and emails (http and a port only for local development).
     'site_scheme' => env('PLATFORM_SITE_SCHEME', 'https'),
     'site_port' => env('PLATFORM_SITE_PORT'),
