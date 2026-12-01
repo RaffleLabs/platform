@@ -21,7 +21,7 @@
             @if ($self)
                 <a href="https://{{ config('platform.app_host') }}/get-started" class="btn" style="margin-top:auto">Start your site</a>
             @else
-                <a href="{{ $p['setup_price_pence'] !== null ? '/book-a-demo/' : '/lets-talk/' }}" @class(['btn', 'btn-lime' => $pop]) style="margin-top:auto">{{ $p['setup_price_pence'] !== null ? 'Book a live demo' : 'Let’s talk' }}</a>
+                <a href="{{ $p['setup_price_pence'] !== null ? '/book-a-demo/' : '/contact/' }}" @class(['btn', 'btn-lime' => $pop]) style="margin-top:auto">{{ $p['setup_price_pence'] !== null ? 'Book a live demo' : 'Let’s talk' }}</a>
             @endif
         </div>
     @endforeach

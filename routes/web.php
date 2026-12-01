@@ -220,6 +220,8 @@ foreach ([config('platform.marketing_host'), 'www.'.config('platform.marketing_h
         Route::get('migrate/{provider}', [MarketingController::class, 'migrate'])->where('provider', '[a-z0-9-]+')->name('marketing.migrate.provider');
         // Old addresses from the previous rafflelabs.co.uk: one hop straight to the right page (with its trailing slash).
         Route::get('migrate-from-rafflex', fn (Request $request) => redirect()->away($request->getSchemeAndHttpHost().'/migrate/rafflex/', 301));
+        // /lets-talk/ was a second contact form; it now lives at /contact/.
+        Route::get('lets-talk', fn (Request $request) => redirect()->away($request->getSchemeAndHttpHost().'/contact/', 301));
         Route::get('videos/mini-games/{game}.mp4', fn (Request $request) => redirect()->away($request->getSchemeAndHttpHost().'/mini-games/', 301))
             ->where('game', 'scratch|slots|plinko|wheel');
         Route::get('guides/{slug}', [MarketingController::class, 'guide'])->where('slug', '[a-z0-9-]+')->name('marketing.guide');

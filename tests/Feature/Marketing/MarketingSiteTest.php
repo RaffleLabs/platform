@@ -46,7 +46,6 @@ class MarketingSiteTest extends TestCase
             'influencers' => ['/influencers/', 'Influencers', 'following'],
             'contact' => ['/contact/', 'Contact RaffleLabs', 'talk'],
             'book a demo' => ['/book-a-demo/', 'Book a Live Demo', 'platform in action'],
-            'lets talk' => ['/lets-talk/', 'Build a Prize Competition Website', 'talk'],
             'privacy' => ['/privacy-policy/', 'Privacy Policy', 'Privacy Policy'],
             'terms' => ['/terms-of-use/', 'Terms of Use', 'Terms of Use'],
             'complaints' => ['/complaints-policy/', 'Complaints Policy', 'Complaints Policy'],
