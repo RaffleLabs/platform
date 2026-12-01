@@ -19,7 +19,7 @@
     <section class="s" style="padding-top:40px">
         <div class="w">
             @if ($plan)
-                <div id="monthly" class="cd pad" style="scroll-margin-top:90px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center">
+                <span id="growth" class="anchor" aria-hidden="true"></span><div id="monthly" class="cd pad" style="scroll-margin-top:90px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center">
                     <div>
                         <h2 class="d" style="font-size:30px">{{ $plan['name'] }}</h2>
                         <p style="margin-top:8px"><span class="price d" style="font-size:44px">{{ $monthly }}</span><span class="mu"> /month</span></p>

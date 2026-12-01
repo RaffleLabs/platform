@@ -25,6 +25,7 @@
     ]], $schema);
     $description = \App\Marketing\MarketingContent::plain($description);
     $imageUrl = str_starts_with($image, 'http') ? $image : $site.$image;
+    $analytics = \App\Marketing\Analytics::config();
     $nav = $content->get('nav');
     $app = 'https://'.config('platform.app_host');
     $href = fn (string $h) => str_starts_with($h, 'app:') ? $app.substr($h, 4) : $h;
@@ -60,6 +61,8 @@
     <meta name="twitter:image" content="{{ $imageUrl }}">
     <meta name="theme-color" content="#09090b">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    @if (config('platform.google_site_verification'))<meta name="google-site-verification" content="{{ config('platform.google_site_verification') }}">@endif
+    @if ($analytics)<script>window.rlAnalytics={!! json_encode($analytics, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES) !!};</script>@endif
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
@@ -68,7 +71,7 @@
     @stack('head')
     <script type="application/ld+json">{!! \App\Marketing\MarketingContent::jsonLd($graph) !!}</script>
 </head>
-<body>
+<body @if (session('enquiry_sent')) data-enquiry-sent="{{ session('enquiry_sent') }}" @endif>
 <a href="#main" class="sr-only">Skip to content</a>
 <header class="top">
     <div class="w">
@@ -153,7 +156,7 @@
                 <li><a href="/guides/prize-draw-voluntary-code/">The Voluntary Code</a></li><li><a href="/guides/wordpress-vs-competition-platform/">WordPress vs a platform</a></li><li><a href="/guides/">All guides</a></li>
             </ul></div>
             <div><h2>Legal</h2><ul>
-                <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-of-use/">Terms of Use</a></li><li><a href="/complaints-policy/">Complaints Policy</a></li><li><a href="/privacy-policy/#cookies">Cookie Settings</a></li>
+                <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-of-use/">Terms of Use</a></li><li><a href="/complaints-policy/">Complaints Policy</a></li><li><a href="/privacy-policy/#cookies" @if ($analytics) data-cookie-settings @endif>Cookie Settings</a></li>
             </ul></div>
         </div>
         <div class="foot-base">
@@ -162,5 +165,15 @@
         </div>
     </div>
 </footer>
+@if ($analytics)
+    <div class="cookie-panel" data-cookie-panel hidden role="dialog" aria-labelledby="cookie-title" aria-live="polite">
+        <p id="cookie-title" class="cookie-t">Cookie settings</p>
+        <p class="cookie-d">We’d like to count visits and which pages and buttons people use, so we can improve this site. It’s anonymous: no advertising, and nothing that identifies you. <a class="link" href="/privacy-policy/#cookies">More about this</a></p>
+        <div class="cookie-actions">
+            <button type="button" class="btn" data-cookie-choice="off">{{ $analytics['consent'] === 'optin' ? 'No thanks' : 'Turn off statistics' }}</button>
+            <button type="button" class="btn btn-lime" data-cookie-choice="on">{{ $analytics['consent'] === 'optin' ? 'Allow statistics' : 'Keep statistics on' }}</button>
+        </div>
+    </div>
+@endif
 </body>
 </html>

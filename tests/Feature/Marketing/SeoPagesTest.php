@@ -62,7 +62,7 @@ class SeoPagesTest extends TestCase
 
     public function test_the_old_rafflex_page_moves_permanently_to_its_new_address(): void
     {
-        $this->browse(self::BASE.'/migrate-from-rafflex/')->assertMovedPermanently()->assertRedirect('/migrate/rafflex/');
+        $this->browse(self::BASE.'/migrate-from-rafflex/')->assertMovedPermanently()->assertHeader('Location', self::BASE.'/migrate/rafflex/');
         $this->browse(self::BASE.'/migrate/nobody/')->assertNotFound();
     }
 
