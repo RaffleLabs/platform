@@ -9,12 +9,12 @@
 
 return [
     'competition-website-cost' => [
+        'keywords' => ['primary' => 'competition website cost uk', 'secondary' => ['how much does a competition website cost', 'raffle website cost']],
         'title' => 'How Much Does a Competition Website Cost in the UK? (2026)',
         'h1' => 'How much does a competition website cost in the UK?',
         'description' => 'What a UK prize competition website costs in 2026: setup, monthly platform fees, per-order fees, payments, terms and prizes, with published prices compared.',
         'published' => '2026-12-01',
         'updated' => '2026-12-01',
-        'minutes' => 7,
         'answer' => 'A UK prize competition website costs anything from nothing up front to £6,000 or more to set up, plus a monthly platform fee of roughly £80 to £240 and a fee of about 6p to 24p per order (including VAT), depending on the provider. On RaffleLabs it’s free to set up yourself, {we_build} for us to build it, and {monthly} a month plus {per_order} per paid order. Budget separately for payments, terms and conditions, and your first prizes.',
         'sections' => [
             ['h' => 'The three costs to plan for', 'p' => [
@@ -55,12 +55,13 @@ return [
     ],
 
     'start-a-competition-website' => [
+        'keywords' => ['primary' => 'how to start a competition website uk', 'secondary' => ['start a raffle business', 'start a prize competition business']],
+        'legal' => true,
         'title' => 'How to Start a Prize Competition Website in the UK (2026 Guide)',
         'h1' => 'How to start a prize competition website in the UK',
         'description' => 'Starting a UK prize competition business: the legal basics, payments, platforms, the Voluntary Code, Meta advertising approval and launch, step by step.',
         'published' => '2026-12-01',
         'updated' => '2026-12-01',
-        'minutes' => 8,
         'answer' => 'To start a UK prize competition website: set up a company, decide how your competitions stay outside lottery rules (most offer a free postal entry route), get a specialist payment provider, choose a competition platform, write clear terms, follow the government’s Voluntary Code, get Meta’s approval to advertise, then launch with prizes you can afford to give away.',
         'sections' => [
             ['h' => '1. Understand the legal basics', 'p' => [
@@ -72,7 +73,7 @@ return [
                 'Register with the ICO, as you’ll hold customer data.',
                 'Plan your prize budget: you need to give away every advertised prize, whatever your sales.',
             ]],
-            ['h' => '3. Get a payment provider that accepts competitions', 'p' => [
+            ['h' => '3. Get a payment provider that accepts competitions', 'id' => 'payments', 'p' => [
                 'Stripe, PayPal and Shopify Payments generally refuse prize competitions. Specialist providers such as Cashflows and DNA Payments approve them after checks. Allow a few weeks, and have your terms and website ready to show them. RaffleLabs supports both, and our [payment gateway service](/payment-gateway/) helps you apply.',
             ]],
             ['h' => '4. Choose your platform', 'p' => [
@@ -82,7 +83,7 @@ return [
             ['h' => '5. Follow the Voluntary Code', 'p' => [
                 'The government published the [Voluntary Code of Good Practice for Prize Draw Operators](/guides/prize-draw-voluntary-code/) in November 2025. It covers free entry, 18+ checks, spending limits, credit card limits, fair draws and prize fulfilment. Signing up is voluntary, but players, payment providers and Meta increasingly expect it.',
             ]],
-            ['h' => '6. Get approved to advertise on Facebook and Instagram', 'p' => [
+            ['h' => '6. Get approved to advertise on Facebook and Instagram', 'id' => 'meta-approval', 'p' => [
                 'Meta treats paid competitions as real-money gaming, so you need its written approval before running ads. Approval takes paperwork and usually a legal opinion. We handle it for sites we build: see [Meta RMG licensing](/licensing/).',
             ]],
             ['h' => '7. Launch and grow', 'list' => [
@@ -101,12 +102,13 @@ return [
     ],
 
     'prize-draw-voluntary-code' => [
+        'keywords' => ['primary' => 'prize draw voluntary code', 'secondary' => ['dcms voluntary code prize draws', 'prize competition code of practice']],
+        'legal' => true,
         'title' => 'Prize Draw Voluntary Code: What UK Competition Sites Must Do',
         'h1' => 'The prize draw Voluntary Code, explained',
         'description' => 'The government’s Voluntary Code for Prize Draw Operators in plain English: free entry, 18+, credit card limits, spending controls and fair draws.',
         'published' => '2026-12-01',
         'updated' => '2026-12-01',
-        'minutes' => 6,
         'answer' => 'The Voluntary Code of Good Practice for Prize Draw Operators, published by the government on 20 November 2025, asks competition sites to offer a free entry route as easy as the paid one, sell only to over-18s, cap credit card spending at £250 per player per month, take no credit cards on instant wins, offer spending limits, run verifiably random draws and always award advertised prizes. Signatories had until 20 May 2026 to comply.',
         'sections' => [
             ['h' => 'What the code is', 'p' => [
@@ -142,12 +144,12 @@ return [
     ],
 
     'wordpress-vs-competition-platform' => [
+        'keywords' => ['primary' => 'wordpress competition website', 'secondary' => ['woocommerce competition plugin', 'woocommerce lottery plugin alternative']],
         'title' => 'WordPress vs a Competition Platform: Which Is Right for You?',
         'h1' => 'WordPress vs a competition platform',
         'description' => 'WooCommerce competition plugins vs a hosted competition platform: costs, draw-night performance, security, compliance and when it’s time to move.',
         'published' => '2026-12-01',
         'updated' => '2026-12-01',
-        'minutes' => 5,
         'answer' => 'WordPress with a WooCommerce competition plugin is cheap to start and endlessly customisable, but you look after hosting, updates, security and plugin conflicts yourself. A hosted competition platform costs a monthly fee but handles all of that, is built for draw-night traffic and comes with compliance features built in. Most operators move to a platform once they’re selling regularly.',
         'sections' => [
             ['h' => 'Why people start on WordPress', 'p' => [

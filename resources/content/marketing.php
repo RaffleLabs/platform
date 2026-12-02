@@ -114,6 +114,17 @@ return [
         ],
     ],
 
+    // Guide authors (byline, author box and Article schema). TODO(Liam): check the bio, and add profile links
+    // (LinkedIn etc.) to 'profiles' so Google can connect the author to the person.
+    'authors' => [
+        'liam' => [
+            'name' => 'Liam O’Leary',
+            'role' => 'Founder, RaffleLabs',
+            'bio' => 'Liam founded RaffleLabs and builds prize competition websites for UK operators, including VaultNine Competitions, Pitlane Comps and CA Competitions.',
+            'profiles' => [],
+        ],
+    ],
+
     /*
     | Client testimonials, copied word for word from the testimonials on the previous rafflelabs.co.uk homepage
     | (2 December 2026), keyed by portfolio slug. Shown on the home page, each case study and relevant service pages.
@@ -138,11 +149,11 @@ return [
             ['Competition website platforms compared on price', '/compare/', 'RaffleLabs, RaffleX, CompEngine, Nera Marketing, Zap and WordPress, side by side.'],
         ],
         '/payment-gateway/' => [
-            ['Getting card payments approved for a competition site', '/guides/start-a-competition-website/#s3', 'Why mainstream providers say no, and the specialists that say yes.'],
+            ['Getting card payments approved for a competition site', '/guides/start-a-competition-website/#payments', 'Why mainstream providers say no, and the specialists that say yes.'],
             ['What a competition website costs, payments included', '/guides/competition-website-cost/', 'Where payment approval fits into your start-up budget.'],
         ],
         '/licensing/' => [
-            ['How to get Meta’s approval to advertise your competitions', '/guides/start-a-competition-website/#s6', 'Where Meta approval fits in launching a competition business.'],
+            ['How to get Meta’s approval to advertise your competitions', '/guides/start-a-competition-website/#meta-approval', 'Where Meta approval fits in launching a competition business.'],
             ['The prize draw Voluntary Code, explained', '/guides/prize-draw-voluntary-code/', 'The good-practice rules Meta and payment providers look for.'],
         ],
         '/features/' => [

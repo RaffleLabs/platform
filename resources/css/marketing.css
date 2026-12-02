@@ -2497,3 +2497,94 @@ a.cd:hover .link {
 .crumbs + section {
     padding-top: 28px;
 }
+
+/* Guide format: byline, legal notice, steps, captioned tables, figures, sources, author box */
+.byline {
+    margin-top: 12px;
+    font-size: 14px;
+}
+.byline strong {
+    color: #ededef;
+}
+.notice {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 200, 61, 0.35);
+    background: rgba(255, 200, 61, 0.08);
+    color: #f3e7c4;
+    font-size: 14px;
+}
+.guide .steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+}
+.guide .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 14px 16px 14px 56px;
+    border-radius: 12px;
+    background: #111214;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.guide .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #b4f03c;
+    color: #0b0d10;
+    font-weight: 800;
+    font-size: 13px;
+}
+.guide .steps strong {
+    display: block;
+}
+.tbl-cap {
+    caption-side: top;
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 600;
+    color: #ededef;
+    background: #111214;
+}
+.guide-fig {
+    margin: 20px 0;
+}
+.guide-fig img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.guide-fig figcaption {
+    font-size: 13px;
+    color: #8b8f98;
+    margin-top: 8px;
+}
+.sources {
+    list-style: decimal;
+    padding-left: 20px;
+    margin-top: 12px;
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+}
+.author-box {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 32px;
+}
+.author-box .bk-host {
+    flex: none;
+}
