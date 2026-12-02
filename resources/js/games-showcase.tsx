@@ -34,6 +34,12 @@ type ResultKey = keyof typeof RESULTS;
 const COLOURS = ['#B4F03C', '#FF3D7F', '#2563EB', '#FFC83D', '#8B5CF6'];
 const ASSETS = '/iw-games/';
 
+/**
+ * Games with a recorded still at /images/games/{id}.webp (the same clips the marketing pages play). A new game
+ * without one falls back to its tile art below until it is recorded.
+ */
+const POSTERS = new Set<GameId>(['scratch', 'wheel', 'gems', 'slots', 'plinko', 'bingo', 'pinata', 'whack', 'claw', 'duck', 'balloon']);
+
 /** A picture for each tile ("#zoom": the picture has space round it, so show it larger). A game not listed here shows its first prize symbol. */
 const TILE_ART: Partial<Record<GameId, string>> = {
     scratch: 'symbols/coins.webp',
@@ -66,19 +72,25 @@ function Tile({ game, onOpen }: { game: GameEntry; onOpen: () => void }) {
                 onOpen();
             }}
         >
-            <span className="gs-art" aria-hidden="true">
-                {art ? (
-                    <img
-                        src={ASSETS + art.replace('#zoom', '')}
-                        className={art.endsWith('#zoom') ? 'gs-zoom' : undefined}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                    />
-                ) : (
-                    <Sym id={game.skins[0]?.symbols[0] ?? 'star'} base={ASSETS} hidden />
-                )}
-            </span>
+            {POSTERS.has(game.id) ? (
+                <span className="gs-poster" aria-hidden="true">
+                    <img src={`/images/games/${game.id}.webp`} width={640} height={400} alt="" loading="lazy" decoding="async" />
+                </span>
+            ) : (
+                <span className="gs-art" aria-hidden="true">
+                    {art ? (
+                        <img
+                            src={ASSETS + art.replace('#zoom', '')}
+                            className={art.endsWith('#zoom') ? 'gs-zoom' : undefined}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    ) : (
+                        <Sym id={game.skins[0]?.symbols[0] ?? 'star'} base={ASSETS} hidden />
+                    )}
+                </span>
+            )}
             <span className="gs-name d">{game.name}</span>
             <span className="gs-skins mu">
                 {game.skins.length} {game.skins.length === 1 ? 'style' : 'styles'}

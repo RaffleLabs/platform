@@ -50,15 +50,20 @@ return [
         ['Dedicated support', 'A named contact and priority response (bolt-on).'],
     ],
 
+    // The instant-win games in the game studio (/games/), in the package's order. Each has a looping clip at
+    // public/images/games/{id}.mp4 and a still at {id}.webp, recorded from the game's own preview mode.
     'games' => [
-        ['classic', 'Classic', 'Ticket numbers roll like a departure board, then land on the result.'],
-        ['scratch', 'Scratch Card', 'Scratch away branded foil with a finger or mouse, or tap to reveal instantly.'],
-        ['slots', 'Slots', 'One spin per ticket, with no near-miss teasing on losing spins.'],
-        ['bingo', 'Bingo Cards', 'Every ticket gets a card and numbers are called until a line lands, or doesn’t.'],
-        ['balloon-pop', 'Balloon Pop', 'One labelled balloon per ticket, so a pick never seems to change the result.'],
-        ['gems', 'Gems', 'Two hammer strikes open each stone. Works by touch or keyboard.'],
-        ['plinko', 'Plinko', 'Slide the chute and drop a puck per ticket. The result was settled at checkout.'],
-        ['wheel', 'Spin the Wheel', 'A WIN / NO WIN wheel, one spin per ticket, with no unwon prizes dangled.'],
+        ['scratch', 'Scratch Card', 'Scratch the foil with a finger or mouse. Three matching symbols win.'],
+        ['wheel', 'Spin the Wheel', 'Flick the wheel or tap Spin. One spin per ticket, with no unwon prizes dangled.'],
+        ['gems', 'Gems', 'Smash six tiles. Three matching gems win. Works by touch or keyboard.'],
+        ['slots', 'Slots', 'One spin per ticket. A full line wins, with no near-miss teasing on losing spins.'],
+        ['plinko', 'Plinko', 'Carry the ball along the top and let it drop. The result was settled at checkout.'],
+        ['bingo', 'Bingo', 'Numbers are called until a full line lands, or doesn’t.'],
+        ['pinata', 'Piñata', 'Tap until it bursts and see what falls out.'],
+        ['whack', 'Whack-a-Mole', 'Bonk the moles as they pop up. The last one holds the result.'],
+        ['claw', 'Claw Machine', 'Line up the claw, press Grab and open the capsule.'],
+        ['duck', 'Hook a Duck', 'Hook a duck from the pond to see what’s underneath.'],
+        ['balloon', 'Balloon Pop', 'Pop up to three balloons to find a prize.'],
     ],
 
     'steps' => [
@@ -191,6 +196,7 @@ return [
                     ['Competition website builder', '/platform/', 'Build and run your own site, pay monthly', 'layout'],
                     ['All features', '/features/', 'Everything a competition business needs', 'sparkles'],
                     ['Instant-win games', '/mini-games/', 'Branded games that reveal every win', 'gamepad'],
+                    ['Game studio', '/games/', 'Play every game in your brand colour', 'sparkles'],
                     ['Verifiable draws', '/verity/', 'Results any player can check', 'shield'],
                     ['Pricing', '/pricing/', '{monthly} a month plus {per_order} per order', 'tag'],
                 ]],

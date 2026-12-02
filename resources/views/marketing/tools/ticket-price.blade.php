@@ -62,7 +62,7 @@
                 </ul>
                 <h2>What it leaves out</h2>
                 <p>The calculator looks at one competition at a time. It doesn’t include your fixed monthly costs, such as a platform’s monthly fee, accountancy or your own time, or any VAT and tax. Use it to compare set-ups side by side, then add your fixed costs across a month of competitions. Our guide to <a class="link" href="/guides/cost-to-start-a-competition-business/">what it costs to start a competition business, and whether they make money</a> walks through the whole picture, and <a class="link" href="/guides/competition-website-cost/">what a competition website costs</a> compares platform fees.</p>
-                <p>RaffleLabs builds pay-monthly websites for UK prize competition and raffle businesses. Free postal entries and orders paid entirely with site credit don’t count towards our per-order fee, so they don’t appear here as costs. To check your players’ chances instead, try the <a class="link" href="/tools/odds-calculator/">odds calculator</a>.</p>
+                <p>RaffleLabs builds pay-monthly websites for UK prize competition and raffle businesses. Free postal entries and orders paid entirely with site credit don’t count towards our per-order fee, so they don’t appear here as costs. To check your players’ chances instead, try the <a class="link" href="/tools/odds-calculator/">odds calculator</a>, or see <a class="link" href="/tools/">all our free tools</a>.</p>
             </article>
         </div>
     </section>

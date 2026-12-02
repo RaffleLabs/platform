@@ -298,3 +298,26 @@ document.addEventListener('DOMContentLoaded', () => {
         quote.after(more);
     });
 });
+
+/*
+ * Game clips (components/mk/game.blade.php) play like GIFs: only while on screen, so a page of them stays light.
+ * Anyone who prefers reduced motion keeps the still.
+ */
+const clips = document.querySelectorAll<HTMLVideoElement>('video[data-clip]');
+if (clips.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver(
+        (entries) => {
+            for (const e of entries) {
+                const v = e.target as HTMLVideoElement;
+                if (e.isIntersecting) {
+                    if (v.preload === 'none') v.preload = 'auto';
+                    void v.play().catch(() => undefined);
+                } else {
+                    v.pause();
+                }
+            }
+        },
+        { rootMargin: '200px 0px' },
+    );
+    clips.forEach((v) => seen.observe(v));
+}

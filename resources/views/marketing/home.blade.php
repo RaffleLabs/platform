@@ -83,9 +83,9 @@
 
     <section class="s">
         <div class="w">
-            <div class="sh"><span class="pill">Mini games</span><h2 class="d">Make every instant win a game</h2><p class="mu">Eight ways to reveal an instant win, styled to your brand and built for mobile.</p></div>
-            <div class="g4 rail">@foreach (array_slice($content->get('games'), 1, 4) as [$id, $name, $desc])<a href="/mini-games/#{{ $id }}" class="cd pad tile"><x-mk.game :id="$id" ratio="16/9" /><h3>{{ $name }}</h3><p class="mu">{{ $desc }}</p></a>@endforeach</div>
-            <p style="text-align:center;margin-top:18px"><a href="/mini-games/" class="link">See all 8 games →</a></p>
+            <div class="sh"><span class="pill">Mini games</span><h2 class="d">Make every instant win a game</h2><p class="mu">{{ count($content->get('games')) }} ways to reveal an instant win, styled to your brand and built for mobile.</p></div>
+            <div class="g4 rail">@foreach (array_slice($content->get('games'), 0, 4) as [$id, $name, $desc])<a href="/games/#{{ $id }}" class="cd pad tile game-tile"><x-mk.game :id="$id" :name="$name" /><h3>{{ $name }}</h3><p class="mu">{{ $desc }}</p><span class="link game-play">Play it →</span></a>@endforeach</div>
+            <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px"><a href="/games/" class="btn btn-lime">Open the game studio</a><a href="/mini-games/" class="btn">See all {{ count($content->get('games')) }} games</a></p>
         </div>
     </section>
 

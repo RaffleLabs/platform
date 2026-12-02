@@ -144,7 +144,7 @@ class SeoPagesTest extends TestCase
             $this->assertStringContainsString('<loc>https://rafflelabs.test'.$path.'</loc>', $xml);
         }
         $this->assertStringContainsString('<lastmod>2026-12-02</lastmod>', $xml);
-        $this->assertStringNotContainsString('/games/', $xml);
+        $this->assertStringContainsString('<loc>https://rafflelabs.test/games/</loc>', $xml);
         $this->assertNotFalse(simplexml_load_string($xml));
 
         $this->get(self::BASE.'/llms.txt')->assertOk()
@@ -153,12 +153,12 @@ class SeoPagesTest extends TestCase
             ->assertSee('Key facts');
     }
 
-    public function test_the_games_demo_stays_out_of_search(): void
+    public function test_the_game_studio_can_be_found_in_search(): void
     {
         $html = $this->browse(self::BASE.'/games/')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($html, 'name="robots"'));
-        $this->assertStringContainsString('content="noindex, nofollow"', $html);
+        $this->assertStringNotContainsString('noindex', $html);
     }
 
     private function browse(string $url): TestResponse
