@@ -11,10 +11,10 @@ export function intensityFor(rank: number, tierCount: number): Intensity {
 }
 
 const COUNT: Record<Intensity, number> = { small: 36, medium: 80, big: 150 };
-const LIFE: Record<Intensity, number> = { small: 1500, medium: 2100, big: 3000 };
+const LIFE: Record<Intensity, number> = { small: 1500, medium: 2400, big: 3400 };
 
 /**
- * Confetti on a canvas over the stage. Seeded (so a replay throws the same confetti), driven by
+ * Confetti on a canvas over the whole game. Seeded (so a replay throws the same confetti), driven by
  * elapsed wall-clock time (so a hidden tab just skips ahead), and it cleans itself up.
  */
 export function Celebration({
@@ -41,20 +41,29 @@ export function Celebration({
     ctx.scale(dpr, dpr);
     const rng = createRng(`confetti:${seed}`);
     const colors = [palette.gold, palette.glow, palette.highlight, palette.text];
-    const bursts = intensity === 'big' ? 2 : 1;
+    // Small wins pop from the middle; bigger ones fire from both bottom corners across the screen, and
+    // the top prize also rains from above.
+    const cannons = intensity !== 'small';
     const parts = Array.from({ length: COUNT[intensity] }, (_, i) => {
-      const a = rng.range(-Math.PI * 0.95, -Math.PI * 0.05);
-      const speed = rng.range(0.35, 1) * Math.min(w, h) * 1.5;
+      const rain = intensity === 'big' && i % 3 === 0;
+      const left = i % 2 === 0;
+      const a = rain
+        ? rng.range(Math.PI * 0.35, Math.PI * 0.65)
+        : cannons
+          ? rng.range(-Math.PI * 0.46, -Math.PI * 0.14) - (left ? 0 : Math.PI * 0.4)
+          : rng.range(-Math.PI * 0.95, -Math.PI * 0.05);
+      const speed =
+        rng.range(0.4, 1) * (rain ? h * 0.5 : cannons ? Math.hypot(w, h) * 1.75 : Math.min(w, h) * 1.5);
       return {
-        x: w * (bursts === 2 ? (i % 2 ? 0.25 : 0.75) : 0.5),
-        y: h * 0.62,
+        x: rain ? rng.range(0, w) : cannons ? (left ? -10 : w + 10) : w * 0.5,
+        y: rain ? -20 : cannons ? h * 0.86 : h * 0.6,
         vx: Math.cos(a) * speed,
         vy: Math.sin(a) * speed,
-        size: rng.range(5, 11),
+        size: rng.range(6, 13),
         spin: rng.range(-9, 9),
         color: rng.pick(colors),
-        round: rng.next() < 0.3,
-        delay: bursts === 2 && i % 2 ? 0.25 : 0,
+        round: rng.next() < 0.25,
+        delay: rain ? rng.range(0.2, 1.1) : cannons && i % 4 > 1 ? 0.22 : 0,
       };
     });
     const start = performance.now();

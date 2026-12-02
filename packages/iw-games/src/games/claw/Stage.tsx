@@ -8,7 +8,9 @@ import type { ClawPlan } from './plan';
 
 const css = /* css */ `
 .iw-claw{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:3%}
-.iw-claw-box{position:relative;justify-self:center;height:100%;aspect-ratio:1/1.02;max-width:100%;border-radius:7%;padding:3.2%;background:linear-gradient(180deg,var(--iw-highlight),var(--iw-highlight-deep));box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -6px 0 rgba(0,0,0,.25),0 0 26px -6px var(--iw-glow)}
+.iw-claw-box{position:relative;justify-self:center;height:100%;aspect-ratio:1/1.2;max-width:100%;display:grid;grid-template-rows:auto minmax(0,1fr);container-type:inline-size;border-radius:24px;padding:3.2%;background:linear-gradient(180deg,var(--iw-highlight),var(--iw-highlight-deep));box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -6px 0 rgba(0,0,0,.25),0 0 26px -6px var(--iw-glow)}
+.iw-claw-sign{display:flex;align-items:baseline;justify-content:center;gap:.5em;margin-bottom:3.2%;padding:3.4% 2%;border-radius:14px;background:#14181c;color:var(--iw-gold);font:italic 900 clamp(15px,7.4cqw,36px)/1 "Arial Black",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 16px var(--iw-gold);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
+.iw-claw-sign small{font:800 clamp(8px,2.7cqw,13px) system-ui,sans-serif;letter-spacing:.2em;color:#fff;text-shadow:none}
 .iw-claw-glass{position:relative;width:100%;height:100%;border-radius:5%;overflow:hidden;touch-action:none;background:radial-gradient(circle at 50% 24%,#2a3350,#10141f 75%);box-shadow:inset 0 0 0 3px #0d1016,inset 0 0 40px rgba(0,0,0,.6)}
 .iw-claw-glass[data-live="1"]{cursor:ew-resize}
 .iw-claw-glass:focus-visible{outline:3px solid var(--iw-gold);outline-offset:3px}
@@ -133,6 +135,7 @@ export function ClawStage({
 
   const prize =
     'tier' in plan.inside ? tiers.find((t) => t.id === (plan.inside as { tier: string }).tier) : undefined;
+  const top = tiers.reduce((a, b) => (b.rank < a.rank ? b : a));
   const colour = (c: number) => skin.look[`c${c}`]!;
   const holding = phase === 'grip' || phase === 'up' || phase === 'carry' || phase === 'drop';
   const lowered = phase === 'down' || phase === 'grip';
@@ -144,6 +147,10 @@ export function ClawStage({
         {css}
       </style>
       <div className="iw-claw-box">
+        <div className="iw-claw-sign" aria-hidden="true">
+          <small>Top prize</small>
+          {top.valueLabel ?? top.name}
+        </div>
         <div
           className="iw-claw-glass"
           data-live={live ? 1 : 0}

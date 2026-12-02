@@ -128,6 +128,17 @@ export function WhackStage({
         );
         icon.position.set((Number(look.signX) - 0.5) * SIZE, (Number(look.signY) - 1) * SIZE);
         finale.addChild(icon);
+      } else {
+        // No prize: a plain cross on the sign, so a blank board is never mistaken for a slow picture.
+        const r = SIZE * Number(look.signSize) * 0.26;
+        const cross = new PIXI.Graphics()
+          .moveTo(-r, -r)
+          .lineTo(r, r)
+          .moveTo(r, -r)
+          .lineTo(-r, r)
+          .stroke({ width: r * 0.55, color: 0xb23a4a, cap: 'round' });
+        cross.position.set((Number(look.signX) - 0.5) * SIZE, (Number(look.signY) - 1) * SIZE);
+        finale.addChild(cross);
       }
       app.stage.addChild(finale);
       // The flash under the hammer. (The hammer itself is drawn in the page, so it answers the finger at once.)
@@ -240,15 +251,25 @@ export function WhackStage({
   const sign =
     'tier' in plan.holds
       ? `The last one holds up a prize: ${tiers.find((t) => t.id === (plan.holds as { tier: string }).tier)?.name}`
-      : 'The last one holds up an empty sign';
+      : 'The last one holds up a sign with a cross: no prize';
+  const top = tiers.reduce((a, b) => (b.rank < a.rank ? b : a));
   return (
-    <div className="iw-pixi" data-iw-whack data-pixi={status} style={{ gridTemplateRows: 'minmax(0,1fr)' }}>
+    <div
+      className="iw-pixi"
+      data-iw-whack
+      data-pixi={status}
+      style={{ gridTemplateRows: 'auto minmax(0,1fr)' }}
+    >
       <style href="iw-pixi" precedence="iw">
         {pixiCss}
       </style>
       <style href="iw-whack" precedence="iw">
         {css}
       </style>
+      <div className="iw-plaque" aria-hidden="true">
+        <small>Top prize</small>
+        {top.valueLabel ?? top.name}
+      </div>
       <div
         ref={host}
         className="iw-pixi-canvas"

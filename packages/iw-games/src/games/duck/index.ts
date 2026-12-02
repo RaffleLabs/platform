@@ -9,7 +9,7 @@ export const duckDefinition: GameDefinition<DuckPlan> = {
   id: 'duck',
   name: 'Hook a Duck',
   hint: 'Hook a duck to see what is underneath.',
-  aspect: 1,
+  aspect: 0.77,
   mascot: 'star',
   skins: duckSkins,
   plan: planDuck,

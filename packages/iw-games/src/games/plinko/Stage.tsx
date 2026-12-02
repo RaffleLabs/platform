@@ -11,15 +11,15 @@ import type { PlinkoPlan } from './plan';
 
 const labelCss = /* css */ `
 .iw-plinko-labels{position:absolute;display:flex;pointer-events:none}
-.iw-plinko-labels span{flex:1;min-width:0;text-align:center;font-weight:800;font-size:min(14px,2.9cqw);line-height:1;color:var(--iw-on-highlight);white-space:nowrap;overflow:hidden}
+.iw-plinko-labels span{flex:1;min-width:0;text-align:center;font-weight:900;line-height:1;color:var(--iw-on-highlight);white-space:nowrap;overflow:hidden}
 .iw-plinko-labels span[data-top="1"]{color:var(--iw-on-gold)}
 `;
 
 const W = 600;
-const H = 660;
-const PEG_TOP = 90;
-const PEG_BOTTOM = 500;
-const SLOT_Y = 560;
+const H = 760;
+const PEG_TOP = 96;
+const PEG_BOTTOM = 590;
+const SLOT_Y = 655;
 
 type PlinkoScene = Scene & {
   dropAt: number | null;
@@ -72,8 +72,8 @@ export function PlinkoStage({
       const n = plan.slots.length;
       const dx = (W - 40) / n;
       const dy = (PEG_BOTTOM - PEG_TOP) / Math.max(1, rows - 1);
-      const pegR = Math.min(9, dx * 0.16);
-      const ballR = Math.min(17, dx * 0.3);
+      const pegR = Math.min(12, dx * 0.2);
+      const ballR = Math.min(19, dx * 0.32);
       const pegX = (row: number, k: number) => W / 2 + (k - row / 2) * dx;
       const slotX = (i: number) => W / 2 + (i - (n - 1) / 2) * dx;
 
@@ -82,6 +82,13 @@ export function PlinkoStage({
           .roundRect(6, 6, W - 12, H - 12, 34)
           .fill(col(skin.look.board))
           .stroke({ width: 5, color: p.highlight }),
+        // A pool of light behind the pegs, so the board has some depth.
+        new PIXI.Graphics()
+          .ellipse(W / 2, (PEG_TOP + PEG_BOTTOM) / 2 + 40, W * 0.42, 250)
+          .fill({ color: p.highlight, alpha: 0.07 }),
+        new PIXI.Graphics()
+          .ellipse(W / 2, (PEG_TOP + PEG_BOTTOM) / 2 + 60, W * 0.28, 170)
+          .fill({ color: p.highlight, alpha: 0.07 }),
       );
       // The chute: two rails that lead the ball to the first peg wherever it is let go.
       app.stage.addChild(
@@ -125,6 +132,8 @@ export function PlinkoStage({
         pegs.push(
           Array.from({ length: r + 1 }, (_, k) => {
             const g = new PIXI.Graphics()
+              .circle(0, 0, pegR * 1.7)
+              .fill({ color: col(skin.look.peg), alpha: 0.16 })
               .circle(0, 0, pegR)
               .fill(col(skin.look.peg))
               .circle(-pegR * 0.3, -pegR * 0.3, pegR * 0.35)
@@ -170,13 +179,17 @@ export function PlinkoStage({
       app.stage.addChild(ball);
       // What flies up out of the slot the ball lands in.
       const isWin = 'tier' in plan.slots[landed]!;
-      const sparks = Array.from({ length: 12 }, (_, i) => {
+      const sparks = Array.from({ length: isWin ? 22 : 10 }, (_, i) => {
         const g = isWin
-          ? new PIXI.Graphics().poly([0, -9, 5, 0, 0, 9, -5, 0]).fill(i % 3 ? p.gold : 0xffffff)
+          ? new PIXI.Graphics().poly([0, -13, 7, 0, 0, 13, -7, 0]).fill(i % 3 ? p.gold : 0xffffff)
           : new PIXI.Graphics().circle(0, 0, 5).fill(p.muted);
         g.visible = false;
         app.stage.addChild(g);
-        return { g, vx: (i - 5.5) * 0.045, vy: -(0.32 + (i % 4) * 0.09) };
+        return {
+          g,
+          vx: (i - (isWin ? 10.5 : 4.5)) * (isWin ? 0.035 : 0.04),
+          vy: -(isWin ? 0.5 + (i % 5) * 0.12 : 0.26 + (i % 4) * 0.07),
+        };
       });
       let lastHop = -1;
       let landAt = 0;
@@ -248,13 +261,14 @@ export function PlinkoStage({
           const prize = bins[landed];
           if (prize) prize.scale.set(since < 420 ? 1 + 0.5 * Math.sin((Math.PI * since) / 420) : 1);
           for (const sp of sparks) {
-            sp.g.visible = since < 800;
+            sp.g.visible = since < 1100;
             if (!sp.g.visible) continue;
             sp.g.position.set(
               slotX(landed) + sp.vx * since,
               SLOT_Y - 20 + sp.vy * since + 0.0009 * since * since,
             );
-            sp.g.alpha = 1 - since / 800;
+            sp.g.alpha = 1 - since / 1100;
+            sp.g.rotation = since / 140;
           }
           glowBin.alpha = s.done ? (s.instant ? 1 : 0.6 + 0.4 * Math.sin(now / 150)) : 0;
         },
@@ -285,6 +299,9 @@ export function PlinkoStage({
     steps.touch();
   };
   const slot = plan.slots[landed]!;
+  // With many slots there is no room for words: the symbols carry it.
+  const label = (tier: (typeof tiers)[number] | undefined) =>
+    tier && plan.slots.length <= 11 ? (tier.valueLabel ?? (tier.name.length <= 6 ? tier.name : '')) : '';
   const landedText =
     'tier' in slot ? (tiers.find((t) => t.id === slot.tier)?.name ?? 'a prize') : 'an empty slot';
   return (
@@ -326,11 +343,15 @@ export function PlinkoStage({
           {plan.slots.map((sl, i) => {
             const tier = 'tier' in sl ? tiers.find((t) => t.id === sl.tier) : undefined;
             return (
-              <span key={i} data-top={tier && tier.id === tiers[0]!.id ? 1 : 0}>
-                {/* With many slots there is no room for words: the symbols carry it. */}
-                {tier && plan.slots.length <= 11
-                  ? (tier.valueLabel ?? (tier.name.length <= 6 ? tier.name : ''))
-                  : ''}
+              <span
+                key={i}
+                data-top={tier && tier.id === tiers[0]!.id ? 1 : 0}
+                // Sized so the longest label still fits its slot.
+                style={{
+                  fontSize: `min(15px,${(150 / plan.slots.length / Math.max(3, label(tier).length)).toFixed(2)}cqw)`,
+                }}
+              >
+                {label(tier)}
               </span>
             );
           })}

@@ -245,9 +245,11 @@ export const easeInQuad = (t: number) => t * t;
 
 /** Layout shared by the Pixi stages: a canvas box, an action row, a fallback and a tap layer. */
 export const pixiCss = /* css */ `
-.iw-pixi{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:3%}
+.iw-pixi{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:3%}
 .iw-pixi-canvas{position:relative;justify-self:center;height:100%;max-width:100%;container-type:inline-size}
 .iw-pixi-actions{display:flex;justify-content:center;min-height:48px}
+.iw-plaque{justify-self:center;max-width:100%;min-width:0;overflow:hidden;display:flex;align-items:baseline;gap:.5em;padding:.5em 1.1em;border-radius:14px;background:#14181c;color:var(--iw-gold);font:italic 900 22px/1 "Arial Black",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 16px var(--iw-gold);box-shadow:inset 0 0 0 2px var(--iw-gold),0 8px 18px rgba(0,0,0,.5)}
+.iw-plaque small{font:800 10px system-ui,sans-serif;letter-spacing:.2em;color:#fff;text-shadow:none}
 .iw-pixi-actions .iw-btn{min-width:150px;font-size:18px}
 .iw-pixi-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--iw-muted);font-weight:700;padding:16px}
 .iw-pixi-tap{position:absolute;inset:0;width:100%;height:100%;appearance:none;border:0;background:transparent;cursor:pointer;border-radius:16px;padding:0}

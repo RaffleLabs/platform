@@ -1,4 +1,13 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  useLayoutEffect,
+} from 'react';
 import type { CSSProperties } from 'react';
 import { Celebration, intensityFor } from './Celebration';
 import { parseConfig, tryParseConfig } from './config';
@@ -142,6 +151,28 @@ export function winTotal(
 }
 
 const BUZZ: Partial<Record<SoundName, number>> = { tap: 8, pop: 12, whack: 18, smash: 40, drop: 10 };
+
+/** The prize amount counting up from nothing, for the moment of a win. Words stay as they are. */
+function CountUp({ label }: { label: string }) {
+  const m = /^(\D*)([\d,]+)(.*)$/.exec(label);
+  const to = m ? Number(m[2]!.replace(/,/g, '')) : 0;
+  const ref = useRef<HTMLElement>(null);
+  // Written straight to the element: a state update per frame would redraw the whole game with it.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!to || !m || !el) return;
+    const t0 = performance.now();
+    el.textContent = `${m[1]}0${m[3]}`;
+    let raf = requestAnimationFrame(function tick(now) {
+      const t = Math.min(1, (now - t0) / 800);
+      el.textContent = `${m[1]}${Math.round(to * (1 - (1 - t) ** 3)).toLocaleString('en-GB')}${m[3]}`;
+      if (t < 1) raf = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [label]);
+  return <b ref={ref}>{label}</b>;
+}
 
 export function GameHost<P>(props: GameProps & { def: GameDefinition<P> }) {
   const { def, adapter } = props;
@@ -557,7 +588,7 @@ export function GameHost<P>(props: GameProps & { def: GameDefinition<P> }) {
               data-iw-stage
               data-odd={s.index % 2}
               data-result={shown ? shown.displayed.kind : undefined}
-              style={{ ['--iw-ar' as string]: def.aspect }}
+              style={{ ['--iw-ar' as string]: def.aspect, ['--iw-tall' as string]: def.tall }}
             >
               <Stage
                 key={`${ticket.ticketId}:${s.loop}`}
@@ -573,14 +604,6 @@ export function GameHost<P>(props: GameProps & { def: GameDefinition<P> }) {
                 onDone={onDone}
               />
             </div>
-          )}
-          {shown && shownTier && pace !== 'calm' && (
-            <Celebration
-              key={shown.ticket.ticketId}
-              seed={shown.ticket.ticketId}
-              intensity={intensityFor(shownTier.rank, tiers.length)}
-              palette={theme.palette}
-            />
           )}
         </div>
 
@@ -611,19 +634,28 @@ export function GameHost<P>(props: GameProps & { def: GameDefinition<P> }) {
           )}
         </div>
       </div>
+      {shown && shownTier && pace !== 'calm' && (
+        <Celebration
+          key={shown.ticket.ticketId}
+          seed={shown.ticket.ticketId}
+          intensity={intensityFor(shownTier.rank, tiers.length)}
+          palette={theme.palette}
+        />
+      )}
       {shown && mode === 'play' && !reduced && stamped !== s.index && (
         // A big stamp across the game for a moment, so win or no win cannot be missed. It clears by
         // itself and leaves the finished game in view.
         <div
           className="iw-stamp"
           data-win={shownTier ? 1 : 0}
+          data-at={def.stamp}
           key={s.index}
           aria-hidden="true"
           onAnimationEnd={() => setStamped(s.index)}
         >
           <span>
             <small>{shownTier ? config.winHeading : config.loseHeading}</small>
-            {shownTier && <b>{shownTier.valueLabel ?? shownTier.name}</b>}
+            {shownTier && <CountUp label={shownTier.valueLabel ?? shownTier.name} />}
           </span>
         </div>
       )}

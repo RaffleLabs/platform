@@ -162,12 +162,12 @@ export function PinataStage({
           .poly([
             0,
             0,
-            Math.cos(a - 0.11) * 260,
-            Math.sin(a - 0.11) * 260,
-            Math.cos(a + 0.11) * 260,
-            Math.sin(a + 0.11) * 260,
+            Math.cos(a - 0.07) * (i % 2 ? 280 : 220),
+            Math.sin(a - 0.07) * (i % 2 ? 280 : 220),
+            Math.cos(a + 0.07) * (i % 2 ? 280 : 220),
+            Math.sin(a + 0.07) * (i % 2 ? 280 : 220),
           ])
-          .fill({ color: p.gold, alpha: 0.5 });
+          .fill({ color: p.gold, alpha: 0.34 });
       }
       rays.position.set(CX, CY);
       rays.visible = false;
@@ -296,11 +296,21 @@ export function PinataStage({
     'tier' in plan.inside
       ? `A prize fell out: ${tiers.find((t) => t.id === (plan.inside as { tier: string }).tier)?.name}`
       : 'Only sweets fell out';
+  const top = tiers.reduce((a, b) => (b.rank < a.rank ? b : a));
   return (
-    <div className="iw-pixi" data-iw-pinata data-pixi={status}>
+    <div
+      className="iw-pixi"
+      data-iw-pinata
+      data-pixi={status}
+      style={{ gridTemplateRows: 'auto minmax(0,1fr) auto' }}
+    >
       <style href="iw-pixi" precedence="iw">
         {pixiCss}
       </style>
+      <div className="iw-plaque" aria-hidden="true">
+        <small>Top prize</small>
+        {top.valueLabel ?? top.name}
+      </div>
       <div ref={host} className="iw-pixi-canvas" style={{ aspectRatio: `${W} / ${H}` }}>
         {status === 'failed' && <div className="iw-pixi-fallback">{burst ? fell : 'Piñata ready'}</div>}
         <button

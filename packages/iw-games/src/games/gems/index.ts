@@ -9,7 +9,7 @@ export const gemsDefinition: GameDefinition<GemsPlan> = {
   id: 'gems',
   name: 'Gems',
   hint: 'Smash 6 tiles. 3 matching gems win.',
-  aspect: 0.92,
+  aspect: 0.82,
   mascot: 'diamond',
   skins: gemsSkins,
   plan: planGems,
