@@ -3,15 +3,14 @@
 /*
 | Moving to RaffleLabs: /migrate/ and one page per provider (/migrate/{slug}/), plus the /compare/ table.
 |
-| Other providers' prices are as THEY publish them, with the date we checked and the page we read. Keep them
+| Other providers' prices are as THEY publish them, with the date we checked (ISO 'checked', per provider and per
+| source) and the page we read. QualityGateTest fails once any check is more than 60 days old. Keep them
 | factual and dated (comparative advertising must be accurate and checkable), and re-check before changing them.
 | Fees are in pence; 'vat' says whether the published figure includes VAT ('inc'), excludes it ('ex') or doesn't say (null).
 | RaffleLabs' own prices are never here: they come from the live catalogue.
 */
 
 return [
-    'checked' => '1 December 2026',
-
     // What we bring across, on every move.
     'moves' => [
         ['Your domain', 'Your web address stays yours. We point it at your new site at a quiet moment, so players arrive at the same address.'],
@@ -57,6 +56,7 @@ return [
         'rafflex' => [
             'name' => 'RaffleX',
             'site' => 'https://rafflex.io/',
+            'checked' => '2026-12-01',
             'title' => 'Move from RaffleX to RaffleLabs | RaffleX Alternative',
             'description' => 'Thinking of leaving RaffleX? Compare published fees, see what moves across (customers, site credit, domain) and how we switch your site between draws.',
             'h1' => 'Moving from RaffleX',
@@ -84,6 +84,7 @@ return [
         'compengine' => [
             'name' => 'CompEngine',
             'site' => 'https://compengine.io/',
+            'checked' => '2026-12-01',
             'title' => 'Move from CompEngine to RaffleLabs | CompEngine Alternative',
             'description' => 'Comparing CompEngine? See its published fees next to RaffleLabs’, what we move across and how the switch works, with no £200 monthly charge.',
             'h1' => 'Moving from CompEngine',
@@ -110,6 +111,7 @@ return [
         'wordpress' => [
             'name' => 'WordPress',
             'site' => 'https://woocommerce.com/products/competitions-for-woocommerce/',
+            'checked' => '2026-12-01',
             'title' => 'Move Your WordPress Competition Site to RaffleLabs',
             'description' => 'Running competitions on WordPress and WooCommerce? Move to a platform built for draw nights: no plugins, no cron jobs, verifiable draws, from {monthly} a month.',
             'h1' => 'Moving from WordPress',
@@ -136,6 +138,7 @@ return [
         'nera-marketing' => [
             'name' => 'Nera Marketing',
             'site' => 'https://neramarketing.co.uk/',
+            'checked' => '2026-12-01',
             'title' => 'Move from Nera Marketing to RaffleLabs | Competition Sites',
             'description' => 'Have a Nera Marketing competition site? Moving to RaffleLabs: published monthly pricing, platform updates included, customers and domain moved for you.',
             'h1' => 'Moving from Nera Marketing',
@@ -163,6 +166,7 @@ return [
         'zap' => [
             'name' => 'Zap',
             'site' => 'https://www.zap.co.uk/',
+            'checked' => '2026-12-01',
             'title' => 'Move from Zap Competitions to RaffleLabs | Zap Alternative',
             'description' => 'Looking for a Zap alternative? RaffleLabs publishes its prices: {monthly} a month plus {per_order} per order, every feature included. See how we move your site.',
             'h1' => 'Moving from Zap',
@@ -203,11 +207,11 @@ return [
             ['Meta RMG licence help', ['Yes, with our builds', 'Not listed', 'Not listed', 'Legal opinion from £1,195', 'Not listed', 'No']],
         ],
         'sources' => [
-            ['RaffleX', 'https://rafflex.io/'],
-            ['CompEngine', 'https://compengine.io/'],
-            ['Nera Marketing', 'https://neramarketing.co.uk/'],
-            ['Zap', 'https://www.zap.co.uk/'],
-            ['Competitions for WooCommerce', 'https://woocommerce.com/products/competitions-for-woocommerce/'],
+            ['RaffleX', 'https://rafflex.io/', '2026-12-01'],
+            ['CompEngine', 'https://compengine.io/', '2026-12-01'],
+            ['Nera Marketing', 'https://neramarketing.co.uk/', '2026-12-01'],
+            ['Zap', 'https://www.zap.co.uk/', '2026-12-01'],
+            ['Competitions for WooCommerce', 'https://woocommerce.com/products/competitions-for-woocommerce/', '2026-12-01'],
         ],
         // Monthly cost at a given number of paid orders, for providers that publish both figures (pence, VAT as published).
         'models' => [

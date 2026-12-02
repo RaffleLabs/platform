@@ -26,7 +26,7 @@
     description="RaffleLabs, RaffleX, CompEngine, Nera Marketing, Zap and WordPress compared: monthly fees, order fees, setup, payments and draws, from published prices."
     :path="$path" image="/images/og/compare.png" :breadcrumbs="[['Compare platforms', '/compare/']]" :schema="[MC::faqSchema($faqs)]">
     <x-mk.page-hero eyebrow="Compare" title="Competition website platforms compared"
-        lead="What the main UK competition website platforms charge and include, side by side, from the prices each one publishes. Checked {{ $m['checked'] }}." />
+        lead="What the main UK competition website platforms charge and include, side by side, from the prices each one publishes. Prices last checked {{ app(\App\Marketing\MarketingContent::class)->pricesChecked() }}." />
 
     <section class="s" style="padding-top:32px">
         <div class="w">
@@ -40,7 +40,7 @@
                 </tbody>
             </table></div>
             <p class="su" style="font-size:13px;margin-top:10px">{{ $content->catalog()['vat_inclusive'] ? 'RaffleLabs prices include VAT.' : 'RaffleLabs prices exclude VAT.' }} Other providers’ prices are shown as they publish them. Sources:
-                @foreach ($c['sources'] as $i => [$name, $url])<a class="link" href="{{ $url }}" rel="noopener nofollow" target="_blank">{{ $name }}</a>{{ $loop->last ? '.' : ', ' }}@endforeach
+                @foreach ($c['sources'] as $i => [$name, $url, $checked])<a class="link" href="{{ $url }}" rel="noopener nofollow" target="_blank">{{ $name }}</a> (checked {{ \App\Marketing\MarketingContent::checkedOn($checked) }}){{ $loop->last ? '.' : ', ' }}@endforeach
                 Prices change, so check each provider’s site before you decide.</p>
         </div>
     </section>

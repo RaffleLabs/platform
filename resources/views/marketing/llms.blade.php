@@ -30,7 +30,7 @@ RaffleLabs is a trading name of {{ $c['legal_name'] }} (company no. {{ $c['compa
 @foreach ($m['providers'] as $slug => $p)
 - [Moving from {{ $p['name'] }}]({{ $site }}/migrate/{{ $slug }}/): {{ \App\Marketing\MarketingContent::plain($p['lead']) }}
 @endforeach
-- [Competition website platforms compared]({{ $site }}/compare/): RaffleLabs, RaffleX, CompEngine, Nera Marketing, Zap and WordPress, from published prices (checked {{ $m['checked'] }}).
+- [Competition website platforms compared]({{ $site }}/compare/): RaffleLabs, RaffleX, CompEngine, Nera Marketing, Zap and WordPress, from published prices (prices last checked {{ app(\App\Marketing\MarketingContent::class)->pricesChecked() }}).
 
 ## Guides
 @foreach ($content->guides() as $slug => $g)

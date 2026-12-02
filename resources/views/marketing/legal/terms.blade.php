@@ -26,4 +26,6 @@
     <p>These terms are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</p>
     <h2>Contact us</h2>
     <p>Email <a href="mailto:{{ $c['email'] }}">{{ $c['email'] }}</a>.</p>
+    <h2>Related policies</h2>
+    <p>See also our <a href="/privacy-policy/">privacy policy</a> and our <a href="/complaints-policy/">complaints policy</a>.</p>
 </x-mk.legal>
