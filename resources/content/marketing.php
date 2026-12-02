@@ -149,7 +149,7 @@ return [
             ['Competition website platforms compared on price', '/compare/', 'RaffleLabs, RaffleX, CompEngine, Nera Marketing, Zap and WordPress, side by side.'],
         ],
         '/payment-gateway/' => [
-            ['Getting card payments approved for a competition site', '/guides/start-a-competition-website/#payments', 'Why mainstream providers say no, and the specialists that say yes.'],
+            ['Payment gateways for competition websites', '/guides/payment-gateways-for-competition-websites/', 'Why mainstream providers need approval, the specialists that say yes, and what they check.'],
             ['What a competition website costs, payments included', '/guides/competition-website-cost/', 'Where payment approval fits into your start-up budget.'],
         ],
         '/licensing/' => [
@@ -246,6 +246,7 @@ return [
                 ]],
                 ['Running your site', [
                     ['What a competition website costs', '/guides/competition-website-cost/', 'Setup, monthly fees and extras', 'pound'],
+                    ['Payment gateways for competition sites', '/guides/payment-gateways-for-competition-websites/', 'Who says yes, and what they check', 'card'],
                     ['The prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What UK sites must do, in plain English', 'shield'],
                     ['WordPress vs a platform', '/guides/wordpress-vs-competition-platform/', 'When it’s time to move', 'wordpress'],
                     ['All guides', '/guides/', 'Answers for competition businesses', 'book'],

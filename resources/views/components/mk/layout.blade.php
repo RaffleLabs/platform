@@ -170,7 +170,7 @@
                 <li><a href="/migrate/wordpress/">From WordPress</a></li><li><a href="/migrate/nera-marketing/">From Nera Marketing</a></li><li><a href="/migrate/zap/">From Zap</a></li><li><a href="/compare/">Compare platforms</a></li>
             </ul></div>
             <div><h2>Guides</h2><ul>
-                <li><a href="/guides/start-a-competition-website/">Start a competition business</a></li><li><a href="/guides/licence-for-prize-competitions/">Do you need a licence?</a></li><li><a href="/guides/cost-to-start-a-competition-business/">Start-up costs and profit</a></li><li><a href="/guides/competition-website-cost/">Competition website costs</a></li>
+                <li><a href="/guides/start-a-competition-website/">Start a competition business</a></li><li><a href="/guides/licence-for-prize-competitions/">Do you need a licence?</a></li><li><a href="/guides/cost-to-start-a-competition-business/">Start-up costs and profit</a></li><li><a href="/guides/competition-website-cost/">Competition website costs</a></li><li><a href="/guides/payment-gateways-for-competition-websites/">Payment gateways</a></li>
                 <li><a href="/guides/prize-draw-voluntary-code/">The Voluntary Code</a></li><li><a href="/guides/wordpress-vs-competition-platform/">WordPress vs a platform</a></li><li><a href="/guides/">All guides</a></li>
             </ul></div>
             <div><h2>Legal</h2><ul>

@@ -741,4 +741,112 @@ return [
         'related' => ['start-a-competition-website', 'competition-website-cost', 'licence-for-prize-competitions'],
     ],
 
+    'payment-gateways-for-competition-websites' => [
+        'keywords' => ['primary' => 'payment gateway for competition website', 'secondary' => ['payment provider for raffle website uk', 'stripe prize competition', 'cashflows competition payments']],
+        'legal' => true,
+        'title' => 'Payment Gateways for Competition Websites: UK Guide (2026)',
+        'h1' => 'Payment gateways for competition websites',
+        'description' => 'Which payment providers accept UK prize competition sites, why Stripe and PayPal need approval, what specialists check, and how card rules in the Voluntary Code work.',
+        'published' => '2026-12-02',
+        'updated' => '2026-12-02',
+        'answer' => 'Most UK competition websites take card payments through a specialist provider such as Cashflows or DNA Payments, because mainstream providers treat entry-fee-and-prize businesses as restricted: Stripe and PayPal both require prior approval for them. Apply once your company, terms and site are ready, expect checks on your free entry route and age controls, and make sure your checkout can apply the Voluntary Code’s credit card rules.',
+        'sections' => [
+            ['h' => 'Why payments are the hardest part', 'p' => [
+                'Payment providers carry the risk of what their merchants sell. A business that takes money for a chance to win a prize looks, on paper, like gambling, so most providers either restrict it or want to review it first. That’s why many new operators find their payment account is the slowest thing to set up.',
+                'This guide explains what the main providers say, what specialists look for and how to get approved. It’s one step in [how to start a competition business](/guides/start-a-competition-website/).',
+            ]],
+            ['h' => 'Can you use Stripe for a competition website?', 'p' => [
+                'Not without asking first. Stripe’s list of restricted businesses includes gambling and games of chance, naming sweepstakes and contests with a money or material prize. Its help pages say businesses on that list may be supported only with explicit prior approval.',
+                'In practice, opening a standard Stripe account and starting to sell tickets risks the account being closed and payouts held once Stripe notices. If you want to use Stripe, contact them before you take a payment, and have your terms and free entry route ready to show.',
+            ]],
+            ['h' => 'Can you use PayPal?', 'p' => [
+                'Only with PayPal’s approval. PayPal’s UK Acceptable Use Policy (updated 15 July 2026) lists “gambling, gaming, prize draws and contests”, covering any activity with an entry fee and a prize, among the activities that need pre-approval. Many competition sites don’t offer PayPal at all for this reason.',
+            ]],
+            ['h' => 'Specialist payment providers', 'p' => [
+                'A few UK providers actively work with competition sites. Two that RaffleLabs supports:',
+            ], 'list' => [
+                '**Cashflows.** A UK payment provider with a hosted checkout and a direct API, and a merchant portal for reporting and reconciliation. Cashflows has published how it supports the Voluntary Code for prize draw operators.',
+                '**DNA Payments.** Has a dedicated offering for competition sites and says it works with over 150 of them, with onboarding built around the sector. It also says it helps operators meet the Voluntary Code.',
+            ], 'after' => [
+                'Some competition agencies run their own payment products, such as Zap’s Zap Pay, which is tied to their platform. Whichever provider you choose, get a written quote: rates for this sector are usually set per business after review, not published.',
+            ]],
+            ['h' => 'What providers check before approving you', 'p' => [
+                'Expect a closer look than an ordinary shop gets. Have these ready before you apply:',
+            ], 'steps' => [
+                ['Your company.', 'A registered limited company, directors’ identity documents and a business bank account.'],
+                ['Your website.', 'A working site, even with test competitions, so the reviewer can see what customers will see.'],
+                ['Your terms.', 'Clear terms and conditions covering eligibility, how draws work, prizes, refunds and complaints.'],
+                ['Your free entry route.', 'How people enter free, where it’s shown and how postal entries are treated. Reviewers want to see you’re not running a lottery.'],
+                ['Your age controls.', 'How you stop under-18s entering.'],
+                ['Your draw method.', 'How winners are picked and how players can check it.'],
+                ['Your forecasts.', 'Expected monthly volume and typical order size, which affect your pricing and any reserve.'],
+            ], 'more' => 'licence-for-prize-competitions'],
+            ['h' => 'Credit cards and the Voluntary Code', 'p' => [
+                'The government’s [Voluntary Code](/guides/prize-draw-voluntary-code/) sets two card rules: no more than £250 per player per month on credit cards, and no credit cards at all for instant-win draws. It applies to credit card payments made through money service businesses too.',
+                'To follow it, your checkout has to know whether a card is credit or debit **before** it takes the money, and keep a running total of each player’s credit card spend. That usually needs your platform and payment provider to work together: the provider reports the card type, and the platform decides whether to complete or cancel the payment.',
+                'On RaffleLabs, both Cashflows and DNA Payments payments are checked this way. A credit card on an instant-win competition, or over the monthly limit, is refused before it’s charged.',
+            ]],
+            ['h' => 'Fees, reserves and payouts', 'p' => [
+                'When you compare quotes, look beyond the headline rate:',
+            ], 'list' => [
+                '**Transaction fees.** Usually a percentage plus, sometimes, a fixed amount per payment.',
+                '**Monthly and setup fees.** Some providers charge for the account or the gateway separately.',
+                '**Reserves.** A provider may hold back part of your takings for a period while you’re new, which affects your cash for prizes.',
+                '**Payout timing.** How many days until money reaches your bank, and whether weekends count.',
+                '**Chargebacks.** The fee for each dispute, and the level at which the provider starts to worry.',
+                '**Refunds.** Whether refunding a cancelled order costs you the original fee.',
+            ], 'after' => [
+                'See [what it costs to start a competition business](/guides/cost-to-start-a-competition-business/) for how these fit your budget.',
+            ]],
+            ['h' => 'Wallets and other ways to pay', 'p' => [
+                'Apple Pay and Google Pay run through your card provider, so if your provider supports them, they usually follow the same card rules. Bank transfer and open banking payments avoid card fees but aren’t yet common on competition sites. Site credit, money a player already has in their account from wins, refunds or rewards, isn’t a new payment at all, which is one reason operators like it.',
+            ]],
+            ['h' => 'Hosted checkout or embedded payments?', 'p' => [
+                'Providers usually offer two ways to take a card. With a **hosted checkout**, the player is sent to a payment page run by the provider, then back to your site. With **embedded** or **API** payments, the card form sits inside your own checkout. Both are secure when done properly; the difference is how the checkout feels and how much your platform has to handle.',
+                'For competition sites, the important part isn’t the look but the order of events. The platform must hear back from the provider that the payment really succeeded, on the server rather than from the player’s browser, before it adds a single entry to a draw. Otherwise a player who closes the window at the wrong moment could end up with tickets they didn’t pay for, or pay for tickets they didn’t get.',
+                'On RaffleLabs, orders are only completed after the payment is confirmed directly with the provider, and the entries are added in the same step, so a draw never contains an unpaid ticket.',
+            ]],
+            ['h' => 'If a provider closes your account', 'p' => [
+                'It happens, usually because a business started selling before the provider approved it, or because chargebacks or complaints climbed. The provider may stop new payments and hold your balance for a period to cover refunds and disputes, which can leave you unable to pay for prizes you’ve already advertised.',
+                'Two habits protect you. First, get written approval for competitions specifically, not just a general online account. Second, keep a second provider in mind: on a platform that supports more than one, you can apply to both and switch if one lets you down. Keep your terms, free entry route and complaints handling tidy, because that’s what reviewers look at first when something goes wrong.',
+            ]],
+            ['h' => 'Questions to ask a provider', 'list' => [
+                'Do you accept UK prize competitions and free draws, and how many do you work with?',
+                'What do you need from me to apply, and how long does review usually take?',
+                'What are your transaction, monthly and setup fees, in writing?',
+                'Will you hold a reserve, how much, and for how long?',
+                'How quickly do payouts reach my bank?',
+                'Can your checkout tell me whether a card is credit or debit before I take the payment?',
+                'Do you support Apple Pay and Google Pay?',
+                'What happens if my chargeback rate rises?',
+            ]],
+            ['h' => 'How to get approved faster', 'list' => [
+                'Apply with your site live on a test address, not as an idea.',
+                'Make your free entry route obvious: on every competition, at checkout and in your terms.',
+                'Show your 18+ checks, spending limits and draw method on a single responsible-play page.',
+                'Be realistic about volumes. Overstating them can trigger bigger reserves.',
+                'Answer follow-up questions quickly and in writing.',
+            ], 'after' => [
+                'Our [payment gateway service](/payment-gateway/) prepares the application with you and connects the account to your RaffleLabs site.',
+            ]],
+        ],
+        'faqs' => [
+            ['How long does payment approval take?', 'It varies by provider and how ready you are. DNA Payments says onboarding can take as little as 24 hours for competition sites; others take longer while they review your terms and site. Apply as soon as your site and terms are ready.'],
+            ['Can I switch payment provider later?', 'Yes. On RaffleLabs you can switch to the other supported provider in your site’s payment settings once that provider has approved you, without rebuilding your site.'],
+            ['Is it worth having two payment providers?', 'Often, yes, once you’re selling regularly. A second approved provider means a review, outage or closed account at one doesn’t stop your sales, and it gives you a real comparison on fees.'],
+            ['Do I need a payment provider for free postal entries?', 'No. Postal entries are free, so no payment is taken. They’re added to the draw by you or your platform.'],
+        ],
+        'sources' => [
+            ['Prohibited and restricted businesses', 'https://stripe.com/legal/restricted-businesses', 'Stripe'],
+            ['Prohibited and restricted businesses list: FAQs', 'https://support.stripe.com/questions/prohibited-and-restricted-business-list-faqs', 'Stripe'],
+            ['Acceptable Use Policy', 'https://www.paypal.com/uk/legalhub/acceptableuse-full', 'PayPal'],
+            ['Voluntary Code of Good Practice for Prize Draw Operators: how Cashflows supports it', 'https://knowledge.cashflows.com/knowledge-hub/voluntary-code-of-good-practice-for-prize-draw-operators', 'Cashflows'],
+            ['Payments for competition sites', 'https://www.dnapayments.com/sectors/gaming', 'DNA Payments'],
+            ['Zap Pay', 'https://www.zap.co.uk/product/zap-pay/', 'Zap'],
+            ['Voluntary Code of Good Practice for Prize Draw Operators', 'https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators', 'Department for Culture, Media and Sport'],
+        ],
+        'cta' => ['Need a payment account for your competitions?', 'Book a free 30-minute demo and we’ll talk you through Cashflows and DNA Payments on RaffleLabs.'],
+        'related' => ['start-a-competition-website', 'cost-to-start-a-competition-business', 'prize-draw-voluntary-code'],
+    ],
+
 ];
