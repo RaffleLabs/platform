@@ -26,11 +26,142 @@ interface Props {
     };
     orders: OrderRow[];
     credit: { id: number; amount_pence: number; reason: string; note: string | null; balance_after_pence: number; created_at: string }[];
+    wellbeing: Wellbeing;
+}
+
+interface Wellbeing {
+    signals: { key: string; label: string; detail: string }[];
+    status: 'ok' | 'break' | 'closed' | 'restricted';
+    break_until: string | null;
+    closed_at: string | null;
+    restricted_at: string | null;
+    restriction_reason: string | null;
+    monthly_limit_pence: number | null;
+    spent_this_month_pence: number;
+    notes: { id: number; kind: string; body: string; created_at: string; by: string | null }[];
+}
+
+const noteKinds: Record<string, string> = {
+    note: 'Note',
+    restricted: 'Entries paused',
+    lifted: 'Entries allowed',
+    closed: 'Account closed',
+    break: 'Break',
+};
+
+/**
+ * Responsible play for one customer (DCMS Voluntary Code 1.6 and 1.7): the signs of possible harm worked out
+ * by App\Customers\HarmSignals, their limit and breaks, a way to pause their entries, and a private log of every
+ * check and conversation.
+ */
+function WellbeingPanel({ w, base, id, canAct }: { w: Wellbeing; base: string; id: number; canAct: boolean }) {
+    const action = useForm({ reason: '' });
+    const note = useForm({ body: '' });
+    const restricted = w.status === 'restricted';
+    const status: Record<Wellbeing['status'], string> = {
+        ok: 'Can enter',
+        break: `On a break until ${w.break_until ? formatDateTime(w.break_until) : ''}`,
+        closed: `Closed their account ${w.closed_at ? formatDateTime(w.closed_at) : ''}`,
+        restricted: `Entries paused ${w.restricted_at ? formatDateTime(w.restricted_at) : ''}`,
+    };
+    return (
+        <section className="panel">
+            <h2 className="border-b p-4 font-semibold">Wellbeing</h2>
+            <div className="grid gap-4 p-4 text-sm">
+                <p>
+                    <span className="font-medium">{status[w.status]}</span>
+                    {restricted && w.restriction_reason && <span className="text-muted-foreground"> · {w.restriction_reason}</span>}
+                    <span className="text-muted-foreground block">
+                        Spent {formatPence(w.spent_this_month_pence)} this month ·{' '}
+                        {w.monthly_limit_pence === null ? 'no limit set' : `their limit is ${formatPence(w.monthly_limit_pence)}`}
+                    </span>
+                </p>
+                {w.signals.length === 0 ? (
+                    <p className="text-muted-foreground">No signs to check on right now.</p>
+                ) : (
+                    <ul className="grid gap-2">
+                        {w.signals.map((s) => (
+                            <li key={s.key} className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3">
+                                <span className="font-medium">{s.label}</span>
+                                <span className="text-muted-foreground block">{s.detail}</span>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+                {canAct && w.status !== 'closed' && (
+                    <form
+                        className="grid gap-2"
+                        onSubmit={(e: FormEvent) => {
+                            e.preventDefault();
+                            action.post(`${base}/customers/${id}/${restricted ? 'lift' : 'restrict'}`, {
+                                preserveScroll: true,
+                                onSuccess: () => action.reset(),
+                            });
+                        }}
+                    >
+                        <Label htmlFor="reason">{restricted ? 'Why entries can start again' : 'Pause their entries'}</Label>
+                        <Input
+                            id="reason"
+                            value={action.data.reason}
+                            onChange={(e) => action.setData('reason', e.target.value)}
+                            placeholder={restricted ? 'Spoke on the phone and agreed a lower limit' : 'Spending rising fast; calling them first'}
+                        />
+                        <InputError message={action.errors.reason} />
+                        <Button variant={restricted ? 'outline' : 'destructive'} disabled={action.processing} className="justify-self-start">
+                            {restricted ? 'Allow entries again' : 'Pause entries'}
+                        </Button>
+                        {!restricted && (
+                            <p className="text-muted-foreground text-xs">
+                                They can still sign in and see their tickets and credit, but can’t enter until you allow it.
+                            </p>
+                        )}
+                    </form>
+                )}
+                {canAct && (
+                    <form
+                        className="grid gap-2"
+                        onSubmit={(e: FormEvent) => {
+                            e.preventDefault();
+                            note.post(`${base}/customers/${id}/notes`, { preserveScroll: true, onSuccess: () => note.reset() });
+                        }}
+                    >
+                        <Label htmlFor="body">Add a private note</Label>
+                        <textarea
+                            id="body"
+                            className="field min-h-20 py-2"
+                            value={note.data.body}
+                            onChange={(e) => note.setData('body', e.target.value)}
+                            placeholder="Emailed to check in and pointed them to the support links. They set a £50 limit."
+                        />
+                        <InputError message={note.errors.body} />
+                        <Button variant="outline" disabled={note.processing} className="justify-self-start">
+                            Save note
+                        </Button>
+                    </form>
+                )}
+                {w.notes.length > 0 && (
+                    <ul className="grid gap-2 border-t pt-3">
+                        {w.notes.map((n) => (
+                            <li key={n.id}>
+                                <span className="font-medium">{noteKinds[n.kind] ?? n.kind}</span>
+                                <span className="text-muted-foreground">
+                                    {' '}
+                                    · {formatDateTime(n.created_at)}
+                                    {n.by ? ` · ${n.by}` : ''}
+                                </span>
+                                <span className="block whitespace-pre-line">{n.body}</span>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </div>
+        </section>
+    );
 }
 
 const reasons: Record<string, string> = { instant_win: 'Instant win', order: 'Spent on order', refund: 'Refund', adjustment: 'Adjustment' };
 
-export default function CustomerShow({ customer: c, orders, credit }: Props) {
+export default function CustomerShow({ customer: c, orders, credit, wellbeing }: Props) {
     const site = usePage<SharedData>().props.site!;
     const base = `/sites/${site.slug}`;
     const form = useForm({ direction: 'add', amount: '', note: '' });
@@ -58,6 +189,7 @@ export default function CustomerShow({ customer: c, orders, credit }: Props) {
                 <Flash />
                 <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
                     <div className="grid content-start gap-6">
+                        <WellbeingPanel w={wellbeing} base={base} id={c.id} canAct={site.canPublish} />
                         <section className="panel">
                             <h2 className="border-b p-4 font-semibold">Orders</h2>
                             {orders.length === 0 ? (

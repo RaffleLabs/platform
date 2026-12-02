@@ -217,8 +217,21 @@
                     <div class="prose">{!! nl2br(e($c->description)) !!}</div>
                 </section>
             @endif
+            {{-- Prize draw code 2.1 to 2.4: how this draw is run, the chances, and the free route, on every competition. --}}
             <section class="card panel stack" style="--gap:10px" data-in>
-                <h2 class="hf cp-h2">How the winner is picked</h2>
+                <h2 class="hf cp-h2">How this competition works</h2>
+                <ul class="prose cp-rules">
+                    <li>Prizes are awarded by chance, in line with the laws of chance. Every entry, paid or free by post, has the same chance of winning.</li>
+                    <li>No more than {{ number_format($c->max_tickets) }} tickets are available@if ($c->max_per_person), with a limit of {{ number_format($c->max_per_person) }} per person@endif. If every ticket sells, each ticket has a 1 in {{ number_format($c->max_tickets) }} chance{{ $endPrizes->sum('quantity') > 1 ? ' of each prize in the draw' : ' of winning the draw' }}; if fewer sell, your chance is better.</li>
+                    @if ($instantPrizes->isNotEmpty())
+                        <li>{{ number_format($instantPrizes->sum('quantity')) }} instant-win {{ $instantPrizes->sum('quantity') === 1 ? 'prize is' : 'prizes are' }} matched to ticket numbers before any ticket is sold. If you buy a winning number you see it straight away.</li>
+                    @endif
+                    @if ($endPrizes->isNotEmpty())
+                        <li>The draw is at {{ \App\Support\LocalTime::human($c->closes_at) }}, or earlier if every ticket sells. It goes ahead however many tickets are sold, and the prize won’t change.</li>
+                    @endif
+                    <li>To enter for free, send a postal entry that arrives before the competition closes. Post it at least 3 working days before the closing time. <a class="link" href="{{ url('/postal-entry') }}">How to enter by post</a>.</li>
+                </ul>
+                <h3 class="hf" style="font-size:16px;margin-top:6px">How the winner is picked</h3>
                 <p class="prose">This draw was locked in before any ticket was sold: its commitment <span class="mono" style="word-break:break-all">{{ \Illuminate\Support\Str::limit($c->verity?->commitment, 24) }}</span> is public. When entries close, the winner comes from the next round of <a class="link" href="https://drand.love" rel="noopener" target="_blank">drand</a>, a public random number nobody can know in advance. After the draw anyone can re-run it.</p>
                 <div class="row wrap">
                     <a class="ghost" href="{{ url('/verify/'.$c->verity_ref) }}"><x-sf.icon name="shield" :size="15" />Verification page</a>

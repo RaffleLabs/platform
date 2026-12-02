@@ -11,6 +11,11 @@ return [
     'enquiries_to' => env('PLATFORM_ENQUIRIES_TO', 'info@rafflelabs.co.uk'),
 
     // Staging and test copies: ask search engines not to index anything (see KeepOutOfSearch).
+    // The shortest time allowed between a competition opening and its draw (Voluntary Code 1.9).
+    'min_draw_hours' => (int) env('PLATFORM_MIN_DRAW_HOURS', 24),
+    // Competitions with instant wins may never be more than half of those running (Voluntary Code 1.10).
+    'instant_win_share_rule' => (bool) env('PLATFORM_INSTANT_WIN_SHARE_RULE', true),
+
     'noindex' => (bool) env('PLATFORM_NOINDEX', false),
 
     // The marketing site's real address. `php artisan platform:launch-check` fails in production if

@@ -1,7 +1,7 @@
 @props(['active'])
 <div class="page-head stack" style="--gap:16px">
-    @if ($customer->isTakingABreak())
-        <div class="notice">You’re taking a break until {{ \App\Support\LocalTime::human($customer->excluded_until) }}.</div>
+    @if ($block = $customer->entryBlock())
+        <div class="notice">{{ $block }}</div>
     @endif
     <div class="row between wrap">
         <div class="stack" style="--gap:4px"><span class="lab">My account</span><h1 class="hf page-title">Hi {{ $customer->first_name }}</h1></div>

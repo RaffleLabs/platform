@@ -11,4 +11,4 @@
 @else
     <p>Send it by first or second class post to our postal address. @if ($operator->contact_email) You can get it by emailing <a class="link" href="mailto:{{ $operator->contact_email }}">{{ $operator->contact_email }}</a>. @endif</p>
 @endif
-<p>It must arrive before the competition closes. Each valid postal entry gets one ticket, entered into the same draw as paid tickets. Entries that are incomplete, illegible or arrive late can’t be accepted.</p>
+<p>It must arrive before the competition closes, so post it at least 3 working days before the closing time shown on the competition. Each valid postal entry gets one ticket, entered into the same draw as paid tickets. Entries that are incomplete, illegible or arrive late can’t be accepted.</p>

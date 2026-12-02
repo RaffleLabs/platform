@@ -16,6 +16,7 @@
                 <x-sf.field name="password" label="Password" type="password" autocomplete="new-password" hint="At least 8 characters." required />
                 <x-sf.field name="password_confirmation" label="Confirm password" type="password" autocomplete="new-password" required />
             </div>
+            <x-sf.field name="monthly_limit" label="Monthly spending limit (£, optional)" inputmode="decimal" placeholder="e.g. 50" hint="The most you can spend on entries each calendar month. You can change it any time in your account; 0 stops all spending." />
             <label class="check"><input type="checkbox" name="marketing_opt_in" value="1" @checked(old('marketing_opt_in'))> Email me about new competitions and offers (unsubscribe any time)</label>
             <label class="check"><input type="checkbox" name="terms" value="1" required> I’m 18 or over and accept the <a class="link" href="{{ url('/terms') }}" target="_blank">terms</a> and <a class="link" href="{{ url('/privacy') }}" target="_blank">privacy policy</a></label>
             @error('terms')<span class="error">{{ $message }}</span>@enderror

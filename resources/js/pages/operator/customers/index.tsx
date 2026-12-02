@@ -19,6 +19,10 @@ interface CustomerRow {
     spent_pence: number;
     marketing_opt_in: boolean;
     created_at: string;
+    /** How many signs of possible harm App\\Customers\\HarmSignals found (0 = none). */
+    signals: number;
+    /** On a break, closed or with entries paused. */
+    blocked: boolean;
 }
 
 export default function CustomersIndex({ customers, filters }: { customers: Paginated<CustomerRow>; filters: { q: string } }) {
@@ -80,6 +84,16 @@ export default function CustomersIndex({ customers, filters }: { customers: Pagi
                                                     {c.name}
                                                 </Link>
                                                 <span className="text-muted-foreground block text-xs">{c.email}</span>
+                                                {(c.signals > 0 || c.blocked) && (
+                                                    <span className="mt-1 flex flex-wrap gap-1 text-[11px] font-medium">
+                                                        {c.signals > 0 && (
+                                                            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-600 dark:text-amber-400">
+                                                                Check wellbeing ({c.signals})
+                                                            </span>
+                                                        )}
+                                                        {c.blocked && <span className="bg-muted rounded px-1.5 py-0.5">Can’t enter</span>}
+                                                    </span>
+                                                )}
                                             </div>
                                         </div>
                                     </td>

@@ -25,11 +25,12 @@ class DemoSiteSeeder extends Seeder
             }
             $cats = collect(['Cars', 'Cash', 'Tech', 'Watches'])->mapWithKeys(fn ($n, $i) => [$n => Category::create(['name' => $n, 'slug' => Str::slug($n), 'sort_order' => $i])]);
 
+            // Competitions without instant wins first: instant-win ones may never be the majority (prize draw code 1.10).
             $demo = [
                 ['Audi RS3 or £40,000', 'Cars', 249, 9999, 7, [['end', 'Audi RS3 Sportback', 4_500_000, 1]], true],
+                ['Rolex Submariner', 'Watches', 199, 6999, 10, [['end', 'Rolex Submariner Date', 1_200_000, 1]], false],
                 ['£5,000 Tax-Free Cash', 'Cash', 99, 4999, 3, [['end', '£5,000 cash', 500_000, 1], ['instant', '£10 site credit', 1000, 50]], false],
                 ['PS5 Pro Bundle', 'Tech', 49, 1999, 2, [['end', 'PS5 Pro + 2 games', 80_000, 1], ['instant', '£5 site credit', 500, 25]], false],
-                ['Rolex Submariner', 'Watches', 199, 6999, 10, [['end', 'Rolex Submariner Date', 1_200_000, 1]], false],
             ];
             foreach ($demo as [$title, $cat, $price, $tickets, $days, $prizes, $featured]) {
                 $c = Competition::create([

@@ -35,7 +35,7 @@ class EngageController extends Controller
         return view('storefront.spin', [
             'prizes' => $theme->get('spin_prizes'),
             'today' => $customer ? $spins->today($customer, $theme) : null,
-            'onBreak' => $customer?->isTakingABreak() ?? false,
+            'onBreak' => $customer?->entryBlock() !== null,
         ]);
     }
 
@@ -44,8 +44,8 @@ class EngageController extends Controller
         $theme = $this->spinTheme();
         /** @var Customer $customer */
         $customer = $request->user('customer');
-        if ($customer->isTakingABreak()) {
-            return response()->json(['message' => 'You’re taking a break, so the daily spin is paused until it ends.'], 403);
+        if ($customer->entryBlock() !== null) {
+            return response()->json(['message' => 'The daily spin is paused on this account.'], 403);
         }
         $result = $spins->spin($customer, $theme);
         if ($result === null) {

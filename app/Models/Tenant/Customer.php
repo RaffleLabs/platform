@@ -3,6 +3,7 @@
 namespace App\Models\Tenant;
 
 use App\Notifications\CustomerResetPassword;
+use App\Support\LocalTime;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -42,6 +43,8 @@ class Customer extends Authenticatable
             'pending_limit_pence' => 'integer',
             'limit_change_after' => 'datetime',
             'excluded_until' => 'datetime',
+            'closed_at' => 'datetime',
+            'restricted_at' => 'datetime',
         ];
     }
 
@@ -59,6 +62,41 @@ class Customer extends Authenticatable
     public function isTakingABreak(): bool
     {
         return $this->excluded_until !== null && $this->excluded_until->isFuture();
+    }
+
+    public function isClosed(): bool
+    {
+        return $this->closed_at !== null;
+    }
+
+    public function isRestricted(): bool
+    {
+        return $this->restricted_at !== null;
+    }
+
+    /**
+     * Why this customer can't enter right now, or null if they can: a break they chose, an account they
+     * closed, or a restriction the operator put in place after signs of harm (Voluntary Code 1.5 and 1.7).
+     */
+    public function entryBlock(): ?string
+    {
+        return match (true) {
+            $this->isClosed() => 'This account is closed, so it can’t be used to enter.',
+            $this->isRestricted() => 'Entries on this account are paused. Please contact us so we can talk it through.',
+            $this->isTakingABreak() => 'You’re taking a break until '.LocalTime::human($this->excluded_until).', so you can’t enter until then.',
+            default => null,
+        };
+    }
+
+    /** Whether marketing may be sent: opted in, and not on a break, closed or restricted (Voluntary Code 1.5). */
+    public function canBeMarketedTo(): bool
+    {
+        return $this->marketing_opt_in && $this->entryBlock() === null;
+    }
+
+    public function notes(): HasMany
+    {
+        return $this->hasMany(CustomerNote::class)->latest('id');
     }
 
     /** What they've spent this calendar month (UK time) on completed orders, before site credit. */

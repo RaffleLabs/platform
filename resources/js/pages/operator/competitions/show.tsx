@@ -695,13 +695,13 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl }
                                     <ReasonDialog
                                         trigger="Close early"
                                         title="Close entries now"
-                                        description="The draw then runs on the next drand round. Your reason is shown on the public verification page."
+                                        description="The draw then runs on the next drand round. Your reason is shown on the public verification page. The prize draw code doesn’t allow closing or cancelling a draw because of low ticket sales."
                                         action={`${url}/close`}
                                     />
                                     <ReasonDialog
                                         trigger="Extend"
                                         title="Move the closing time later"
-                                        description="Closing times can only move later. Your reason is shown on the public verification page."
+                                        description="Closing times can only move later. Your reason is shown on the public verification page. The prize draw code doesn’t allow moving a draw date because of low ticket sales."
                                         action={`${url}/extend`}
                                         withDate
                                     />
