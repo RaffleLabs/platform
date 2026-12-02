@@ -174,6 +174,7 @@ return [
         ],
         '/influencers/' => [
             ['How to start a competition business in the UK', '/guides/start-a-competition-website/', 'The steps from following to first sold-out competition.'],
+            ['Marketing a new competition site: the first 90 days', '/guides/marketing-a-competition-site/', 'Live draws, winners, referrals and paid ads, in the right order.'],
             ['What a competition website costs to launch', '/guides/competition-website-cost/', 'Setup, monthly fees and prize budgets explained.'],
         ],
         '/mini-games/' => [
@@ -244,6 +245,7 @@ return [
                     ['Do you need a licence?', '/guides/licence-for-prize-competitions/', 'Raffles, lotteries and prize competitions', 'scale'],
                     ['What it costs to start, and does it pay?', '/guides/cost-to-start-a-competition-business/', 'Start-up costs, prizes and profit', 'chart'],
                     ['Free entry and skill questions', '/guides/free-entry-route-and-skill-questions/', 'The rules that keep you out of lottery law', 'mail'],
+                    ['Your first 90 days of marketing', '/guides/marketing-a-competition-site/', 'From first draw to regular players', 'growth'],
                 ]],
                 ['Running your site', [
                     ['What a competition website costs', '/guides/competition-website-cost/', 'Setup, monthly fees and extras', 'pound'],

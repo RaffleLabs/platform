@@ -1062,4 +1062,133 @@ return [
         'related' => ['licence-for-prize-competitions', 'prize-draw-voluntary-code', 'start-a-competition-website'],
     ],
 
+    'marketing-a-competition-site' => [
+        'keywords' => ['primary' => 'how to market a competition website', 'secondary' => ['promote raffle business', 'grow a prize competition site', 'competition site marketing plan']],
+        'title' => 'Marketing a New Competition Site: Your First 90 Days',
+        'h1' => 'Marketing a new competition site: the first 90 days',
+        'description' => 'A 90-day plan for marketing a new UK prize competition site: building trust, an audience you own, live draws, referrals, influencers and paid ads, within the rules.',
+        'published' => '2026-12-02',
+        'updated' => '2026-12-02',
+        'answer' => 'In its first 90 days, a new competition site should focus on trust and a returning audience rather than big prizes: run small competitions that sell out, draw every one live, publish real winners, build an email and community list with consent, reward referrals, and only add paid ads once Meta has approved you and you have competitions that already sell. Every promotion must stay 18+ and show the free entry route.',
+        'sections' => [
+            ['h' => 'What makes competition marketing different', 'p' => [
+                'People are being asked to pay for a chance to win something from a business they’ve never heard of. Before anything else, they want proof that the prizes are real and the draws are fair. That makes trust the first thing to market, and the hardest thing to buy with ads.',
+                'It also matters who comes back. A Gambling Commission report published in January 2026 found that players visit competition sites about 3.4 times a month on average and make about nine payments a year to a provider. A site lives on regulars, so the first 90 days are about finding them.',
+                'This plan picks up where [how to start a competition business](/guides/start-a-competition-website/) ends: your site is live, payments work and your first competitions are ready.',
+            ]],
+            ['h' => 'Before you launch', 'list' => [
+                '**A winners page**, ready to fill from the first draw.',
+                '**Your social accounts**, owned by your business, with consistent names and your 18+ message in the bio.',
+                '**A place for regulars**, such as an email list, a WhatsApp community or a Facebook group, with clear consent to hear from you.',
+                '**A responsible-play page** explaining limits, breaks and support, which also reassures new players.',
+                '**A content plan** for the first fortnight: prize reveals, countdowns, live draws and winner stories.',
+            ]],
+            ['h' => 'Days 1–30: prove you’re real', 'p' => [
+                'The aim of the first month is a winners page full of genuine winners and a handful of people who’ve played twice.',
+            ], 'steps' => [
+                ['Run small, fast competitions.', 'Prizes your audience wants, at prices they’ll pay, with ticket numbers that can sell out within days.'],
+                ['Draw every competition live.', 'Show the draw happening on Facebook, TikTok or YouTube, and explain how the winner is picked.'],
+                ['Publish each winner.', 'Real names and photos or videos, with the winner’s permission, posted the same day.'],
+                ['Answer everything quickly.', 'Comments and messages are where trust is won or lost; a fast, friendly reply is marketing.'],
+                ['Pay out fast.', 'A winner who gets their prize quickly and says so publicly is worth more than any ad.'],
+            ]],
+            ['h' => 'Days 31–60: build an audience you own', 'p' => [
+                'Social platforms can restrict an account overnight. A list you own, of people who’ve agreed to hear from you, is the safest asset a competition business has.',
+            ], 'steps' => [
+                ['Ask for consent properly.', 'Marketing by email or text needs the person’s consent, or one of the narrow soft opt-in exceptions. Make the tick box clear and unticked, and keep a record.'],
+                ['Give people a reason to join.', 'Early access to new competitions, a members-only giveaway that’s free to enter, or reminders before draws close.'],
+                ['Start a referral reward.', 'Give site credit when a friend joins and plays, so rewards go back into your own competitions.'],
+                ['Run free giveaways.', 'A free-to-enter giveaway on your own Page grows your following without breaking ad rules, as long as it’s genuinely free.'],
+                ['Show your process.', 'Behind-the-scenes posts of buying prizes, packing them and delivering them build familiarity.'],
+            ]],
+            ['h' => 'Days 61–90: grow carefully', 'p' => [
+                'By now you should know which prizes and price points sell. The third month is about scaling what works, one step at a time.',
+            ], 'steps' => [
+                ['Raise prize values gradually.', 'Move up one step, check it still sells out, then move again.'],
+                ['Add instant wins to your best sellers.', 'They lift sales, but the Voluntary Code asks operators to keep instant-win draws a minority of their competitions.'],
+                ['Test paid ads, once approved.', 'Start with small budgets on competitions that already sell organically, and stop anything that costs more per sale than it earns.'],
+                ['Work with one or two influencers.', 'Pick people whose audience is over 18 and matches your prizes, and make sure every paid post is clearly labelled as an ad.'],
+                ['Plan a bigger draw.', 'A headline competition for the end of the quarter gives your regulars something to talk about.'],
+            ], 'more' => 'meta-rmg-approval'],
+            ['h' => 'A sample week', 'p' => [
+                'Rhythm matters more than volume. Regulars learn when to expect new competitions and draws, and plan around them. A simple weekly pattern for a new site might look like this:',
+            ], 'table' => [
+                'caption' => 'An example weekly rhythm for a new competition site',
+                'head' => ['Day', 'What happens'],
+                'rows' => [
+                    ['Monday', 'New competitions go live, with a prize reveal post'],
+                    ['Tuesday', 'Behind-the-scenes post: buying or packing a prize'],
+                    ['Wednesday', 'Midweek live draw for a smaller competition'],
+                    ['Thursday', 'Reminder to your list for anything closing at the weekend'],
+                    ['Friday', 'Winner story from the week, with permission'],
+                    ['Sunday', 'Main live draw, then a preview of next week’s prizes'],
+                ],
+            ], 'after' => [
+                'Adjust it to your audience: if your live draws get the most viewers on a Thursday evening, move the main draw there. The point is consistency, so people know when to come back.',
+            ]],
+            ['h' => 'Working with influencers', 'p' => [
+                'Influencers can bring a ready-made audience, but the wrong partnership can bring the wrong one. Before you agree anything, ask to see their audience figures by age and country, and only work with people whose followers are mostly UK adults.',
+                'Agree in writing what they’ll post, that each paid post will be clearly labelled as an ad from the start, that they’ll show the free entry route when they describe how to enter, and that they won’t promise anything you can’t deliver. Pay on results where you can, for example with a discount code that shows which sales came from them. If an influencer has a large following of their own, it may make more sense for them to run their own competition site; see [competition websites for influencers](/influencers/).',
+            ]],
+            ['h' => 'Which channels work for competition sites?', 'table' => [
+                'caption' => 'Marketing channels for a new competition site',
+                'head' => ['Channel', 'Good for', 'Watch out for'],
+                'rows' => [
+                    ['Your own Facebook and Instagram', 'Live draws, winners, community', 'Ads need Meta’s authorisation'],
+                    ['TikTok and YouTube', 'Prize reveals, live draws', 'Each platform’s own rules on gambling-like content'],
+                    ['Email and text', 'Regulars, draw reminders', 'Consent under PECR'],
+                    ['WhatsApp or Facebook groups', 'Your most loyal players', 'Keep marketing messages consensual and 18+'],
+                    ['Influencers', 'Reaching a ready-made audience', 'Clear “ad” labelling, 18+ audiences'],
+                    ['Referrals and site credit', 'Bringing friends of players', 'Rewards counted in your costs'],
+                    ['Search (Google)', 'Long-term, free traffic', 'Takes months to build'],
+                ],
+            ]],
+            ['h' => 'The rules your marketing must follow', 'list' => [
+                '**18+ only.** Don’t target or appeal to under-18s, in ads, influencer posts or giveaways.',
+                '**Show the free route.** Free entry details are a significant condition, so your promotions must make them clear, not bury them in the terms.',
+                '**No false hope.** The Voluntary Code says marketing must not suggest that entering is a way out of problems, a solution to money worries or an alternative to work.',
+                '**Accurate prizes and odds.** Show the prize as it is and the maximum number of tickets, and don’t exaggerate the chance of winning.',
+                '**Label ads.** Paid influencer posts must be obviously ads from the start, according to the advertising regulator’s guidance.',
+                '**Consent for messages.** Email and text marketing need consent or a valid soft opt-in, and an easy way to unsubscribe.',
+            ], 'more' => 'free-entry-route-and-skill-questions'],
+            ['h' => 'What to measure', 'p' => [
+                'Keep a simple sheet for every competition and review it weekly:',
+            ], 'list' => [
+                '**Sell-through:** the share of tickets sold by the draw.',
+                '**Time to sell out:** how quickly a competition fills tells you whether the prize suits your audience.',
+                '**Returning players:** the share of orders from people who’ve bought before.',
+                '**Cost per order:** what you spent on ads or influencers divided by the orders they brought.',
+                '**What’s left after the prize:** ticket income minus prize, fees and marketing.',
+            ], 'after' => [
+                'For the money side, see [what it costs to start a competition business](/guides/cost-to-start-a-competition-business/).',
+            ]],
+            ['h' => 'Common mistakes in the first 90 days', 'list' => [
+                'Launching with a prize too big for the audience, then extending the end date.',
+                'Running too many competitions at once, so none of them sell out.',
+                'Spending on ads before there are winners to show.',
+                'Buying followers or contact lists, which damages trust and breaks marketing rules.',
+                'Going quiet between draws instead of building up to the next one.',
+            ]],
+            ['h' => 'How RaffleLabs helps', 'p' => [
+                'RaffleLabs sites include instant wins, site credit, referral rewards, VIP levels and discount codes, live and auto draws by [Verity](/verity/), and a winners page. If you already have a following, see [competition websites for influencers](/influencers/).',
+            ]],
+        ],
+        'faqs' => [
+            ['How much should I spend on ads at first?', 'As little as possible until competitions sell without them. Ads amplify demand that already exists; they rarely create trust on their own.'],
+            ['Can I run a giveaway to grow my page?', 'Yes, if it’s genuinely free to enter. A giveaway that needs a purchase is a paid competition and follows all the same rules.'],
+            ['Should I use SEO for a competition site?', 'Yes, as a long-term channel. Pages for each prize category, clear competition pages and a winners page can bring free visitors from search, but it takes months, so don’t rely on it in your first 90 days.'],
+            ['Do I need a big following to start?', 'No, but it helps. Without one, start smaller and spend longer on the first 30 days.'],
+        ],
+        'sources' => [
+            ['Understanding the consumer landscape in free draws and prize competitions', 'https://www.gamblingcommission.gov.uk/report/understanding-the-consumer-landscape-in-free-draws-and-prize-competitions', 'Gambling Commission'],
+            ['Voluntary Code of Good Practice for Prize Draw Operators', 'https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators', 'Department for Culture, Media and Sport'],
+            ['Sales promotions: free entry routes', 'https://www.asa.org.uk/Advice-Training-on-the-rules/Advice-Online-Database/Sales-Promotions-Free-entry-routes.aspx', 'Advertising Standards Authority'],
+            ['Influencers’ guide to making clear that ads are ads', 'https://www.asa.org.uk/resource/influencers-guide.html', 'Advertising Standards Authority'],
+            ['How do we comply with the PECR electronic mail marketing rules?', 'https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/', 'Information Commissioner’s Office'],
+            ['Online gambling and games (advertising standards)', 'https://transparency.meta.com/en-gb/policies/ad-standards/restricted-goods-services/gambling-games/', 'Meta'],
+        ],
+        'cta' => ['Ready to launch?', 'Book a free 30-minute demo and we’ll show you the features that help a new site grow.'],
+        'related' => ['start-a-competition-website', 'meta-rmg-approval', 'cost-to-start-a-competition-business'],
+    ],
+
 ];
