@@ -99,7 +99,7 @@ class SeoPagesTest extends TestCase
         $html = $this->browse(self::BASE.'/guides/competition-website-cost/')->assertOk()->getContent();
         $article = collect($this->jsonLd($html))->firstWhere('@type', 'Article');
 
-        $this->assertSame('2026-12-01', $article['dateModified']);
+        $this->assertSame('2026-12-02', $article['dateModified']);
         $this->assertStringContainsString('£1,750', $article['abstract']);
         $this->assertStringContainsString('The short answer', $html);
         $this->assertStringContainsString('<meta property="og:type" content="article">', $html);
@@ -143,7 +143,7 @@ class SeoPagesTest extends TestCase
         foreach ($this->newPages() as $path) {
             $this->assertStringContainsString('<loc>https://rafflelabs.test'.$path.'</loc>', $xml);
         }
-        $this->assertStringContainsString('<lastmod>2026-12-01</lastmod>', $xml);
+        $this->assertStringContainsString('<lastmod>2026-12-02</lastmod>', $xml);
         $this->assertStringNotContainsString('/games/', $xml);
         $this->assertNotFalse(simplexml_load_string($xml));
 

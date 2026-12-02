@@ -63,6 +63,7 @@
                         </figure>
                     @endif
                     @foreach ($sec['after'] ?? [] as $para)<p>{{ MC::inline($para) }}</p>@endforeach
+                    @if (! empty($sec['more']['url']))<p class="more"><strong>Full guide:</strong> <a href="{{ $sec['more']['url'] }}">{{ $sec['more']['title'] }}</a></p>@endif
                 @endforeach
             </article>
             @if ($author)

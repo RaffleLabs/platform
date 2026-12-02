@@ -149,11 +149,11 @@ return [
             ['Competition website platforms compared on price', '/compare/', 'RaffleLabs, RaffleX, CompEngine, Nera Marketing, Zap and WordPress, side by side.'],
         ],
         '/payment-gateway/' => [
-            ['Getting card payments approved for a competition site', '/guides/start-a-competition-website/#payments', 'Why mainstream providers say no, and the specialists that say yes.'],
+            ['Payment gateways for competition websites', '/guides/payment-gateways-for-competition-websites/', 'Why mainstream providers need approval, the specialists that say yes, and what they check.'],
             ['What a competition website costs, payments included', '/guides/competition-website-cost/', 'Where payment approval fits into your start-up budget.'],
         ],
         '/licensing/' => [
-            ['How to get Meta’s approval to advertise your competitions', '/guides/start-a-competition-website/#meta-approval', 'Where Meta approval fits in launching a competition business.'],
+            ['How to get Meta’s approval to advertise your competitions', '/guides/meta-rmg-approval/', 'What the policy covers, what to prepare and why applications get rejected.'],
             ['The prize draw Voluntary Code, explained', '/guides/prize-draw-voluntary-code/', 'The good-practice rules Meta and payment providers look for.'],
         ],
         '/features/' => [
@@ -166,14 +166,15 @@ return [
         ],
         '/verity/' => [
             ['Fair draws under the prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What “verifiably random” means for your draws.'],
-            ['How to start a competition website in the UK', '/guides/start-a-competition-website/', 'Where verifiable draws fit in a new competition business.'],
+            ['How to start a competition business in the UK', '/guides/start-a-competition-website/', 'Where verifiable draws fit in a new competition business.'],
         ],
         '/funding/' => [
             ['How much it costs to start a competition website', '/guides/competition-website-cost/', 'Know your start-up costs before you look at funding.'],
-            ['How to start a competition website in the UK', '/guides/start-a-competition-website/', 'Every step from company to launch.'],
+            ['How to start a competition business in the UK', '/guides/start-a-competition-website/', 'Every step from company to launch.'],
         ],
         '/influencers/' => [
             ['How to start a competition business in the UK', '/guides/start-a-competition-website/', 'The steps from following to first sold-out competition.'],
+            ['Marketing a new competition site: the first 90 days', '/guides/marketing-a-competition-site/', 'Live draws, winners, referrals and paid ads, in the right order.'],
             ['What a competition website costs to launch', '/guides/competition-website-cost/', 'Setup, monthly fees and prize budgets explained.'],
         ],
         '/mini-games/' => [
@@ -239,17 +240,20 @@ return [
         ],
         'Resources' => [
             'columns' => [
-                ['Guides', [
-                    ['How to start a competition website', '/guides/start-a-competition-website/', 'Step by step, from company to launch', 'book'],
+                ['Starting out', [
+                    ['How to start a competition business', '/guides/start-a-competition-website/', 'Step by step, from company to first 90 days', 'book'],
+                    ['Do you need a licence?', '/guides/licence-for-prize-competitions/', 'Raffles, lotteries and prize competitions', 'scale'],
+                    ['What it costs to start, and does it pay?', '/guides/cost-to-start-a-competition-business/', 'Start-up costs, prizes and profit', 'chart'],
+                    ['Free entry and skill questions', '/guides/free-entry-route-and-skill-questions/', 'The rules that keep you out of lottery law', 'mail'],
+                    ['Your first 90 days of marketing', '/guides/marketing-a-competition-site/', 'From first draw to regular players', 'growth'],
+                ]],
+                ['Running your site', [
                     ['What a competition website costs', '/guides/competition-website-cost/', 'Setup, monthly fees and extras', 'pound'],
+                    ['Payment gateways for competition sites', '/guides/payment-gateways-for-competition-websites/', 'Who says yes, and what they check', 'card'],
+                    ['Meta approval, step by step', '/guides/meta-rmg-approval/', 'Advertise on Facebook and Instagram', 'megaphone'],
                     ['The prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What UK sites must do, in plain English', 'shield'],
                     ['WordPress vs a platform', '/guides/wordpress-vs-competition-platform/', 'When it’s time to move', 'wordpress'],
-                ]],
-                ['Company', [
                     ['All guides', '/guides/', 'Answers for competition businesses', 'book'],
-                    ['Compare platforms', '/compare/', 'RaffleLabs and the alternatives', 'scale'],
-                    ['Contact us', '/contact/', 'Tell us what you’re planning', 'mail'],
-                    ['Book a live demo', '/book-a-demo/', 'Free, 30 minutes, with Liam', 'calendar'],
                 ]],
             ],
             'feature' => ['Compare', 'How RaffleLabs stacks up', 'Monthly fees, per-order fees, payments and draws, from published prices.', '/compare/', 'See the comparison'],

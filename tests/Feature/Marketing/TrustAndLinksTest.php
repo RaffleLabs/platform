@@ -47,8 +47,8 @@ class TrustAndLinksTest extends TestCase
     {
         $expect = [
             '/pricing/' => ['/guides/competition-website-cost/', '/compare/'],
-            '/payment-gateway/' => ['/guides/start-a-competition-website/#payments'],
-            '/licensing/' => ['/guides/start-a-competition-website/#meta-approval'],
+            '/payment-gateway/' => ['/guides/payment-gateways-for-competition-websites/'],
+            '/licensing/' => ['/guides/meta-rmg-approval/'],
             '/features/' => ['/guides/prize-draw-voluntary-code/'],
             '/platform/' => ['/guides/wordpress-vs-competition-platform/', '/migrate/'],
             '/verity/' => ['/guides/prize-draw-voluntary-code/'],

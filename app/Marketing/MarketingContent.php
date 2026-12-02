@@ -35,6 +35,15 @@ class MarketingContent
     public function guides(?string $slug = null): mixed
     {
         $all = array_map(fn (array $g) => $this->normaliseGuide($g), $this->fill(require resource_path('content/guides.php')));
+        // A section's 'more' names the guide that covers it in depth; it only shows once that guide exists.
+        foreach ($all as $key => $g) {
+            foreach ($g['sections'] as $i => $sec) {
+                $more = $sec['more'] ?? null;
+                $all[$key]['sections'][$i]['more'] = $more && isset($all[$more])
+                    ? ['url' => '/guides/'.$more.'/', 'title' => $all[$more]['h1']]
+                    : null;
+            }
+        }
 
         return $slug === null ? $all : ($all[$slug] ?? null);
     }
