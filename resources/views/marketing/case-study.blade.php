@@ -5,6 +5,16 @@
         @if ($study['url'])<p style="margin-top:18px"><a class="link" href="{{ $study['url'] }}" rel="noopener" target="_blank">Visit {{ $study['name'] }} →</a></p>@endif
     </x-mk.page-hero>
     <section class="s" style="padding-top:36px"><div class="w"><x-mk.shot :slug="$slug" :name="$study['name']" /></div></section>
+    @if ($study['challenge'] || $study['built'] || $study['result'])
+        <section class="s">
+            <div class="w g3 cs-facts">
+                @if ($study['challenge'])<div class="cd pad"><h2 class="d" style="font-size:20px">The challenge</h2><p class="mu" style="margin-top:8px">{{ $study['challenge'] }}</p></div>@endif
+                @if ($study['built'])<div class="cd pad"><h2 class="d" style="font-size:20px">What we built</h2><ul class="stack-s mu" style="margin-top:8px">@foreach ($study['built'] as $b)<li class="check">{{ $b }}</li>@endforeach</ul></div>@endif
+                @if ($study['result'])<div class="cd pad"><h2 class="d" style="font-size:20px">The result</h2><p class="mu" style="margin-top:8px">{{ $study['result'] }}</p></div>@endif
+            </div>
+        </section>
+    @endif
+    <x-mk.testimonials :only="[$slug]" :title="'What '.$study['name'].' says'" />
     <section class="s">
         <div class="w">
             <div class="sh"><h2 class="d">More of our work</h2></div>

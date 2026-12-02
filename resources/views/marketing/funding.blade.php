@@ -44,5 +44,6 @@
     </section>
     <section class="s" id="apply"><div class="w narrow"><div class="sh"><h2 class="d">Apply for funding</h2></div>
         <x-mk.enquiry type="funding" button="Discover your options" volume company /></div></section>
+    <x-mk.reading path="/funding/" />
     <x-mk.faq :faqs="$faqs" :open="0" />
 </x-mk.layout>

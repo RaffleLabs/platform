@@ -17,6 +17,11 @@ return [
     // marketing_host isn't this, or if noindex is on.
     'live_marketing_host' => 'rafflelabs.co.uk',
 
+    // Organization schema extras on the marketing site (left out while empty): a public phone number, and the
+    // company's profiles elsewhere (LinkedIn, Facebook, Instagram, Companies House…) as a comma-separated list.
+    'company_phone' => env('COMPANY_PHONE'),
+    'company_profiles' => array_values(array_filter(array_map('trim', explode(',', (string) env('COMPANY_PROFILES', ''))))),
+
     // Google Search Console's HTML-tag verification code (the content="…" value), printed on the marketing site.
     'google_site_verification' => env('GOOGLE_SITE_VERIFICATION'),
 

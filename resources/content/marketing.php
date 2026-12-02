@@ -70,13 +70,105 @@ return [
 
     // Case studies: /portfolio/{slug}/. Add a screenshot at public/images/portfolio/{slug}.jpg to show it.
     'portfolio' => [
-        'topnotch-superior-prizes' => ['name' => 'Topnotch & Superior Prizes', 'url' => null, 'summary' => 'Home makeovers, landscaping, tools, tech and cash prizes, launched from scratch with round-the-clock support.', 'services' => ['Website build', 'Instant wins', 'Launch support', 'Ongoing support']],
-        '74-competitions' => ['name' => '74 Competitions', 'url' => null, 'summary' => 'A bold, high-energy competition site with instant wins, built to the owner’s specification.', 'services' => ['Website build', 'Instant wins']],
-        'ftp-competitions' => ['name' => 'FTP Competitions', 'url' => null, 'summary' => 'Weekly sport, lifestyle and cash prizes, with capped ticket numbers and live draws.', 'services' => ['Website build']],
-        'wild-win' => ['name' => 'Wild Win', 'url' => null, 'summary' => 'A self-built mock-up turned into a polished, launch-ready competition site in a couple of weeks.', 'services' => ['Website build', 'Launch support', 'Legal & licensing']],
-        'ca-competitions' => ['name' => 'CA Competitions', 'url' => 'https://cacompetitions.co.uk', 'summary' => 'Built for Callum Abroad and live within a week of the first call. The first competition sold out.', 'services' => ['Website build', 'Payments', 'Launch support']],
-        'pitlane-comps' => ['name' => 'Pitlane Comps', 'url' => null, 'summary' => 'A clean, professional rebuild after a poor experience with a previous developer.', 'services' => ['Website build', 'Migration']],
-        'vaultnine' => ['name' => 'VaultNine Competitions', 'url' => 'https://vaultninecompetitions.co.uk', 'summary' => 'A competition platform built from the ground up, with instant wins and site credit, that handles busy draw days.', 'services' => ['Website build', 'Instant wins', 'Site credit']],
+        'topnotch-superior-prizes' => ['name' => 'Topnotch & Superior Prizes', 'url' => null, 'summary' => 'Home makeovers, landscaping, tools, tech and cash prizes, launched from scratch with round-the-clock support.', 'services' => ['Website build', 'Instant wins', 'Launch support', 'Ongoing support'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        '74-competitions' => ['name' => '74 Competitions', 'url' => null, 'summary' => 'A bold, high-energy competition site with instant wins, built to the owner’s specification.', 'services' => ['Website build', 'Instant wins'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'ftp-competitions' => ['name' => 'FTP Competitions', 'url' => null, 'summary' => 'Weekly sport, lifestyle and cash prizes, with capped ticket numbers and live draws.', 'services' => ['Website build'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'wild-win' => ['name' => 'Wild Win', 'url' => null, 'summary' => 'A self-built mock-up turned into a polished, launch-ready competition site in a couple of weeks.', 'services' => ['Website build', 'Launch support', 'Legal & licensing'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'ca-competitions' => ['name' => 'CA Competitions', 'url' => 'https://cacompetitions.co.uk', 'summary' => 'Built for Callum Abroad and live within a week of the first call. The first competition sold out.', 'services' => ['Website build', 'Payments', 'Launch support'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'pitlane-comps' => ['name' => 'Pitlane Comps', 'url' => null, 'summary' => 'A clean, professional rebuild after a poor experience with a previous developer.', 'services' => ['Website build', 'Migration'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'vaultnine' => ['name' => 'VaultNine Competitions', 'url' => 'https://vaultninecompetitions.co.uk', 'summary' => 'A competition platform built from the ground up, with instant wins and site credit, that handles busy draw days.', 'services' => ['Website build', 'Instant wins', 'Site credit'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+    ],
+
+    /*
+    | Client testimonials, copied word for word from the testimonials on the previous rafflelabs.co.uk homepage
+    | (2 December 2026), keyed by portfolio slug. Shown on the home page, each case study and relevant service pages.
+    | No review or rating schema: Google's rules don't allow it for reviews a business publishes about itself
+    | unless Liam confirms otherwise.
+    */
+    'testimonials' => [
+        'vaultnine' => 'RaffleLabs built our competition platform from the ground up and the result has been everything we hoped for. They took the time to understand exactly how we wanted to run our draws, brought our ideas to life with features like instant wins and site credit, and made the whole launch feel effortless. The admin is genuinely easy to use, the site handles our busy draw days without a hitch, and the team has been on hand at every step. We couldn\'t recommend them more highly.',
+        'pitlane-comps' => 'After a bad experience with another company building my competition site, Pitlane Space Comps, I learned the hard way that buying cheap often means buying twice. Thankfully, I found Liam at RaffleLabs and he was a breath of fresh air. He listened to what I wanted, turned it into a clean, professional website that works perfectly, kept me in the loop, and explained everything in plain English. He’s always on the other end of the phone if I need anything. Great value for money too. If you want it done right the first time, go with Liam at RaffleLabs',
+        'ca-competitions' => 'I contacted the guys at RaffleLabs for guidance on launching my own prize competition site after years of promoting others on social media. Within a week, the website was live and my first competition had sold out. Liam and Steve took me through the entire process, from a clear consultation that explained how everything works to payment setup. They made it very straightforward. Far easier than I thought it would be. They have remained easy to reach after launch and I would recommend RaffleLabs without hesitation.',
+        'wild-win' => 'It has been a pleasure having Liam’s help getting my competition business up and running. In just a couple of weeks, he has helped me with everything from the website to the relevant legal certificates, making the whole process simple and straightforward. I sent Liam a mock website I had built myself, and he took it to another level, adding the features I wanted and giving it a professional level of polish. His experience and ongoing support are also invaluable to anyone new to the industry. I’d highly recommend Liam to anyone looking to get a competition business up and running quickly and professionally.',
+        'ftp-competitions' => 'Liam! What a bloke! From start to finish the whole website build was easy! Turned Group chat ideas into a formality within a few days! Wouldn\'t hesitate to recommend!',
+        '74-competitions' => 'Absolutely delighted with the website.. From start to finish, everything was handled professionally and exactly how I wanted it.. Communication was brilliant, nothing was too much trouble, and the final result was even better than I expected… Would highly recommend to anyone looking to get a website built.. Top-class work mate, really appreciate it',
+        'topnotch-superior-prizes' => 'From the minute I first approached Liam at RaffleLabs, he’s been absolutely brilliant to work with. Right from the start, he took the time to explain everything we needed to know, guided us through the whole process and made getting our new competition business up and running so much easier. The website he’s built for Topnotch & Superior Prizes is fantastic, really professional and exactly what we were looking for. What stands out the most is the support he provides. He’s literally there 24/7 whenever we’re unsure about something, need advice or want anything changing. Nothing is ever too much trouble, and he always goes above and beyond to help. Starting a new business can be stressful, especially when you’re learning everything from scratch, but Liam has made the whole experience so much easier for us. You can tell he genuinely cares about his customers and takes pride in what he does. Honestly couldn’t recommend Liam and RaffleLabs enough. If anyone is looking to get a competition website built, he’s definitely your man! Thanks again, mate, for all your hard work and continued support. Really appreciate everything you’ve done for us!',
+    ],
+
+    // "Further reading" on service pages: in-body links to the guide (and comparison or migration page) that goes deeper.
+    // [anchor text, url, one line on why]. Keep the anchor text descriptive.
+    'reading' => [
+        '/pricing/' => [
+            ['How much a competition website costs in the UK', '/guides/competition-website-cost/', 'Setup, monthly fees, payments, terms and prizes: everything to budget for.'],
+            ['Competition website platforms compared on price', '/compare/', 'RaffleLabs, RaffleX, CompEngine, Nera Marketing, Zap and WordPress, side by side.'],
+        ],
+        '/payment-gateway/' => [
+            ['Getting card payments approved for a competition site', '/guides/start-a-competition-website/#s3', 'Why mainstream providers say no, and the specialists that say yes.'],
+            ['What a competition website costs, payments included', '/guides/competition-website-cost/', 'Where payment approval fits into your start-up budget.'],
+        ],
+        '/licensing/' => [
+            ['How to get Meta’s approval to advertise your competitions', '/guides/start-a-competition-website/#s6', 'Where Meta approval fits in launching a competition business.'],
+            ['The prize draw Voluntary Code, explained', '/guides/prize-draw-voluntary-code/', 'The good-practice rules Meta and payment providers look for.'],
+        ],
+        '/features/' => [
+            ['What the prize draw Voluntary Code asks of your site', '/guides/prize-draw-voluntary-code/', 'Free entry, spending limits and credit card rules, and how RaffleLabs handles them.'],
+            ['WordPress plugins vs a competition platform', '/guides/wordpress-vs-competition-platform/', 'Why features built in beat features bolted on.'],
+        ],
+        '/platform/' => [
+            ['WordPress vs a competition platform: which is right for you?', '/guides/wordpress-vs-competition-platform/', 'Costs, draw nights, security and upkeep compared.'],
+            ['Moving your competition site to RaffleLabs', '/migrate/', 'Customers, site credit and domain moved for you, between draws.'],
+        ],
+        '/verity/' => [
+            ['Fair draws under the prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What “verifiably random” means for your draws.'],
+            ['How to start a competition website in the UK', '/guides/start-a-competition-website/', 'Where verifiable draws fit in a new competition business.'],
+        ],
+        '/funding/' => [
+            ['How much it costs to start a competition website', '/guides/competition-website-cost/', 'Know your start-up costs before you look at funding.'],
+            ['How to start a competition website in the UK', '/guides/start-a-competition-website/', 'Every step from company to launch.'],
+        ],
+        '/influencers/' => [
+            ['How to start a competition business in the UK', '/guides/start-a-competition-website/', 'The steps from following to first sold-out competition.'],
+            ['What a competition website costs to launch', '/guides/competition-website-cost/', 'Setup, monthly fees and prize budgets explained.'],
+        ],
+        '/mini-games/' => [
+            ['Instant wins and the prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'Free entry and credit card rules for instant-win competitions.'],
+            ['All RaffleLabs features', '/features/', 'Instant wins, site credit, admin and play-safe limits.'],
+        ],
     ],
 
     // The header's mega menus: label => columns of [title, href, one-line description, icon], plus a featured card.

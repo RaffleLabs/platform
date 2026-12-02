@@ -38,6 +38,8 @@
         </div>
     </section>
 
+    <x-mk.testimonials :only="['vaultnine']" title="Instant wins, site credit and an admin that’s easy to use" />
+    <x-mk.reading path="/features/" />
     <x-mk.faq :faqs="$faqs" />
     <x-mk.cta />
 </x-mk.layout>

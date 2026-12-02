@@ -15,7 +15,11 @@
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => '75 Pinders Road', 'addressLocality' => 'Hastings', 'postalCode' => 'TN35 5HE', 'addressCountry' => 'GB'],
         'identifier' => ['@type' => 'PropertyValue', 'propertyID' => 'Companies House', 'value' => $company['company_number']],
         'areaServed' => 'GB',
-    ], [
+    ] + array_filter([
+        // Set COMPANY_PHONE and COMPANY_PROFILES (comma-separated profile URLs) in the environment to add these.
+        'telephone' => config('platform.company_phone'),
+        'sameAs' => config('platform.company_profiles') ?: null,
+    ]), [
         '@type' => 'WebSite',
         '@id' => $site.'/#website',
         'name' => 'RaffleLabs',
@@ -24,6 +28,9 @@
         'publisher' => ['@id' => $site.'/#organization'],
     ]], $schema);
     $description = \App\Marketing\MarketingContent::plain($description);
+    if (! str_starts_with($image, 'http') && ! is_file(public_path(ltrim($image, '/')))) {
+        $image = '/images/og/rafflelabs.png'; // a page's own sharing image hasn't been drawn yet
+    }
     $imageUrl = str_starts_with($image, 'http') ? $image : $site.$image;
     $analytics = \App\Marketing\Analytics::config();
     $nav = $content->get('nav');
@@ -43,7 +50,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
-    <link rel="canonical" href="{{ $canonical }}">
+    @unless (str_contains($robots, 'noindex'))<link rel="canonical" href="{{ $canonical }}">@endunless
     <meta name="robots" content="{{ $robots }}">
     <meta property="og:type" content="{{ $type }}">
     <meta property="og:site_name" content="RaffleLabs">
@@ -63,9 +70,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     @if (config('platform.google_site_verification'))<meta name="google-site-verification" content="{{ config('platform.google_site_verification') }}">@endif
     @if ($analytics)<script>window.rlAnalytics={!! json_encode($analytics, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES) !!};</script>@endif
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add('js');setTimeout(function(){if(window.mkReady)return;document.querySelectorAll('[data-in]').forEach(function(e){e.classList.add('in')})},2500)</script>
     @vite(['resources/css/marketing.css', 'resources/js/marketing.ts'])
     @stack('head')
@@ -129,7 +135,19 @@
     </nav>
 </header>
 
-<main id="main">{{ $slot }}</main>
+<main id="main">
+    @if ($breadcrumbs)
+        {{-- The same trail as the BreadcrumbList schema above. --}}
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <ol class="w">
+                @foreach ([['Home', '/'], ...$breadcrumbs] as [$crumb, $url])
+                    @if ($loop->last)<li><span aria-current="page">{{ $crumb }}</span></li>@else<li><a href="{{ $url }}">{{ $crumb }}</a></li>@endif
+                @endforeach
+            </ol>
+        </nav>
+    @endif
+    {{ $slot }}
+</main>
 
 <footer class="foot">
     <div class="w">

@@ -35,5 +35,7 @@
     </section>
     <section class="s" id="request"><div class="w narrow"><div class="sh"><h2 class="d">Request pricing</h2><p class="mu">Tell us about your business and we’ll send you a quote.</p></div>
         <x-mk.enquiry type="payments" button="Request pricing" volume company /></div></section>
+    <x-mk.testimonials :only="['ca-competitions']" title="Payments set up for you" />
+    <x-mk.reading path="/payment-gateway/" />
     <x-mk.faq :faqs="$faqs" :open="0" />
 </x-mk.layout>

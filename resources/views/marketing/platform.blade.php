@@ -47,5 +47,7 @@
         </section>
     @endif
     <section class="s"><div class="w"><div class="band"><div><h2 class="d">Rather we built it for you?</h2><p class="mu" style="margin-top:8px">We can set your site up from our template, or design one just for you.</p></div><a href="/pricing/#we_build" class="btn btn-lg">Setup options</a></div></div></section>
+    <x-mk.testimonials :only="['vaultnine']" title="Built for busy draw days" />
+    <x-mk.reading path="/platform/" />
     <x-mk.faq :faqs="$faqs" :open="0" />
 </x-mk.layout>

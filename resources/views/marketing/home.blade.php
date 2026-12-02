@@ -110,6 +110,7 @@
         </div>
     </section>
 
+    <x-mk.testimonials lead="From competition businesses we’ve built for, in their own words." />
     <x-mk.faq :faqs="$faqs" />
     <x-mk.cta />
 </x-mk.layout>
