@@ -4,6 +4,7 @@ namespace App\Marketing;
 
 use App\Pricing\Catalog;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 /** The website's words (resources/content/marketing.php) with today's prices filled in from the catalogue. */
 class MarketingContent
@@ -27,12 +28,44 @@ class MarketingContent
         return $this->fill($key === null ? $value : data_get($value, $key));
     }
 
-    /** Guides (resources/content/guides.php): slug => title, description, dates and sections. */
+    /**
+     * Guides (resources/content/guides.php), with the optional fields filled in: author, sources, legal notice flag,
+     * keywords, a stable id per section (its slug unless set), the word count and the reading time worked out from it.
+     */
     public function guides(?string $slug = null): mixed
     {
-        $value = require resource_path('content/guides.php');
+        $all = array_map(fn (array $g) => $this->normaliseGuide($g), $this->fill(require resource_path('content/guides.php')));
 
-        return $this->fill($slug === null ? $value : ($value[$slug] ?? null));
+        return $slug === null ? $all : ($all[$slug] ?? null);
+    }
+
+    /** An author from marketing.php → authors (name, role, one-line bio, profile links). */
+    public function author(?string $key): ?array
+    {
+        return $key ? ($this->get('authors')[$key] ?? null) : null;
+    }
+
+    private function normaliseGuide(array $g): array
+    {
+        $g += ['author' => 'liam', 'sources' => [], 'legal' => false, 'keywords' => ['primary' => null, 'secondary' => []], 'cta' => null, 'faqs' => [], 'related' => []];
+        $text = [$g['answer']];
+        foreach ($g['sections'] as $i => $sec) {
+            $g['sections'][$i]['id'] = $sec['id'] ?? Str::slug($sec['h']);
+            array_push($text, $sec['h'], ...($sec['p'] ?? []), ...($sec['list'] ?? []), ...($sec['after'] ?? []));
+            foreach ($sec['steps'] ?? [] as [$t, $d]) {
+                array_push($text, $t, $d);
+            }
+            if (is_array($sec['table'] ?? null)) {
+                array_push($text, ...array_merge(...$sec['table']['rows']));
+            }
+        }
+        foreach ($g['faqs'] as [$q, $a]) {
+            array_push($text, $q, $a);
+        }
+        $g['words'] = str_word_count(self::plain(implode(' ', $text)));
+        $g['minutes'] = max(1, (int) ceil($g['words'] / 220));
+
+        return $g;
     }
 
     /**
