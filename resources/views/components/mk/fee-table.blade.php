@@ -12,4 +12,4 @@
         @endforeach
     </tbody>
 </table></div>
-<p class="su" style="font-size:13px;margin-top:10px">Monthly platform fees including VAT at 20%, worked out from each provider’s published prices on {{ $content->migrations('checked') }}. Card processing is charged separately by your payment provider. Setup fees aren’t included.</p>
+<p class="su" style="font-size:13px;margin-top:10px">Monthly platform fees including VAT at 20%, worked out from each provider’s published prices, last checked {{ $content->pricesChecked() }}. Card processing is charged separately by your payment provider. Setup fees aren’t included.</p>

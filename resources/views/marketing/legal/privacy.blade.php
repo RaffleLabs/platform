@@ -34,4 +34,6 @@
     <p>We may update this policy. The date at the top shows when it last changed.</p>
     <h2>How to contact us &amp; complaints</h2>
     <p>Email <a href="mailto:{{ $c['email'] }}">{{ $c['email'] }}</a>.</p>
+    <h2>Related policies</h2>
+    <p>See also our <a href="/terms-of-use/">terms of use</a> and our <a href="/complaints-policy/">complaints policy</a>.</p>
 </x-mk.legal>

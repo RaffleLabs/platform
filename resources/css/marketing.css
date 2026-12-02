@@ -124,7 +124,7 @@ textarea {
     color: #8b8f98;
 }
 .su {
-    color: #71757e;
+    color: #80848d;
 }
 .lime {
     color: #b4f03c;
@@ -289,7 +289,7 @@ textarea {
     font-weight: 600;
 }
 .mobile .group {
-    color: #71757e;
+    color: #80848d;
     font-size: 12px;
     margin-top: 10px;
     text-transform: uppercase;
@@ -483,7 +483,7 @@ section.s {
     font-family: 'Inter Tight', Inter, sans-serif;
     font-size: 16px;
     font-weight: 800;
-    color: #5d6168;
+    color: #80848d;
     white-space: nowrap;
 }
 .clients a:hover {
@@ -525,7 +525,7 @@ section.s {
 }
 .price s {
     font-size: 18px;
-    color: #71757e;
+    color: #80848d;
     font-weight: 600;
     margin-left: 8px;
 }
@@ -586,7 +586,7 @@ section.s {
 }
 .faq summary::after {
     content: '+';
-    color: #71757e;
+    color: #80848d;
     font-size: 20px;
     line-height: 1;
 }
@@ -724,7 +724,7 @@ textarea.input {
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     padding: 20px 0 32px;
     font-size: 12px;
-    color: #71757e;
+    color: #80848d;
     display: flex;
     flex-wrap: wrap;
     gap: 8px 24px;
@@ -737,17 +737,30 @@ textarea.input {
     background: radial-gradient(80% 90% at 70% 20%, rgba(180, 240, 60, 0.16), transparent 70%), #121418;
     display: grid;
     place-items: center;
-    color: #5d6168;
+    color: #80848d;
     font-weight: 800;
     font-family: 'Inter Tight', Inter, sans-serif;
     font-size: 22px;
     text-align: center;
     padding: 16px;
 }
+.shot-img {
+    padding: 0;
+    display: block;
+}
+.shot picture {
+    display: block;
+    height: 100%;
+}
 .shot img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top;
+}
+.guide-fig picture,
+.mk-img picture {
+    display: block;
 }
 
 /* ------------------------------------------------------------------ */
@@ -908,7 +921,7 @@ a.cd:hover .link {
     font:
         500 12px 'JetBrains Mono',
         monospace;
-    color: #71757e;
+    color: #80848d;
 }
 .dash-body {
     display: grid;
@@ -1106,6 +1119,9 @@ a.cd:hover .link {
 .js [data-in].in {
     opacity: 1;
     transform: none;
+}
+.js [data-in].now {
+    transition: none;
 }
 
 @keyframes mk-sweep {
@@ -1773,7 +1789,7 @@ a.cd:hover .link {
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #71757e;
+    color: #80848d;
     margin: 0 0 10px 12px;
 }
 .mega-link {
@@ -2292,7 +2308,7 @@ a.cd:hover .link {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #71757e;
+    color: #80848d;
     font-weight: 600;
     padding-bottom: 6px;
 }

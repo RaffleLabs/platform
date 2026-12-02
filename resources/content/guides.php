@@ -3,6 +3,7 @@
 /*
 | Guides at /guides/{slug}/: answer first (for search and AI answers), then the detail. UK English.
 | Inline markup: [text](/url) for links and **bold**. {placeholders} are filled from the live catalogue.
+| A section image: 'image' => ['name' => 'guides/x', 'alt' => '…', 'caption' => '…'] after `php artisan marketing:images`.
 | Facts about other providers are as published on the date in 'updated'; re-check before editing them.
 | Not legal advice: every guide that touches the law says so.
 */

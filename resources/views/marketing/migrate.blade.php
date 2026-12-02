@@ -72,9 +72,9 @@
                             @foreach ($p['published'] as [$k, $v])<div><dt>{{ $k }}</dt><dd>{{ $v }}</dd></div>@endforeach
                         </dl>
                         @if ($current === 'wordpress')
-                        <p class="su" style="font-size:13px;margin-top:12px">Costs depend on your plugin, hosting and developer. Example plugin: <a class="link" href="{{ $p['site'] }}" rel="noopener nofollow" target="_blank">Competitions for WooCommerce</a>.</p>
+                        <p class="su" style="font-size:13px;margin-top:12px">Costs depend on your plugin, hosting and developer. Example plugin: <a class="link" href="{{ $p['site'] }}" rel="noopener nofollow" target="_blank">Competitions for WooCommerce</a>, checked {{ \App\Marketing\MarketingContent::checkedOn($p['checked']) }}.</p>
                         @else
-                        <p class="su" style="font-size:13px;margin-top:12px">As published on <a class="link" href="{{ $p['site'] }}" rel="noopener nofollow" target="_blank">{{ parse_url($p['site'], PHP_URL_HOST) }}</a>, checked {{ $m['checked'] }}. Prices can change, so check their site for the latest.</p>
+                        <p class="su" style="font-size:13px;margin-top:12px">As published on <a class="link" href="{{ $p['site'] }}" rel="noopener nofollow" target="_blank">{{ parse_url($p['site'], PHP_URL_HOST) }}</a>, checked {{ \App\Marketing\MarketingContent::checkedOn($p['checked']) }}. Prices can change, so check their site for the latest.</p>
                         @endif
                     </div>
                     <div class="cd pad mig-ours">

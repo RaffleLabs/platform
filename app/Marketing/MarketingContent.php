@@ -3,6 +3,7 @@
 namespace App\Marketing;
 
 use App\Pricing\Catalog;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
@@ -26,6 +27,23 @@ class MarketingContent
         $value = require resource_path('content/migrations.php');
 
         return $this->fill($key === null ? $value : data_get($value, $key));
+    }
+
+    /** The oldest date we checked any other provider's published prices (UK date, e.g. "1 December 2026"). */
+    public function pricesChecked(): string
+    {
+        $dates = array_merge(
+            array_column($this->migrations('providers'), 'checked'),
+            array_column($this->migrations('compare.sources'), 2),
+        );
+
+        return self::checkedOn(min($dates));
+    }
+
+    /** "2026-12-01" → "1 December 2026". */
+    public static function checkedOn(string $iso): string
+    {
+        return Carbon::parse($iso)->format('j F Y');
     }
 
     /**

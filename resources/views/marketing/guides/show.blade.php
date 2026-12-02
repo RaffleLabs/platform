@@ -58,7 +58,11 @@
                     @endif
                     @if (! empty($sec['image']))
                         <figure class="guide-fig">
-                            <img src="{{ $sec['image']['src'] }}" alt="{{ $sec['image']['alt'] }}" width="{{ $sec['image']['width'] }}" height="{{ $sec['image']['height'] }}" loading="lazy" decoding="async">
+                            @if (! empty($sec['image']['name']))
+                                <x-mk.img :name="$sec['image']['name']" :alt="$sec['image']['alt']" sizes="(min-width: 800px) 720px, 100vw" />
+                            @else
+                                <img src="{{ $sec['image']['src'] }}" alt="{{ $sec['image']['alt'] }}" width="{{ $sec['image']['width'] }}" height="{{ $sec['image']['height'] }}" loading="lazy" decoding="async">
+                            @endif
                             @if (! empty($sec['image']['caption']))<figcaption>{{ $sec['image']['caption'] }}</figcaption>@endif
                         </figure>
                     @endif

@@ -193,5 +193,7 @@
         </div>
     </div>
 @endif
+    {{-- Anything already on screen when the page first paints shows straight away (no fade), so it never holds back the largest paint or shifts. --}}
+    <script>(function(){var h=window.innerHeight;document.querySelectorAll('[data-in]').forEach(function(e){if(e.getBoundingClientRect().top<h)e.classList.add('in','now')})})()</script>
 </body>
 </html>

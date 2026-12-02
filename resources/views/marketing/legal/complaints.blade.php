@@ -24,4 +24,6 @@
     <p>We may update this policy. The date at the top shows when it last changed.</p>
     <h2>Contact us</h2>
     <p>Email <a href="mailto:{{ $c['email'] }}">{{ $c['email'] }}</a>.</p>
+    <h2>Related policies</h2>
+    <p>See also our <a href="/privacy-policy/">privacy policy</a> and our <a href="/terms-of-use/">terms of use</a>.</p>
 </x-mk.legal>
