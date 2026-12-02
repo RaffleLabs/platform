@@ -239,17 +239,15 @@ return [
         ],
         'Resources' => [
             'columns' => [
-                ['Guides', [
+                ['Starting out', [
                     ['How to start a competition business', '/guides/start-a-competition-website/', 'Step by step, from company to first 90 days', 'book'],
+                    ['Do you need a licence?', '/guides/licence-for-prize-competitions/', 'Raffles, lotteries and prize competitions', 'scale'],
+                ]],
+                ['Running your site', [
                     ['What a competition website costs', '/guides/competition-website-cost/', 'Setup, monthly fees and extras', 'pound'],
                     ['The prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What UK sites must do, in plain English', 'shield'],
                     ['WordPress vs a platform', '/guides/wordpress-vs-competition-platform/', 'When it’s time to move', 'wordpress'],
-                ]],
-                ['Company', [
                     ['All guides', '/guides/', 'Answers for competition businesses', 'book'],
-                    ['Compare platforms', '/compare/', 'RaffleLabs and the alternatives', 'scale'],
-                    ['Contact us', '/contact/', 'Tell us what you’re planning', 'mail'],
-                    ['Book a live demo', '/book-a-demo/', 'Free, 30 minutes, with Liam', 'calendar'],
                 ]],
             ],
             'feature' => ['Compare', 'How RaffleLabs stacks up', 'Monthly fees, per-order fees, payments and draws, from published prices.', '/compare/', 'See the comparison'],

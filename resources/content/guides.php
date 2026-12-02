@@ -507,4 +507,112 @@ return [
         'cta' => ['Thinking of leaving WordPress?', 'Book a free 30-minute demo and we’ll show you how we’d move your site, customers and domain.'],
         'related' => ['competition-website-cost', 'start-a-competition-website', 'prize-draw-voluntary-code'],
     ],
+
+    'licence-for-prize-competitions' => [
+        'keywords' => ['primary' => 'raffle vs lottery vs prize competition', 'secondary' => ['do i need a licence to run a raffle uk', 'prize competition licence uk', 'is a raffle a lottery uk']],
+        'legal' => true,
+        'title' => 'Raffle vs Lottery vs Prize Competition: Do You Need a Licence?',
+        'h1' => 'Raffle, lottery or prize competition: do you need a licence?',
+        'description' => 'The difference between a raffle, a lottery, a prize competition and a free draw under the Gambling Act 2005, and when a UK competition site needs a licence.',
+        'published' => '2026-12-02',
+        'updated' => '2026-12-02',
+        'answer' => 'In Great Britain a raffle is a lottery: people pay to enter and the winner is picked by chance, so it needs a licence or an exemption, and it can’t be run for private profit. A prize competition, where genuine skill or knowledge decides who can win, and a free draw, with a free entry route as easy as paying, aren’t lotteries, so they don’t need a gambling licence as long as they meet those conditions.',
+        'sections' => [
+            ['h' => 'Why the words matter', 'p' => [
+                'People say raffle, prize draw and competition as if they mean the same thing, and plenty of sites call themselves a “raffle business”. In law they’re different arrangements with different rules. Which one you’re running decides whether you need a licence, who regulates you and whether you can make a profit.',
+                'This guide explains the four arrangements under the Gambling Act 2005, which covers England, Wales and Scotland. Northern Ireland has its own law. It’s one step in [how to start a competition business](/guides/start-a-competition-website/); for the rules on running a free entry route well, see the [Voluntary Code guide](/guides/prize-draw-voluntary-code/).',
+            ]],
+            ['h' => 'What is a lottery?', 'p' => [
+                'Section 14 of the Act defines a **simple lottery** as an arrangement where people pay to take part, one or more prizes are given to some of them, and the prizes are allocated by a process that relies wholly on chance. A **complex lottery** is the same, except prizes are allocated by a series of processes and the first relies wholly on chance.',
+                'It doesn’t matter what you call it. If an arrangement meets that description, it’s a lottery, whether you call it a raffle, a prize draw, a giveaway or a competition. Prizes can be money, goods or services, and they can come from the entry money itself.',
+            ]],
+            ['h' => 'Is a raffle a lottery?', 'p' => [
+                'Yes. A raffle, where people buy numbered tickets and winners are drawn at random, is a lottery under the Act. That’s fine at a school fair or a club dinner, because those raffles fall under exemptions. It isn’t fine as a business.',
+                'Lotteries can only be run lawfully as one of these:',
+            ], 'list' => [
+                '**Licensed lotteries:** large society lotteries and local authority lotteries, licensed by the Gambling Commission.',
+                '**Small society lotteries:** run by non-commercial societies and registered with their local authority, within limits on how much they raise.',
+                '**Incidental lotteries:** held at a non-commercial event, such as a raffle at a fundraising dinner.',
+                '**Private lotteries:** for members of a society, people who work together, or people who live in the same premises.',
+                '**Customer lotteries:** run by a business for its customers on its premises, with no profit and prizes worth under £50.',
+            ], 'after' => [
+                'None of these lets a business keep the profit. Society lotteries exist to raise money for good causes, and the Commission says you can’t set up a society just to run lotteries. Work, residents’ and customer lotteries can’t make a profit for any purpose. So a competition site run for profit can’t be a lottery at all.',
+            ]],
+            ['h' => 'What is a prize competition?', 'p' => [
+                'A prize competition is one where the result depends on skill, knowledge or judgement rather than chance. The Act sets a high bar: under section 14(5), a skill requirement still counts as chance unless it can reasonably be expected to stop a **significant proportion** of people from entering, or a significant proportion of those who enter from winning.',
+                'In other words, the question has to be hard enough that a meaningful share of people get it wrong or don’t enter. The Gambling Commission says multiple-choice questions and second chances to answer rarely meet that test.',
+            ], 'list' => [
+                '**Unlikely to work:** “What is the capital of France? Paris, Rome or Madrid?”, with unlimited attempts.',
+                '**More likely to work:** a question that needs real knowledge, a calculation or a judgement, with one attempt and wrong answers excluded from the draw.',
+            ], 'after' => [
+                'Questions hard enough to pass the test also put people off buying, which is why most sites don’t rely on skill alone.',
+            ], 'more' => 'free-entry-route-and-skill-questions'],
+            ['h' => 'What is a free draw?', 'p' => [
+                'A free draw is a draw where people can enter without paying. Schedule 2 of the Act says an arrangement isn’t treated as requiring payment if there’s a free route that meets three conditions:',
+            ], 'list' => [
+                'entry is by post at the ordinary first- or second-class rate, or by another method that’s no more expensive and no less convenient than the paid route;',
+                'the free route is publicised so that people can make a real choice between paying and not paying;',
+                'the system for allocating prizes doesn’t distinguish between paid and free entries.',
+            ], 'after' => [
+                'The Gambling Commission’s guidance adds that recorded or special delivery isn’t a free route, and that the free route must be promoted as prominently as the paid one. If your free route fails any of these, your draw may be an illegal lottery.',
+                'Almost every UK competition site now runs as a free draw, with free postal entry on every competition, and many add a question as well.',
+            ]],
+            ['h' => 'Raffle, lottery, prize competition and free draw compared', 'table' => [
+                'caption' => 'How the four arrangements compare under the Gambling Act 2005',
+                'head' => ['', 'Pay to enter?', 'Winner decided by', 'Licence needed?', 'Can a business profit?'],
+                'rows' => [
+                    ['Lottery', 'Yes', 'Chance', 'Yes, unless exempt', 'No'],
+                    ['Raffle', 'Yes', 'Chance', 'It’s a lottery: licence or exemption', 'No'],
+                    ['Prize competition', 'Yes', 'Genuine skill, knowledge or judgement', 'No, if the skill test is real', 'Yes'],
+                    ['Free draw', 'Optional, with an equal free route', 'Chance', 'No, if the free route meets the conditions', 'Yes'],
+                ],
+            ]],
+            ['h' => 'Do you need a gambling licence for a competition website?', 'p' => [
+                'Not if every competition on it is a genuine prize competition or a free draw that meets the conditions above. Section 339 of the Act says taking part in a prize competition isn’t gambling unless it amounts to gaming, a lottery or betting.',
+                'You can’t get a licence that would let you run a lottery for profit, so the real question isn’t “which licence?” but “are my competitions designed so they aren’t lotteries?”. The Gambling Commission doesn’t approve individual competitions or advise on how to set them up, so that judgement is yours. Get a solicitor who knows gambling law to review your terms, free route and question before you launch.',
+                'You also need permission from other places, even without a gambling licence: Meta’s written permission to advertise on Facebook and Instagram, and a payment provider willing to take competition payments.',
+            ], 'more' => 'meta-rmg-approval'],
+            ['h' => 'Who regulates competition sites?', 'p' => [
+                'The Gambling Commission doesn’t regulate prize competitions or free draws, but it does watch the boundary with lotteries and can act against draws it thinks are illegal lotteries. Other bodies cover the rest:',
+            ], 'list' => [
+                '**The Advertising Standards Authority** handles complaints about adverts and promotions, including hidden free entry routes.',
+                '**DCMS** oversees the Voluntary Code of Good Practice for Prize Draw Operators.',
+                '**The Information Commissioner’s Office** covers how you use customers’ personal data.',
+                '**Trading standards and consumer law** apply to your terms, prizes and refunds like any other business.',
+            ]],
+            ['h' => 'Common ways a competition becomes a lottery', 'list' => [
+                '**The free route is buried** in the terms rather than shown next to the paid option.',
+                '**Postal entries are treated differently**, such as left out of instant wins or capped more tightly.',
+                '**The free route is harder**, such as needing special delivery or a printed form.',
+                '**The question is too easy** to stop a significant proportion of people from winning.',
+                '**Entrants can keep trying** until they get the answer right.',
+            ], 'after' => [
+                'The Gambling Commission’s guide to raffling a house or car notes that the most common complaints about these schemes are extended end dates, prizes that differ from the advert and closures for compliance reasons. All three are avoidable with good terms and a properly run free route.',
+            ]],
+            ['h' => 'How RaffleLabs helps', 'p' => [
+                'Every RaffleLabs site has a free postal entry page, linked at checkout and in its terms, that explains how to enter for free with the same chance of winning. Spending limits, 18+ checks and the Voluntary Code’s credit card rules are built in, and draws are run by [Verity](/verity/), which publishes how each winner was picked. See the [compliance features](/features/).',
+                'The platform gives you the tools; how you use them is still your decision, so take your own legal advice.',
+            ]],
+        ],
+        'faqs' => [
+            ['Can I run a raffle on Facebook?', 'A paid raffle on Facebook is a lottery, so it needs a licence or exemption, and businesses can’t profit from it. A free giveaway, or a competition with a proper free entry route or skill test, isn’t a lottery. Meta’s own rules also apply to paid competitions.'],
+            ['Do I need a licence for a free giveaway?', 'No. If nobody pays to enter, it isn’t a lottery, because a lottery needs payment. Social platforms such as Facebook and Instagram have their own rules for promotions, so check those too before you post.'],
+            ['Is a prize draw the same as a lottery?', 'It depends on how people enter. A paid draw decided by chance with no free route is a lottery. A draw with a free route that meets the Schedule 2 conditions is a free draw, which isn’t.'],
+            ['Can under-18s enter a prize competition?', 'The law on lotteries makes it an offence to let children enter most lotteries, and the Voluntary Code asks prize draw operators to sell only to over-18s. Every responsible competition site is 18+.'],
+        ],
+        'sources' => [
+            ['Gambling Act 2005, section 14: Lottery', 'https://www.legislation.gov.uk/ukpga/2005/19/section/14', 'legislation.gov.uk'],
+            ['Gambling Act 2005, section 339: Prize competitions', 'https://www.legislation.gov.uk/ukpga/2005/19/section/339', 'legislation.gov.uk'],
+            ['Gambling Act 2005, Schedule 2: Lotteries: payment to enter', 'https://www.legislation.gov.uk/ukpga/2005/19/schedule/2', 'legislation.gov.uk'],
+            ['Gambling Act 2005 explanatory notes: exempt lotteries', 'https://www.legislation.gov.uk/ukpga/2005/19/notes/division/5/3/12', 'legislation.gov.uk'],
+            ['Lotteries and the Gambling Act 2005: when is a lottery not a lottery', 'https://www.gamblingcommission.gov.uk/guidance/lotteries-and-the-gambling-act-2005/lotteries-and-the-ga05-when-is-a-lottery-not-a-lottery', 'Gambling Commission'],
+            ['Types of lottery you can run without a licence', 'https://www.gamblingcommission.gov.uk/public-and-players/guide/page/types-of-lottery-you-can-run-without-a-licence', 'Gambling Commission'],
+            ['Raffling a house or car', 'https://www.gamblingcommission.gov.uk/public-and-players/guide/page/raffling-a-house-or-car', 'Gambling Commission'],
+            ['Free draws and prize competitions', 'https://www.gamblingcommission.gov.uk/public-and-players/guide/page/free-draws-and-prize-competitions', 'Gambling Commission'],
+            ['Guidance to licensing authorities, part 34: the status of lotteries under the Act', 'https://www.gamblingcommission.gov.uk/guidance/guidance-to-licensing-authorities/part-34-the-status-of-lotteries-under-the-act', 'Gambling Commission'],
+        ],
+        'cta' => ['Want your competitions set up properly from day one?', 'Book a free 30-minute demo and we’ll show you free entry, questions and verifiable draws on RaffleLabs.'],
+        'related' => ['start-a-competition-website', 'prize-draw-voluntary-code', 'competition-website-cost'],
+    ],
+
 ];
