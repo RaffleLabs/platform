@@ -42,7 +42,7 @@
             <div class="w">
                 <div class="sh"><h2 class="d">One simple price</h2><p class="mu">Every feature on every site. Free to set up yourself, and no charge until your site goes live.</p></div>
                 <div class="g3">@foreach ($plans as $plan)<div class="cd pad tile"><h3 style="margin-top:0">{{ $plan['name'] }}</h3><p class="d" style="font-size:28px;font-weight:800">{{ $plan['monthly_price'] }}@if ($plan['monthly_price_pence'] !== null)<span class="mu" style="font-size:15px;font-weight:500"> /month</span>@endif</p>@if ($plan['per_order_fee_pence'] !== null)<p class="mu">plus {{ $plan['per_order_fee'] }} per paid order</p>@endif @if ($plan['description'])<p class="mu">{{ $plan['description'] }}</p>@endif</div>@endforeach</div>
-                <p style="text-align:center;margin-top:18px"><a class="link" href="/pricing/">See pricing →</a></p>
+                <p style="text-align:center;margin-top:18px"><a class="link" href="/pricing/">See pricing →</a> · <a class="link" href="/docs/">Read the help docs →</a></p>
             </div>
         </section>
     @endif

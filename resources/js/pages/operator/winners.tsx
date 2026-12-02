@@ -59,7 +59,15 @@ function WinnerRowForm({ w, base }: { w: WinnerRow; base: string }) {
                         {w.customer.name || w.customer.email}
                     </Link>
                 ) : (
-                    <div>Postal or guest entry</div>
+                    <div>
+                        {w.postal ? (
+                            <span className="text-foreground block font-medium">
+                                {w.postal.name} <span className="text-muted-foreground font-normal">· postal entry, {w.postal.postcode}</span>
+                            </span>
+                        ) : (
+                            'Postal or guest entry'
+                        )}
+                    </div>
                 )}
                 {w.customer && <div className="truncate">{w.customer.email}</div>}
                 <div>{formatDateTime(w.won_at)}</div>

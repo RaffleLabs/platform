@@ -30,10 +30,130 @@ interface LiveStatus {
     winners: { position: number; ticket: number; owner_ref: string; prize: string }[];
 }
 
+interface PostalSummary {
+    count: number;
+    recent: { id: number; name: string; postcode: string; ticket_number: number | null; received_on: string; has_account: boolean }[];
+}
+
 interface Props {
     competition: CompetitionDetail;
     stats: { turnover_pence: number; orders: number; entrants: number };
     liveScreenUrl: string | null;
+    postal: PostalSummary;
+}
+
+/**
+ * Free postal entries (prize draw code 2.4): type in each envelope that arrived in time and it goes into the
+ * same draw as paid tickets, through Verity. Someone with an account (matched by email) is entered under it.
+ */
+function PostalPanel({ url, postal, open }: { url: string; postal: PostalSummary; open: boolean }) {
+    const form = useForm({
+        first_name: '',
+        last_name: '',
+        email: '',
+        postcode: '',
+        received_on: new Date().toISOString().slice(0, 10),
+        checked: false as boolean,
+    });
+    const submit = (e: FormEvent) => {
+        e.preventDefault();
+        form.post(`${url}/postal-entries`, {
+            preserveScroll: true,
+            onSuccess: () => form.reset('first_name', 'last_name', 'email', 'postcode', 'checked'),
+        });
+    };
+    return (
+        <Panel title="Free postal entries" sub={`${postal.count.toLocaleString('en-GB')} entered`}>
+            {open ? (
+                <form onSubmit={submit} className="grid gap-3">
+                    <div className="grid grid-cols-2 gap-3">
+                        <Field label="First name" htmlFor="pe-first" error={form.errors.first_name}>
+                            <input
+                                id="pe-first"
+                                className="field"
+                                value={form.data.first_name}
+                                onChange={(e) => form.setData('first_name', e.target.value)}
+                            />
+                        </Field>
+                        <Field label="Last name" htmlFor="pe-last" error={form.errors.last_name}>
+                            <input
+                                id="pe-last"
+                                className="field"
+                                value={form.data.last_name}
+                                onChange={(e) => form.setData('last_name', e.target.value)}
+                            />
+                        </Field>
+                    </div>
+                    <Field
+                        label="Email (optional)"
+                        htmlFor="pe-email"
+                        hint="If they have an account, the entry goes on it."
+                        error={form.errors.email}
+                    >
+                        <input
+                            id="pe-email"
+                            type="email"
+                            className="field"
+                            value={form.data.email}
+                            onChange={(e) => form.setData('email', e.target.value)}
+                        />
+                    </Field>
+                    <div className="grid grid-cols-2 gap-3">
+                        <Field label="Postcode" htmlFor="pe-postcode" error={form.errors.postcode}>
+                            <input
+                                id="pe-postcode"
+                                className="field"
+                                value={form.data.postcode}
+                                onChange={(e) => form.setData('postcode', e.target.value)}
+                            />
+                        </Field>
+                        <Field label="Received" htmlFor="pe-received" error={form.errors.received_on}>
+                            <input
+                                id="pe-received"
+                                type="date"
+                                className="field"
+                                value={form.data.received_on}
+                                onChange={(e) => form.setData('received_on', e.target.value)}
+                            />
+                        </Field>
+                    </div>
+                    <label className="flex items-start gap-2 text-[13px]">
+                        <input
+                            type="checkbox"
+                            className="mt-0.5"
+                            checked={form.data.checked}
+                            onChange={(e) => form.setData('checked', e.target.checked)}
+                        />
+                        <span>It’s complete, legible and arrived before the competition closed.</span>
+                    </label>
+                    {(form.errors.checked || (form.errors as Record<string, string>).competition) && (
+                        <p className="text-destructive text-[13px]">{form.errors.checked ?? (form.errors as Record<string, string>).competition}</p>
+                    )}
+                    <button className="btn self-start" disabled={form.processing}>
+                        Add to the draw
+                    </button>
+                </form>
+            ) : (
+                <p className="text-muted-foreground text-[13px]">Entries have closed, so no more postal entries can be added.</p>
+            )}
+            {postal.recent.length > 0 && (
+                <ul className="mt-4 grid gap-2 border-t pt-3 text-[13px]">
+                    {postal.recent.map((p) => (
+                        <li key={p.id} className="flex justify-between gap-3">
+                            <span>
+                                {p.name}{' '}
+                                <span className="text-muted-foreground">
+                                    · {p.postcode}
+                                    {p.has_account ? ' · has an account' : ''}
+                                </span>
+                            </span>
+                            <span className="text-muted-foreground font-mono">#{p.ticket_number}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </Panel>
+    );
 }
 
 function ReasonDialog({
@@ -372,7 +492,7 @@ function Reel({ spinning, winner, max }: { spinning: boolean; winner?: number; m
     );
 }
 
-export default function CompetitionShow({ competition: c, stats, liveScreenUrl }: Props) {
+export default function CompetitionShow({ competition: c, stats, liveScreenUrl, postal }: Props) {
     const site = usePage<SharedData>().props.site!;
     const base = `/sites/${site.slug}`;
     const url = `${base}/competitions/${c.id}`;
@@ -670,6 +790,7 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl }
                                 )}
                             </Panel>
                         )}
+                        {published && site.canPublish && <PostalPanel url={url} postal={postal} open={['live', 'sold_out'].includes(c.status)} />}
                         <Panel title="Details">
                             <dl className="grid gap-2.5 text-[13px]">
                                 {[

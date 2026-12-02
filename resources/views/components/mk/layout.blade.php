@@ -164,7 +164,7 @@
                 <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Resources</button></h2><ul>
                     <li><a href="/guides/start-a-competition-website/">Start a competition business</a></li><li><a href="/guides/licence-for-prize-competitions/">Do you need a licence?</a></li>
                     <li><a href="/guides/competition-website-cost/">Website costs</a></li><li><a href="/guides/meta-rmg-approval/">Meta approval</a></li>
-                    <li><a href="/tools/">Free calculators</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/guides/">All guides</a></li>
+                    <li><a href="/tools/">Free calculators</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/docs/">Help docs</a></li><li><a href="/guides/">All guides</a></li>
                 </ul></div>
             </nav>
         </div>

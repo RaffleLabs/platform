@@ -7,9 +7,11 @@ use App\Customers\HarmSignals;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
+use App\Models\Tenant\PostalEntry;
 use App\Models\User;
 use Illuminate\Validation\ValidationException;
 use Inertia\Testing\AssertableInertia as Assert;
+use RaffleLabs\Verity\Facades\Verity;
 
 /**
  * The DCMS Voluntary Code of Good Practice for Prize Draw Operators, as built into every operator's site.
@@ -187,5 +189,42 @@ class PrizeDrawCodeTest extends StorefrontTestCase
             ->assertSee('Credit cards can’t be used for competitions with instant wins', false)
             ->assertSee('at least 24 hours');
         $this->get($this->url('/'))->assertSee('href="'.$this->url('/complaints').'"', false)->assertSee('href="'.$this->url('/player-protection').'"', false);
+    }
+
+    public function test_2_4_postal_entries_go_into_the_same_draw_as_paid_tickets(): void
+    {
+        $c = $this->competition();
+        $member = $this->customer(['email' => 'member@example.com']);
+        $post = fn (array $data) => $this->actingAs($this->owner)->post("http://localhost/sites/northstar/competitions/{$c->id}/postal-entries", $data + [
+            'first_name' => 'Pat', 'last_name' => 'Jones', 'postcode' => 'bs1 4dj', 'received_on' => now()->toDateString(), 'checked' => '1',
+        ]);
+
+        $post(['checked' => ''])->assertSessionHasErrors('checked');
+        $post([])->assertSessionHasNoErrors();
+        $post(['email' => 'MEMBER@example.com'])->assertSessionHasNoErrors();
+
+        $this->inOperator($this->operator, function () use ($c, $member) {
+            [$member_entry, $stranger] = [PostalEntry::where('customer_id', $member->id)->firstOrFail(), PostalEntry::whereNull('customer_id')->firstOrFail()];
+            $this->assertSame('BS1 4DJ', $stranger->postcode);
+            $this->assertSame('postal:'.$stranger->id, $stranger->owner_ref);
+            $this->assertNotNull($stranger->ticket_number);
+            $this->assertCount(1, Verity::entriesFor($c->verity_ref, 'postal:'.$stranger->id));
+            $this->assertCount(1, Verity::entriesFor($c->verity_ref, $member->ownerRef())); // on their account
+            $this->assertSame('customer:'.$member->id, $member_entry->owner_ref);
+        });
+
+        $this->actingAs($this->owner)->get("http://localhost/sites/northstar/competitions/{$c->id}")
+            ->assertInertia(fn (Assert $p) => $p->where('postal.count', 2));
+    }
+
+    public function test_2_4_no_postal_entries_once_a_competition_has_closed(): void
+    {
+        $c = $this->competition();
+        $this->inOperator($this->operator, fn () => Verity::void($c->verity_ref, 'Cancelled for the test, nobody entered'));
+
+        $this->actingAs($this->owner)->post("http://localhost/sites/northstar/competitions/{$c->id}/postal-entries", [
+            'first_name' => 'Pat', 'last_name' => 'Jones', 'postcode' => 'BS1 4DJ', 'received_on' => now()->toDateString(), 'checked' => '1',
+        ])->assertSessionHasErrors('competition');
+        $this->inOperator($this->operator, fn () => $this->assertSame(0, PostalEntry::count()));
     }
 }

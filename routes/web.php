@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\OperatorController;
 use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\DemoBookingController;
+use App\Http\Controllers\DocsController;
 use App\Http\Controllers\MarketingController;
 use App\Http\Controllers\Operator\BillingController;
 use App\Http\Controllers\Operator\CategoryController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\Operator\OfferController;
 use App\Http\Controllers\Operator\OrderController as OperatorOrderController;
 use App\Http\Controllers\Operator\PagesController;
 use App\Http\Controllers\Operator\PaymentSettingsController;
+use App\Http\Controllers\Operator\PostalEntryController;
 use App\Http\Controllers\Operator\ReportController;
 use App\Http\Controllers\Operator\SetupController;
 use App\Http\Controllers\Operator\SiteController;
@@ -179,6 +181,7 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('settings/domains/{domain}/verify', [DomainController::class, 'verify'])->name('settings.domains.verify');
                 Route::post('settings/domains/{domain}/primary', [DomainController::class, 'primary'])->name('settings.domains.primary');
                 Route::delete('settings/domains/{domain}', [DomainController::class, 'destroy'])->name('settings.domains.destroy');
+                Route::post('competitions/{competition}/postal-entries', [PostalEntryController::class, 'store'])->name('competitions.postal');
                 Route::post('customers/{customer}/credit', [CustomerController::class, 'adjustCredit'])->name('customers.credit');
                 Route::post('customers/{customer}/restrict', [CustomerController::class, 'restrict'])->name('customers.restrict');
                 Route::post('customers/{customer}/lift', [CustomerController::class, 'lift'])->name('customers.lift');
@@ -229,6 +232,10 @@ foreach ([config('platform.marketing_host'), 'www.'.config('platform.marketing_h
         Route::get('lets-talk', fn (Request $request) => redirect()->away($request->getSchemeAndHttpHost().'/contact/', 301));
         Route::get('videos/mini-games/{game}.mp4', fn (Request $request) => redirect()->away($request->getSchemeAndHttpHost().'/mini-games/', 301))
             ->where('game', 'scratch|slots|plinko|wheel');
+        Route::get('docs', [DocsController::class, 'index'])->name('docs.index');
+        Route::get('docs/search.json', [DocsController::class, 'search'])->name('docs.search');
+        Route::get('docs/{slug}.md', [DocsController::class, 'markdown'])->where('slug', '[a-z0-9-]+')->name('docs.markdown');
+        Route::get('docs/{slug}', [DocsController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('docs.show');
         Route::get('guides/{slug}', [MarketingController::class, 'guide'])->where('slug', '[a-z0-9-]+')->name('marketing.guide');
         foreach (array_keys(MarketingController::PAGES) as $page) {
             Route::get($page === '/' ? '/' : trim($page, '/'), [MarketingController::class, 'page'])->name('marketing.'.(trim($page, '/') ?: 'home'));
