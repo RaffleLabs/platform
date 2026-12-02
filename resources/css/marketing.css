@@ -1269,362 +1269,31 @@ a.cd:hover .link {
     }
 }
 
-/* Mini game previews */
-.game {
-    position: relative;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    border-radius: 10px;
-    background: radial-gradient(70% 90% at 50% 0%, rgba(180, 240, 60, 0.14), transparent 70%), #0b0c0e;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    font-family: 'Inter Tight', Inter, sans-serif;
-}
-.game *,
-.game *::before {
-    box-sizing: border-box;
-}
-/* Classic: departure board */
-.g-board {
-    display: flex;
-    gap: 5px;
-}
-.g-board span {
-    width: 28px;
-    height: 40px;
-    overflow: hidden;
-    border-radius: 6px;
-    background: #17181b;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.g-board i {
-    display: block;
-    font-style: normal;
-    font:
-        800 22px/40px 'JetBrains Mono',
-        monospace;
-    text-align: center;
-    color: #b4f03c;
-    animation: g-roll 4s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 0.15s) infinite;
-}
-@keyframes g-roll {
-    0% {
-        transform: translateY(-360px);
-    }
-    45%,
-    100% {
-        transform: translateY(0);
-    }
-}
-/* Scratch card */
-.g-card {
-    position: relative;
-    width: 58%;
-    height: 62%;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #1d2410, #0f1208);
-    border: 1px solid rgba(180, 240, 60, 0.35);
-    overflow: hidden;
-}
-.g-card b {
-    font-size: 30px;
-    font-weight: 800;
-    color: #b4f03c;
-}
-.g-foil {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(45deg, #9ca3af 0 6px, #c7ccd3 6px 12px);
-    clip-path: inset(0 0 0 0);
-    animation: g-scratch 4s ease-in-out infinite;
-}
-.g-coin {
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff5b0, #e0a800);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-    animation: g-coin 4s ease-in-out infinite;
-}
-@keyframes g-scratch {
-    0%,
-    10% {
-        clip-path: inset(0 0 0 0);
-    }
-    55%,
-    85% {
-        clip-path: inset(0 0 0 100%);
-    }
-    100% {
-        clip-path: inset(0 0 0 0);
-    }
-}
-@keyframes g-coin {
-    0%,
-    10% {
-        left: -10%;
-        top: 30%;
-    }
-    25% {
-        top: 60%;
-    }
-    40% {
-        top: 20%;
-    }
-    55% {
-        left: 100%;
-        top: 50%;
-    }
-    100% {
-        left: 100%;
-        top: 50%;
-    }
-}
-/* Slots */
-.g-reels {
-    display: flex;
-    gap: 6px;
-    padding: 8px;
+/* Instant-win game clips (components/mk/game.blade.php): a still until in view, then a muted loop. */
+.game-clip {
+    aspect-ratio: 16 / 10;
     border-radius: 12px;
-    background: #17181b;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.g-reels span {
-    width: 40px;
-    height: 44px;
     overflow: hidden;
-    border-radius: 6px;
-    background: #0b0c0e;
+    background: #0b0c0f;
+    border: 1px solid rgba(255, 255, 255, 0.06);
 }
-.g-reels i {
+.game-clip video {
     display: block;
-    font-style: normal;
-    font-size: 24px;
-    line-height: 44px;
-    text-align: center;
-    font-weight: 800;
-    color: #ededef;
-    animation: g-spin 3.6s cubic-bezier(0.3, 0.1, 0.2, 1) calc(var(--r) * 0.25s) infinite;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
-@keyframes g-spin {
-    0% {
-        transform: translateY(0);
-    }
-    60%,
-    100% {
-        transform: translateY(-220px);
-    }
-}
-/* Bingo */
-.g-bingo {
-    display: grid;
-    grid-template-columns: repeat(3, 34px);
-    gap: 4px;
-}
-.g-bingo span {
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: 6px;
-    background: #17181b;
-    font-size: 11px;
-    font-weight: 700;
-    color: #8b8f98;
-}
-.g-bingo span.hit {
-    animation: g-dab 4s ease calc(var(--i) * 0.25s) infinite;
-}
-@keyframes g-dab {
-    0%,
-    20% {
-        background: #17181b;
-        color: #8b8f98;
-        transform: none;
-    }
-    28% {
-        transform: scale(1.18);
-    }
-    35%,
-    90% {
-        background: #b4f03c;
-        color: #0b0d10;
-        transform: none;
-    }
-}
-/* Balloon pop */
-.g-balloons {
+.game-tile {
     display: flex;
-    gap: 12px;
-    align-items: flex-end;
+    flex-direction: column;
 }
-.g-balloons span {
-    position: relative;
-    width: 26px;
-    height: 32px;
-    border-radius: 50% 50% 48% 48%;
-    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.6), var(--c) 45%);
-    animation: g-bob 2.4s ease-in-out calc(var(--i) * 0.3s) infinite;
+.game-tile h3 {
+    margin-top: 14px;
 }
-.g-balloons span::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    width: 1px;
-    height: 18px;
-    background: rgba(255, 255, 255, 0.25);
-}
-.g-balloons span:nth-child(2) {
-    animation:
-        g-bob 2.4s ease-in-out 0.3s infinite,
-        g-pop 4.8s ease-in 1s infinite;
-}
-@keyframes g-bob {
-    50% {
-        transform: translateY(-6px);
-    }
-}
-@keyframes g-pop {
-    0%,
-    60% {
-        opacity: 1;
-        scale: 1;
-    }
-    66% {
-        opacity: 0;
-        scale: 1.6;
-    }
-    95% {
-        opacity: 0;
-        scale: 0.6;
-    }
-    100% {
-        opacity: 1;
-        scale: 1;
-    }
-}
-/* Gems */
-.g-gems {
-    display: flex;
-    gap: 14px;
-}
-.g-gems span {
-    width: 32px;
-    height: 32px;
-    background: linear-gradient(135deg, #a78bfa, #4c1d95);
-    clip-path: polygon(50% 0, 100% 38%, 80% 100%, 20% 100%, 0 38%);
-    animation: g-shine 3s ease-in-out calc(var(--i) * 0.4s) infinite;
-}
-.g-gems span:nth-child(2) {
-    background: linear-gradient(135deg, #d9ff8a, #4d7c0f);
-}
-@keyframes g-shine {
-    0%,
-    70%,
-    100% {
-        filter: brightness(1);
-        transform: none;
-    }
-    80% {
-        filter: brightness(1.8);
-        transform: rotate(-8deg) scale(1.12);
-    }
-}
-/* Plinko */
-.g-plinko {
-    position: relative;
-    display: grid;
-    gap: 8px;
-    justify-items: center;
-}
-.g-plinko div {
-    display: flex;
-    gap: 12px;
-}
-.g-plinko i {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
-}
-.g-plinko b {
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    width: 10px;
-    height: 10px;
-    margin-left: -5px;
-    border-radius: 50%;
-    background: #b4f03c;
-    box-shadow: 0 0 10px #b4f03c;
-    animation: g-drop 2.8s cubic-bezier(0.5, 0, 0.6, 1) infinite;
-}
-@keyframes g-drop {
-    0% {
-        transform: translate(0, 0);
-    }
-    25% {
-        transform: translate(-8px, 14px);
-    }
-    50% {
-        transform: translate(6px, 28px);
-    }
-    75% {
-        transform: translate(-4px, 42px);
-    }
-    100% {
-        transform: translate(10px, 62px);
-        opacity: 0;
-    }
-}
-/* Wheel */
-.g-wheel {
-    position: relative;
-    width: 76px;
-    height: 76px;
-}
-.g-wheel span {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(
-        #b4f03c 0 45deg,
-        #17181b 45deg 90deg,
-        #b4f03c 90deg 135deg,
-        #17181b 135deg 180deg,
-        #b4f03c 180deg 225deg,
-        #17181b 225deg 270deg,
-        #b4f03c 270deg 315deg,
-        #17181b 315deg
-    );
-    border: 3px solid #26282d;
-    animation: g-wheel 4s cubic-bezier(0.15, 0.6, 0.2, 1) infinite;
-}
-.g-wheel em {
-    position: absolute;
-    left: 50%;
-    top: -8px;
-    margin-left: -6px;
-    border: 6px solid transparent;
-    border-top: 10px solid #ededef;
-}
-@keyframes g-wheel {
-    0% {
-        transform: rotate(0);
-    }
-    70%,
-    100% {
-        transform: rotate(1462deg);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .game *,
-    .game *::before {
-        animation: none !important;
-    }
+.game-play {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 14px;
 }
 
 /* Games demo (/games/, resources/js/games-showcase.tsx). Phone first. */
@@ -1646,6 +1315,11 @@ a.cd:hover .link {
 }
 .gs-app {
     min-height: 60vh;
+}
+.gs-more {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 15px;
 }
 .gs-loading {
     padding: 40px 0;
@@ -1682,6 +1356,24 @@ a.cd:hover .link {
 .gs-tile:focus-visible {
     border-color: rgba(180, 240, 60, 0.5);
     transform: translateY(-2px);
+}
+.gs-poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+    background: #0b0c0f;
+}
+.gs-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.gs-tile:has(.gs-poster) {
+    padding: 10px 10px 14px;
 }
 .gs-art {
     width: 88px;
@@ -2578,43 +2270,6 @@ a.cd:hover .link {
     font-size: 13px;
 }
 
-/* Visible breadcrumbs (match the BreadcrumbList schema) */
-.crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 0;
-    padding-top: 18px;
-    font-size: 13px;
-    color: #8b8f98;
-}
-.crumbs li {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-}
-.crumbs li + li::before {
-    content: '/';
-    margin: 0 8px;
-    color: #4b4f57;
-}
-.crumbs a {
-    color: #a8acb4;
-}
-.crumbs a:hover {
-    color: #b4f03c;
-}
-.crumbs [aria-current] {
-    color: #d7d9de;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 60vw;
-}
-.crumbs + .page-hero,
-.crumbs + section {
-    padding-top: 28px;
-}
-
 /* Guide format: byline, legal notice, steps, captioned tables, figures, sources, author box */
 .byline {
     margin-top: 12px;
@@ -3054,5 +2709,30 @@ a.cd:hover .link {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 48px;
+    }
+}
+
+/* Mini-games page on phones: two clips across, names only, so all the games fit on a couple of screens. */
+@media (max-width: 699px) {
+    .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .games-grid > .game-tile {
+        padding: 10px 10px 12px;
+    }
+    .games-grid .game-clip {
+        border-radius: 8px;
+    }
+    .games-grid h3 {
+        font-size: 15px;
+        margin-top: 10px;
+    }
+    .games-grid p.mu {
+        display: none;
+    }
+    .games-grid .game-play {
+        padding-top: 4px;
+        font-size: 13px;
     }
 }

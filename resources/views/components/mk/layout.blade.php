@@ -137,16 +137,6 @@
 </header>
 
 <main id="main">
-    @if ($breadcrumbs)
-        {{-- The same trail as the BreadcrumbList schema above. --}}
-        <nav class="crumbs" aria-label="Breadcrumb">
-            <ol class="w">
-                @foreach ([['Home', '/'], ...$breadcrumbs] as [$crumb, $url])
-                    @if ($loop->last)<li><span aria-current="page">{{ $crumb }}</span></li>@else<li><a href="{{ $url }}">{{ $crumb }}</a></li>@endif
-                @endforeach
-            </ol>
-        </nav>
-    @endif
     {{ $slot }}
 </main>
 
@@ -164,7 +154,7 @@
                     <li><a href="/payment-gateway/">Payment gateway</a></li><li><a href="/licensing/">Meta RMG licensing</a></li><li><a href="/funding/">Funding</a></li><li><a href="/influencers/">For influencers</a></li>
                 </ul></div>
                 <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Features</button></h2><ul>
-                    <li><a href="/features/">All features</a></li><li><a href="/mini-games/">Instant-win games</a></li><li><a href="/features/#site-credit">Site credit</a></li>
+                    <li><a href="/features/">All features</a></li><li><a href="/mini-games/">Instant-win games</a></li><li><a href="/games/">Game studio</a></li><li><a href="/features/#site-credit">Site credit</a></li>
                     <li><a href="/features/#play-safe">Play-safe limits</a></li><li><a href="/verity/">Verifiable draws</a></li><li><a href="/features/#hosting-support">Hosting and support</a></li>
                 </ul></div>
                 <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Switch to us</button></h2><ul>

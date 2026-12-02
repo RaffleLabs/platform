@@ -23,6 +23,7 @@
                     <a href="/portfolio/{{ $other }}/" class="cd pad tile"><h3 style="margin-top:0">{{ $p['name'] }}</h3><p class="mu">{{ $p['summary'] }}</p><p class="link" style="margin-top:10px;font-size:14px">{{ $p['name'] }} case study →</p></a>
                 @endforeach
             </div>
+            <p style="text-align:center;margin-top:18px"><a class="link" href="/portfolio/">See all our work →</a></p>
         </div>
     </section>
     <x-mk.cta :title="'Want a site like '.$study['name'].'?'" />

@@ -25,8 +25,8 @@
 
     <section class="s" id="mini-games">
         <div class="w">
-            <div class="sh"><h2 class="d">Make every instant win a game</h2><p class="mu">Eight mini games, styled to your brand and built for mobile.</p></div>
-            <div class="g4">@foreach (array_slice($content->get('games'), 1, 4) as [$id, $name, $desc])<a href="/mini-games/#{{ $id }}" class="cd pad tile"><h3 style="margin-top:0">{{ $name }}</h3><p class="mu">{{ $desc }}</p></a>@endforeach</div>
+            <div class="sh"><h2 class="d">Make every instant win a game</h2><p class="mu">{{ count($content->get('games')) }} mini games, styled to your brand and built for mobile. <a class="link" href="/games/">Play them in the game studio</a>.</p></div>
+            <div class="g4">@foreach (array_slice($content->get('games'), 0, 4) as [$id, $name, $desc])<a href="/mini-games/#{{ $id }}" class="cd pad tile"><h3 style="margin-top:0">{{ $name }}</h3><p class="mu">{{ $desc }}</p></a>@endforeach</div>
             <div class="cd pad" style="margin-top:16px"><h3 style="font-size:17px;font-weight:700">Want a game that’s all yours?</h3><p class="mu" style="margin-top:6px">We design bespoke games around your competitions. <a class="link" href="/contact/">Talk to us</a></p></div>
         </div>
     </section>

@@ -110,7 +110,7 @@ class MarketingController extends Controller
     {
         $urls = array_merge(
             array_keys(self::PAGES),
-            ['/migrate/'],
+            ['/games/', '/migrate/'],
             array_map(fn ($slug) => "/migrate/{$slug}/", array_keys($this->content->migrations('providers'))),
             array_map(fn ($slug) => "/guides/{$slug}/", array_keys($this->content->guides())),
             array_map(fn ($slug) => "/portfolio/{$slug}/", array_keys($this->content->get('portfolio'))),

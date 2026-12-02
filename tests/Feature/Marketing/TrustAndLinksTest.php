@@ -24,23 +24,20 @@ class TrustAndLinksTest extends TestCase
         $this->seed(CatalogSeeder::class);
     }
 
-    public function test_every_page_with_breadcrumb_schema_shows_the_same_trail(): void
+    public function test_breadcrumbs_are_in_the_schema_but_not_shown_on_the_page(): void
     {
-        $content = app(MarketingContent::class);
         $pages = array_merge(array_keys(MarketingController::PAGES), ['/migrate/', '/migrate/zap/', '/guides/competition-website-cost/', '/portfolio/vaultnine/']);
+        $withSchema = 0;
         foreach ($pages as $path) {
             $html = $this->browse($path)->getContent();
+            $this->assertStringNotContainsString('aria-label="Breadcrumb"', $html, "{$path} has no visible breadcrumb trail");
             $schema = collect($this->jsonLd($html))->firstWhere('@type', 'BreadcrumbList');
-            if (! $schema) {
-                $this->assertStringNotContainsString('aria-label="Breadcrumb"', $html, $path);
-
-                continue;
+            if ($schema) {
+                $withSchema++;
+                $this->assertSame('Home', $schema['itemListElement'][0]['name'], "{$path} trail starts at Home");
             }
-            preg_match('#<nav class="crumbs" aria-label="Breadcrumb">(.*?)</nav>#s', $html, $nav);
-            $this->assertNotEmpty($nav, "{$path} shows breadcrumbs");
-            preg_match_all('#<li>(?:<a href="([^"]+)">|<span aria-current="page">)(.*?)</(?:a|span)></li>#s', $nav[1], $m);
-            $this->assertSame(array_column($schema['itemListElement'], 'name'), array_map('html_entity_decode', $m[2]), "{$path} trail matches its schema");
         }
+        $this->assertGreaterThan(10, $withSchema, 'Inner pages keep their BreadcrumbList schema for search results');
     }
 
     public function test_service_pages_link_in_their_body_to_the_guide_that_goes_deeper(): void
