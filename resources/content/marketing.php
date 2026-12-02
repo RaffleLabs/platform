@@ -166,11 +166,11 @@ return [
         ],
         '/verity/' => [
             ['Fair draws under the prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What “verifiably random” means for your draws.'],
-            ['How to start a competition website in the UK', '/guides/start-a-competition-website/', 'Where verifiable draws fit in a new competition business.'],
+            ['How to start a competition business in the UK', '/guides/start-a-competition-website/', 'Where verifiable draws fit in a new competition business.'],
         ],
         '/funding/' => [
             ['How much it costs to start a competition website', '/guides/competition-website-cost/', 'Know your start-up costs before you look at funding.'],
-            ['How to start a competition website in the UK', '/guides/start-a-competition-website/', 'Every step from company to launch.'],
+            ['How to start a competition business in the UK', '/guides/start-a-competition-website/', 'Every step from company to launch.'],
         ],
         '/influencers/' => [
             ['How to start a competition business in the UK', '/guides/start-a-competition-website/', 'The steps from following to first sold-out competition.'],
@@ -240,7 +240,7 @@ return [
         'Resources' => [
             'columns' => [
                 ['Guides', [
-                    ['How to start a competition website', '/guides/start-a-competition-website/', 'Step by step, from company to launch', 'book'],
+                    ['How to start a competition business', '/guides/start-a-competition-website/', 'Step by step, from company to first 90 days', 'book'],
                     ['What a competition website costs', '/guides/competition-website-cost/', 'Setup, monthly fees and extras', 'pound'],
                     ['The prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What UK sites must do, in plain English', 'shield'],
                     ['WordPress vs a platform', '/guides/wordpress-vs-competition-platform/', 'When it’s time to move', 'wordpress'],

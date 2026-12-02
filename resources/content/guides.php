@@ -55,50 +55,183 @@ return [
     ],
 
     'start-a-competition-website' => [
-        'keywords' => ['primary' => 'how to start a competition website uk', 'secondary' => ['start a raffle business', 'start a prize competition business']],
+        'keywords' => ['primary' => 'how to start a competition business uk', 'secondary' => ['start a raffle business uk', 'how to start a prize competition website', 'competition business start up costs']],
         'legal' => true,
-        'title' => 'How to Start a Prize Competition Website in the UK (2026 Guide)',
-        'h1' => 'How to start a prize competition website in the UK',
-        'description' => 'Starting a UK prize competition business: the legal basics, payments, platforms, the Voluntary Code, Meta advertising approval and launch, step by step.',
+        'title' => 'How to Start a Competition Business in the UK (2026 Guide)',
+        'h1' => 'How to start a competition business in the UK',
+        'description' => 'Start a UK prize competition or raffle business step by step: the licence question, free entry, payments, website, Voluntary Code, Meta approval, costs and launch.',
         'published' => '2026-12-01',
-        'updated' => '2026-12-01',
-        'answer' => 'To start a UK prize competition website: set up a company, decide how your competitions stay outside lottery rules (most offer a free postal entry route), get a specialist payment provider, choose a competition platform, write clear terms, follow the government’s Voluntary Code, get Meta’s approval to advertise, then launch with prizes you can afford to give away.',
+        'updated' => '2026-12-02',
+        'answer' => 'To start a competition business in the UK, set up a limited company, design every competition so it stays outside lottery rules (a genuine skill test or a free entry route that’s as easy as paying), write clear terms, get a specialist payment provider, choose a competition platform, follow the government’s Voluntary Code and get Meta’s written permission before advertising. Then launch with prizes you can afford to give away whatever your sales.',
         'sections' => [
-            ['h' => '1. Understand the legal basics', 'p' => [
-                'In Great Britain, a paid draw decided by chance is a lottery, and lotteries need a licence. Competition sites stay outside that by running either a genuine **prize competition** (where skill, knowledge or judgement decides the result) or a **free draw**, where people can enter for free by a route that’s as easy and visible as the paid one. Most UK sites now offer free postal entry on every competition.',
-                'This is a summary, not legal advice. Take advice on your own competitions from a solicitor who knows the [Gambling Act 2005](https://www.legislation.gov.uk/ukpga/2005/19/section/14).',
+            ['h' => 'What is a competition business?', 'p' => [
+                'A competition business sells entries into draws for prizes such as cars, cash, holidays and tech, usually through its own website and promoted on social media. People call them **raffle businesses**, **prize competition sites** or **prize draw sites**, and use the words interchangeably. In law they aren’t the same thing, and the difference decides whether you need a licence.',
+                'In Great Britain, a **lottery** is an arrangement where people pay to take part and prizes are given out by chance. A **raffle** is a kind of lottery. A **prize competition** is one where the result depends on skill, knowledge or judgement that genuinely stops a significant share of people from entering or winning. A **free draw** is a draw that people can enter without paying, by a free route that’s as easy and as visible as the paid one. Prize competitions and free draws aren’t gambling under the Gambling Act 2005; lotteries are, and only licensed or exempt lotteries can run, never for private or commercial profit.',
+                'It’s a big market. Research commissioned by the Department for Culture, Media and Sport in 2023 put it at £1.3 billion a year, with 7.4 million adults taking part and more than 400 operators, which is why the government introduced a Voluntary Code for the sector in 2025.',
+                'So a profitable “raffle business” is, legally, a business running prize competitions or free draws. This guide walks through each step in order, with a link to the detailed guide for each.',
+            ], 'more' => 'licence-for-prize-competitions'],
+            ['h' => '1. Choose your model', 'p' => [
+                'Almost every UK competition site uses one of two legal models, sometimes both:',
+            ], 'table' => [
+                'caption' => 'The two models UK competition sites use',
+                'head' => ['', 'Prize competition (skill)', 'Free draw (free entry route)'],
+                'rows' => [
+                    ['What keeps it legal', 'A question or task hard enough to stop a significant proportion of people entering or winning', 'A free way to enter that’s no more expensive and no less convenient than paying, publicised as clearly'],
+                    ['Main risk', 'Questions too easy, such as obvious multiple choice, turn it back into a lottery', 'A free route that’s hidden, harder or treated differently turns it back into a lottery'],
+                    ['What most sites do', 'Rarely relied on alone today', 'Free postal entry on every competition, often with a question as well'],
+                ],
+            ], 'after' => [
+                'Then decide what you’ll sell. Main draws for a big prize sell a fixed number of tickets with a draw date. **Instant wins** give some ticket numbers a prize straight away, which players love but which the Voluntary Code treats more strictly. Many sites pick a niche, such as cars, motorbikes, fishing, darts or tech, because a focused audience is cheaper to reach than everyone.',
             ]],
-            ['h' => '2. Set up the business', 'list' => [
-                'Register a limited company and open a business bank account.',
-                'Register with the ICO, as you’ll hold customer data.',
-                'Plan your prize budget: you need to give away every advertised prize, whatever your sales.',
+            ['h' => '2. Set up the business', 'steps' => [
+                ['Form a limited company.', 'Registering a private limited company online with Companies House costs £100 (from 1 February 2026), plus £50 a year for the confirmation statement. A company keeps the business separate from your personal finances, and payment providers expect one.'],
+                ['Open a business bank account.', 'Your payment provider pays out to it, and it keeps your prize money and costs easy to follow.'],
+                ['Pay the ICO data protection fee.', 'You’ll hold customers’ names, addresses and payment records, so you’ll almost certainly need to pay it. For most new businesses it’s the tier 1 fee of £52 a year (£47 by Direct Debit). Check with the [ICO’s fee checker](https://ico.org.uk/for-organisations/data-protection-fee/).'],
+                ['Talk to an accountant.', 'Ask about VAT and how to account for prize costs and ticket income before you sell your first ticket, not after.'],
             ]],
-            ['h' => '3. Get a payment provider that accepts competitions', 'id' => 'payments', 'p' => [
-                'Stripe, PayPal and Shopify Payments generally refuse prize competitions. Specialist providers such as Cashflows and DNA Payments approve them after checks. Allow a few weeks, and have your terms and website ready to show them. RaffleLabs supports both, and our [payment gateway service](/payment-gateway/) helps you apply.',
+            ['h' => '3. Do you need a gambling licence?', 'p' => [
+                'Not if every competition you run is a genuine prize competition or a free draw that meets the conditions in the Gambling Act 2005. You do need one (and in practice can’t get one for a profit-making business) if your competitions are really lotteries.',
+                'For a free draw, the Act and the Gambling Commission’s guidance say the free route must be:',
+            ], 'list' => [
+                'available by post at an ordinary first- or second-class stamp, or another route that’s no more expensive and no less convenient than paying;',
+                'publicised as clearly as the paid route, so people can make a real choice;',
+                'treated exactly the same as paid entries when prizes are given out.',
+            ], 'after' => [
+                'For a prize competition, the skill must stop a significant proportion of people from entering or from winning. The Gambling Commission says multiple-choice questions and second chances rarely meet that test. It also says it doesn’t approve individual competitions, so the responsibility is yours. Get your set-up checked by a solicitor who knows gambling law.',
+            ], 'more' => 'licence-for-prize-competitions'],
+            ['h' => '4. Set up your free entry route', 'p' => [
+                'Most sites offer free postal entry on every competition: an entrant posts their details and answer to your address, and gets one entry per envelope, exactly like a paid ticket. To keep it genuine:',
+            ], 'list' => [
+                'Show how to enter free on every competition page and in your terms, before checkout.',
+                'Give enough time for posted entries to arrive before the draw closes.',
+                'Add postal entries to the same draw with the same chance of winning.',
+                'Don’t ask for anything a paid entrant doesn’t have to give, such as special delivery.',
+            ], 'after' => [
+                'On RaffleLabs, every competition gets a free entry page and postal entries go into the same draw as paid tickets.',
+            ], 'more' => 'free-entry-route-and-skill-questions'],
+            ['h' => '5. Write your terms and conditions', 'p' => [
+                'Your terms are what payment providers, Meta and unhappy customers will read first. They should cover who can enter (18+, UK residents), the free entry route, how and when draws happen, what happens if a competition doesn’t sell out, how winners are contacted and paid, cash alternatives, refunds, complaints and your company details.',
+                'Pay a solicitor to draft them rather than copying another site’s. RaffleX estimates solicitor-drafted terms at around £700 + VAT; prices vary, so get a quote.',
             ]],
-            ['h' => '4. Choose your platform', 'p' => [
-                'You can build on a hosted competition platform, pay an agency for a bespoke build, or use WordPress with a competition plugin. A hosted platform is the quickest and usually the cheapest way to start. Compare published prices in our [cost guide](/guides/competition-website-cost/) and [platform comparison](/compare/).',
-                'Whatever you choose, check it has instant wins, site credit, free postal entry, spending limits, and draws your players can verify.',
+            ['h' => '6. Get a payment provider that accepts competitions', 'id' => 'payments', 'p' => [
+                'This is where most new operators get stuck. Mainstream providers list gambling, lotteries, raffles and sweepstakes among the businesses they restrict: Stripe, for example, only supports them with explicit prior approval. In practice, competition sites use specialist providers such as Cashflows and DNA Payments, which approve them after checks.',
+                'Apply once your company, terms and website are ready to show, because the provider will review all three. Expect questions about your free entry route, age checks and how draws work.',
+            ], 'more' => 'payment-gateways-for-competition-websites', 'after' => [
+                'RaffleLabs supports both Cashflows and DNA Payments, and our [payment gateway service](/payment-gateway/) helps you apply.',
             ]],
-            ['h' => '5. Follow the Voluntary Code', 'p' => [
-                'The government published the [Voluntary Code of Good Practice for Prize Draw Operators](/guides/prize-draw-voluntary-code/) in November 2025. It covers free entry, 18+ checks, spending limits, credit card limits, fair draws and prize fulfilment. Signing up is voluntary, but players, payment providers and Meta increasingly expect it.',
+            ['h' => '7. Choose your website', 'p' => [
+                'Your site has to sell tickets under heavy last-minute traffic, run instant wins, take free entries, hold site credit, apply spending limits and run draws people can trust. There are three ways to get one:',
+            ], 'table' => [
+                'caption' => 'Ways to get a competition website',
+                'head' => ['', 'Up-front cost', 'Ongoing cost', 'Best for'],
+                'rows' => [
+                    ['Hosted competition platform', 'Nothing to set up yourself, or a one-off fee to have it built', 'A monthly fee plus a fee per order', 'Most new businesses'],
+                    ['Bespoke build by an agency', 'Usually thousands of pounds', 'Hosting, support and developer time', 'Established operators with specific needs'],
+                    ['WordPress with a competition plugin', 'Theme and plugin licences', 'Hosting, updates, security and fixes, which you manage', 'People who already run WordPress sites'],
+                ],
+            ], 'after' => [
+                'Compare real, published prices in our [cost guide](/guides/competition-website-cost/) and [platform comparison](/compare/), and read [WordPress vs a competition platform](/guides/wordpress-vs-competition-platform/) if you’re weighing up a plugin.',
             ]],
-            ['h' => '6. Get approved to advertise on Facebook and Instagram', 'id' => 'meta-approval', 'p' => [
-                'Meta treats paid competitions as real-money gaming, so you need its written approval before running ads. Approval takes paperwork and usually a legal opinion. We handle it for sites we build: see [Meta RMG licensing](/licensing/).',
+            ['h' => 'What should a competition website do?', 'p' => [
+                'Whichever route you take, check the site handles these before you commit, because adding them later is slow and expensive:',
+            ], 'list' => [
+                '**Free postal entry** on every competition, added to the same draw as paid tickets.',
+                '**Instant wins** that reveal prizes the moment a ticket is bought, with the odds shown.',
+                '**Card checks** that block credit cards on instant wins and cap credit card spending, as the Voluntary Code asks.',
+                '**Spending limits, cool-off and self-exclusion** that players control themselves.',
+                '**Site credit and referrals**, so you can reward players without paying out cash.',
+                '**Draws people can check**, run by an auditable random process rather than a spreadsheet.',
+                '**Speed on draw nights**, when sales bunch up in the final hours before a competition closes.',
+                '**A winners page** that updates itself after every draw.',
+            ], 'after' => [
+                'You can see how RaffleLabs handles each of these on our [features page](/features/).',
             ]],
-            ['h' => '7. Launch and grow', 'list' => [
-                'Launch with a few competitions at different price points, plus instant wins to give players something to win straight away.',
-                'Run live draws on Facebook or TikTok: they build trust and a regular audience.',
-                'Show your winners. A winners page with real names and photos (with permission) sells your next competition.',
-                'Use site credit and referral rewards to bring players back.',
+            ['h' => '8. Follow the Voluntary Code', 'p' => [
+                'The government published the Voluntary Code of Good Practice for Prize Draw Operators on 20 November 2025. Operators that signed up had until 20 May 2026 to comply. It isn’t law, but payment providers, Meta and players increasingly look for it. Its main asks:',
+            ], 'list' => [
+                'a free entry route shown clearly before purchase, and as easy as paying;',
+                '18+ only, with reasonable age checks;',
+                'no more than £250 a month per player on credit cards, and no credit cards for instant-win draws;',
+                'spending limits players can set, and account suspension on request;',
+                'draws overseen by an independent person or run by a verifiably random, auditable process;',
+                'advertised prizes always awarded, with no cutting prizes or moving end dates because sales are slow.',
+            ], 'more' => 'prize-draw-voluntary-code'],
+            ['h' => '9. Get Meta’s permission to advertise', 'id' => 'meta-approval', 'p' => [
+                'Meta’s advertising rules treat paid competitions as online gambling and gaming, because there’s money in both the entry and the prize. You need Meta’s prior written permission before running ads on Facebook or Instagram, and ads can’t target under-18s. Applications usually ask for your company details, your terms and evidence that your competitions are lawful, often a legal opinion. Nera Marketing lists a legal opinion from £1,195.',
+                'Organic posts and live draws on your own page don’t need ad approval, which is why most sites build an audience there first.',
+            ], 'more' => 'meta-rmg-approval', 'after' => [
+                'We prepare the application for sites we build: see [Meta RMG licensing](/licensing/).',
             ]],
+            ['h' => '10. Choose prizes and price your tickets', 'p' => [
+                'Your prize budget is your biggest cost and your biggest risk. The Voluntary Code says you shouldn’t cut a prize, extend a draw or cancel it because tickets haven’t sold, so plan every competition as if it might not sell out.',
+                'Work out the numbers before you list a competition. A worked example (not a recommendation):',
+            ], 'list' => [
+                'A prize that costs you £1,000, with 2,000 tickets at 99p, takes £1,980 if it sells out.',
+                'Take off card fees, the platform’s fees and any marketing, and that’s your margin.',
+                'If only 800 tickets sell, it takes £792 and you still give away a £1,000 prize.',
+            ], 'after' => [
+                'Start with prizes you can afford to give away at low sales, show the maximum number of tickets so players can judge their chances, and grow prize values as your audience grows.',
+            ], 'more' => 'cost-to-start-a-competition-business'],
+            ['h' => '11. Launch', 'steps' => [
+                ['Test everything.', 'Buy tickets, enter by post, win an instant prize and run a test draw before you open.'],
+                ['Launch with a few competitions.', 'Mix price points and add instant wins so players have something to win straight away.'],
+                ['Run your first draws live.', 'A live draw on Facebook, TikTok or YouTube is the simplest way to show people the winner is real.'],
+                ['Publish your winners.', 'A winners page with real names and photos (with permission) sells your next competition.'],
+            ]],
+            ['h' => 'Mistakes that turn a competition into a lottery', 'p' => [
+                'Most problems come from small details rather than the big decisions. Watch for these:',
+            ], 'list' => [
+                '**A hidden free route.** Mentioning postal entry only deep in your terms, or in small print on an advert, isn’t publicising it as clearly as the paid route. The ASA has upheld complaints about exactly this.',
+                '**A harder free route.** Asking postal entrants for special delivery, a printed form, extra details or a shorter deadline makes the free route less convenient than paying.',
+                '**Treating free entries differently.** Capping postal entries more tightly than paid ones, or leaving them out of instant wins, means the prize system distinguishes between the routes.',
+                '**Questions anyone can answer.** “What colour is a red car?” with three options doesn’t stop a significant proportion of people entering or winning, so it isn’t a skill test.',
+                '**Changing the rules mid-competition.** Extending the end date, swapping the prize or cancelling because sales are slow breaks the Voluntary Code and your own terms, and damages trust fast.',
+            ]],
+            ['h' => 'Your first 90 days', 'p' => [
+                'The first three months are about building trust and a regular audience, not big prizes. Post every day, go live for every draw, answer every message quickly and pay winners fast. Collect email addresses and phone numbers (with consent) so you can tell people about new competitions without paying for ads each time.',
+                'Track what sells: which prizes, which price points and which days. Use site credit and referral rewards to bring players back, and only raise prize values once you can sell out the ones you have.',
+            ], 'steps' => [
+                ['Days 1–30: prove you’re real.', 'Run small, quick-selling competitions, draw every one live, and publish each winner with their permission. Your aim is a winners page and a handful of genuine reviews.'],
+                ['Days 31–60: build a list.', 'Grow your page with giveaways that are free to enter, encourage players to join your email list and WhatsApp or Facebook group, and start a referral reward.'],
+                ['Days 61–90: grow carefully.', 'Increase prize values one step at a time, add instant wins to your best sellers, and once Meta has approved you, test small ad budgets on the competitions that already sell.'],
+            ], 'more' => 'marketing-a-competition-site'],
+            ['h' => 'How much does it cost to start, and how long does it take?', 'p' => [
+                'The fixed costs to get going are mostly paperwork and your website. Published prices and statutory fees at the time of writing:',
+            ], 'table' => [
+                'caption' => 'Start-up costs for a UK competition business',
+                'head' => ['Cost', 'Typical amount', 'Notes'],
+                'rows' => [
+                    ['Company registration', '£100', 'Online, from 1 February 2026; then £50 a year'],
+                    ['ICO data protection fee', '£52 a year', 'Tier 1; £47 by Direct Debit'],
+                    ['Terms and conditions', 'Around £700 + VAT', 'RaffleX’s estimate for solicitor-drafted terms'],
+                    ['Legal opinion for Meta', 'From £1,195', 'As listed by Nera Marketing'],
+                    ['Website', '{we_build} to build with us, or free to set up yourself', 'Then {monthly} a month plus {per_order} per paid order on RaffleLabs'],
+                    ['Prizes', 'Your choice', 'Your biggest cost; budget for low sales'],
+                ],
+            ], 'after' => [
+                'Remember the running costs too: card processing on every payment, your platform’s monthly and per-order fees, postage for prizes, accountancy, and the marketing that gets people to your site. Prizes come out of ticket income, so your cash flow is tightest in the first few months before you have a regular audience.',
+                'The slowest steps are usually payment approval and Meta approval, because both depend on reviewers outside your control. Build your site, write your terms and form your company first, then apply for both in parallel. For the full breakdown, see [how much a competition website costs](/guides/competition-website-cost/).',
+            ], 'more' => 'cost-to-start-a-competition-business'],
         ],
         'faqs' => [
-            ['Do I need a gambling licence to run a competition website?', 'Not if your competitions are genuine prize competitions or free draws with a proper free entry route. Take legal advice on your own set-up.'],
-            ['How long does it take to launch?', 'You can build a site on RaffleLabs in a day; payment approval usually takes longer. Sites we build from our template usually go live within a few weeks.'],
+            ['Is it legal to run a competition website in the UK?', 'Yes, if each competition is a genuine prize competition or a free draw with a proper free entry route. If it’s really a lottery (pay to enter, prize by chance, no genuine free route or skill test) it’s illegal without a licence. Take legal advice on your own set-up.'],
+            ['Can I run competitions in Northern Ireland?', 'The Gambling Act 2005 covers Great Britain. Northern Ireland has its own law, so take advice before you accept entries from there.'],
             ['Can influencers start a competition business?', 'Yes, and an existing following is a big head start. See [competition websites for influencers](/influencers/).'],
         ],
-        'related' => ['competition-website-cost', 'prize-draw-voluntary-code'],
+        'sources' => [
+            ['Gambling Act 2005, section 14: Lottery', 'https://www.legislation.gov.uk/ukpga/2005/19/section/14', 'legislation.gov.uk'],
+            ['Gambling Act 2005, Schedule 2: Lotteries: payment to enter', 'https://www.legislation.gov.uk/ukpga/2005/19/schedule/2', 'legislation.gov.uk'],
+            ['Free draws and prize competitions', 'https://www.gamblingcommission.gov.uk/public-and-players/guide/page/free-draws-and-prize-competitions', 'Gambling Commission'],
+            ['Lotteries and the Gambling Act 2005: when is a lottery not a lottery', 'https://www.gamblingcommission.gov.uk/guidance/lotteries-and-the-gambling-act-2005/lotteries-and-the-ga05-when-is-a-lottery-not-a-lottery', 'Gambling Commission'],
+            ['Voluntary Code of Good Practice for Prize Draw Operators', 'https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators', 'Department for Culture, Media and Sport'],
+            ['Online gambling and gaming advertising policy', 'https://transparency.meta.com/policies/ad-standards/restricted-goods-services/gambling-games', 'Meta'],
+            ['Prohibited and restricted businesses', 'https://stripe.com/legal/restricted-businesses', 'Stripe'],
+            ['Free entry routes (sales promotions advice)', 'https://www.asa.org.uk/Advice-Training-on-the-rules/Advice-Online-Database/Sales-Promotions-Free-entry-routes.aspx', 'Advertising Standards Authority'],
+            ['Companies House fees', 'https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees', 'Companies House'],
+            ['Data protection fee', 'https://ico.org.uk/for-organisations/data-protection-fee/', 'Information Commissioner’s Office'],
+        ],
+        'cta' => ['Starting a competition business?', 'Book a free 30-minute demo. We’ll show you the platform and talk through payments, Meta approval and launch.'],
+        'related' => ['competition-website-cost', 'prize-draw-voluntary-code', 'wordpress-vs-competition-platform'],
     ],
 
     'prize-draw-voluntary-code' => [
