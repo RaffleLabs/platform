@@ -2612,3 +2612,104 @@ a.cd:hover .link {
 .author-box .bk-host {
     flex: none;
 }
+
+/* Glossary (/glossary/) and first-mention links in guides */
+.gloss {
+    color: inherit;
+    text-decoration: underline dotted rgba(180, 240, 60, 0.7);
+    text-underline-offset: 3px;
+}
+.gloss:hover {
+    color: #b4f03c;
+}
+.gloss-az {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.gloss-az a {
+    min-width: 40px;
+    min-height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-weight: 700;
+}
+.gloss-az a:hover {
+    border-color: #b4f03c;
+    color: #b4f03c;
+}
+.gloss-letter {
+    margin-top: 36px;
+    font-size: 28px;
+    scroll-margin-top: 90px;
+}
+.gloss-list > div {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    scroll-margin-top: 90px;
+}
+.gloss-list dt {
+    font-weight: 700;
+    color: #fff;
+    font-size: 18px;
+}
+.gloss-list dd {
+    margin: 6px 0 0;
+    color: #c4c7cd;
+}
+.gloss-list dd .link {
+    display: inline-block;
+    margin-left: 4px;
+}
+.gloss-list > div:target dt {
+    color: #b4f03c;
+}
+
+/* Free tools (/tools/) */
+.calc {
+    display: grid;
+    gap: 28px;
+}
+@media (min-width: 860px) {
+    .calc {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: start;
+    }
+}
+.calc-in {
+    display: grid;
+    gap: 14px;
+}
+@media (min-width: 560px) {
+    .calc-in {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.calc-hint {
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+}
+.calc-out {
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(180, 240, 60, 0.06);
+    border: 1px solid rgba(180, 240, 60, 0.25);
+}
+.calc-big {
+    font-family: 'Inter Tight', Inter, sans-serif;
+    font-weight: 800;
+    font-size: clamp(34px, 6vw, 48px);
+    line-height: 1.05;
+    color: #fff;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+}
+.calc-kv {
+    margin-top: 16px;
+}
+.calc-kv dd {
+    font-variant-numeric: tabular-nums;
+}

@@ -51,6 +51,7 @@
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
     @unless (str_contains($robots, 'noindex'))<link rel="canonical" href="{{ $canonical }}">@endunless
+    <link rel="alternate" type="application/rss+xml" title="RaffleLabs guides" href="/guides/feed.xml">
     <meta name="robots" content="{{ $robots }}">
     <meta property="og:type" content="{{ $type }}">
     <meta property="og:site_name" content="RaffleLabs">
@@ -171,7 +172,7 @@
             </ul></div>
             <div><h2>Guides</h2><ul>
                 <li><a href="/guides/start-a-competition-website/">Start a competition business</a></li><li><a href="/guides/licence-for-prize-competitions/">Do you need a licence?</a></li><li><a href="/guides/free-entry-route-and-skill-questions/">Free entry rules</a></li><li><a href="/guides/cost-to-start-a-competition-business/">Start-up costs and profit</a></li><li><a href="/guides/competition-website-cost/">Competition website costs</a></li><li><a href="/guides/payment-gateways-for-competition-websites/">Payment gateways</a></li><li><a href="/guides/meta-rmg-approval/">Meta approval</a></li><li><a href="/guides/marketing-a-competition-site/">Your first 90 days</a></li>
-                <li><a href="/guides/prize-draw-voluntary-code/">The Voluntary Code</a></li><li><a href="/guides/wordpress-vs-competition-platform/">WordPress vs a platform</a></li><li><a href="/guides/">All guides</a></li>
+                <li><a href="/guides/prize-draw-voluntary-code/">The Voluntary Code</a></li><li><a href="/guides/wordpress-vs-competition-platform/">WordPress vs a platform</a></li><li><a href="/tools/ticket-price-calculator/">Ticket price calculator</a></li><li><a href="/tools/odds-calculator/">Odds calculator</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/guides/">All guides</a></li>
             </ul></div>
             <div><h2>Legal</h2><ul>
                 <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-of-use/">Terms of Use</a></li><li><a href="/complaints-policy/">Complaints Policy</a></li><li><a href="/privacy-policy/#cookies" @if ($analytics) data-cookie-settings @endif>Cookie Settings</a></li>

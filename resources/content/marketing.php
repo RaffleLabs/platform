@@ -253,6 +253,7 @@ return [
                     ['Meta approval, step by step', '/guides/meta-rmg-approval/', 'Advertise on Facebook and Instagram', 'megaphone'],
                     ['The prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What UK sites must do, in plain English', 'shield'],
                     ['WordPress vs a platform', '/guides/wordpress-vs-competition-platform/', 'When it’s time to move', 'wordpress'],
+                    ['Free tools and glossary', '/tools/', 'Calculators and plain-English terms', 'chart'],
                     ['All guides', '/guides/', 'Answers for competition businesses', 'book'],
                 ]],
             ],

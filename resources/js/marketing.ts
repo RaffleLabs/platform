@@ -1,3 +1,5 @@
+import './calculators';
+
 /**
  * Mega menus. CSS opens them on hover and keyboard focus without any script; this adds click/tap to toggle,
  * Escape to close, closing when you click elsewhere, and keeps aria-expanded truthful.

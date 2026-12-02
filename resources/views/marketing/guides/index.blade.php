@@ -1,6 +1,6 @@
 @php($guides = $content->guides())
 <x-mk.layout title="Guides for Prize Competition Businesses | RaffleLabs"
-    description="Plain-English guides for UK prize competition businesses: what a competition website costs, how to start one, the Voluntary Code and WordPress vs a platform."
+    description="Plain-English guides for UK prize competition businesses: starting up, the licence question, free entry, payments, Meta approval, costs, marketing and the Voluntary Code."
     :path="$path" :breadcrumbs="[['Guides', '/guides/']]"
     :schema="[['@type' => 'CollectionPage', 'name' => 'RaffleLabs guides', 'hasPart' => collect($guides)->map(fn ($g, $slug) => ['@type' => 'Article', 'headline' => $g['h1'], 'url' => 'https://'.config('platform.marketing_host').'/guides/'.$slug.'/'])->values()->all()]]">
     <x-mk.page-hero eyebrow="Guides" title="Guides for competition businesses"
