@@ -116,9 +116,9 @@
             </ul>
         </nav>
         <div class="top-actions">
-            <a href="https://{{ config('platform.app_host') }}/login" class="btn hide-sm" style="min-height:36px;font-size:14px">Sign in</a>
-            <a href="/book-a-demo/" class="btn btn-lime" style="min-height:36px;font-size:14px"><span class="hide-xs">Book a live demo</span><span class="show-xs">Book a demo</span></a>
-            <button type="button" class="btn burger" style="min-height:36px;padding:0 10px" data-burger aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <a href="https://{{ config('platform.app_host') }}/login" class="btn hide-sm top-btn">Sign in</a>
+            <a href="/book-a-demo/" class="btn btn-lime top-btn"><span class="hide-xs">Book a live demo</span><span class="show-xs">Book a demo</span></a>
+            <button type="button" class="btn burger top-btn" data-burger aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         </div>
     </div>
     <nav id="mobile-menu" class="mobile" hidden aria-label="Mobile">

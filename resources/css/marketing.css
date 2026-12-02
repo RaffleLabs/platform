@@ -755,8 +755,15 @@ textarea.input {
         gap: 24px;
     }
 }
+@media (min-width: 700px) {
+    .foot-cols {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+    }
+}
 /* Phones: each group is a row you tap to open, so the footer is short until someone wants a link. */
-@media (max-width: 899px) {
+@media (max-width: 699px) {
     .js .foot-cols .fcol {
         border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
@@ -2918,7 +2925,18 @@ a.cd:hover .link {
     display: grid;
     gap: 18px;
     align-items: start;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: 1fr;
+}
+/* Two by two on tablets and small laptops, four across once each card has room. */
+@media (min-width: 700px) {
+    .pkgs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 1100px) {
+    .pkgs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 @media (max-width: 699px) {
     .pkgs.pkg-rail {
@@ -2948,5 +2966,93 @@ a.cd:hover .link {
     .shot:not(.shot-img) {
         aspect-ratio: 16 / 7;
         font-size: 18px;
+    }
+}
+
+/* Header buttons: comfortable to tap on phones and tablets, compact on desktop. */
+.top-btn {
+    min-height: 42px;
+    font-size: 14px;
+}
+.burger.top-btn {
+    min-width: 42px;
+    padding: 0;
+    justify-content: center;
+}
+@media (min-width: 1024px) {
+    .top-btn {
+        min-height: 38px;
+    }
+}
+.tq-more {
+    padding: 10px 0;
+    margin-top: -16px;
+}
+
+/*
+ * Tablets (portrait and small landscape): long sets of cards swipe two-and-a-bit at a time rather than
+ * stacking into a very tall page. Sets of four or fewer stay as a two-by-two grid.
+ */
+@media (min-width: 700px) and (max-width: 1023px) {
+    .rail:has(> :nth-child(5)),
+    :is(.g3, .g4):not(.pkgs, .steps-row, .no-rail):has(> :nth-child(5)),
+    .tq-grid:not(.tq-one) {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 32px;
+        margin-inline: -32px;
+        padding: 4px 32px 16px;
+        columns: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    }
+    .rail:has(> :nth-child(5)) > *,
+    :is(.g3, .g4):not(.pkgs, .steps-row, .no-rail):has(> :nth-child(5)) > *,
+    .tq-grid:not(.tq-one) > .tq {
+        flex: 0 0 calc((100% - 32px) / 2.3);
+        scroll-snap-align: start;
+        margin: 0;
+    }
+    .tq-grid:not(.tq-one) > .tq {
+        flex-basis: calc((100% - 16px) / 1.6);
+    }
+}
+
+/* Large screens: use a little more of the width. */
+@media (min-width: 1440px) {
+    .w {
+        max-width: 1280px;
+    }
+}
+
+/* A grid with a single card (one plan, one result) centres it instead of leaving it stuck on the left. */
+:is(.g2, .g3, .g4):has(> :only-child) {
+    display: flex;
+    justify-content: center;
+}
+:is(.g2, .g3, .g4) > :only-child {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* Exactly three cards on a tablet: three across, so the last one isn't left alone on its own row. */
+@media (min-width: 700px) and (max-width: 1023px) {
+    :is(.g2, .g3):has(> :nth-child(3):last-child) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+/* Optional extras: one list on phones, two columns on wider screens so prices sit next to their names. */
+.bolt-list {
+    margin-top: 12px;
+}
+@media (min-width: 900px) {
+    .bolt-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 48px;
     }
 }
