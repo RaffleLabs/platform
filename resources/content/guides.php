@@ -9,49 +9,107 @@
 
 return [
     'competition-website-cost' => [
-        'keywords' => ['primary' => 'competition website cost uk', 'secondary' => ['how much does a competition website cost', 'raffle website cost']],
+        'keywords' => ['primary' => 'competition website cost uk', 'secondary' => ['how much does a competition website cost', 'raffle website cost', 'competition website monthly fees']],
         'title' => 'How Much Does a Competition Website Cost in the UK? (2026)',
         'h1' => 'How much does a competition website cost in the UK?',
         'description' => 'What a UK prize competition website costs in 2026: setup, monthly platform fees, per-order fees, payments, terms and prizes, with published prices compared.',
         'published' => '2026-12-01',
-        'updated' => '2026-12-01',
+        'updated' => '2026-12-02',
         'answer' => 'A UK prize competition website costs anything from nothing up front to £6,000 or more to set up, plus a monthly platform fee of roughly £80 to £240 and a fee of about 6p to 24p per order (including VAT), depending on the provider. On RaffleLabs it’s free to set up yourself, {we_build} for us to build it, and {monthly} a month plus {per_order} per paid order. Budget separately for payments, terms and conditions, and your first prizes.',
         'sections' => [
             ['h' => 'The three costs to plan for', 'p' => [
                 'Every competition business pays for three things: **setting up the website**, **running it each month**, and **starting the business itself** (payments, legal terms and prizes). Providers package the first two differently, so compare the total over a year rather than the headline price.',
+                'This guide covers the website in detail, using the prices each provider publishes. For the whole business, from company registration to your first 90 days, see [how to start a competition business](/guides/start-a-competition-website/).',
             ]],
-            ['h' => 'Setting up the website', 'p' => [
+            ['h' => 'How much does it cost to set up a competition website?', 'p' => [
                 'There are three ways to get a competition site, and the setup cost follows from which you choose:',
             ], 'list' => [
                 '**Build it yourself on a platform.** Free on RaffleLabs and RaffleX DIY; CompEngine’s Zero Upfront plan also has no build fee but a higher per-order rate.',
                 '**Done for you from a template.** {we_build} on RaffleLabs, £1,999 for RaffleXpert and £999 + VAT for CompEngine’s Template Build, as each publishes.',
                 '**A bespoke design.** {bespoke_design} on RaffleLabs, from £2,995 with Nera Marketing and £6,000 + VAT for CompEngine’s Custom Design.',
+            ], 'after' => [
+                'Building it yourself costs your time rather than money: adding your branding, writing your pages, setting up competitions and connecting payments. A done-for-you build makes sense if you’d rather spend that time finding prizes and building an audience. A bespoke design is worth it once you’re selling regularly and want a site nobody else has.',
             ]],
-            ['h' => 'Monthly running costs', 'p' => [
+            ['h' => 'What does a competition website cost each month?', 'p' => [
                 'Platforms charge a monthly fee and a fee per order. The monthly fee covers hosting, updates and support; the order fee grows with your sales. At low volumes the monthly fee matters most; at high volumes the per-order fee does.',
                 'The table below works out the published fees at different order volumes, including VAT at 20% where a provider quotes prices without it. It leaves out card processing, which your payment provider charges separately whichever platform you use.',
-            ], 'table' => 'fees'],
+            ], 'table' => 'fees', 'after' => [
+                'Nera Marketing publishes hosting from £99 a month but not a per-order fee, and Zap doesn’t publish its prices, so neither is in the table. See the [platform comparison](/compare/) for the features each includes.',
+            ]],
+            ['h' => 'Is a lower per-order fee worth a higher monthly fee?', 'p' => [
+                'Only above a certain number of orders. To find it, divide the difference in monthly fees by the difference in per-order fees. That’s the number of orders a month at which the two cost the same; above it, the lower per-order fee wins.',
+                'For example, using published prices with VAT added: CompEngine’s 5p rate is £240 a month plus 6p per order, and RaffleX DIY is £89 a month plus 20.4p per order. The monthly fees differ by £151 and the order fees by 14.4p, so they cost the same at about 1,050 orders a month. Below that, RaffleX DIY is cheaper; above it, CompEngine’s 5p rate is.',
+                'Be honest about your volumes when you do this. Most new sites take months to reach a steady number of orders, and in those months the monthly fee is most of what you pay. A plan that only pays off at volumes you haven’t reached yet is a bet on growth.',
+            ]],
+            ['h' => 'What counts as an order?', 'p' => [
+                'Per-order fees look small, but the definition of an order changes what you pay. Ask each provider:',
+            ], 'list' => [
+                '**Is the fee per order or per ticket?** A player buying 20 tickets in one basket is one order on RaffleLabs.',
+                '**Do free postal entries count?** They don’t on RaffleLabs, because you take no money for them.',
+                '**Do orders paid with site credit count?** Not on RaffleLabs when the order is paid entirely with credit. Credit is money you’ve already been paid, or a reward you’ve chosen to give.',
+                '**Are refunded orders charged?** Check before you run a competition you might have to refund.',
+            ]],
+            ['h' => 'Card processing fees', 'p' => [
+                'Whichever platform you use, your payment provider charges a fee on every card payment, and sometimes a monthly or setup fee too. Specialist providers that accept prize competitions, such as Cashflows and DNA Payments, quote for each business after reviewing it, so get a quote before you plan your prices. RaffleX lists a £500 one-off security check for payment processing on its platform.',
+                'Because card fees are partly a percentage, they matter more on large baskets. On small orders, the fixed part of the fee (if there is one) matters more, which is one reason many sites encourage players to buy several tickets at once.',
+            ], 'more' => 'payment-gateways-for-competition-websites'],
             ['h' => 'Starting the business', 'p' => [
                 'These costs sit outside the website, and some providers list them as extras:',
             ], 'list' => [
-                '**Payments.** Mainstream providers such as Stripe and PayPal generally won’t take prize competitions, so you need a specialist like Cashflows or DNA Payments. RaffleX lists a £500 one-off security check for payment processing. See our [payment gateway](/payment-gateway/) service.',
+                '**Payments.** Mainstream providers such as Stripe restrict gambling, lotteries, raffles and sweepstakes, so you need a specialist like Cashflows or DNA Payments. See our [payment gateway](/payment-gateway/) service.',
                 '**Terms and conditions.** RaffleX estimates around £700 + VAT for solicitor-drafted terms. Your terms need to cover your free entry route, eligibility and how draws work.',
-                '**Advertising approval.** To advertise on Facebook and Instagram you need Meta’s approval for real-money gaming. Nera Marketing lists a legal opinion from £1,195; we include the application in our builds. See [Meta RMG licensing](/licensing/).',
+                '**Advertising approval.** To advertise on Facebook and Instagram you need Meta’s written permission. Nera Marketing lists a legal opinion from £1,195; we include the application in our builds. See [Meta RMG licensing](/licensing/).',
+                '**Company and data protection.** £100 to register a company online with Companies House, and usually £52 a year for the ICO data protection fee.',
                 '**Prizes.** The biggest cost. The government’s [Voluntary Code](/guides/prize-draw-voluntary-code/) says operators shouldn’t cut prizes or cancel draws because of low sales, so only advertise prizes you can afford to give away.',
+            ], 'more' => 'cost-to-start-a-competition-business'],
+            ['h' => 'Extras to ask about before you sign', 'p' => [
+                'Headline prices rarely include everything. Before you commit to a provider, ask whether these cost extra:',
+            ], 'list' => [
+                '**Instant-win games** such as spin-the-wheel or scratch cards, and whether new games are included as they’re released.',
+                '**Design changes** after launch, and what an hour of developer time costs.',
+                '**Moving your existing site**, customers and order history from another platform.',
+                '**Emails and texts** to customers, and whether there’s a monthly cap.',
+                '**Your domain and business email**, which some providers include and some don’t.',
+                '**Contract length and leaving.** Can you leave monthly, and can you take your customer list with you?',
+            ], 'after' => [
+                'On RaffleLabs, instant-win games, order and winner emails, and hosting are included in the monthly price. Our [pricing page](/pricing/) lists everything included.',
+            ]],
+            ['h' => 'An example first year', 'p' => [
+                'Here’s how the costs add up for a new site that builds itself on a platform and grows steadily. It’s an illustration of the sums to do, not a forecast: your prizes, prices and sales will be different.',
+            ], 'steps' => [
+                ['Before launch:', 'company registration (£100), ICO fee (£52), solicitor-drafted terms, any payment provider setup fee, and your first prizes.'],
+                ['Every month:', 'the platform’s monthly fee, its per-order fee on paid orders, card processing on every payment, and the prizes for that month’s competitions.'],
+                ['As you grow:', 'a legal opinion and Meta approval to advertise, an advertising budget, and perhaps a bespoke design.'],
+            ], 'after' => [
+                'Use the fee table above to find the monthly platform cost at the number of orders you expect, then add your card fees and prizes.',
             ]],
             ['h' => 'How to keep costs down', 'list' => [
                 'Start on a platform rather than a bespoke build, and invest in design once you’re selling.',
                 'Pick a provider with published prices, so you know what a year will cost.',
-                'Check what counts as an order: on RaffleLabs, free postal entries and orders paid with site credit don’t carry the fee.',
+                'Check what counts as an order before comparing per-order fees.',
                 'Start with modest prizes and grow them with your audience.',
+                'Build an audience on your own social pages before paying for ads.',
+                'Avoid long contracts until you know the platform suits you.',
             ]],
         ],
         'faqs' => [
             ['Can I build a competition website for free?', 'You can set one up for free on some platforms, including RaffleLabs, but every hosted platform charges once you’re selling. On RaffleLabs there’s no monthly charge until your site goes live.'],
             ['Is WordPress cheaper for a competition site?', 'It can look cheaper at first, but you pay for plugins, hosting sized for draw nights, updates and security yourself. See [WordPress vs a competition platform](/guides/wordpress-vs-competition-platform/).'],
             ['Do I pay VAT on platform fees?', 'If your provider is VAT-registered, yes. Some providers quote prices with VAT and some without, so compare like for like.'],
+            ['Why do competition platforms charge per order?', 'A per-order fee ties what you pay to what you sell, so a quiet month costs less and the platform earns more only when you do. It also covers costs that grow with sales, such as server capacity on draw nights, emails and support. The catch is that at high volumes it can add up, so compare the total at the volumes you expect.'],
+            ['How much does a custom competition website cost?', 'Published prices for bespoke designs run from {bespoke_design} on RaffleLabs to £6,000 + VAT with CompEngine, before monthly fees. A fully custom build by an agency with its own software usually costs more, and you pay for its upkeep too.'],
         ],
-        'related' => ['start-a-competition-website', 'prize-draw-voluntary-code'],
+        'sources' => [
+            ['RaffleX pricing', 'https://rafflex.io/', 'RaffleX'],
+            ['CompEngine pricing', 'https://compengine.io/', 'CompEngine'],
+            ['Nera Marketing', 'https://neramarketing.co.uk/', 'Nera Marketing'],
+            ['Prohibited and restricted businesses', 'https://stripe.com/legal/restricted-businesses', 'Stripe'],
+            ['Companies House fees', 'https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees', 'Companies House'],
+            ['Data protection fee', 'https://ico.org.uk/for-organisations/data-protection-fee/', 'Information Commissioner’s Office'],
+            ['Voluntary Code of Good Practice for Prize Draw Operators', 'https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators', 'Department for Culture, Media and Sport'],
+        ],
+        'cta' => ['See what your site would cost', 'Book a free 30-minute demo and we’ll work out your monthly costs at the volumes you expect.'],
+        'related' => ['start-a-competition-website', 'wordpress-vs-competition-platform', 'prize-draw-voluntary-code'],
     ],
 
     'start-a-competition-website' => [
@@ -235,28 +293,88 @@ return [
     ],
 
     'prize-draw-voluntary-code' => [
-        'keywords' => ['primary' => 'prize draw voluntary code', 'secondary' => ['dcms voluntary code prize draws', 'prize competition code of practice']],
+        'keywords' => ['primary' => 'prize draw voluntary code', 'secondary' => ['dcms voluntary code prize draws', 'prize competition code of practice', 'prize draw credit card limit']],
         'legal' => true,
         'title' => 'Prize Draw Voluntary Code: What UK Competition Sites Must Do',
         'h1' => 'The prize draw Voluntary Code, explained',
-        'description' => 'The government’s Voluntary Code for Prize Draw Operators in plain English: free entry, 18+, credit card limits, spending controls and fair draws.',
+        'description' => 'The government’s Voluntary Code for Prize Draw Operators in plain English: free entry, 18+, credit card limits, spending controls, fair draws and how to sign up.',
         'published' => '2026-12-01',
-        'updated' => '2026-12-01',
+        'updated' => '2026-12-02',
         'answer' => 'The Voluntary Code of Good Practice for Prize Draw Operators, published by the government on 20 November 2025, asks competition sites to offer a free entry route as easy as the paid one, sell only to over-18s, cap credit card spending at £250 per player per month, take no credit cards on instant wins, offer spending limits, run verifiably random draws and always award advertised prizes. Signatories had until 20 May 2026 to comply.',
         'sections' => [
-            ['h' => 'What the code is', 'p' => [
-                'The [Voluntary Code](https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators) covers prize draws and competitions in Great Britain that have both a paid and a free entry route, so don’t need a lottery licence. It was first published on 20 November 2025. Operators that signed up agreed to comply in full within six months, by 20 May 2026; those signing later must comply from the start.',
-                'It’s voluntary, but payment providers, Meta and players increasingly look for it. This guide is a plain-English summary, not legal advice.',
+            ['h' => 'What is the prize draw Voluntary Code?', 'p' => [
+                'The [Voluntary Code](https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators) is a set of good-practice commitments agreed between the Department for Culture, Media and Sport (DCMS) and prize draw operators. It was first published on 20 November 2025. Operators that signed up agreed to comply in full within six months, by 20 May 2026; those signing later must comply from the start.',
+                'It came after research commissioned by DCMS in 2023 found the sector was worth about £1.3 billion a year, with 7.4 million adults taking part and more than 400 operators. Rather than bring prize draws into gambling regulation, the government chose a voluntary code it can review and change.',
+                'It’s voluntary, but payment providers, Meta and players increasingly look for it. This guide is a plain-English summary, not legal advice. For where the code fits in launching a site, see [how to start a competition business](/guides/start-a-competition-website/).',
             ]],
-            ['h' => 'The main requirements', 'list' => [
-                '**Free entry route.** Shown clearly before purchase, and no more expensive or less convenient than paying. Instant-win draws keep the free and paid routes equivalent, and shouldn’t make up most of an operator’s competitions.',
-                '**18+ only.** Reasonable age checks, and no advertising aimed at under-18s.',
-                '**Credit cards.** No more than £250 per player per month on credit cards, and no credit cards at all for instant-win draws.',
-                '**Spending limits.** Monthly limits set by the operator or the player (including a zero limit), and account suspension for at least six months on request.',
-                '**Clear odds.** Where possible, show the maximum number of tickets or past results, plus a clear summary of how each draw works.',
-                '**Fair draws.** Overseen by an independent person, or run by a verifiably random, auditable computer process or a certified drawing machine.',
-                '**Prizes.** Award the advertised prize promptly or a fair cash alternative, and don’t cut prizes, move end dates or cancel draws because of low sales.',
-                '**Complaints and care.** A clear complaints process, signposting to support services, and watching for signs of harm.',
+            ['h' => 'Who does the code apply to?', 'p' => [
+                'The code covers prize draws and competitions in Great Britain where the winner is decided by chance and there’s **both a paid and a free entry route**, so they don’t need a lottery licence. These are often called free draws.',
+                'Competitions decided only by skill, with no free route, are outside its scope. In practice most UK competition sites offer free postal entry on every competition, so the code is aimed squarely at them.',
+            ], 'more' => 'licence-for-prize-competitions'],
+            ['h' => 'Player protections', 'p' => [
+                'Part 1 of the code is about protecting players. Operators commit to:',
+            ], 'list' => [
+                '**18+ only.** Offer draws only to people aged 18 or over, with reasonable age verification, and don’t target advertising at under-18s.',
+                '**Complaints.** A clear, robust complaints process and, where needed, a way to resolve disputes.',
+                '**Credit cards.** No more than £250 per player per month by credit card, and no credit card payments at all for instant-win draws. This includes credit card payments made through money service businesses.',
+                '**Spending limits.** A sensible monthly spending cap across all draws, or a limit the player sets. Players must be able to set a limit when they register or after their first entry, including a limit of zero.',
+                '**Suspension and closure.** Suspension for at least six months on request, with no entries or marketing in that time, and permanent account closure. A shorter pause, such as a week, is encouraged.',
+                '**Watching for harm.** Monitoring accounts from the start for signs of financial harm, distress or excessive play, and stepping in proportionately, which can mean stopping someone entering.',
+                '**Signposting.** Pointing players to support such as Citizens Advice, Samaritans and the National Debtline.',
+                '**Instant wins.** Free and paid routes equivalent, the free route explained clearly, and instant-win draws kept to a minority of an operator’s competitions at any time.',
+                '**Marketing.** Following the advertising codes, and never suggesting a draw is a way out of problems, a fix for money worries or an alternative to work.',
+            ]],
+            ['h' => 'Transparency', 'p' => [
+                'Part 2 is about telling players how things work:',
+            ], 'list' => [
+                '**Draw rules.** A clear summary of how each type of draw runs, stating that prizes are awarded by chance.',
+                '**Fair selection.** Winners chosen by an independent person, or under their supervision, unless the draw uses a verifiably random, auditable computer process or a certified drawing machine. Every entry, free or paid, has an equal chance, and the method is published.',
+                '**Odds.** Where possible, the likelihood of winning and how prizes are allocated, shown before entry. Maximum ticket numbers are one example.',
+                '**Free entry.** Shown clearly before purchase, by ordinary post or another route no more expensive or less convenient than paying, with enough time for entries to arrive.',
+                '**Prizes.** The advertised prize, or a reasonable cash alternative, awarded promptly. No reducing prizes, changing end dates or cancelling draws because of low sales.',
+                '**Charity.** If a draw supports a charity, a clear explanation of how much goes to it and how often, following the Code of Fundraising Practice.',
+            ], 'more' => 'free-entry-route-and-skill-questions'],
+            ['h' => 'Accountability', 'p' => [
+                'Part 3 asks operators to check their own compliance regularly and fix gaps quickly, make sure affiliates and draw-management partners follow the code (through contracts), share good practice with other operators, and publish their protection and transparency measures on their website.',
+                'That last point is easy to miss: the code expects you to show players what you do, not just do it. A page setting out your free entry route, limits, draw method and complaints process covers it, and gives payment providers and Meta something to check when they review you.',
+            ]],
+            ['h' => 'The code at a glance', 'table' => [
+                'caption' => 'Main commitments in the Voluntary Code',
+                'head' => ['Area', 'What the code asks', 'Clause'],
+                'rows' => [
+                    ['Age', '18+ only, reasonable age checks', '1.1'],
+                    ['Credit cards', '£250 per player per month; none on instant wins', '1.3'],
+                    ['Spending limits', 'Operator or player monthly limit, including zero', '1.4'],
+                    ['Suspension', 'At least six months on request, plus permanent closure', '1.5'],
+                    ['Instant wins', 'A minority of competitions; free route equivalent', '1.10'],
+                    ['Draws', 'Independent person, or verifiably random and auditable process', '2.2'],
+                    ['Odds', 'Shown before entry where possible', '2.3'],
+                    ['Free entry', 'Clear before purchase; no harder or dearer than paying', '2.4'],
+                    ['Prizes', 'Awarded promptly; never cut for low sales', '2.5'],
+                    ['Publishing', 'Your measures published on your website', '3.4'],
+                ],
+            ]],
+            ['h' => 'What the code doesn’t say', 'p' => [
+                'Some things people expect to find in the code aren’t there, and it’s worth knowing where the gaps are:',
+            ], 'list' => [
+                '**No fixed payout deadline.** Prizes must be awarded “promptly”, without a set number of days. Your terms should say how quickly you pay out, and you should stick to it.',
+                '**No minimum draw length.** It asks for an appropriate period between opening and closing, and time for postal entries to arrive, without a fixed minimum.',
+                '**No reporting schedule.** Operators monitor their own compliance and publish their measures, but the code doesn’t require regular reports to DCMS.',
+                '**No new regulator.** The Gambling Commission doesn’t enforce the code. The law on lotteries still applies to everyone, and the Advertising Standards Authority still enforces the advertising codes.',
+            ]],
+            ['h' => 'How do you sign up?', 'p' => [
+                'The code lists its signatories, and operators ask to join by emailing DCMS at prizedrawcode@dcms.gov.uk. Before you do, check you meet every commitment, because signing up says you do.',
+                'If you have a concern about how a signatory is following the code, the code says to raise it with that operator first, then with DCMS if there’s no trade body to take it to.',
+            ]],
+            ['h' => 'A checklist for your site', 'steps' => [
+                ['Free entry:', 'a postal route on every competition, shown on the competition page and in your terms before checkout.'],
+                ['Age:', 'a date of birth at sign-up and a reasonable check, with 18+ on every advert.'],
+                ['Payments:', 'credit cards blocked on instant wins and capped at £250 a month per player elsewhere.'],
+                ['Limits:', 'monthly spending limits, a short pause, six-month suspension and closure that players can choose.'],
+                ['Draws:', 'an auditable random process or an independent person, with the method published.'],
+                ['Odds:', 'the maximum number of tickets shown on every competition.'],
+                ['Prizes:', 'a policy for prompt payout and cash alternatives, and no changes for low sales.'],
+                ['Support:', 'a responsible-play page linking to support services, and a complaints process.'],
             ]],
             ['h' => 'How RaffleLabs handles it', 'p' => [
                 'Every RaffleLabs site is built around the code:',
@@ -266,49 +384,127 @@ return [
                 'Spending limits, cool-off periods and self-exclusion that players control in their account.',
                 'Draws by [Verity](/verity/), from a public random beacon that anyone can check.',
                 'Maximum ticket numbers shown on every competition.',
+            ], 'after' => [
+                'You still run the business: choosing prizes you can afford, answering complaints and watching for players who may be struggling. See all the [compliance features](/features/).',
             ]],
         ],
         'faqs' => [
             ['Is the Voluntary Code the law?', 'No. It’s a voluntary code agreed between the government and the industry. The law that applies is the Gambling Act 2005; the code sets out good practice on top.'],
             ['Do I have to sign the Voluntary Code?', 'No, but many payment providers and partners now expect operators to follow it, and it’s a clear signal to players.'],
             ['Can I take credit cards on a competition site?', 'Under the code, yes for main draws up to £250 per player per month, but not for instant-win draws. RaffleLabs checks the card type at checkout and applies both rules for you.'],
+            ['What happens if a signatory breaks the code?', 'The code relies on good faith. Concerns go to the operator first, then to a trade body or DCMS. Breaking it isn’t a crime in itself, but a competition that stops meeting the free draw conditions in the Gambling Act 2005 can become an illegal lottery, whatever code you’ve signed.'],
+            ['Does the code apply to skill-only competitions?', 'No. It covers draws decided by chance that have both a paid and a free entry route. Competitions decided only by skill, with no free route, are outside its scope, although many of its protections are still good practice.'],
+            ['Does the code set a minimum draw length?', 'No. It asks for an appropriate period between a draw opening and closing, and enough time for free entries to arrive, but sets no fixed minimum.'],
         ],
-        'related' => ['start-a-competition-website', 'competition-website-cost'],
+        'sources' => [
+            ['Voluntary Code of Good Practice for Prize Draw Operators', 'https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators', 'Department for Culture, Media and Sport'],
+            ['Free draws and prize competitions', 'https://www.gamblingcommission.gov.uk/public-and-players/guide/page/free-draws-and-prize-competitions', 'Gambling Commission'],
+            ['Gambling Act 2005, Schedule 2: Lotteries: payment to enter', 'https://www.legislation.gov.uk/ukpga/2005/19/schedule/2', 'legislation.gov.uk'],
+            ['Free entry routes (sales promotions advice)', 'https://www.asa.org.uk/Advice-Training-on-the-rules/Advice-Online-Database/Sales-Promotions-Free-entry-routes.aspx', 'Advertising Standards Authority'],
+        ],
+        'cta' => ['Want a site built around the code?', 'Book a free 30-minute demo and we’ll show you the free entry, limits and card checks in action.'],
+        'related' => ['start-a-competition-website', 'competition-website-cost', 'wordpress-vs-competition-platform'],
     ],
 
     'wordpress-vs-competition-platform' => [
-        'keywords' => ['primary' => 'wordpress competition website', 'secondary' => ['woocommerce competition plugin', 'woocommerce lottery plugin alternative']],
+        'keywords' => ['primary' => 'wordpress competition website', 'secondary' => ['woocommerce competition plugin', 'woocommerce lottery plugin alternative', 'competition plugin vs platform']],
         'title' => 'WordPress vs a Competition Platform: Which Is Right for You?',
         'h1' => 'WordPress vs a competition platform',
         'description' => 'WooCommerce competition plugins vs a hosted competition platform: costs, draw-night performance, security, compliance and when it’s time to move.',
         'published' => '2026-12-01',
-        'updated' => '2026-12-01',
+        'updated' => '2026-12-02',
         'answer' => 'WordPress with a WooCommerce competition plugin is cheap to start and endlessly customisable, but you look after hosting, updates, security and plugin conflicts yourself. A hosted competition platform costs a monthly fee but handles all of that, is built for draw-night traffic and comes with compliance features built in. Most operators move to a platform once they’re selling regularly.',
         'sections' => [
             ['h' => 'Why people start on WordPress', 'p' => [
-                'It’s familiar, there are plenty of themes, and plugins such as Competitions for WooCommerce add ticket sales, instant wins and draws to a WooCommerce shop. If you already know WordPress, you can be up and running quickly.',
+                'It’s familiar, there are plenty of themes, and plugins add ticket sales, instant wins and draws to a WooCommerce shop. If you already know WordPress, you can be up and running quickly, and you can change almost anything if you have the skills or a developer.',
+                'Competitions for WooCommerce, sold on the WooCommerce marketplace by WP Institut, is a well-known example. Its listing includes instant wins on chosen ticket numbers, optional questions before checkout, free entry instructions with postal entries added from the admin area, and automatic or external draws. A one-year licence is listed at $109.',
+                'This guide compares that route with a hosted competition platform. For the wider steps of launching, see [how to start a competition business](/guides/start-a-competition-website/).',
             ]],
-            ['h' => 'Where it gets hard', 'list' => [
-                '**Upkeep.** WordPress, WooCommerce, your theme and every plugin need updating, and updates can clash. Someone has to test them.',
-                '**Draw nights.** Shared hosting struggles when hundreds of players buy in the last minutes before a draw. Scaling it is your job.',
-                '**Timing.** Some competition plugins rely on scheduled tasks (cron jobs) to end competitions on time, which you need to set up and monitor.',
+            ['h' => 'What does a WordPress competition site really cost?', 'p' => [
+                'The plugin is the cheap part. To run a competition site on WordPress you also pay for:',
+            ], 'list' => [
+                '**Hosting sized for draw nights**, not the cheapest shared plan.',
+                '**A theme**, and often a page builder, with their own licences.',
+                '**Extra plugins** for security, backups, caching, email delivery and forms, some with yearly fees.',
+                '**Developer time** for setup, updates, fixes and anything the plugins don’t do.',
+                '**Payments**, which still need a specialist provider that accepts competitions, whatever your website runs on.',
+            ], 'after' => [
+                'None of these are unreasonable on their own, but they add up, and the time spent looking after them is time not spent on prizes and players. Our [cost guide](/guides/competition-website-cost/) compares platform fees at different order volumes.',
+            ]],
+            ['h' => 'Where WordPress gets hard', 'list' => [
+                '**Upkeep.** WordPress, WooCommerce, your theme and every plugin need updating, and updates can clash. Someone has to test them, ideally on a copy of the site first.',
+                '**Draw nights.** Many players buy in the final hours before a draw. Shared hosting can struggle under that load, and scaling it up is your job.',
+                '**Timing.** WordPress’s built-in scheduler (WP-Cron) only runs when someone loads a page, so a competition due to close at 9pm may not close until the next visit. The Competitions for WooCommerce developer strongly recommends setting up real cron jobs, which you configure and monitor on your server.',
                 '**Security.** A shop full of customer accounts is a target, so you need security updates, backups and monitoring.',
                 '**Compliance.** Free entry routes, spending limits and credit card rules depend on what your plugin supports, or what you build.',
             ]],
             ['h' => 'What a competition platform does differently', 'list' => [
                 'Hosting, updates, backups and security are handled for you.',
                 'It’s built for competitions, so draw nights, instant wins and site credit are what it does best.',
+                'Competitions close on time, because the platform runs its own scheduler rather than waiting for a visitor.',
                 'Compliance features come as standard and keep up with changes like the [Voluntary Code](/guides/prize-draw-voluntary-code/).',
                 'One monthly price and a fee per order, instead of hosting, licences and developer time.',
+            ], 'after' => [
+                'The trade-off is control. A platform decides how features work, and you can’t edit its code. Good platforms let you change your design, pages, emails and settings, and build new features on request.',
             ]],
-            ['h' => 'When to move', 'p' => [
-                'Move when your site’s upkeep takes more of your time than your competitions do, when a draw night has slowed your site down, or when you want features your plugin doesn’t have. See [moving from WordPress](/migrate/wordpress/) for how we switch your site, customers and domain.',
+            ['h' => 'Side by side', 'table' => [
+                'caption' => 'WordPress with a competition plugin compared with a hosted competition platform',
+                'head' => ['', 'WordPress + plugin', 'Competition platform'],
+                'rows' => [
+                    ['Start-up cost', 'Plugin and theme licences, plus setup time', 'Free to set up yourself, or a one-off build fee'],
+                    ['Monthly cost', 'Hosting and plugin renewals', 'Monthly fee plus a fee per order'],
+                    ['Updates and security', 'You or your developer', 'Handled for you'],
+                    ['Draw-night traffic', 'Depends on your hosting', 'Built for it'],
+                    ['Competitions closing on time', 'Needs a real cron job', 'Built in'],
+                    ['Voluntary Code features', 'Depends on the plugin and add-ons', 'Usually built in'],
+                    ['Customisation', 'Almost unlimited', 'Within what the platform offers'],
+                ],
+            ]],
+            ['h' => 'Can a WordPress plugin meet the Voluntary Code?', 'p' => [
+                'Some of it comes from the plugin, some from add-ons and some from how you run the site. Check each commitment against what you have:',
+            ], 'list' => [
+                '**Free entry.** Most competition plugins let you show free entry instructions and add postal entries by hand. Make sure postal entries go into the same draw, with the same chance, including instant wins.',
+                '**Credit cards.** The code caps credit card spending at £250 a month per player and bans credit cards on instant wins. That needs your checkout to know the card type and the player’s monthly total, which usually means custom work with your payment provider.',
+                '**Spending limits and suspension.** Player-set monthly limits, a six-month suspension and account closure need account features WooCommerce doesn’t have out of the box.',
+                '**Fair draws.** The code wants an independent person or a verifiably random, auditable process. A plugin’s random draw may be random, but players can’t check it unless it publishes how each draw was made.',
+                '**Publishing your measures.** That part is easy on any site: a page explaining what you do.',
+            ], 'after' => [
+                'Read the [Voluntary Code guide](/guides/prize-draw-voluntary-code/) for the full list, then ask your developer what each item would take.',
+            ]],
+            ['h' => 'Performance on draw night', 'p' => [
+                'A competition site’s busiest moments are predictable: just before a popular draw closes, and straight after a live draw when people come to check results and buy into the next one. Those spikes are exactly when a slow checkout costs the most.',
+                'On WordPress, every page view runs PHP and database queries unless it’s cached, and baskets and checkouts can’t be cached in the same way as other pages. To cope, you need hosting with headroom, page and object caching set up so they don’t break baskets, and someone to watch the site during big draws. A competition platform is built and sized for those spikes across all of its sites, so you don’t have to plan for them yourself.',
+            ]],
+            ['h' => 'Who should stay on WordPress?', 'p' => [
+                'WordPress can be the right choice if you, or someone on your team, is comfortable running it. That means updating it carefully, sizing hosting for your busiest night, setting up cron and backups, and building the compliance features your plugin lacks. Some large operators run excellent WordPress sites with a developer on hand.',
+                'It’s a poorer fit if you want to spend your time on prizes and marketing, if nobody owns the technical side, or if a slow draw night would cost you sales and trust.',
+                'A useful test: list everything that went wrong with your site in the last three months, and how long each took to fix. If the answer is “nothing” or “an hour”, WordPress is working for you. If it’s a list, and some of it happened on draw nights, it’s costing you more than the hosting bill shows.',
+            ]],
+            ['h' => 'When should you move?', 'p' => [
+                'Move when your site’s upkeep takes more of your time than your competitions do, when a draw night has slowed your site down, or when you want features your plugin doesn’t have.',
+                'Plan the move between draws, so no competition is open while you switch. You’ll want your customers to sign in with the same email address, any site credit carried over, and your domain pointed at the new site with redirects from your old competition pages.',
+            ], 'steps' => [
+                ['Export your customers.', 'Names, email addresses and marketing consent from WooCommerce, so players can sign in to the new site with the same email.'],
+                ['Carry over balances.', 'Any site credit or wallet balance each player holds, so nobody loses money they’ve already paid you.'],
+                ['Finish or pause competitions.', 'Run your last draws on the old site, or time the switch for a quiet day with nothing open.'],
+                ['Keep your winners.', 'Move your winners page and past results, because they’re what new players check first.'],
+                ['Redirect old pages.', 'Point your old competition and page addresses at their new equivalents, so links in posts and search results still work.'],
+                ['Switch the domain.', 'Point your domain at the new site and check payments, emails and postal entries before you announce it.'],
+            ], 'after' => [
+                'See [moving from WordPress](/migrate/wordpress/) for how we switch your site, customers and domain.',
             ]],
         ],
         'faqs' => [
             ['Can WordPress handle a big competition site?', 'Yes, with well-sized hosting, caching and careful upkeep, but that’s work you or a developer have to do and pay for.'],
             ['Can I move from WooCommerce without losing customers?', 'Yes. We import your WooCommerce customer list, so players sign in with the same email address.'],
+            ['Will I lose my Google rankings if I move?', 'Not if you redirect your old addresses to the new ones. Search engines follow permanent (301) redirects and move your rankings across over time. Keep your domain, redirect every competition and page that had traffic, and check for broken links after the switch.'],
+            ['Is a WooCommerce lottery plugin legal in the UK?', 'The plugin is just software. Whether your competitions are legal depends on how you run them: a genuine skill test or a proper free entry route. See [how to start a competition business](/guides/start-a-competition-website/).'],
         ],
-        'related' => ['competition-website-cost', 'start-a-competition-website'],
+        'sources' => [
+            ['Competitions for WooCommerce', 'https://woocommerce.com/products/competitions-for-woocommerce/', 'WooCommerce marketplace'],
+            ['Cron (Plugin Handbook)', 'https://developer.wordpress.org/plugins/cron/', 'WordPress.org'],
+        ],
+        'cta' => ['Thinking of leaving WordPress?', 'Book a free 30-minute demo and we’ll show you how we’d move your site, customers and domain.'],
+        'related' => ['competition-website-cost', 'start-a-competition-website', 'prize-draw-voluntary-code'],
     ],
 ];
