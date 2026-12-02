@@ -208,6 +208,7 @@ foreach ([config('platform.marketing_host'), 'www.'.config('platform.marketing_h
         Route::get('sitemap.xml', [MarketingController::class, 'sitemap'])->name('marketing.sitemap');
         Route::get('robots.txt', [MarketingController::class, 'robots'])->name('marketing.robots');
         Route::get('llms.txt', [MarketingController::class, 'llms'])->name('marketing.llms');
+        Route::get('guides/feed.xml', [MarketingController::class, 'guidesFeed'])->name('marketing.guides.feed');
         Route::post('enquiries', [MarketingController::class, 'enquire'])->middleware('throttle:10,1')->name('marketing.enquire');
         // The games demo: an unlisted page for sending to prospective clients (not in the menu or sitemap).
         Route::get('games', [MarketingController::class, 'games'])->name('marketing.games');

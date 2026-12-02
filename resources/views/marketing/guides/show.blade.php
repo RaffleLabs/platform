@@ -3,6 +3,7 @@
     $site = 'https://'.config('platform.marketing_host');
     $all = $content->guides();
     $author = $content->author($guide['author']);
+    $gl = new \App\Marketing\GlossaryLinker($content->glossary(), array_keys(array_filter($content->glossary(), fn ($t) => $t['guide'] === $slug)));
     $date = fn ($d) => \Illuminate\Support\Carbon::parse($d)->format('j F Y');
     $article = array_filter([
         '@type' => 'Article',
@@ -42,11 +43,11 @@
             <article class="prose guide">
                 @foreach ($guide['sections'] as $sec)
                     <h2 id="{{ $sec['id'] }}">{{ $sec['h'] }}</h2>
-                    @foreach ($sec['p'] ?? [] as $para)<p>{{ MC::inline($para) }}</p>@endforeach
+                    @foreach ($sec['p'] ?? [] as $para)<p>{{ $gl->link(MC::inline($para)) }}</p>@endforeach
                     @if (! empty($sec['steps']))
-                        <ol class="steps">@foreach ($sec['steps'] as [$st, $sd])<li><strong>{{ $st }}</strong> {{ MC::inline($sd) }}</li>@endforeach</ol>
+                        <ol class="steps">@foreach ($sec['steps'] as [$st, $sd])<li><strong>{{ $st }}</strong> {{ $gl->link(MC::inline($sd)) }}</li>@endforeach</ol>
                     @endif
-                    @if (! empty($sec['list']))<ul>@foreach ($sec['list'] as $li)<li>{{ MC::inline($li) }}</li>@endforeach</ul>@endif
+                    @if (! empty($sec['list']))<ul>@foreach ($sec['list'] as $li)<li>{{ $gl->link(MC::inline($li)) }}</li>@endforeach</ul>@endif
                     @if (($sec['table'] ?? null) === 'fees')
                         <div style="margin-top:16px"><x-mk.fee-table caption="Monthly platform fees by number of orders" /></div>
                     @elseif (is_array($sec['table'] ?? null))
@@ -66,7 +67,7 @@
                             @if (! empty($sec['image']['caption']))<figcaption>{{ $sec['image']['caption'] }}</figcaption>@endif
                         </figure>
                     @endif
-                    @foreach ($sec['after'] ?? [] as $para)<p>{{ MC::inline($para) }}</p>@endforeach
+                    @foreach ($sec['after'] ?? [] as $para)<p>{{ $gl->link(MC::inline($para)) }}</p>@endforeach
                     @if (! empty($sec['more']['url']))<p class="more"><strong>Full guide:</strong> <a href="{{ $sec['more']['url'] }}">{{ $sec['more']['title'] }}</a></p>@endif
                 @endforeach
             </article>

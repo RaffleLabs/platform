@@ -66,6 +66,15 @@ class MarketingContent
         return $slug === null ? $all : ($all[$slug] ?? null);
     }
 
+    /** The glossary (resources/content/glossary.php), alphabetical by term. */
+    public function glossary(): array
+    {
+        $terms = require resource_path('content/glossary.php');
+        uasort($terms, fn ($a, $b) => strcasecmp($a['term'], $b['term']));
+
+        return $terms;
+    }
+
     /** An author from marketing.php → authors (name, role, one-line bio, profile links). */
     public function author(?string $key): ?array
     {

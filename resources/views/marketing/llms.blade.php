@@ -37,6 +37,12 @@ RaffleLabs is a trading name of {{ $c['legal_name'] }} (company no. {{ $c['compa
 - [{{ $g['h1'] }}]({{ $site }}/guides/{{ $slug }}/): {{ \App\Marketing\MarketingContent::plain($g['answer']) }}
 @endforeach
 
+## Tools and reference
+- [Ticket price and break-even calculator]({{ $site }}/tools/ticket-price-calculator/): income, fees, profit and the tickets needed to break even for one competition.
+- [Competition odds calculator]({{ $site }}/tools/odds-calculator/): the chance of winning a main draw or an instant win.
+- [Prize competition glossary]({{ $site }}/glossary/): {{ count($content->glossary()) }} terms defined, from free draws and lotteries to the Voluntary Code.
+- [Guides RSS feed]({{ $site }}/guides/feed.xml)
+
 ## Contact
 - [Book a live demo]({{ $site }}/book-a-demo/)
 - [Contact]({{ $site }}/contact/)

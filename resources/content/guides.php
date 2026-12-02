@@ -82,7 +82,7 @@ return [
                 ['Every month:', 'the platform’s monthly fee, its per-order fee on paid orders, card processing on every payment, and the prizes for that month’s competitions.'],
                 ['As you grow:', 'a legal opinion and Meta approval to advertise, an advertising budget, and perhaps a bespoke design.'],
             ], 'after' => [
-                'Use the fee table above to find the monthly platform cost at the number of orders you expect, then add your card fees and prizes.',
+                'Use the fee table above to find the monthly platform cost at the number of orders you expect, then add your card fees and prizes. The [ticket price calculator](/tools/ticket-price-calculator/) works out the break-even point for each competition.',
             ]],
             ['h' => 'How to keep costs down', 'list' => [
                 'Start on a platform rather than a bespoke build, and invest in design once you’re selling.',
@@ -682,6 +682,7 @@ return [
                 ],
             ], 'after' => [
                 'The pattern matters more than the numbers: a competition that sells out is comfortably profitable, one that sells half its tickets loses money once fees and marketing are added, and the prize cost doesn’t shrink. That’s why the most important skill in this business is choosing prizes and ticket numbers that will sell out.',
+                'To try your own numbers, use the [ticket price and break-even calculator](/tools/ticket-price-calculator/).',
             ]],
             ['h' => 'Costs people forget', 'list' => [
                 '**Delivering prizes.** Couriers, insurance in transit, and sometimes driving a car to the winner.',

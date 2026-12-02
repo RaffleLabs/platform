@@ -26,7 +26,8 @@ class MarketingController extends Controller
         '/funding/' => 'funding', '/influencers/' => 'influencers', '/contact/' => 'contact', '/book-a-demo/' => 'book-a-demo',
         '/privacy-policy/' => 'legal.privacy', '/terms-of-use/' => 'legal.terms',
         '/complaints-policy/' => 'legal.complaints', '/platform/' => 'platform', '/verity/' => 'verity',
-        '/compare/' => 'compare', '/guides/' => 'guides.index',
+        '/compare/' => 'compare', '/guides/' => 'guides.index', '/glossary/' => 'glossary', '/tools/' => 'tools.index',
+        '/tools/ticket-price-calculator/' => 'tools.ticket-price', '/tools/odds-calculator/' => 'tools.odds',
     ];
 
     public function __construct(private MarketingContent $content) {}
@@ -129,6 +130,15 @@ class MarketingController extends Controller
         }
 
         return response($body."Sitemap: {$host}/sitemap.xml\n", 200, ['Content-Type' => 'text/plain']);
+    }
+
+    /** RSS 2.0 feed of the guides, newest first (/guides/feed.xml). */
+    public function guidesFeed(): Response
+    {
+        $guides = collect($this->content->guides())->sortByDesc(fn ($g) => $g['published'].' '.$g['updated']);
+        $xml = view('marketing.guides.feed', ['guides' => $guides, 'base' => 'https://'.config('platform.marketing_host')])->render();
+
+        return response($xml, 200, ['Content-Type' => 'application/rss+xml; charset=utf-8']);
     }
 
     public function llms(): Response
