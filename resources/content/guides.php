@@ -615,4 +615,130 @@ return [
         'related' => ['start-a-competition-website', 'prize-draw-voluntary-code', 'competition-website-cost'],
     ],
 
+    'cost-to-start-a-competition-business' => [
+        'keywords' => ['primary' => 'cost to start a competition business', 'secondary' => ['do competition sites make money', 'is a raffle business profitable', 'competition business start up costs uk']],
+        'title' => 'What It Costs to Start a Competition Business (and Does It Pay?)',
+        'h1' => 'How much does it cost to start a competition business, and do they make money?',
+        'description' => 'The real start-up and running costs of a UK prize competition business, how money flows from ticket to profit, and what decides whether a competition site makes money.',
+        'published' => '2026-12-02',
+        'updated' => '2026-12-02',
+        'answer' => 'Starting a UK competition business can cost around £1,000 in fixed costs before prizes if you build your own site on a platform: £100 to form a company, £52 for the ICO fee and roughly £700 + VAT for solicitor-drafted terms. Your prizes are the biggest cost. Competition sites can make money, but only when tickets reliably sell out at a price above the prize cost plus card, platform and marketing costs, and there are no official figures on how many do.',
+        'sections' => [
+            ['h' => 'The short version', 'p' => [
+                'A competition business has low fixed costs and high variable ones. The website and paperwork are cheap compared with the prizes, which you give away whether or not your tickets sell. That makes it easy to start and easy to lose money in, unless you plan every competition around what your audience will actually buy.',
+                'This guide adds up both sides. For the step-by-step launch, see [how to start a competition business](/guides/start-a-competition-website/); for platform prices in detail, see [what a competition website costs](/guides/competition-website-cost/).',
+            ]],
+            ['h' => 'What does it cost to start?', 'p' => [
+                'These are the one-off and first-year costs every UK competition business meets, at published and statutory prices:',
+            ], 'table' => [
+                'caption' => 'One-off and first-year costs',
+                'head' => ['Cost', 'Amount', 'Source'],
+                'rows' => [
+                    ['Register a limited company', '£100 online', 'Companies House, from 1 February 2026'],
+                    ['Confirmation statement', '£50 a year', 'Companies House'],
+                    ['Data protection fee', '£52 a year (£47 by Direct Debit)', 'ICO, tier 1'],
+                    ['Terms and conditions', 'Around £700 + VAT', 'RaffleX’s published estimate'],
+                    ['Legal opinion for Meta advertising', 'From £1,195', 'Nera Marketing’s published price'],
+                    ['Website on RaffleLabs', 'Free to set up yourself, or {we_build} for us to build it', 'RaffleLabs pricing'],
+                    ['Payment provider setup', 'Varies; ask for a quote', 'Your provider'],
+                ],
+            ], 'after' => [
+                'Add those up and the paperwork and a self-built site come to roughly £1,000 before prizes, or more if you want Meta approval straight away or a done-for-you build. Accountancy, insurance, branding and photography are extra, and worth budgeting for.',
+            ]],
+            ['h' => 'What does it cost to run each month?', 'list' => [
+                '**Platform fees:** on RaffleLabs, {monthly} a month plus {per_order} per paid order. Other platforms charge roughly £80 to £240 a month plus 6p to 24p per order, including VAT.',
+                '**Card processing:** charged by your payment provider on every payment.',
+                '**Prizes:** bought, delivered or paid as cash alternatives.',
+                '**Marketing:** ads once Meta approves you, plus giveaways, influencers and content.',
+                '**Your time:** running live draws, answering messages, buying and posting prizes.',
+            ], 'more' => 'payment-gateways-for-competition-websites'],
+            ['h' => 'How much should you budget for prizes?', 'p' => [
+                'Prizes are where most of your money goes and where the risk sits. The government’s [Voluntary Code](/guides/prize-draw-voluntary-code/) says operators shouldn’t reduce a prize, move the end date or cancel a draw because sales are low. So every competition you list is a promise to spend the prize cost, even if few tickets sell.',
+                'A sensible rule is to have the cash for every prize you’ve advertised before you advertise it, rather than relying on ticket sales to fund it. Start with smaller prizes that sell out quickly, and grow prize values only as your audience grows.',
+            ]],
+            ['h' => 'Do competition sites make money?', 'p' => [
+                'Some do and some don’t. There are no official figures on how profitable competition sites are, so be wary of anyone quoting typical margins. What is published is how big the market is and how people play.',
+                'Research commissioned by DCMS in 2023 put the prize draw market at about £1.3 billion a year, with 7.4 million adults taking part and more than 400 operators. A Gambling Commission report published in January 2026 found that:',
+            ], 'list' => [
+                '8% of people surveyed had spent money on an online draw or competition in the previous four weeks, with men and women equally likely to take part;',
+                'people aged 45 to 54 took part most (11%) and 18 to 24-year-olds least of anyone under 65 (5%);',
+                'in open banking data, players made about 9 payments a year to a provider, spending an average of £75.38 a year with it;',
+                'players visited competition sites about 3.4 times a month on average.',
+            ], 'after' => [
+                'So the market is large, but each player spends modest amounts with each operator, and there are hundreds of operators. Profit comes from building a loyal audience that comes back, not from one big competition.',
+            ]],
+            ['h' => 'How the money flows', 'p' => [
+                'Every competition works the same way. Your income is tickets sold times ticket price. From that you pay the prize, card processing on each payment, your platform’s per-order fee and whatever you spent marketing that competition. What’s left contributes to your monthly costs: platform fee, accountancy, your time.',
+                'An example, using round numbers and leaving out fees and marketing:',
+            ], 'table' => [
+                'caption' => 'One competition: a £2,000 prize with 4,000 tickets at 99p',
+                'head' => ['Tickets sold', 'Ticket income', 'Prize cost', 'Left before fees and marketing'],
+                'rows' => [
+                    ['4,000 (sold out)', '£3,960', '£2,000', '£1,960'],
+                    ['3,000 (75%)', '£2,970', '£2,000', '£970'],
+                    ['2,000 (50%)', '£1,980', '£2,000', '−£20'],
+                    ['1,000 (25%)', '£990', '£2,000', '−£1,010'],
+                ],
+            ], 'after' => [
+                'The pattern matters more than the numbers: a competition that sells out is comfortably profitable, one that sells half its tickets loses money once fees and marketing are added, and the prize cost doesn’t shrink. That’s why the most important skill in this business is choosing prizes and ticket numbers that will sell out.',
+            ]],
+            ['h' => 'Costs people forget', 'list' => [
+                '**Delivering prizes.** Couriers, insurance in transit, and sometimes driving a car to the winner.',
+                '**Cash alternatives.** If a winner takes cash instead, you pay it promptly, even if you’ve already bought the prize.',
+                '**Live draw kit.** A decent phone, lighting and a reliable connection for draws people can watch.',
+                '**Refunds and chargebacks.** Some payments come back, and providers may charge a fee for each dispute.',
+                '**Accountancy.** Ticket income, prize costs and VAT need tracking properly from the first sale.',
+                '**Your own time.** Live draws happen in the evenings and weekends, when your audience is free.',
+            ]],
+            ['h' => 'Cash flow: the part that catches people out', 'p' => [
+                'Ticket money comes in over the life of a competition, but you often have to buy the prize before the draw, and your payment provider may hold back part of your takings as a reserve, especially while you’re new. Card payments also take a few days to reach your bank.',
+                'So you can be profitable on paper and still short of cash. Keep a buffer at least as big as your most expensive live prize, avoid running several big competitions at once until you know your sales, and ask your payment provider early how and when it pays out and whether it holds a reserve.',
+            ]],
+            ['h' => 'Why some competition sites lose money', 'list' => [
+                '**Prizes too big for the audience.** A £20,000 car with 40,000 tickets needs a large, loyal audience to sell out.',
+                '**Paying for every sale with ads.** If each ticket costs more to sell than it earns after the prize, more ads mean bigger losses.',
+                '**Too many competitions at once.** Splitting a small audience across many draws leaves them all half-sold.',
+                '**Slow trust.** New sites with no winners page and no live draws struggle to convince people the prizes are real.',
+                '**Payments on hold.** A payment provider that pauses payouts while it reviews you can leave you short of cash to buy prizes.',
+            ]],
+            ['h' => 'How to improve your chances of making money', 'steps' => [
+                ['Start small.', 'Run competitions that will sell out in days, not weeks, and build a winners page.'],
+                ['Grow an audience you own.', 'Email lists, WhatsApp or Facebook groups, and followers who come back without you paying for ads.'],
+                ['Use site credit.', 'Give credit as smaller prizes and referral rewards, so value goes back into your own competitions.'],
+                ['Add instant wins carefully.', 'They lift sales, but the Voluntary Code asks you to keep instant-win draws a minority of your competitions.'],
+                ['Track every competition.', 'Know your sell-through rate, cost per sale and what’s left after the prize, and repeat what works.'],
+                ['Advertise once it already sells.', 'Paid ads amplify a competition people already want; they rarely rescue one they don’t.'],
+            ], 'more' => 'marketing-a-competition-site'],
+            ['h' => 'Three ways to start, and what each costs', 'table' => [
+                'caption' => 'Start-up budgets compared',
+                'head' => ['', 'Lean', 'Done for you', 'Bespoke'],
+                'rows' => [
+                    ['Website', 'Free to set up yourself', '{we_build}', '{bespoke_design}'],
+                    ['Company, ICO and terms', 'About £1,000', 'About £1,000', 'About £1,000'],
+                    ['Meta approval', 'Later, once selling', 'Included in our builds', 'Included in our builds'],
+                    ['Monthly platform fee', '{monthly} + {per_order} per order', '{monthly} + {per_order} per order', '{monthly} + {per_order} per order'],
+                    ['First prizes', 'Small, quick sell-outs', 'Your choice', 'Your choice'],
+                ],
+            ], 'after' => [
+                'Lean suits a first-time operator testing the market. Done for you suits someone with an audience ready to sell to, such as an influencer. Bespoke suits an operator who’s already selling and wants a site nobody else has. See [pricing](/pricing/) for everything included.',
+            ]],
+        ],
+        'faqs' => [
+            ['Can I start a competition business with no money?', 'Not realistically. The website can be free to set up, but you need a company, terms and, above all, the cash for your first prizes before you sell a ticket.'],
+            ['How long until a competition site makes a profit?', 'There’s no typical figure. It depends on how quickly you build an audience that buys regularly. Sites that start with an existing following get there faster.'],
+            ['What ticket price should I charge?', 'Work back from the prize. Decide how many tickets your audience can realistically buy before the draw, then set a price where selling them all covers the prize, fees and marketing with something left over. Low prices with more tickets sell more easily but need a bigger audience.'],
+            ['Is it better to give cash prizes or physical prizes?', 'Many sites offer both. Physical prizes such as cars and tech photograph well and sell tickets; cash alternatives keep winners happy. The Voluntary Code says winners should get the advertised prize or a reasonable cash alternative.'],
+        ],
+        'sources' => [
+            ['Understanding the consumer landscape in free draws and prize competitions', 'https://www.gamblingcommission.gov.uk/report/understanding-the-consumer-landscape-in-free-draws-and-prize-competitions', 'Gambling Commission'],
+            ['Voluntary Code of Good Practice for Prize Draw Operators', 'https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators', 'Department for Culture, Media and Sport'],
+            ['Companies House fees', 'https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees', 'Companies House'],
+            ['Data protection fee', 'https://ico.org.uk/for-organisations/data-protection-fee/', 'Information Commissioner’s Office'],
+            ['RaffleX pricing', 'https://rafflex.io/', 'RaffleX'],
+            ['Nera Marketing', 'https://neramarketing.co.uk/', 'Nera Marketing'],
+        ],
+        'cta' => ['Want to start lean?', 'Set up your site free on RaffleLabs, or book a demo and we’ll talk through your first competitions.'],
+        'related' => ['start-a-competition-website', 'competition-website-cost', 'licence-for-prize-competitions'],
+    ],
+
 ];
