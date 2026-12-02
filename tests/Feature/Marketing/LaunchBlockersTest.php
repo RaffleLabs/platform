@@ -36,7 +36,7 @@ class LaunchBlockersTest extends TestCase
         $html = $this->browse('/')->getContent();
         $this->assertStringNotContainsString('rlAnalytics', $html);
         $this->assertStringNotContainsString('data-cookie-panel', $html);
-        $this->assertStringContainsString('<a href="/privacy-policy/#cookies" >Cookie Settings</a>', $html);
+        $this->assertStringContainsString('<a href="/privacy-policy/#cookies" >Cookie settings</a>', $html);
         $this->browse('/privacy-policy/')->assertSee('We don’t use advertising or analytics cookies', false);
 
         config(['platform.analytics.provider' => 'plausible']); // a provider but no domain is still off
@@ -50,7 +50,7 @@ class LaunchBlockersTest extends TestCase
         $html = $this->browse('/')->getContent();
         $this->assertStringContainsString('window.rlAnalytics={"provider":"plausible","consent":"optin","domain":"rafflelabs.co.uk","script":"https://plausible.io/js/script.js"}', $html);
         $this->assertStringContainsString('data-cookie-panel', $html);
-        $this->assertMatchesRegularExpression('#href="/privacy-policy/\#cookies"\s+data-cookie-settings\s*>Cookie Settings#', $html);
+        $this->assertMatchesRegularExpression('#href="/privacy-policy/\#cookies"\s+data-cookie-settings\s*>Cookie settings#', $html);
         $this->assertStringContainsString('Allow statistics', $html);
         $this->browse('/privacy-policy/')->assertSee('We use Plausible Analytics', false)->assertSee('only collected if you choose “Allow statistics”', false);
 

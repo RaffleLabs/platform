@@ -694,41 +694,126 @@ textarea.input {
     left: -9999px;
 }
 
-/* Footer */
+/* Footer: brand and CTA, four short link groups (collapsible on phones), then legal links and company details. */
 .foot {
     border-top: 1px solid rgba(255, 255, 255, 0.06);
-    margin-top: 96px;
+    margin-top: 72px;
     font-size: 14px;
 }
-.foot-cols {
+.foot-top {
     display: grid;
-    gap: 32px;
-    padding: 48px 0;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 28px;
+    padding: 40px 0 24px;
+}
+.foot-brand p {
+    margin-top: 12px;
+    max-width: 320px;
+    font-size: 14px;
+}
+.foot-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+.foot-cta .btn {
+    padding: 9px 14px;
+    font-size: 13px;
 }
 .foot-cols h2 {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    margin-bottom: 12px;
+    color: #ededef;
+}
+.foot-cols h2 button {
+    all: unset;
+    cursor: default;
+}
+.foot-cols ul {
+    margin-top: 10px;
 }
 .foot-cols li + li {
-    margin-top: 8px;
+    margin-top: 7px;
 }
-.foot-cols a {
+.foot-cols a,
+.foot-legal a {
     color: #8b8f98;
 }
-.foot-cols a:hover {
+.foot-cols a:hover,
+.foot-legal a:hover {
     color: #ededef;
+}
+@media (min-width: 900px) {
+    .foot-top {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+        gap: 48px;
+        padding: 56px 0 32px;
+    }
+    .foot-cols {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+    }
+}
+/* Phones: each group is a row you tap to open, so the footer is short until someone wants a link. */
+@media (max-width: 899px) {
+    .js .foot-cols .fcol {
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .js .foot-cols .fcol:last-child {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .js .foot-cols h2 button {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        min-height: 48px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+    .js .foot-cols h2 button::after {
+        content: '+';
+        font-size: 20px;
+        font-weight: 400;
+        color: #8b8f98;
+    }
+    .js .foot-cols .fcol.open h2 button::after {
+        content: '−';
+    }
+    .js .foot-cols ul {
+        display: none;
+        margin: 0 0 16px;
+    }
+    .js .foot-cols .fcol.open ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 16px;
+    }
+    .js .foot-cols .fcol.open li + li {
+        margin-top: 0;
+    }
+    .foot-cols h2 button:focus-visible {
+        outline: 2px solid #b4f03c;
+        outline-offset: 2px;
+    }
 }
 .foot-base {
     border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 20px 0 32px;
+    padding: 18px 0 28px;
     font-size: 12px;
     color: #80848d;
+}
+.foot-legal {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 24px;
-    justify-content: space-between;
+    gap: 6px 18px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+.foot-base p {
+    max-width: 760px;
+    line-height: 1.5;
 }
 .shot {
     aspect-ratio: 16 / 10;
@@ -2422,7 +2507,8 @@ a.cd:hover .link {
     .bk-main {
         padding: 22px 16px;
     }
-    .bk-cover {
+    .bk-cover,
+    .bk-cover-h {
         display: none;
     }
     .bk-cal-wrap {
@@ -2712,4 +2798,155 @@ a.cd:hover .link {
 }
 .calc-kv dd {
     font-variant-numeric: tabular-nums;
+}
+
+/* Testimonials: no browser quote indent; long quotes clamp with "Read more" (marketing.ts). */
+.tq blockquote {
+    margin: 0;
+}
+.js .tq blockquote:not(.open) p {
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.tq-more {
+    all: unset;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-top: -6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #b4f03c;
+}
+.tq-more:focus-visible {
+    outline: 2px solid #b4f03c;
+    outline-offset: 2px;
+}
+
+/*
+ * Phones first. Sections sit closer together, cards are tighter, and long sets of cards (services, games,
+ * features, testimonials) become a row you swipe through instead of a tall stack. `.rail` marks those rows.
+ */
+@media (max-width: 699px) {
+    section.s {
+        padding-top: 56px;
+    }
+    .sh {
+        margin-bottom: 22px;
+    }
+    .sh h2 {
+        font-size: clamp(26px, 7.4vw, 32px);
+    }
+    .sh p {
+        font-size: 15px;
+    }
+    .pad {
+        padding: 20px;
+    }
+    .page-hero p.lead {
+        font-size: 16px;
+    }
+    .foot {
+        margin-top: 56px;
+    }
+    .rail,
+    :is(.g3, .g4):not(.pkgs, .steps-row, .no-rail):has(> :nth-child(4)),
+    .tq-grid:not(.tq-one) {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 20px;
+        margin-inline: -20px;
+        padding: 4px 20px 14px;
+        columns: auto;
+        scrollbar-width: none;
+    }
+    :is(.g3, .g4):has(> :nth-child(4))::-webkit-scrollbar,
+    .rail::-webkit-scrollbar,
+    .tq-grid::-webkit-scrollbar {
+        display: none;
+    }
+    .rail > *,
+    :is(.g3, .g4):not(.pkgs, .steps-row, .no-rail):has(> :nth-child(4)) > *,
+    .tq-grid:not(.tq-one) > .tq {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
+        margin: 0;
+    }
+    .rail > a.cd:hover,
+    .rail > .cd.tile:hover {
+        transform: none;
+    }
+    /* Packages stay stacked (people compare them) but tighter. */
+    .pkg {
+        padding: 22px 20px;
+        gap: 14px;
+    }
+    .price {
+        font-size: 34px;
+    }
+    .pkg ul li + li {
+        margin-top: 6px;
+    }
+    /* Numbered steps read as a compact list. */
+    .steps-row > .tile {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        column-gap: 12px;
+        align-items: start;
+    }
+    .steps-row > .tile .num {
+        grid-row: span 2;
+        font-size: 26px;
+        line-height: 1.1;
+    }
+    .steps-row > .tile h3 {
+        margin-top: 0;
+    }
+    .tbl {
+        font-size: 13px;
+    }
+    .tbl th,
+    .tbl td {
+        padding: 10px 12px;
+    }
+}
+
+.pkgs {
+    display: grid;
+    gap: 18px;
+    align-items: start;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+@media (max-width: 699px) {
+    .pkgs.pkg-rail {
+        display: flex;
+        align-items: stretch;
+        padding-top: 18px;
+    }
+    .pkg-rail > .pkg {
+        flex-basis: 86%;
+    }
+}
+.bolt-t {
+    font-size: 15px;
+    font-weight: 600;
+}
+@media (max-width: 699px) {
+    .bolt {
+        padding: 11px 0;
+        font-size: 14px;
+    }
+    .bolt-t {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 699px) {
+    .shot:not(.shot-img) {
+        aspect-ratio: 16 / 7;
+        font-size: 18px;
+    }
 }

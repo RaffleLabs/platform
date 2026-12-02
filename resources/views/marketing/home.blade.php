@@ -50,7 +50,7 @@
     <section class="s">
         <div class="w">
             <div class="sh"><span class="pill">Services</span><h2 class="d">Our prize competition solutions</h2><p class="mu">Everything you need to launch, take payments, advertise and grow.</p></div>
-            <div class="g4">
+            <div class="g4 rail">
                 @foreach ([
                     ['Web Design & Development', 'Branded competition websites: a proven template package or a fully bespoke build.', '/features/'],
                     ['Payment Processing & Gateways', 'Merchant accounts and checkout set up for prize competitions, with next-day payouts.', '/payment-gateway/'],
@@ -67,7 +67,7 @@
     <section class="s" id="packages">
         <div class="w">
             <div class="sh"><span class="pill">Pricing</span><h2 class="d">One price, four ways to get started</h2><p class="mu">Every site is {{ $content->plan()['monthly_price'] ?? '' }} a month plus {{ $content->plan()['per_order_fee'] ?? '' }} per paid order. Choose how you’d like it set up.</p></div>
-            <x-mk.packages :packages="$packages" />
+            <x-mk.packages :packages="$packages" :rail="true" />
             <p class="su" style="text-align:center;margin-top:18px;font-size:14px">Optional extras available on every site. <a class="link" href="/pricing/#bolt-ons">See extras</a></p>
         </div>
     </section>
@@ -84,7 +84,7 @@
     <section class="s">
         <div class="w">
             <div class="sh"><span class="pill">Mini games</span><h2 class="d">Make every instant win a game</h2><p class="mu">Eight ways to reveal an instant win, styled to your brand and built for mobile.</p></div>
-            <div class="g4">@foreach (array_slice($content->get('games'), 1, 4) as [$id, $name, $desc])<a href="/mini-games/#{{ $id }}" class="cd pad tile"><x-mk.game :id="$id" ratio="16/9" /><h3>{{ $name }}</h3><p class="mu">{{ $desc }}</p></a>@endforeach</div>
+            <div class="g4 rail">@foreach (array_slice($content->get('games'), 1, 4) as [$id, $name, $desc])<a href="/mini-games/#{{ $id }}" class="cd pad tile"><x-mk.game :id="$id" ratio="16/9" /><h3>{{ $name }}</h3><p class="mu">{{ $desc }}</p></a>@endforeach</div>
             <p style="text-align:center;margin-top:18px"><a href="/mini-games/" class="link">See all 8 games →</a></p>
         </div>
     </section>
@@ -92,21 +92,21 @@
     <section class="s">
         <div class="w">
             <div class="sh"><span class="pill">Features</span><h2 class="d">Our raffle website builds</h2></div>
-            <div class="g4">@foreach ($content->get('features') as [$id, $t, $d])<a href="/features/#{{ $id }}" class="cd pad tile"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p></a>@endforeach</div>
+            <div class="g4 rail">@foreach ($content->get('features') as [$id, $t, $d])<a href="/features/#{{ $id }}" class="cd pad tile"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p></a>@endforeach</div>
         </div>
     </section>
 
     <section class="s">
         <div class="w g2">
-            <div class="cd pad"><span class="pill">For influencers</span><h2 class="d" style="font-size:26px;margin-top:12px">Turn your following into a competition business</h2><p class="mu" style="margin-top:8px">A managed competition site with custom mini games, built around your audience. Callum Abroad’s site was live within a week, and his first competition sold out.</p><p style="margin-top:14px"><a class="link" href="/influencers/">Competition websites for influencers →</a></p></div>
-            <div class="cd pad"><span class="pill">Startups or migrations</span><h2 class="d" style="font-size:26px;margin-top:12px">Launching, or moving from another platform?</h2><p class="mu" style="margin-top:8px">We help new competition businesses launch from scratch and move existing ones across, planned around your draws, customers and data.</p><p style="margin-top:14px"><a class="link" href="/migrate/">See how moving to RaffleLabs works →</a></p></div>
+            <div class="cd pad"><span class="pill">For influencers</span><h2 class="d" style="font-size:clamp(22px,6vw,26px);margin-top:12px">Turn your following into a competition business</h2><p class="mu" style="margin-top:8px">A managed competition site with custom mini games, built around your audience. Callum Abroad’s site was live within a week, and his first competition sold out.</p><p style="margin-top:14px"><a class="link" href="/influencers/">Competition websites for influencers →</a></p></div>
+            <div class="cd pad"><span class="pill">Startups or migrations</span><h2 class="d" style="font-size:clamp(22px,6vw,26px);margin-top:12px">Launching, or moving from another platform?</h2><p class="mu" style="margin-top:8px">We help new competition businesses launch from scratch and move existing ones across, planned around your draws, customers and data.</p><p style="margin-top:14px"><a class="link" href="/migrate/">See how moving to RaffleLabs works →</a></p></div>
         </div>
     </section>
 
     <section class="s">
         <div class="w">
             <div class="sh"><span class="pill">How it works</span><h2 class="d">From first contact to live in four steps</h2></div>
-            <div class="g4">@foreach ($content->get('steps') as $i => [$t, $d])<div class="cd pad tile"><span class="num d">0{{ $i + 1 }}</span><h3>{{ $t }}</h3><p class="mu">{{ $d }}</p></div>@endforeach</div>
+            <div class="g4 steps-row">@foreach ($content->get('steps') as $i => [$t, $d])<div class="cd pad tile"><span class="num d">0{{ $i + 1 }}</span><h3>{{ $t }}</h3><p class="mu">{{ $d }}</p></div>@endforeach</div>
         </div>
     </section>
 

@@ -152,35 +152,35 @@
 
 <footer class="foot">
     <div class="w">
-        <div class="foot-cols">
-            <div style="grid-column:span 1">
+        <div class="foot-top">
+            <div class="foot-brand">
                 <a href="/" class="logo" aria-label="RaffleLabs home"><img src="/images/rafflelabs-logo-white.svg" alt="RaffleLabs" width="120" height="22"></a>
-                <p class="mu" style="margin-top:12px;max-width:280px">{{ $company['definition'] }}</p>
+                <p class="mu">{{ $company['definition'] }}</p>
+                <div class="foot-cta"><a href="/book-a-demo/" class="btn btn-lime">Book a demo</a><a href="mailto:{{ $company['email'] }}" class="btn">{{ $company['email'] }}</a></div>
             </div>
-            <div><h2>Services</h2><ul>
-                <li><a href="/pricing/">Pricing</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/platform/">Pay-monthly platform</a></li>
-                <li><a href="/payment-gateway/">Payment Gateway</a></li><li><a href="/licensing/">RMG Licensing</a></li><li><a href="/funding/">Funding</a></li>
-                <li><a href="/influencers/">For Influencers</a></li><li><a href="/features/#hosting-support">Hosting &amp; Support</a></li>
-            </ul></div>
-            <div><h2>Development Features</h2><ul>
-                <li><a href="/features/#instant-wins">Instant Wins</a></li><li><a href="/mini-games/">Mini Games</a></li><li><a href="/features/#site-credit">Player Wallets &amp; Site Credit</a></li>
-                <li><a href="/features/#payments">Secure Payment Gateway</a></li><li><a href="/features/#analytics">Built-in Analytics</a></li><li><a href="/features/#play-safe">Play-Safe Limits</a></li><li><a href="/verity/">Verifiable Draws</a></li>
-            </ul></div>
-            <div><h2>Migrate to RaffleLabs</h2><ul>
-                <li><a href="/migrate/">How migration works</a></li><li><a href="/migrate/rafflex/">From RaffleX</a></li><li><a href="/migrate/compengine/">From CompEngine</a></li>
-                <li><a href="/migrate/wordpress/">From WordPress</a></li><li><a href="/migrate/nera-marketing/">From Nera Marketing</a></li><li><a href="/migrate/zap/">From Zap</a></li><li><a href="/compare/">Compare platforms</a></li>
-            </ul></div>
-            <div><h2>Guides</h2><ul>
-                <li><a href="/guides/start-a-competition-website/">Start a competition business</a></li><li><a href="/guides/licence-for-prize-competitions/">Do you need a licence?</a></li><li><a href="/guides/free-entry-route-and-skill-questions/">Free entry rules</a></li><li><a href="/guides/cost-to-start-a-competition-business/">Start-up costs and profit</a></li><li><a href="/guides/competition-website-cost/">Competition website costs</a></li><li><a href="/guides/payment-gateways-for-competition-websites/">Payment gateways</a></li><li><a href="/guides/meta-rmg-approval/">Meta approval</a></li><li><a href="/guides/marketing-a-competition-site/">Your first 90 days</a></li>
-                <li><a href="/guides/prize-draw-voluntary-code/">The Voluntary Code</a></li><li><a href="/guides/wordpress-vs-competition-platform/">WordPress vs a platform</a></li><li><a href="/tools/ticket-price-calculator/">Ticket price calculator</a></li><li><a href="/tools/odds-calculator/">Odds calculator</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/guides/">All guides</a></li>
-            </ul></div>
-            <div><h2>Legal</h2><ul>
-                <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-of-use/">Terms of Use</a></li><li><a href="/complaints-policy/">Complaints Policy</a></li><li><a href="/privacy-policy/#cookies" @if ($analytics) data-cookie-settings @endif>Cookie Settings</a></li>
-            </ul></div>
+            <nav class="foot-cols" aria-label="Footer">
+                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Services</button></h2><ul>
+                    <li><a href="/pricing/">Pricing</a></li><li><a href="/platform/">Pay-monthly platform</a></li><li><a href="/portfolio/">Portfolio</a></li>
+                    <li><a href="/payment-gateway/">Payment gateway</a></li><li><a href="/licensing/">Meta RMG licensing</a></li><li><a href="/funding/">Funding</a></li><li><a href="/influencers/">For influencers</a></li>
+                </ul></div>
+                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Features</button></h2><ul>
+                    <li><a href="/features/">All features</a></li><li><a href="/mini-games/">Instant-win games</a></li><li><a href="/features/#site-credit">Site credit</a></li>
+                    <li><a href="/features/#play-safe">Play-safe limits</a></li><li><a href="/verity/">Verifiable draws</a></li><li><a href="/features/#hosting-support">Hosting and support</a></li>
+                </ul></div>
+                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Switch to us</button></h2><ul>
+                    <li><a href="/migrate/">How moving works</a></li><li><a href="/migrate/rafflex/">From RaffleX</a></li><li><a href="/migrate/compengine/">From CompEngine</a></li>
+                    <li><a href="/migrate/wordpress/">From WordPress</a></li><li><a href="/migrate/nera-marketing/">From Nera Marketing</a></li><li><a href="/migrate/zap/">From Zap</a></li><li><a href="/compare/">Compare platforms</a></li>
+                </ul></div>
+                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Resources</button></h2><ul>
+                    <li><a href="/guides/start-a-competition-website/">Start a competition business</a></li><li><a href="/guides/licence-for-prize-competitions/">Do you need a licence?</a></li>
+                    <li><a href="/guides/competition-website-cost/">Website costs</a></li><li><a href="/guides/meta-rmg-approval/">Meta approval</a></li>
+                    <li><a href="/tools/">Free calculators</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/guides/">All guides</a></li>
+                </ul></div>
+            </nav>
         </div>
         <div class="foot-base">
-            <span>© {{ now()->year }} RaffleLabs is a trading name of {{ $company['legal_name'] }}, registered in England &amp; Wales, company no. {{ $company['company_number'] }}. Registered office: {{ $company['address'] }}.</span>
-            <a href="mailto:{{ $company['email'] }}">{{ $company['email'] }}</a>
+            <ul class="foot-legal"><li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms-of-use/">Terms</a></li><li><a href="/complaints-policy/">Complaints</a></li><li><a href="/privacy-policy/#cookies" @if ($analytics) data-cookie-settings @endif>Cookie settings</a></li><li><a href="/contact/">Contact</a></li></ul>
+            <p>© {{ now()->year }} RaffleLabs is a trading name of {{ $company['legal_name'] }}, registered in England &amp; Wales, company no. {{ $company['company_number'] }}. Registered office: {{ $company['address'] }}.</p>
         </div>
     </div>
 </footer>

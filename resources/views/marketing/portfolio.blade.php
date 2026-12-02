@@ -3,7 +3,7 @@
     :path="$path" :breadcrumbs="[['Portfolio', '/portfolio/']]">
     <x-mk.page-hero eyebrow="Portfolio" title="Competition sites we’ve launched" lead="Prize competition websites we’ve designed, built and launched, and still look after." />
     <section class="s" style="padding-top:40px">
-        <div class="w g3">
+        <div class="w g3 no-rail">
             @foreach ($content->get('portfolio') as $slug => $p)
                 <a href="/portfolio/{{ $slug }}/" class="cd tile" style="overflow:hidden">
                     <x-mk.shot :slug="$slug" :name="$p['name']" />

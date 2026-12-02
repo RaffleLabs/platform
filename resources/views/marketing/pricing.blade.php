@@ -37,7 +37,7 @@
                     <h2 class="d" style="font-size:24px">Optional extras</h2>
                     <div style="margin-top:12px">
                         @foreach ($cat['addons'] as $a)
-                            <div class="bolt"><div><h3 style="font-size:16px;font-weight:600">{{ $a['name'] }}</h3>@if ($a['description'])<p class="mu" style="font-size:14px">{{ $a['description'] }}</p>@endif</div><b style="white-space:nowrap">{{ $a['price'] }}</b></div>
+                            <div class="bolt"><div><h3 class="bolt-t">{{ $a['name'] }}</h3>@if ($a['description'])<p class="mu" style="font-size:14px">{{ $a['description'] }}</p>@endif</div><b style="white-space:nowrap">{{ $a['price'] }}</b></div>
                         @endforeach
                     </div>
                 </div>
