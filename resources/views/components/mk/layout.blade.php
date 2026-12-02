@@ -15,7 +15,11 @@
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => '75 Pinders Road', 'addressLocality' => 'Hastings', 'postalCode' => 'TN35 5HE', 'addressCountry' => 'GB'],
         'identifier' => ['@type' => 'PropertyValue', 'propertyID' => 'Companies House', 'value' => $company['company_number']],
         'areaServed' => 'GB',
-    ], [
+    ] + array_filter([
+        // Set COMPANY_PHONE and COMPANY_PROFILES (comma-separated profile URLs) in the environment to add these.
+        'telephone' => config('platform.company_phone'),
+        'sameAs' => config('platform.company_profiles') ?: null,
+    ]), [
         '@type' => 'WebSite',
         '@id' => $site.'/#website',
         'name' => 'RaffleLabs',
@@ -24,6 +28,9 @@
         'publisher' => ['@id' => $site.'/#organization'],
     ]], $schema);
     $description = \App\Marketing\MarketingContent::plain($description);
+    if (! str_starts_with($image, 'http') && ! is_file(public_path(ltrim($image, '/')))) {
+        $image = '/images/og/rafflelabs.png'; // a page's own sharing image hasn't been drawn yet
+    }
     $imageUrl = str_starts_with($image, 'http') ? $image : $site.$image;
     $analytics = \App\Marketing\Analytics::config();
     $nav = $content->get('nav');
@@ -43,7 +50,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
-    <link rel="canonical" href="{{ $canonical }}">
+    @unless (str_contains($robots, 'noindex'))<link rel="canonical" href="{{ $canonical }}">@endunless
     <meta name="robots" content="{{ $robots }}">
     <meta property="og:type" content="{{ $type }}">
     <meta property="og:site_name" content="RaffleLabs">
@@ -63,9 +70,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     @if (config('platform.google_site_verification'))<meta name="google-site-verification" content="{{ config('platform.google_site_verification') }}">@endif
     @if ($analytics)<script>window.rlAnalytics={!! json_encode($analytics, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES) !!};</script>@endif
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add('js');setTimeout(function(){if(window.mkReady)return;document.querySelectorAll('[data-in]').forEach(function(e){e.classList.add('in')})},2500)</script>
     @vite(['resources/css/marketing.css', 'resources/js/marketing.ts'])
     @stack('head')
@@ -129,7 +135,19 @@
     </nav>
 </header>
 
-<main id="main">{{ $slot }}</main>
+<main id="main">
+    @if ($breadcrumbs)
+        {{-- The same trail as the BreadcrumbList schema above. --}}
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <ol class="w">
+                @foreach ([['Home', '/'], ...$breadcrumbs] as [$crumb, $url])
+                    @if ($loop->last)<li><span aria-current="page">{{ $crumb }}</span></li>@else<li><a href="{{ $url }}">{{ $crumb }}</a></li>@endif
+                @endforeach
+            </ol>
+        </nav>
+    @endif
+    {{ $slot }}
+</main>
 
 <footer class="foot">
     <div class="w">
@@ -152,7 +170,7 @@
                 <li><a href="/migrate/wordpress/">From WordPress</a></li><li><a href="/migrate/nera-marketing/">From Nera Marketing</a></li><li><a href="/migrate/zap/">From Zap</a></li><li><a href="/compare/">Compare platforms</a></li>
             </ul></div>
             <div><h2>Guides</h2><ul>
-                <li><a href="/guides/start-a-competition-website/">Start a competition website</a></li><li><a href="/guides/competition-website-cost/">Competition website costs</a></li>
+                <li><a href="/guides/start-a-competition-website/">Start a competition business</a></li><li><a href="/guides/licence-for-prize-competitions/">Do you need a licence?</a></li><li><a href="/guides/free-entry-route-and-skill-questions/">Free entry rules</a></li><li><a href="/guides/cost-to-start-a-competition-business/">Start-up costs and profit</a></li><li><a href="/guides/competition-website-cost/">Competition website costs</a></li><li><a href="/guides/payment-gateways-for-competition-websites/">Payment gateways</a></li><li><a href="/guides/meta-rmg-approval/">Meta approval</a></li><li><a href="/guides/marketing-a-competition-site/">Your first 90 days</a></li>
                 <li><a href="/guides/prize-draw-voluntary-code/">The Voluntary Code</a></li><li><a href="/guides/wordpress-vs-competition-platform/">WordPress vs a platform</a></li><li><a href="/guides/">All guides</a></li>
             </ul></div>
             <div><h2>Legal</h2><ul>

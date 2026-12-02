@@ -26,6 +26,7 @@
             <div class="cd pad"><h2 class="d" style="font-size:24px">For operators</h2><p class="mu" style="margin-top:8px">Live draws on stream with a countdown to the round, automatic draws at close, and redraws for unclaimed prizes that are just as checkable.</p></div>
         </div>
     </section>
+    <x-mk.reading path="/verity/" />
     <x-mk.faq :faqs="$faqs" :open="0" />
     <x-mk.cta title="Run competitions your players can trust" text="Every RaffleLabs site, done for you or pay monthly, draws with Verity." />
 </x-mk.layout>

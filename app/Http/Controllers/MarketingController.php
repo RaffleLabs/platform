@@ -24,7 +24,7 @@ class MarketingController extends Controller
         '/' => 'home', '/features/' => 'features', '/mini-games/' => 'mini-games', '/pricing/' => 'pricing',
         '/portfolio/' => 'portfolio', '/payment-gateway/' => 'payment-gateway', '/licensing/' => 'licensing',
         '/funding/' => 'funding', '/influencers/' => 'influencers', '/contact/' => 'contact', '/book-a-demo/' => 'book-a-demo',
-        '/lets-talk/' => 'lets-talk', '/privacy-policy/' => 'legal.privacy', '/terms-of-use/' => 'legal.terms',
+        '/privacy-policy/' => 'legal.privacy', '/terms-of-use/' => 'legal.terms',
         '/complaints-policy/' => 'legal.complaints', '/platform/' => 'platform', '/verity/' => 'verity',
         '/compare/' => 'compare', '/guides/' => 'guides.index',
     ];

@@ -24,7 +24,7 @@
 @endphp
 <x-mk.layout title="Competition Website Platforms Compared: UK Prices (2026)"
     description="RaffleLabs, RaffleX, CompEngine, Nera Marketing, Zap and WordPress compared: monthly fees, order fees, setup, payments and draws, from published prices."
-    :path="$path" :breadcrumbs="[['Compare platforms', '/compare/']]" :schema="[MC::faqSchema($faqs)]">
+    :path="$path" image="/images/og/compare.png" :breadcrumbs="[['Compare platforms', '/compare/']]" :schema="[MC::faqSchema($faqs)]">
     <x-mk.page-hero eyebrow="Compare" title="Competition website platforms compared"
         lead="What the main UK competition website platforms charge and include, side by side, from the prices each one publishes. Checked {{ $m['checked'] }}." />
 

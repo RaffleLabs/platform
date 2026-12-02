@@ -56,6 +56,18 @@ return Application::configure(basePath: dirname(__DIR__))
             return back()->withInput($request->except(['password', 'password_confirmation', 'current_password', '_token']))
                 ->withErrors(['session' => $message])->with('error', $message);
         });
+        // On rafflelabs.co.uk, a missing page has the full site header and footer and links to the main pages.
+        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
+            $host = config('platform.marketing_host');
+            if ($request->expectsJson() || ! in_array($request->getHost(), [$host, 'www.'.$host], true)) {
+                return null;
+            }
+            try {
+                return response()->view('marketing.not-found', ['path' => '/'.ltrim($request->path(), '/')], 404);
+            } catch (Throwable) {
+                return null;
+            }
+        });
         // On an operator's site, a missing page keeps the site's own look, with a way back to its competitions.
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             if ($request->expectsJson() || ! app(CurrentOperator::class)->has()) {

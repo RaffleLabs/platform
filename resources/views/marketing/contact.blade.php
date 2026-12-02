@@ -12,4 +12,5 @@
             </div>
         </div>
     </section>
+    <x-mk.testimonials :only="['topnotch-superior-prizes']" title="Support when you need it" />
 </x-mk.layout>

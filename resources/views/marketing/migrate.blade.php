@@ -19,7 +19,7 @@
         'step' => array_map(fn ($s, $i) => ['@type' => 'HowToStep', 'position' => $i + 1, 'name' => $s[0], 'text' => $s[1]], $m['steps'], array_keys($m['steps'])),
     ];
 @endphp
-<x-mk.layout :title="$title" :description="$description" :path="$path" :breadcrumbs="$crumbs"
+<x-mk.layout :title="$title" :description="$description" :path="$path" :breadcrumbs="$crumbs" :image="'/images/og/migrate/'.($hub ? 'index' : $current).'.png'"
     :schema="[$howTo, MC::faqSchema($faqs)]">
     <section class="page-hero mig-hero">
         <div class="w">
@@ -134,9 +134,10 @@
                     <a href="{{ $href }}" class="cd pad tile"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p><p class="link" style="margin-top:10px;font-size:14px">Learn more →</p></a>
                 @endforeach
             </div>
-            <p style="text-align:center;margin-top:20px"><a class="link" href="/portfolio/pitlane-comps/">See how we rebuilt Pitlane Comps after a poor experience elsewhere →</a></p>
         </div>
     </section>
+
+    <x-mk.testimonials :only="['pitlane-comps']" title="Switching to RaffleLabs, in a client’s words" />
 
     <x-mk.faq :faqs="$faqs" :open="0" :title="$hub ? 'Migration questions' : 'Moving from '.$p['name'].': your questions'" />
     <x-mk.cta :title="$hub ? 'Ready to make the move?' : 'Ready to move from '.$p['name'].'?'" text="Book a free 30-minute migration call. We’ll look at your current site and give you a plan and a go-live date." />
