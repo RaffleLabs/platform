@@ -13,7 +13,7 @@
                 @endif
                 <form method="POST" action="{{ url('/account/limits') }}" class="stack" style="--gap:10px">
                     @csrf @method('PUT')
-                    <x-sf.field name="limit" label="New monthly limit (£)" inputmode="decimal" placeholder="e.g. 50" hint="Leave blank to remove your limit." />
+                    <x-sf.field name="limit" label="New monthly limit (£)" inputmode="decimal" placeholder="e.g. 50" hint="Enter 0 to stop all spending. Leave blank to remove your limit." />
                     <button class="btn" style="align-self:flex-start">Save limit</button>
                 </form>
             </section>
@@ -33,6 +33,19 @@
                 </form>
             </section>
         </div>
+        <section class="card panel stack" style="--gap:12px;margin-top:18px">
+            <h2 class="hf" style="font-size:20px">Close your account</h2>
+            @if ($customer->isClosed())
+                <p class="mu">Your account was closed on {{ \App\Support\LocalTime::human($customer->closed_at) }}. You can still see your tickets, orders and credit here.</p>
+            @else
+                <p class="mu">Close your account for good. You won’t be able to enter again and we won’t send you marketing. You can still sign in to see your tickets, orders and any site credit. To reopen it later you’d need to contact us.</p>
+                <form method="POST" action="{{ url('/account/close') }}" class="stack" style="--gap:10px;max-width:360px">
+                    @csrf
+                    <x-sf.field name="confirm" label="Type CLOSE to confirm" autocomplete="off" />
+                    <button class="ghost" style="align-self:flex-start">Close my account</button>
+                </form>
+            @endif
+        </section>
         @if ($referralUrl)
             <section class="card panel glow stack" style="--gap:10px;margin-top:18px">
                 <h2 class="hf" style="font-size:20px">Refer a friend</h2>

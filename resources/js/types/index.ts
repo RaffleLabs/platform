@@ -137,6 +137,8 @@ export interface WinnerRow {
     competition?: { id: number; title: string } | null;
     customer?: { id: number; name: string; email: string } | null;
     public_name?: string;
+    /** A free postal entrant without an account: the name and postcode from their envelope. */
+    postal?: { name: string; postcode: string } | null;
 }
 
 export interface CompetitionDetail extends CompetitionRow {

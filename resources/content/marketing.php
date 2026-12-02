@@ -261,6 +261,7 @@ return [
                     ['WordPress vs a platform', '/guides/wordpress-vs-competition-platform/', 'When it’s time to move', 'wordpress'],
                     ['Free tools and glossary', '/tools/', 'Calculators and plain-English terms', 'chart'],
                     ['All guides', '/guides/', 'Answers for competition businesses', 'book'],
+                    ['Help docs', '/docs/', 'How to run your site on RaffleLabs', 'book'],
                 ]],
             ],
             'feature' => ['Compare', 'How RaffleLabs stacks up', 'Monthly fees, per-order fees, payments and draws, from published prices.', '/compare/', 'See the comparison'],

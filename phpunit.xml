@@ -34,6 +34,9 @@
         <env name="PLATFORM_MARKETING_HOST" value="rafflelabs.test" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
+        <!-- The prize draw code's publishing rules have their own tests (PrizeDrawCodeTest); most tests publish one competition on its own. -->
+        <env name="PLATFORM_MIN_DRAW_HOURS" value="0" force="true"/>
+        <env name="PLATFORM_INSTANT_WIN_SHARE_RULE" value="false" force="true"/>
         <env name="CACHE_STORE" value="array"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="DB_DATABASE" value=":memory:"/>

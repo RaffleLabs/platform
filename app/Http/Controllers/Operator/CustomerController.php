@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\Operator;
 
+use App\Customers\HarmSignals;
 use App\Customers\InsufficientCredit;
 use App\Customers\Wallet;
 use App\Http\Controllers\Controller;
 use App\Models\Operator;
 use App\Models\Tenant\CreditTransaction;
 use App\Models\Tenant\Customer;
+use App\Models\Tenant\CustomerNote;
 use App\Models\Tenant\Order;
+use App\Models\User;
 use App\Pricing\Money;
 use App\Rules\Pounds;
 use App\Support\LocalTime;
@@ -23,7 +26,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CustomerController extends Controller
 {
-    public function index(Request $request, Operator $operator): Response
+    public function index(Request $request, Operator $operator, HarmSignals $signals): Response
     {
         $q = trim($request->string('q')->toString());
         $customers = Customer::query()
@@ -36,14 +39,32 @@ class CustomerController extends Controller
                 'id' => $c->id, 'name' => $c->name(), 'email' => $c->email, 'credit_pence' => $c->credit_pence,
                 'orders_count' => (int) $c->orders_count, 'spent_pence' => (int) $c->spent_pence,
                 'marketing_opt_in' => $c->marketing_opt_in, 'created_at' => LocalTime::iso($c->created_at),
+                'signals' => count($signals->for($c)), 'blocked' => $c->entryBlock() !== null,
             ]);
 
         return Inertia::render('operator/customers/index', ['customers' => $customers, 'filters' => ['q' => $q]]);
     }
 
-    public function show(Operator $operator, Customer $customer): Response
+    public function show(Operator $operator, Customer $customer, HarmSignals $signals): Response
     {
         return Inertia::render('operator/customers/show', [
+            'wellbeing' => [
+                'signals' => $signals->for($customer),
+                'status' => match (true) {
+                    $customer->isClosed() => 'closed', $customer->isRestricted() => 'restricted',
+                    $customer->isTakingABreak() => 'break', default => 'ok',
+                },
+                'break_until' => LocalTime::iso($customer->excluded_until),
+                'closed_at' => LocalTime::iso($customer->closed_at),
+                'restricted_at' => LocalTime::iso($customer->restricted_at),
+                'restriction_reason' => $customer->restriction_reason,
+                'monthly_limit_pence' => $customer->monthly_limit_pence,
+                'spent_this_month_pence' => $customer->spentThisMonth(),
+                'notes' => $customer->notes()->take(50)->get()->map(fn (CustomerNote $n) => [
+                    'id' => $n->id, 'kind' => $n->kind, 'body' => $n->body, 'created_at' => LocalTime::iso($n->created_at),
+                    'by' => $n->user_id ? (User::find($n->user_id)?->name ?? 'A team member') : null,
+                ]),
+            ],
             'customer' => [
                 'id' => $customer->id, 'name' => $customer->name(), 'email' => $customer->email, 'phone' => $customer->phone,
                 'date_of_birth' => $customer->date_of_birth?->format('j M Y'), 'credit_pence' => $customer->credit_pence,
@@ -81,6 +102,37 @@ class CustomerController extends Controller
         return back()->with('success', 'Credit updated.');
     }
 
+    /**
+     * Pause a customer's entries after signs of harm (Voluntary Code 1.7). They can still sign in and see
+     * their tickets and credit; the reason is kept privately with a note.
+     */
+    public function restrict(Request $request, Operator $operator, Customer $customer): RedirectResponse
+    {
+        $data = $request->validate(['reason' => ['required', 'string', 'min:10', 'max:300']], ['reason.min' => 'Say briefly why (at least 10 characters).']);
+        $customer->forceFill(['restricted_at' => now(), 'restriction_reason' => $data['reason']])->save();
+        $customer->notes()->create(['kind' => 'restricted', 'user_id' => $request->user()->id, 'body' => 'Entries paused: '.$data['reason']]);
+
+        return back()->with('success', 'Entries paused for '.$customer->name().'.');
+    }
+
+    public function lift(Request $request, Operator $operator, Customer $customer): RedirectResponse
+    {
+        $data = $request->validate(['reason' => ['required', 'string', 'min:10', 'max:300']], ['reason.min' => 'Say briefly why (at least 10 characters).']);
+        $customer->forceFill(['restricted_at' => null, 'restriction_reason' => null])->save();
+        $customer->notes()->create(['kind' => 'lifted', 'user_id' => $request->user()->id, 'body' => 'Entries allowed again: '.$data['reason']]);
+
+        return back()->with('success', 'Entries allowed again.');
+    }
+
+    /** A private record of a wellbeing check or conversation (Voluntary Code 1.6 and 1.7). */
+    public function note(Request $request, Operator $operator, Customer $customer): RedirectResponse
+    {
+        $data = $request->validate(['body' => ['required', 'string', 'max:2000']]);
+        $customer->notes()->create(['kind' => 'note', 'user_id' => $request->user()->id, 'body' => $data['body']]);
+
+        return back()->with('success', 'Note saved.');
+    }
+
     /** Customers who opted in to marketing, as CSV, for the operator's email tool. */
     public function exportMarketing(Operator $operator): StreamedResponse
     {
@@ -88,7 +140,11 @@ class CustomerController extends Controller
         return response()->streamDownload(fn () => app(OperatorDatabase::class)->run($operator, function () {
             $out = fopen('php://output', 'w');
             fputcsv($out, ['first_name', 'last_name', 'email', 'joined']);
+            // Nobody on a break, with a closed account or with entries restricted (Voluntary Code 1.5).
             Customer::where('marketing_opt_in', true)->orderBy('id')->each(function (Customer $c) use ($out) {
+                if (! $c->canBeMarketedTo()) {
+                    return;
+                }
                 fputcsv($out, [$c->first_name, $c->last_name, $c->email, $c->created_at?->toDateString()]);
             });
             fclose($out);

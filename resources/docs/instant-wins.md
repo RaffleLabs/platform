@@ -1,0 +1,35 @@
+---
+title: Instant wins
+description: Hide cash, site credit or prizes among a competition's ticket numbers, revealed the moment a ticket is bought.
+updated: 2026-12-02
+---
+
+Instant wins are prizes matched to ticket numbers before any ticket sells. When a player buys a winning number, they see it straight away.
+
+## Adding instant wins
+
+In the competition form, open **Instant wins** and press **Add instant win**. For each one, set:
+
+- **Prize name:** for example "£50 cash".
+- **Prize type:** **Cash**, **Site credit** or **Prize**.
+- **Value:** cash and site credit prizes need a value, so winners know what they get.
+- **Quantity:** how many of this prize are hidden.
+
+There can't be more instant wins than tickets.
+
+## How the winning numbers are chosen
+
+When you publish, Verity builds the instant-win table: which ticket numbers win which prizes. It commits to that table before any ticket sells, so nobody can see or change which numbers win. That's also why competitions with instant wins always use random ticket numbers.
+
+## Site credit prizes
+
+Site credit is paid into the winner's account straight away and can be spent on any competition. See [Site credit](/docs/site-credit/).
+
+## How players reveal them
+
+After paying, players reveal each ticket with the reveal style you choose in the website builder. See [Live activity, reveals and the daily spin](/docs/engagement-tools/).
+
+## Rules to know
+
+- **Credit cards** can't be used for competitions with instant wins while the credit card rules are on. See [Take payments](/docs/take-payments/).
+- **Instant-win competitions can't be more than half** of the competitions you're running, as the [prize draw code](/docs/prize-draw-code/) asks. If publishing would take you over half, you'll be asked to launch a competition without instant wins first.

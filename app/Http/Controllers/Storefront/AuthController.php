@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
 use App\Models\Tenant\Customer;
+use App\Pricing\Money;
+use App\Rules\Pounds;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -56,6 +58,7 @@ class AuthController extends Controller
             'date_of_birth' => ['required', 'date', 'before_or_equal:'.now()->subYears(18)->toDateString(), 'after:1900-01-01'],
             'password' => ['required', 'confirmed', PasswordRule::min(8)],
             'marketing_opt_in' => ['boolean'],
+            'monthly_limit' => ['nullable', new Pounds(100_000_00)],
             'terms' => ['accepted'],
         ], [
             'date_of_birth.before_or_equal' => 'You need to be 18 or over to enter.',
@@ -72,6 +75,8 @@ class AuthController extends Controller
             'date_of_birth' => $data['date_of_birth'],
             'password' => $data['password'],
             'marketing_opt_in' => (bool) ($data['marketing_opt_in'] ?? false),
+            // A spending limit can be set from the start (Voluntary Code 1.4); blank means none, 0 means no spending.
+            'monthly_limit_pence' => Money::parse($data['monthly_limit'] ?? null),
             'referred_by_id' => $referrer?->id,
         ]);
         $request->session()->forget('referral');

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Docs\Docs;
 use App\Mail\EnquiryReceived;
 use App\Marketing\MarketingContent;
 use App\Models\Enquiry;
@@ -110,7 +111,8 @@ class MarketingController extends Controller
     {
         $urls = array_merge(
             array_keys(self::PAGES),
-            ['/games/', '/migrate/'],
+            ['/games/', '/migrate/', '/docs/'],
+            array_map(fn ($slug) => "/docs/{$slug}/", app(Docs::class)->slugs()),
             array_map(fn ($slug) => "/migrate/{$slug}/", array_keys($this->content->migrations('providers'))),
             array_map(fn ($slug) => "/guides/{$slug}/", array_keys($this->content->guides())),
             array_map(fn ($slug) => "/portfolio/{$slug}/", array_keys($this->content->get('portfolio'))),

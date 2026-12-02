@@ -78,6 +78,12 @@ class PublishCompetition
         } elseif ($c->opens_at !== null && $c->opens_at->gte($c->closes_at)) {
             $errors['opens_at'] = 'The launch time must be before the closing time.';
         }
+        // Voluntary Code 1.9: long enough between opening and the draw to encourage responsible play.
+        $hours = (int) config('platform.min_draw_hours', 24);
+        if (! isset($errors['closes_at']) && ! isset($errors['opens_at'])
+            && ($c->opens_at?->isFuture() ? $c->opens_at : now())->diffInMinutes($c->closes_at) < $hours * 60) {
+            $errors['closes_at'] = "Leave at least {$hours} hours between the competition opening and the draw, as the prize draw code asks.";
+        }
         if ($c->max_per_person !== null && $c->max_per_person > $c->max_tickets) {
             $errors['max_per_person'] = 'The limit per person can’t be more than the tickets for sale.';
         }
@@ -91,6 +97,16 @@ class PublishCompetition
         }
         if ($instant->sum('quantity') > $c->max_tickets) {
             $errors['prizes'] = 'There are more instant wins than tickets.';
+        }
+        // Voluntary Code 1.10: instant-win competitions must never be the majority of what's running.
+        if ($instant->isNotEmpty() && config('platform.instant_win_share_rule')) {
+            $running = Competition::query()->whereNotNull('published_at')->whereNull('archived_at')->where('closes_at', '>', now())->whereKeyNot($c->id);
+            $total = (clone $running)->count() + 1;
+            $withInstant = (clone $running)->whereHas('prizes', fn ($q) => $q->where('kind', CompetitionPrize::INSTANT))->count() + 1;
+            if ($withInstant * 2 > $total) {
+                $errors['prizes'] = 'Competitions with instant wins can’t be more than half of what’s running, as the prize draw code asks. '
+                    ."You’d have {$withInstant} of {$total}. Launch a competition without instant wins first.";
+            }
         }
         foreach ($c->prizes as $prize) {
             if (trim($prize->name) === '' || $prize->quantity < 1) {

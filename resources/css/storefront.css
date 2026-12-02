@@ -4803,3 +4803,11 @@ a.banner:hover img {
     font-weight: 700;
     margin-bottom: 6px;
 }
+
+/* "How this competition works" on the competition page (prize draw code 2.1 to 2.4). */
+.cp-rules {
+    display: grid;
+    gap: 6px;
+    padding-left: 18px;
+    list-style: disc;
+}

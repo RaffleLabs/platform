@@ -22,6 +22,7 @@ RaffleLabs is a trading name of {{ $c['legal_name'] }} (company no. {{ $c['compa
 - [Features]({{ $site }}/features/): instant wins, player wallets and site credit, secure payments, admin, analytics, play-safe limits.
 - [Instant-win mini games]({{ $site }}/mini-games/)
 - [Game studio: play every instant-win game]({{ $site }}/games/)
+- [Help docs: how to run your site on RaffleLabs]({{ $site }}/docs/) (every page is also available as Markdown at /docs/{page}.md)
 - [Verifiable draws (Verity)]({{ $site }}/verity/)
 - [Portfolio]({{ $site }}/portfolio/)
 - [Payment gateway]({{ $site }}/payment-gateway/), [META RMG licensing]({{ $site }}/licensing/), [Funding]({{ $site }}/funding/), [For influencers]({{ $site }}/influencers/)

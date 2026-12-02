@@ -11,6 +11,7 @@ use App\Models\Tenant\Category;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\CompetitionPrize;
 use App\Models\Tenant\OrderLine;
+use App\Models\Tenant\PostalEntry;
 use App\Pricing\Money;
 use App\Rules\Pounds;
 use App\Support\LocalTime;
@@ -154,6 +155,12 @@ class CompetitionController extends Controller
                 'entrants' => (int) (clone $lines)->join('orders', 'orders.id', '=', 'order_lines.order_id')->distinct()->count('orders.customer_id'),
             ],
             'liveScreenUrl' => $competition->isPublished() ? $operator->url('/draws/'.$competition->verity_ref.'/live') : null,
+            'postal' => [
+                'count' => PostalEntry::where('competition_id', $competition->id)->count(),
+                'recent' => PostalEntry::where('competition_id', $competition->id)->latest('id')->take(10)->get()
+                    ->map(fn ($p) => ['id' => $p->id, 'name' => $p->name(), 'postcode' => $p->postcode, 'ticket_number' => $p->ticket_number,
+                        'received_on' => $p->received_on->format('j M Y'), 'has_account' => $p->customer_id !== null]),
+            ],
         ]);
     }
 

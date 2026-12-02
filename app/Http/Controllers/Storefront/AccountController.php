@@ -122,9 +122,26 @@ class AccountController extends Controller
         // A break can be made longer but never shorter.
         if (! $customer->isTakingABreak() || $until->gt($customer->excluded_until)) {
             $customer->forceFill(['excluded_until' => $until])->save();
+            $customer->notes()->create(['kind' => 'break', 'body' => 'Started a break until '.LocalTime::human($until).'.']);
         }
 
         return back()->with('status', 'You’re taking a break until '.LocalTime::human($customer->excluded_until).'. You won’t be able to enter until then.');
+    }
+
+    /**
+     * Close the account for good (Voluntary Code 1.5). They can still sign in to see their tickets, orders and
+     * any credit, but can't enter again or be sent marketing. Reopening is done by the operator, not the customer.
+     */
+    public function close(Request $request): RedirectResponse
+    {
+        $request->validate(['confirm' => ['required', 'in:CLOSE']], ['confirm.in' => 'Type CLOSE to confirm.', 'confirm.required' => 'Type CLOSE to confirm.']);
+        $customer = $this->customer($request);
+        if (! $customer->isClosed()) {
+            $customer->forceFill(['closed_at' => now(), 'marketing_opt_in' => false])->save();
+            $customer->notes()->create(['kind' => 'closed', 'body' => 'Closed their account.']);
+        }
+
+        return back()->with('status', 'Your account is closed. You can still sign in to see your tickets and orders.');
     }
 
     private function applyPendingLimit(Customer $customer): Customer

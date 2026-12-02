@@ -7,7 +7,6 @@ use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
 use App\Pricing\Money;
 use App\Storefront\Basket;
-use App\Support\LocalTime;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -29,8 +28,8 @@ class StartCheckout
             throw ValidationException::withMessages(['basket' => 'Your basket is empty.']);
         }
 
-        if ($customer->isTakingABreak()) {
-            throw ValidationException::withMessages(['basket' => 'You’re taking a break until '.LocalTime::human($customer->excluded_until).', so you can’t enter until then.']);
+        if ($block = $customer->entryBlock()) {
+            throw ValidationException::withMessages(['basket' => $block]);
         }
 
         $errors = [];

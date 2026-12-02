@@ -2736,3 +2736,337 @@ a.cd:hover .link {
         font-size: 13px;
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* Help docs (/docs/, App\Docs\Docs). Phone first: sidebar folds away, contents list shows on wide screens. */
+.docs {
+    display: grid;
+    gap: 20px;
+    padding-top: 28px;
+    padding-bottom: 40px;
+}
+.docs-home {
+    padding-top: 0;
+}
+.docs-side {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+}
+.docs-search {
+    position: relative;
+}
+.docs-q {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 40px 0 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #121418;
+    color: #ededef;
+    font: inherit;
+    font-size: 15px;
+}
+.docs-q:focus {
+    outline: 2px solid #b4f03c;
+    outline-offset: 1px;
+}
+.docs-kbd {
+    position: absolute;
+    right: 10px;
+    top: 11px;
+    font-size: 12px;
+    color: #8b8f98;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    padding: 1px 6px;
+}
+.docs-results {
+    position: absolute;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    max-height: 60vh;
+    overflow: auto;
+    background: #121418;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7);
+}
+.docs-results a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #ededef;
+}
+.docs-results a:hover,
+.docs-results a[aria-selected='true'] {
+    background: rgba(180, 240, 60, 0.1);
+}
+.docs-results small {
+    display: block;
+    color: #8b8f98;
+    font-size: 12px;
+    margin-top: 2px;
+}
+.docs-results li.none {
+    padding: 10px 12px;
+    color: #8b8f98;
+}
+.docs-nav summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-weight: 600;
+}
+.docs-nav nav {
+    padding: 8px 4px 0;
+}
+.docs-sec {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #b4f03c;
+    margin: 16px 0 6px;
+}
+.docs-nav li a,
+.docs-toc li a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 7px;
+    color: #a8acb4;
+    font-size: 14px;
+}
+.docs-nav li a:hover,
+.docs-toc li a:hover {
+    color: #ededef;
+}
+.docs-nav li a[aria-current='page'] {
+    color: #0b0c0f;
+    background: #b4f03c;
+    font-weight: 600;
+}
+.docs-main {
+    min-width: 0;
+}
+.docs-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: #b4f03c;
+}
+.docs-eyebrow a {
+    color: #a8acb4;
+}
+.docs-h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.1;
+    margin-top: 6px;
+}
+.docs-lead {
+    font-size: 17px;
+    margin-top: 10px;
+}
+.docs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin: 16px 0 8px;
+    font-size: 14px;
+}
+.docs-actions .btn {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+}
+.docs-body {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #d7d9de;
+}
+.docs-body > * + * {
+    margin-top: 14px;
+}
+.docs-body h2 {
+    font-family: 'Inter Tight', Inter, sans-serif;
+    font-size: 24px;
+    line-height: 1.25;
+    color: #ededef;
+    margin-top: 36px;
+    scroll-margin-top: 90px;
+}
+.docs-body h3 {
+    font-size: 18px;
+    color: #ededef;
+    margin-top: 26px;
+    scroll-margin-top: 90px;
+}
+.docs-body .anchor {
+    float: left;
+    margin-left: -20px;
+    width: 20px;
+    color: #4b4f57;
+    opacity: 0;
+    text-decoration: none;
+}
+.docs-body h2:hover .anchor,
+.docs-body h3:hover .anchor {
+    opacity: 1;
+}
+.docs-body a {
+    color: #b4f03c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.docs-body ul,
+.docs-body ol {
+    padding-left: 22px;
+}
+.docs-body ul {
+    list-style: disc;
+}
+.docs-body ol {
+    list-style: decimal;
+}
+.docs-body li + li {
+    margin-top: 6px;
+}
+.docs-body strong {
+    color: #ededef;
+}
+.docs-body code {
+    font-size: 0.9em;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 1px 6px;
+    border-radius: 5px;
+}
+.docs-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    display: block;
+    overflow-x: auto;
+}
+.docs-body th,
+.docs-body td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: top;
+}
+.docs-body th {
+    color: #ededef;
+}
+.docs-body blockquote {
+    border-left: 3px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    background: rgba(255, 255, 255, 0.03);
+}
+.docs-body .callout-tip {
+    border-left-color: #b4f03c;
+    background: rgba(180, 240, 60, 0.07);
+}
+.docs-body .callout-note {
+    border-left-color: #60a5fa;
+    background: rgba(96, 165, 250, 0.08);
+}
+.docs-body .callout-important {
+    border-left-color: #fbbf24;
+    background: rgba(251, 191, 36, 0.08);
+}
+.docs-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+}
+.docs-pager a {
+    display: grid;
+    gap: 4px;
+}
+.docs-pager b {
+    font-size: 15px;
+}
+.docs-next {
+    text-align: right;
+}
+.docs-foot {
+    margin-top: 20px;
+    font-size: 14px;
+}
+.docs-toc {
+    display: none;
+}
+.docs-start h2,
+.docs-sections h2 {
+    font-size: 20px;
+}
+.docs-start p {
+    margin-top: 8px;
+}
+.docs-sections {
+    display: grid;
+    gap: 14px;
+    margin-top: 14px;
+}
+.docs-sections ul {
+    margin-top: 10px;
+    display: grid;
+    gap: 6px;
+}
+.docs-sections a {
+    color: #a8acb4;
+}
+.docs-sections a:hover {
+    color: #b4f03c;
+}
+@media (min-width: 700px) {
+    .docs-sections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 1000px) {
+    .docs {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 40px;
+    }
+    .docs-side {
+        position: sticky;
+        top: 84px;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+        align-self: start;
+        padding-right: 4px;
+    }
+    .docs-nav summary {
+        display: none;
+    }
+    .docs-nav nav {
+        padding: 0;
+    }
+}
+@media (min-width: 1280px) {
+    .docs:has(.docs-toc) {
+        grid-template-columns: 250px minmax(0, 1fr) 200px;
+    }
+    .docs-toc {
+        display: block;
+        position: sticky;
+        top: 84px;
+        align-self: start;
+    }
+    .docs-toc .docs-sec {
+        margin-top: 0;
+    }
+}
+.docs-q::-webkit-search-cancel-button {
+    display: none;
+}

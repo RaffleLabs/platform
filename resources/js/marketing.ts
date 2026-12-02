@@ -321,3 +321,89 @@ if (clips.length && 'IntersectionObserver' in window && !window.matchMedia('(pre
     );
     clips.forEach((v) => seen.observe(v));
 }
+
+/*
+ * Help docs (/docs/): fold the page list away on phones, search every page from the box (press / to jump to it),
+ * and "Copy page" puts the page's Markdown on the clipboard.
+ */
+const docsNav = document.querySelector<HTMLDetailsElement>('[data-docs-nav][data-fold]');
+if (docsNav && window.matchMedia('(max-width: 999px)').matches) docsNav.open = false;
+
+type DocHit = { s: string; t: string; c: string; h: string[]; x: string };
+const docsBox = document.querySelector<HTMLElement>('[data-docs-search]');
+if (docsBox) {
+    const input = docsBox.querySelector<HTMLInputElement>('[data-docs-q]')!;
+    const list = docsBox.querySelector<HTMLUListElement>('[data-docs-results]')!;
+    let index: DocHit[] | null = null;
+    let active = -1;
+    const load = async () => (index ??= (await (await fetch('/docs/search.json')).json()) as DocHit[]);
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const score = (d: DocHit, words: string[]) => {
+        let total = 0;
+        for (const w of words) {
+            const t = d.t.toLowerCase().includes(w) ? 10 : 0;
+            const h = d.h.some((x) => x.toLowerCase().includes(w)) ? 5 : 0;
+            const c = d.c.toLowerCase().includes(w) ? 3 : 0;
+            const x = d.x.toLowerCase().includes(w) ? 1 : 0;
+            if (!(t || h || c || x)) return 0;
+            total += t + h + c + x;
+        }
+        return total;
+    };
+    const show = async () => {
+        const q = input.value.trim().toLowerCase();
+        if (q.length < 2) {
+            list.hidden = true;
+            return;
+        }
+        const words = q.split(/\s+/).filter(Boolean);
+        const hits = (await load())
+            .map((d) => ({ d, n: score(d, words) }))
+            .filter((r) => r.n > 0)
+            .sort((a, b) => b.n - a.n)
+            .slice(0, 8);
+        active = -1;
+        list.innerHTML = hits.length
+            ? hits.map(({ d }) => `<li><a href="/docs/${d.s}/">${esc(d.t)}<small>${esc(d.c)}</small></a></li>`).join('')
+            : '<li class="none">No pages match. Try another word.</li>';
+        list.hidden = false;
+    };
+    input.addEventListener('input', () => void show());
+    input.addEventListener('focus', () => void load());
+    input.addEventListener('keydown', (e) => {
+        const links = [...list.querySelectorAll<HTMLAnchorElement>('a')];
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            active = Math.max(0, Math.min(links.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1)));
+            links.forEach((a, i) => a.setAttribute('aria-selected', String(i === active)));
+        } else if (e.key === 'Enter' && links.length) {
+            e.preventDefault();
+            window.location.href = (links[active] ?? links[0]!).href;
+        } else if (e.key === 'Escape') {
+            list.hidden = true;
+        }
+    });
+    document.addEventListener('click', (e) => {
+        if (!docsBox.contains(e.target as Node)) list.hidden = true;
+    });
+    document.addEventListener('keydown', (e) => {
+        const t = e.target as HTMLElement;
+        if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !t.isContentEditable) {
+            e.preventDefault();
+            input.focus();
+        }
+    });
+}
+
+document.querySelectorAll<HTMLButtonElement>('[data-docs-copy]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+        try {
+            const md = await (await fetch(btn.dataset.docsCopy!)).text();
+            await navigator.clipboard.writeText(md);
+            btn.textContent = 'Copied';
+        } catch {
+            btn.textContent = 'Couldn’t copy';
+        }
+        setTimeout(() => (btn.textContent = 'Copy page'), 2000);
+    }),
+);

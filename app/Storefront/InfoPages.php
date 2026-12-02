@@ -25,6 +25,8 @@ final class InfoPages
         'terms' => ['Terms and conditions', null, 'The rules for every competition on your site.'],
         'privacy' => ['Privacy policy', null, 'How you handle customers’ personal data. Any tracking you’ve set up is always listed at the end.'],
         'responsible-play' => ['Responsible play', 'Competitions should be fun. Only spend what you can afford.', 'Safer play tips and the tools in each customer’s account.'],
+        'complaints' => ['Complaints', 'If something’s gone wrong, tell us and we’ll put it right.', 'How customers complain and how you resolve it (prize draw code 1.2).'],
+        'player-protection' => ['Our commitments to players', 'How we keep our competitions fair, open and safe to play.', 'Every protection on your site, in one place (prize draw code 3.4).'],
     ];
 
     /** The operator's own Markdown for a page, if they've written one (older sites kept terms and privacy in the theme). */

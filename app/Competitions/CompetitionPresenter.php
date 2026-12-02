@@ -5,6 +5,7 @@ namespace App\Competitions;
 use App\Models\Operator;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\CompetitionPrize;
+use App\Models\Tenant\PostalEntry;
 use App\Models\Tenant\Winner;
 use App\Support\LocalTime;
 use Illuminate\Support\Facades\Storage;
@@ -106,6 +107,10 @@ final class CompetitionPresenter
             'customer' => $w->relationLoaded('customer') && $w->customer
                 ? ['id' => $w->customer->id, 'name' => $w->customer->name(), 'email' => $w->customer->email] : null,
             'public_name' => $w->publicName(),
+            // A free postal entrant without an account: the name and postcode from their envelope.
+            'postal' => str_starts_with((string) $w->owner_ref, 'postal:')
+                ? (fn ($p) => $p ? ['name' => $p->name(), 'postcode' => $p->postcode] : null)(PostalEntry::find((int) substr($w->owner_ref, 7)))
+                : null,
         ];
     }
 
