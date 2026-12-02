@@ -849,4 +849,104 @@ return [
         'related' => ['start-a-competition-website', 'cost-to-start-a-competition-business', 'prize-draw-voluntary-code'],
     ],
 
+    'meta-rmg-approval' => [
+        'keywords' => ['primary' => 'meta rmg approval competition', 'secondary' => ['facebook ads for raffle website', 'meta gambling authorisation uk', 'advertise prize draw on facebook']],
+        'legal' => true,
+        'title' => 'Meta RMG Approval for Competition Sites, Step by Step',
+        'h1' => 'How to get Meta’s approval to advertise your competitions',
+        'description' => 'How UK competition sites get Meta’s authorisation to run Facebook and Instagram ads: what the policy covers, what to prepare, how to apply and why requests fail.',
+        'published' => '2026-12-02',
+        'updated' => '2026-12-02',
+        'answer' => 'Meta treats paid prize competitions as online gambling and gaming, because money is involved in both the entry and the prize, so you need Meta’s authorisation before running Facebook or Instagram ads for them. You request it through Meta Business Suite and show that your competitions are lawful in the UK, usually with a legal opinion. Ads must never target under-18s.',
+        'sections' => [
+            ['h' => 'Why Meta treats competitions as gambling', 'p' => [
+                'Meta’s advertising standards define online gambling and gaming as any product or service where anything of monetary value is part of both the method of entry and the prize. A paid competition ticket for a cash or car prize fits that definition, even when UK law says your competition isn’t gambling because it has a free entry route.',
+                'So Meta’s view and UK law ask different questions. UK law asks whether your competition is a lottery; Meta asks whether money goes in and value comes out. You need both answers to be right: lawful competitions, and Meta’s permission to advertise them. For the legal side, see [do you need a licence?](/guides/licence-for-prize-competitions/); for the whole launch, see [how to start a competition business](/guides/start-a-competition-website/).',
+            ]],
+            ['h' => 'What the policy says', 'list' => [
+                '**Authorisation first.** Ads promoting online gambling and gaming are only allowed once your ad account has been authorised.',
+                '**Evidence of lawfulness.** You must show that your activity is licensed by a regulator or otherwise established as lawful where you want to advertise. Prize competitions and free draws aren’t licensed, so you show they’re lawful instead.',
+                '**18+ targeting.** Ads must not be targeted at people under 18.',
+                '**Local law.** You remain responsible for following the law and advertising rules where you advertise.',
+            ], 'after' => [
+                'The policy has exceptions, such as a prize promotion that comes with buying a product at its normal retail price, but only where online gambling isn’t the advertiser’s main business model. A competition site’s main business is selling entries, so that exception doesn’t help.',
+            ]],
+            ['h' => 'What you need before you apply', 'steps' => [
+                ['A Meta Business Suite account.', 'With your Facebook Page, Instagram account and ad account in it, owned by your business rather than a personal profile.'],
+                ['A live website.', 'Meta reviews the site your ads will send people to, so it should show real competitions, your free entry route, 18+ messaging and your company details.'],
+                ['Your terms and policies.', 'Competition terms, privacy policy and cookie policy that match how the site actually works.'],
+                ['Evidence your competitions are lawful.', 'Usually a written legal opinion from a UK solicitor confirming your competitions are prize competitions or free draws, and so don’t need a gambling licence as long as they keep meeting the conditions in the Gambling Act 2005. Meta’s form asks advertisers of skill games for a written opinion from qualified outside counsel.'],
+                ['Your company details.', 'Registered company name and number, address and the people who run it.'],
+            ], 'after' => [
+                'Nera Marketing lists a legal opinion from £1,195, and our own service, including the letter, is £1,000. Prices vary, so compare what each includes.',
+            ]],
+            ['h' => 'How to apply, step by step', 'steps' => [
+                ['Open Meta Business Suite.', 'Go to the authorisations and verifications area. Meta’s policy page says requests for online gambling and gaming start there.'],
+                ['Choose online gambling and gaming.', 'Select the authorisation for gambling and gaming ads.'],
+                ['Describe your business and ad account.', 'Give your business details and the ad account IDs you want authorised.'],
+                ['Add your website and target country.', 'Enter the site your ads will link to and choose the United Kingdom.'],
+                ['Explain the type of activity.', 'Say plainly that you run prize competitions and free draws with a free postal entry route, and that you don’t hold a gambling licence because your competitions meet the legal conditions that keep them outside lottery rules.'],
+                ['Upload your legal opinion.', 'Attach the solicitor’s letter and, if asked, your terms.'],
+                ['Submit and wait.', 'Meta reviews the request and may come back with questions. RaffleX tells its customers reviews can take a few weeks; the applications we handle take around 10 days on average.'],
+            ], 'after' => [
+                'Meta changes its forms from time to time, so the exact wording may differ. The steps stay the same: who you are, where you advertise, what you run, and why it’s lawful.',
+            ]],
+            ['h' => 'Why applications get rejected', 'list' => [
+                '**No evidence of lawfulness.** Simply stating that no licence is required, without a solicitor’s letter, rarely works.',
+                '**A website that doesn’t match.** Missing free entry details, no 18+ wording or a site still under construction.',
+                '**The wrong business account.** Pages or ad accounts owned by a personal profile, or by a different business from the one applying.',
+                '**Unclear activity.** Calling your competitions “raffles” or “lotteries” in the application or on the site invites the question of why you don’t have a lottery licence.',
+                '**Past policy problems.** An ad account or Page with previous restrictions is harder to authorise.',
+            ]],
+            ['h' => 'Once you’re approved', 'list' => [
+                'Target 18+ only, and only the UK.',
+                'Make every ad match its landing page: the same prize, price and closing date.',
+                'Mention the free entry route where the ad describes how to enter, and link to it.',
+                'Never suggest that entering is a way out of money worries or an alternative to work. The Voluntary Code and the UK advertising codes both rule this out.',
+                'Keep your Page, ad account and website details unchanged where you can; big changes can trigger a new review.',
+            ], 'more' => 'marketing-a-competition-site'],
+            ['h' => 'What a good legal opinion covers', 'p' => [
+                'The legal opinion is the document Meta’s reviewers rely on most, so it should be specific to your business rather than a general note about competitions. A useful one:',
+            ], 'list' => [
+                'names your company and the website your ads will promote;',
+                'describes how people enter, including the free postal route and how it’s publicised;',
+                'explains why the free route meets the conditions in Schedule 2 of the Gambling Act 2005, or why any question is a genuine test of skill;',
+                'confirms that free and paid entries are treated the same when prizes are given out;',
+                'covers instant wins as well as main draws, if you run them;',
+                'confirms entry is limited to over-18s in the UK;',
+                'is signed by a solicitor or firm that Meta can identify.',
+            ], 'after' => [
+                'If your set-up changes later, for example adding a new type of game or a subscription, check whether the opinion still covers it before you advertise the new product.',
+            ]],
+            ['h' => 'Advertising rules after approval', 'p' => [
+                'Meta’s authorisation doesn’t replace the UK advertising codes. Ads for competitions are promotions, and the Advertising Standards Authority enforces the rules on them. In practice that means stating significant conditions clearly, including how to enter free, not exaggerating the chance of winning, and making sure prizes are as described.',
+                'Keep a simple record of each ad and the competition it promoted. If a complaint comes in, through the ASA or directly from Meta, you can show exactly what the ad said and what the competition offered.',
+            ]],
+            ['h' => 'Can you post about competitions without approval?', 'p' => [
+                'The authorisation covers ads. Many operators build their audience with posts, live draws and giveaways on their own Page before and while they apply, then add paid ads once approved. Meta’s other rules still apply to everything you post, so keep posts honest and 18+, and don’t try to disguise a competition ad as something else to avoid review. Doing that is the quickest way to lose a Page, and with it the audience you’ve spent months building.',
+            ]],
+            ['h' => 'How RaffleLabs helps', 'p' => [
+                'Our [Meta RMG licensing](/licensing/) service does this for any prize competition website, not just ones we build. For a fixed £1,000 it covers a review of your website and terms with suggested edits, a legal letter of opinion written for your application, and preparing, submitting and following the application through. Meta makes the final decision, so approval can’t be guaranteed.',
+            ]],
+        ],
+        'faqs' => [
+            ['What does RMG stand for?', 'Real-money gaming. People in the industry still call Meta’s authorisation an “RMG licence”, although it’s an advertising permission from Meta, not a gambling licence.'],
+            ['Do I need a gambling licence to get Meta approval?', 'No. Meta accepts evidence that your activity is otherwise lawful, which for prize competitions and free draws is usually a solicitor’s opinion.'],
+            ['Can an agency or influencer advertise my competitions?', 'Check with Meta first. Meta’s guidance for gambling advertisers, published with the Gambling Commission, says agencies and affiliates can only promote a gambling brand under an agreement with that brand, and that influencers must age-gate their content. Influencer posts should also be clearly marked as ads.'],
+            ['Does approval expire?', 'Treat it as conditional rather than permanent. Meta’s rules and reviews change, so keep your site, terms and ads in line with what you told Meta when you applied, and answer any follow-up questions from Meta quickly.'],
+            ['What happens if I advertise without approval?', 'Meta rejects the ads, and repeated attempts can get your ad account or Page restricted, which makes approval harder later.'],
+            ['Does Meta approval cover TikTok or Google?', 'No. Each platform has its own rules for gambling-related ads, so check each one before you advertise there.'],
+        ],
+        'sources' => [
+            ['Online gambling and games (advertising standards)', 'https://transparency.meta.com/en-gb/policies/ad-standards/restricted-goods-services/gambling-games/', 'Meta'],
+            ['Social media advertising and gambling: how to prove draws and competitions are legal', 'https://chambers.com/articles/social-media-advertising-and-gambling-how-to-prove-draws-and-competitions-are-legal', 'Chambers and Partners'],
+            ['Advertising on Facebook', 'https://docs.rafflex.io/helpful-info/advertising-on-facebook', 'RaffleX'],
+            ['Facebook operator guide', 'https://www.gamblingcommission.gov.uk/licensees-and-businesses/guide/facebook-operator-guide', 'Gambling Commission'],
+            ['Voluntary Code of Good Practice for Prize Draw Operators', 'https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators', 'Department for Culture, Media and Sport'],
+            ['Nera Marketing', 'https://neramarketing.co.uk/', 'Nera Marketing'],
+        ],
+        'cta' => ['Want help getting approved by Meta?', 'Book a free 30-minute call and we’ll talk you through our Meta RMG licensing service.'],
+        'related' => ['start-a-competition-website', 'licence-for-prize-competitions', 'prize-draw-voluntary-code'],
+    ],
+
 ];

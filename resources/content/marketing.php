@@ -153,7 +153,7 @@ return [
             ['What a competition website costs, payments included', '/guides/competition-website-cost/', 'Where payment approval fits into your start-up budget.'],
         ],
         '/licensing/' => [
-            ['How to get Meta’s approval to advertise your competitions', '/guides/start-a-competition-website/#meta-approval', 'Where Meta approval fits in launching a competition business.'],
+            ['How to get Meta’s approval to advertise your competitions', '/guides/meta-rmg-approval/', 'What the policy covers, what to prepare and why applications get rejected.'],
             ['The prize draw Voluntary Code, explained', '/guides/prize-draw-voluntary-code/', 'The good-practice rules Meta and payment providers look for.'],
         ],
         '/features/' => [
@@ -247,6 +247,7 @@ return [
                 ['Running your site', [
                     ['What a competition website costs', '/guides/competition-website-cost/', 'Setup, monthly fees and extras', 'pound'],
                     ['Payment gateways for competition sites', '/guides/payment-gateways-for-competition-websites/', 'Who says yes, and what they check', 'card'],
+                    ['Meta approval, step by step', '/guides/meta-rmg-approval/', 'Advertise on Facebook and Instagram', 'megaphone'],
                     ['The prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What UK sites must do, in plain English', 'shield'],
                     ['WordPress vs a platform', '/guides/wordpress-vs-competition-platform/', 'When it’s time to move', 'wordpress'],
                     ['All guides', '/guides/', 'Answers for competition businesses', 'book'],
