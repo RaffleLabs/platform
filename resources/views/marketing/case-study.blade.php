@@ -7,7 +7,7 @@
     <section class="s" style="padding-top:36px"><div class="w"><x-mk.shot :slug="$slug" :name="$study['name']" /></div></section>
     @if ($study['challenge'] || $study['built'] || $study['result'])
         <section class="s">
-            <div class="w g3 cs-facts">
+            <div class="w g3 cs-facts no-rail">
                 @if ($study['challenge'])<div class="cd pad"><h2 class="d" style="font-size:20px">The challenge</h2><p class="mu" style="margin-top:8px">{{ $study['challenge'] }}</p></div>@endif
                 @if ($study['built'])<div class="cd pad"><h2 class="d" style="font-size:20px">What we built</h2><ul class="stack-s mu" style="margin-top:8px">@foreach ($study['built'] as $b)<li class="check">{{ $b }}</li>@endforeach</ul></div>@endif
                 @if ($study['result'])<div class="cd pad"><h2 class="d" style="font-size:20px">The result</h2><p class="mu" style="margin-top:8px">{{ $study['result'] }}</p></div>@endif

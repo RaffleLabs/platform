@@ -22,7 +22,7 @@
                     @if ($chosen)
                         <p class="bk-chosen"><x-mk.icon name="calendar" /> {{ $chosen->format('l j F Y') }}<br>{{ $chosen->format('g:ia') }} to {{ $chosen->copy()->addMinutes($settings['duration'])->format('g:ia') }} (UK time)</p>
                     @endif
-                    <p class="mu" style="font-size:14px;margin-top:16px">What we’ll cover:</p>
+                    <p class="mu bk-cover-h" style="font-size:14px;margin-top:16px">What we’ll cover:</p>
                     <ul class="bk-cover mu">
                         <li class="check">A live tour of the platform, set up around your competitions</li>
                         <li class="check">Payments, Meta RMG licensing and funding, with straight answers</li>

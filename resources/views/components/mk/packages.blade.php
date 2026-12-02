@@ -1,7 +1,7 @@
-@props(['packages', 'plan' => null, 'headingLevel' => 'h3'])
+@props(['packages', 'plan' => null, 'headingLevel' => 'h3', 'rail' => false])
 @php($plan ??= app(\App\Marketing\MarketingContent::class)->plan())
 @php($then = $plan ? 'then '.$plan['monthly_price'].'/month + '.$plan['per_order_fee'].' per order' : '')
-<div class="g4" style="align-items:start;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+<div @class(['g4 pkgs', 'rail pkg-rail' => $rail])>
     @foreach ($packages as $p)
         @php($pop = $p['key'] === 'we_build')
         @php($self = $p['key'] === 'diy')

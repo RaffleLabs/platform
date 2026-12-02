@@ -268,3 +268,33 @@ document.addEventListener('DOMContentLoaded', () => {
         button.focus();
     });
 });
+
+/** Footer link groups open and close on phones (CSS shows them all from 900px up). */
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll<HTMLElement>('[data-fcol]').forEach((col) => {
+        const button = col.querySelector<HTMLButtonElement>('h2 button');
+        button?.addEventListener('click', () => {
+            const open = col.classList.toggle('open');
+            button.setAttribute('aria-expanded', String(open));
+        });
+    });
+});
+
+/** Long testimonials show their first few lines with a "Read more" button, so a page of reviews stays a sensible length. */
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll<HTMLElement>('.tq blockquote').forEach((quote) => {
+        const text = quote.querySelector('p');
+        if (!text || text.scrollHeight <= text.clientHeight + 4) return;
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'tq-more';
+        more.textContent = 'Read more';
+        more.setAttribute('aria-expanded', 'false');
+        more.addEventListener('click', () => {
+            const open = quote.classList.toggle('open');
+            more.textContent = open ? 'Show less' : 'Read more';
+            more.setAttribute('aria-expanded', String(open));
+        });
+        quote.after(more);
+    });
+});
