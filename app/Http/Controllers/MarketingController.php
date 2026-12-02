@@ -36,6 +36,9 @@ class MarketingController extends Controller
         $path = '/'.trim($request->path(), '/');
         $path = $path === '/' ? '/' : $path.'/';
         abort_unless(isset(self::PAGES[$path]), 404);
+        if ($path === '/book-a-demo/') {
+            return app(DemoBookingController::class)->show($request);
+        }
 
         return view('marketing.'.self::PAGES[$path], ['path' => $path]);
     }

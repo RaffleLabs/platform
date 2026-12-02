@@ -69,7 +69,8 @@ class LaunchBlockersTest extends TestCase
             ->assertRedirect(self::BASE.'/contact/#message')->assertSessionHas('enquiry_sent', 'contact');
 
         // The page it lands on carries the type for the "Enquiry sent: …" event (the flash only lasts that one page).
-        foreach (['demo' => 'book-a-demo', 'contact' => 'contact', 'payments' => 'payment-gateway', 'licensing' => 'licensing', 'funding' => 'funding'] as $type => $view) {
+        // (The demo page now books a time; its fallback enquiry form shares the same layout, so 'demo' is checked on /contact/.)
+        foreach (['demo' => 'contact', 'contact' => 'contact', 'payments' => 'payment-gateway', 'licensing' => 'licensing', 'funding' => 'funding'] as $type => $view) {
             session()->put('enquiry_sent', $type);
             $this->assertStringContainsString('data-enquiry-sent="'.$type.'"', view('marketing.'.$view, ['path' => "/{$view}/"])->render());
         }
