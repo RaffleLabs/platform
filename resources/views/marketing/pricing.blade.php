@@ -35,7 +35,7 @@
             @if ($cat['addons'])
                 <div id="bolt-ons" class="cd pad" style="margin-top:28px;scroll-margin-top:90px">
                     <h2 class="d" style="font-size:24px">Optional extras</h2>
-                    <div style="margin-top:12px">
+                    <div class="bolt-list">
                         @foreach ($cat['addons'] as $a)
                             <div class="bolt"><div><h3 class="bolt-t">{{ $a['name'] }}</h3>@if ($a['description'])<p class="mu" style="font-size:14px">{{ $a['description'] }}</p>@endif</div><b style="white-space:nowrap">{{ $a['price'] }}</b></div>
                         @endforeach
