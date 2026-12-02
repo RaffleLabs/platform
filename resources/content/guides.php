@@ -949,4 +949,117 @@ return [
         'related' => ['start-a-competition-website', 'licence-for-prize-competitions', 'prize-draw-voluntary-code'],
     ],
 
+    'free-entry-route-and-skill-questions' => [
+        'keywords' => ['primary' => 'free entry route prize draw', 'secondary' => ['postal entry competition rules uk', 'skill question prize competition', 'free postal entry raffle']],
+        'legal' => true,
+        'title' => 'Free Entry Routes and Skill Questions: The UK Rules Explained',
+        'h1' => 'Free entry routes and skill questions: the rules',
+        'description' => 'How a UK competition’s free postal entry route must work, how prominent it has to be, and when a skill question is hard enough, from the Gambling Act, Commission and ASA.',
+        'published' => '2026-12-02',
+        'updated' => '2026-12-02',
+        'answer' => 'A free entry route keeps a paid prize draw out of lottery rules only if it costs no more than ordinary first- or second-class post, is no less convenient than paying, is publicised as clearly as the paid route and is treated exactly the same when prizes are given out. A skill question only works on its own if it would stop a significant proportion of people entering or winning; widely known or easily searched answers don’t.',
+        'sections' => [
+            ['h' => 'Why these two rules matter', 'p' => [
+                'A competition where people pay and the winner is picked by chance is a lottery, and a business can’t run one for profit. There are two ways out: give people a genuine free way to enter, which makes it a **free draw**, or make winning depend on genuine skill, which makes it a **prize competition**. Almost every UK competition site relies on the first, and many add a question as well.',
+                'This guide explains both rules in detail, from the Gambling Act 2005, the Gambling Commission’s guidance and the advertising regulator’s rulings. For the bigger picture, see [do you need a licence?](/guides/licence-for-prize-competitions/) and [how to start a competition business](/guides/start-a-competition-website/).',
+            ]],
+            ['h' => 'What counts as a free entry route?', 'p' => [
+                'Schedule 2 of the Act says an arrangement isn’t treated as requiring payment if people can enter by post or another method that costs no more than the ordinary rate, the choice of route is publicised so people can make a real choice, and prizes are allocated without distinguishing between the routes.',
+                'The Gambling Commission’s guidance adds detail:',
+            ], 'list' => [
+                '**Post** means ordinary first- or second-class post. Recorded or special delivery isn’t free.',
+                '**Phone, text and email** routes must cost no more than the normal rate. Premium-rate numbers don’t count.',
+                '**Online routes** must be genuinely accessible. People without internet at home need time to get access, and the Commission suggests adding a postal route if in doubt.',
+                '**“Free” isn’t enough on its own.** The free route must be neither more expensive nor less convenient than paying.',
+                '**A cheaper paid route isn’t a free route.** Offering entry for 1p instead of 99p doesn’t solve anything.',
+            ]],
+            ['h' => 'How prominent does the free route have to be?', 'p' => [
+                'As prominent as the paid route. The Commission says both routes should be publicised equally, on the same page, with neither more prominent. The advertising codes say the same thing from another angle: free entry details are a significant condition that must be explained clearly and prominently in the advertising itself (CAP Code rule 8.17.2).',
+                'The Advertising Standards Authority has upheld complaints against competition operators where:',
+            ], 'list' => [
+                'the free postal route was separated from the paid links and easy to miss next to a large “buy tickets” button;',
+                'the only mention was a small line saying to look up the terms for the free entry method, with no link;',
+                'the postal option had a small “more info” link while paid options were larger and more detailed.',
+            ], 'after' => [
+                'In short: put “Enter for free” right next to “Buy tickets” on every competition, with the instructions one click away and the full details in your terms.',
+            ]],
+            ['h' => 'How postal entries must be treated', 'list' => [
+                '**Same draw, same chance.** Each valid postal entry goes into the same draw as paid tickets and has the same chance of winning.',
+                '**Same limits.** If paid entrants can buy up to 50 tickets, a postal entrant shouldn’t be held to a much lower limit.',
+                '**Instant wins too.** The Voluntary Code says free and paid routes must be equivalent for instant-win draws as well.',
+                '**Enough time.** Entries must have time to arrive. State a deadline for postal entries that allows for normal delivery times.',
+                '**No extra hoops.** Don’t require a printed form, a special envelope or information a paid entrant doesn’t give.',
+            ], 'more' => 'prize-draw-voluntary-code'],
+            ['h' => 'What a postal entry should include', 'p' => [
+                'Keep it simple and ask only for what you need to run the draw and contact a winner. A typical postal entry asks for:',
+            ], 'steps' => [
+                ['The competition', 'they want to enter.'],
+                ['Their full name, address, phone number and email,', 'so you can contact them and add them to the right account.'],
+                ['Their date of birth,', 'so you can confirm they’re 18 or over.'],
+                ['The answer to the question,', 'if the competition has one.'],
+                ['One entry per envelope,', 'sent by first- or second-class post to your published address.'],
+            ], 'after' => [
+                'Write the same instructions on every competition’s free entry page and in your terms, and say what happens to entries that arrive late or are incomplete.',
+            ]],
+            ['h' => 'Handling postal entries day to day', 'p' => [
+                'Once you’re live, postal entries become a routine part of the week. A simple process keeps them fair and gives you a record if anyone asks:',
+            ], 'steps' => [
+                ['Open post daily', 'and date-stamp each envelope when it arrives, so you can show which entries arrived before the deadline.'],
+                ['Check each entry', 'against your published instructions: one entry per envelope, required details present, entrant 18 or over.'],
+                ['Add valid entries', 'to the competition before it closes, with the same ticket allocation a paid entrant would get.'],
+                ['Record what you rejected and why,', 'such as arriving late or missing details, and keep that record with the competition.'],
+                ['Keep the envelopes', 'for a sensible period after the draw, in case a winner or entrant queries the result.'],
+            ], 'after' => [
+                'If you get a sudden wave of postal entries, that’s the free route working exactly as the law intends, not a problem to discourage. Make sure whoever handles the post knows the deadline for each competition.',
+            ]],
+            ['h' => 'When is a question hard enough to count as skill?', 'p' => [
+                'Section 14(5) of the Act sets the test: the skill, knowledge or judgement required must be reasonably expected to stop a significant proportion of people from entering, or a significant proportion of those who enter from winning. The Commission’s guidance gives examples either side of the line.',
+            ], 'table' => [
+                'caption' => 'Questions and the skill test, from the Gambling Commission’s guidance',
+                'head' => ['Likely to work', 'Likely to fail'],
+                'rows' => [
+                    ['A crossword where every clue must be solved', 'A single question whose answer is widely known'],
+                    ['Word and number puzzles like those in puzzle magazines', 'An answer that can easily be found on the internet'],
+                    ['Logic or maths puzzles that many people get wrong', 'An answer shown in the advert or close to the question'],
+                    ['Several questions, with plausible wrong options', 'Multiple choice with one obvious answer and joke alternatives'],
+                ],
+            ], 'after' => [
+                'The Commission also says the bar rises with the prize: a high-value prize needs a harder test to deter entrants. Schemes where people pay only after answering correctly can’t work as prize competitions, because the paid draw that follows is a lottery. And if you rely on skill, keep evidence, such as how many entrants got the answer wrong; website traffic alone isn’t evidence.',
+            ]],
+            ['h' => 'Should you use a question as well as a free route?', 'p' => [
+                'Many sites do, for two reasons: it shows you’re taking the rules seriously, and it’s an extra safeguard if anyone questions your free route. But a question that most people get right doesn’t make a draw a prize competition, so it can’t replace a proper free route.',
+                'If you add one, decide what happens to wrong answers and say so in your terms. If wrong answers are excluded from the draw, make sure the same applies to postal entries.',
+            ]],
+            ['h' => 'A checklist for your free entry route', 'list' => [
+                '“Enter for free” shown next to the buy button on every competition.',
+                'A free entry page with clear postal instructions and your address.',
+                'The same details in your terms and conditions.',
+                'A postal deadline that leaves time for delivery.',
+                'The same entry limits for postal and paid entrants.',
+                'Postal entries included in instant wins as well as main draws.',
+                'A record of every postal entry received and added.',
+                'Ads that mention the free route where they describe how to enter.',
+            ]],
+            ['h' => 'How RaffleLabs handles it', 'p' => [
+                'Every RaffleLabs site has a free postal entry page with your address, linked at checkout and in the terms, which explains that free and paid entries have exactly the same chance. Spending limits, 18+ checks and the Voluntary Code’s card rules are built in, and draws are run by [Verity](/verity/). See the [compliance features](/features/).',
+            ]],
+        ],
+        'faqs' => [
+            ['Can I make the free route email only?', 'The Commission’s guidance allows email and online routes at the normal rate, but they must be genuinely accessible and no less convenient. Because people without internet access need a way in too, most sites offer post as the main free route.'],
+            ['Can I limit postal entries to one per person?', 'Only if paid entrants have a similar limit. A much tighter limit on free entries treats the routes differently.'],
+            ['Do postal entries apply to instant wins?', 'Yes. The Voluntary Code says the free and paid routes must be equivalent for instant-win draws, so a postal entry should get the same chance of an instant prize as a paid ticket.'],
+            ['Do I have to pay to post a prize to the winner?', 'Usually yes, but the Commission’s guidance says winners paying normal costs such as delivery, or road tax on a car, doesn’t make entry paid. Say so in your terms.'],
+        ],
+        'sources' => [
+            ['Gambling Act 2005, Schedule 2: Lotteries: payment to enter', 'https://www.legislation.gov.uk/ukpga/2005/19/schedule/2', 'legislation.gov.uk'],
+            ['Gambling Act 2005, section 14: Lottery', 'https://www.legislation.gov.uk/ukpga/2005/19/section/14', 'legislation.gov.uk'],
+            ['Prize competitions and free draws: the requirements of the Gambling Act 2005', 'https://assets.ctfassets.net/j16ev64qyf6l/3pj85vOPWgkchLNLVUs9PV/92c9622bea378560e4ecb375e3f94364/Prize-competitions-and-free-draws-the-requirements-of-the-gambling-act-2005.pdf', 'Gambling Commission'],
+            ['Lotteries and the Gambling Act 2005: when is a lottery not a lottery', 'https://www.gamblingcommission.gov.uk/guidance/lotteries-and-the-gambling-act-2005/lotteries-and-the-ga05-when-is-a-lottery-not-a-lottery', 'Gambling Commission'],
+            ['Sales promotions: free entry routes', 'https://www.asa.org.uk/Advice-Training-on-the-rules/Advice-Online-Database/Sales-Promotions-Free-entry-routes.aspx', 'Advertising Standards Authority'],
+            ['Voluntary Code of Good Practice for Prize Draw Operators', 'https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators', 'Department for Culture, Media and Sport'],
+        ],
+        'cta' => ['Want free entry built in from day one?', 'Book a free 30-minute demo and we’ll show you how postal entry works on RaffleLabs.'],
+        'related' => ['licence-for-prize-competitions', 'prize-draw-voluntary-code', 'start-a-competition-website'],
+    ],
+
 ];

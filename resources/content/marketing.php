@@ -243,6 +243,7 @@ return [
                     ['How to start a competition business', '/guides/start-a-competition-website/', 'Step by step, from company to first 90 days', 'book'],
                     ['Do you need a licence?', '/guides/licence-for-prize-competitions/', 'Raffles, lotteries and prize competitions', 'scale'],
                     ['What it costs to start, and does it pay?', '/guides/cost-to-start-a-competition-business/', 'Start-up costs, prizes and profit', 'chart'],
+                    ['Free entry and skill questions', '/guides/free-entry-route-and-skill-questions/', 'The rules that keep you out of lottery law', 'mail'],
                 ]],
                 ['Running your site', [
                     ['What a competition website costs', '/guides/competition-website-cost/', 'Setup, monthly fees and extras', 'pound'],
