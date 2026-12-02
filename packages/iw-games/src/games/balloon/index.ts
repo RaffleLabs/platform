@@ -9,7 +9,7 @@ export const balloonDefinition: GameDefinition<BalloonPlan> = {
   id: 'balloon',
   name: 'Balloon Pop',
   hint: 'Pop up to 3 balloons to find a prize.',
-  aspect: 0.9,
+  aspect: 0.72,
   mascot: 'gift',
   skins: balloonSkins,
   plan: planBalloon,

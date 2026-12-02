@@ -10,15 +10,17 @@ import { PAYLINE, readSlots } from './plan';
 import type { SlotsPlan } from './plan';
 
 const W = 600;
-const H = 440;
-/** The reel window: one full row with half a row showing above and below, like a real machine. */
+const H = 714;
+/** The lit sign across the top of the machine. */
+const SIGN = 128;
+/** The reel window: three full rows; the middle one is the payline. */
 const WX = 46;
 const WW = W - WX * 2;
-const WTOP = 74;
+const WTOP = 156;
 const CELL = 150;
-const WH = CELL * 2;
+const WH = CELL * 3;
 /** Where a reel's first cell sits when it has stopped: the payline row is centred in the window. */
-const TOP = WTOP - CELL / 2;
+const TOP = WTOP;
 /** Reel speed at full spin, in logical pixels per millisecond. */
 const SPEED = 3;
 const SPIN_UP = 200;
@@ -27,7 +29,7 @@ const STOP_DIST = CELL * 4;
 const STOP_MS = (3 * STOP_DIST) / SPEED;
 const SETTLE = STOP_MS + 600;
 
-const prizeCss = /* css */ `.iw-slots-prize{position:absolute;left:50%;top:7%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;padding:.15em .5em;border-radius:.4em;background:rgba(15,18,22,.9);border:3px solid var(--iw-gold);color:#fff;font:italic 900 clamp(15px,5.6cqw,28px) "Arial Black",Impact,sans-serif;white-space:nowrap;box-shadow:0 0 30px var(--iw-gold);animation:iw-pop .45s .5s cubic-bezier(.3,1.5,.5,1) both}`;
+const prizeCss = /* css */ `.iw-slots-sign{position:absolute;left:10%;right:10%;top:10%;transform:translateY(-50%);z-index:2;pointer-events:none;display:grid;justify-items:center;line-height:1;text-align:center;white-space:nowrap;color:var(--iw-gold);font:italic 900 clamp(17px,7cqw,38px) "Arial Black",Impact,sans-serif;text-shadow:0 0 18px var(--iw-gold),0 2px 0 rgba(0,0,0,.6)}.iw-slots-sign small{font:800 clamp(8px,2.5cqw,13px) system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#fff;opacity:.85;text-shadow:none;margin-bottom:.25em}.iw-slots-sign[data-won="1"]{color:#fff;animation:iw-pop .45s cubic-bezier(.3,1.5,.5,1) both,iw-pulse .7s .5s ease-in-out infinite}`;
 
 type SlotsScene = Scene & {
   spinAt: number | null;
@@ -56,7 +58,8 @@ export function SlotsStage({
     total,
     interactive,
     pace,
-    autoGap: (i) => (i === 0 ? 700 : i === 1 ? 800 : 380),
+    // The last reel takes a beat longer, on every ticket alike.
+    autoGap: (i) => (i === 0 ? 700 : i === 1 ? 800 : i === total - 1 ? 950 : 380),
     settle: SETTLE,
     onStart,
     onDone,
@@ -136,7 +139,7 @@ export function SlotsStage({
           .cut(),
         // Marquee and base plates.
         new PIXI.Graphics()
-          .roundRect(120, 14, W - 240, 34, 17)
+          .roundRect(34, 16, W - 68, SIGN - 16, 24)
           .fill(0x14181c)
           .roundRect(60, H - 48, W - 120, 30, 15)
           .fill(0x14181c),
@@ -144,7 +147,12 @@ export function SlotsStage({
       // Two sets of bulbs on the marquee and the base, lit in turn.
       const bulbs = [0, 1].map((set) => {
         const g = new PIXI.Graphics();
-        for (let k = set; k < 10; k += 2) g.circle(144 + k * ((W - 288) / 9), 31, 7).fill(0xffffff);
+        // Round the sign: a row along its top edge and one along its bottom.
+        for (let k = set; k < 16; k += 2)
+          g.circle(62 + k * ((W - 124) / 15), 28, 6)
+            .fill(0xffffff)
+            .circle(62 + (15 - k) * ((W - 124) / 15), SIGN - 12, 6)
+            .fill(0xffffff);
         for (let k = set; k < 14; k += 2) g.circle(84 + k * ((W - 168) / 13), H - 33, 6).fill(0xffffff);
         cabinet.addChild(g);
         return g;
@@ -161,17 +169,27 @@ export function SlotsStage({
         .stroke({ width: 10, color: p.gold });
       bar.alpha = 0;
       cabinet.addChild(marks, bar);
-      // Sparks thrown from the payline on a win.
-      const sparks = Array.from({ length: 18 }, (_, k) => {
-        const g = new PIXI.Graphics().poly([0, -9, 5, 0, 0, 9, -5, 0]).fill(k % 3 ? p.gold : 0xffffff);
+      // Sparks and coins thrown from the payline on a win.
+      const sparks = Array.from({ length: 26 }, (_, k) => {
+        const g =
+          k % 2
+            ? new PIXI.Graphics()
+                .circle(0, 0, 13)
+                .fill(0xb7791f)
+                .circle(0, -1.5, 11)
+                .fill(p.gold)
+                .circle(-3, -4, 3.5)
+                .fill({ color: 0xffffff, alpha: 0.75 })
+            : new PIXI.Graphics().poly([0, -11, 6, 0, 0, 11, -6, 0]).fill(k % 3 ? p.gold : 0xffffff);
         g.visible = false;
         cabinet.addChild(g);
         const a = -Math.PI / 2 + ((k % 9) - 4) * 0.3;
         return {
           g,
-          x: 70 + (k / 17) * (W - 140),
-          vx: Math.cos(a) * 0.5,
-          vy: Math.sin(a) * (0.5 + (k % 4) * 0.12),
+          x: 70 + (k / 25) * (W - 140),
+          vx: Math.cos(a) * 0.4,
+          vy: Math.sin(a) * (0.45 + (k % 5) * 0.11),
+          coin: k % 2 === 1,
         };
       });
       const isWin = readSlots(plan).kind === 'win';
@@ -247,11 +265,12 @@ export function SlotsStage({
           if (won && !doneAt) doneAt = now;
           const since = now - doneAt;
           for (const sp of sparks) {
-            sp.g.visible = won && !s.instant && since < 900;
+            sp.g.visible = won && !s.instant && since < 1300;
             if (!sp.g.visible) continue;
-            sp.g.position.set(sp.x + sp.vx * since, y + sp.vy * since + 0.0009 * since * since);
-            sp.g.rotation = since / 120;
-            sp.g.alpha = 1 - since / 900;
+            sp.g.position.set(sp.x + sp.vx * since, y + sp.vy * since + 0.0011 * since * since);
+            if (sp.coin) sp.g.scale.x = Math.cos(since / 90 + sp.x);
+            else sp.g.rotation = since / 120;
+            sp.g.alpha = Math.min(1, (1300 - since) / 300);
           }
         },
       };
@@ -281,7 +300,10 @@ export function SlotsStage({
   const { step, auto, advance } = steps;
   useEffect(() => {
     if (auto || step < 1 || step >= total) return;
-    const t = setTimeout(() => advance(), pace !== 'normal' ? 60 : step === 1 ? 800 : 380);
+    const t = setTimeout(
+      () => advance(),
+      pace !== 'normal' ? 60 : step === 1 ? 800 : step === total - 1 ? 950 : 380,
+    );
     return () => clearTimeout(t);
   }, [auto, step, total, pace, advance]);
 
@@ -289,6 +311,7 @@ export function SlotsStage({
   const outcome = readSlots(plan);
   const won = outcome.kind === 'win' ? tiers.find((t) => t.id === outcome.prizeTierId) : undefined;
   const spinning = step >= 1 && step < total;
+  const top = tiers.reduce((a, b) => (b.rank < a.rank ? b : a));
 
   const line = plan.window
     .map((reel) => symbolArt(cellSymbol(reel[PAYLINE]!, tiers, skin, config)).label)
@@ -311,7 +334,7 @@ export function SlotsStage({
           type="button"
           className="iw-pixi-tap"
           style={{
-            inset: '16% 7% 15%',
+            inset: '22% 7% 15%',
             width: 'auto',
             height: 'auto',
             cursor: spinning ? 'pointer' : 'default',
@@ -321,11 +344,10 @@ export function SlotsStage({
           tabIndex={-1}
           aria-hidden="true"
         />
-        {steps.done && won && (
-          <span className="iw-slots-prize" aria-hidden="true">
-            {won.valueLabel ?? won.name}!
-          </span>
-        )}
+        <span className="iw-slots-sign" data-won={steps.done && won ? 1 : 0} aria-hidden="true">
+          <small>{steps.done && won ? config.winHeading : 'Top prize'}</small>
+          {steps.done && won ? `${won.valueLabel ?? won.name}!` : (top.valueLabel ?? top.name)}
+        </span>
       </div>
       <div className="iw-pixi-actions" style={{ visibility: steps.done ? 'hidden' : undefined }}>
         <button

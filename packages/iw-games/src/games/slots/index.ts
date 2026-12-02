@@ -9,7 +9,7 @@ export const slotsDefinition: GameDefinition<SlotsPlan> = {
   id: 'slots',
   name: 'Slots',
   hint: 'Spin for a full line to win.',
-  aspect: 1.12,
+  aspect: 0.76,
   mascot: 'cherry',
   skins: slotsSkins,
   plan: planSlots,

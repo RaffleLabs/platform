@@ -9,7 +9,7 @@ export const bingoDefinition: GameDefinition<BingoPlan> = {
   id: 'bingo',
   name: 'Bingo',
   hint: 'Call the numbers. A full line wins.',
-  aspect: 0.78,
+  aspect: 0.7,
   mascot: 'clover',
   skins: bingoSkins,
   plan: planBingo,

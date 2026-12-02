@@ -9,7 +9,7 @@ export const scratchDefinition: GameDefinition<ScratchPlan> = {
   id: 'scratch',
   name: 'Scratch Card',
   hint: 'Scratch the panels. Match 3 to win.',
-  aspect: 0.82,
+  aspect: 0.74,
   mascot: 'star',
   skins: scratchSkins,
   plan: planScratch,

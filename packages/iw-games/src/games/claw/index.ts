@@ -9,7 +9,7 @@ export const clawDefinition: GameDefinition<ClawPlan> = {
   id: 'claw',
   name: 'Claw Machine',
   hint: 'Move the claw and press GRAB.',
-  aspect: 0.86,
+  aspect: 0.73,
   mascot: 'gift',
   skins: clawSkins,
   plan: planClaw,

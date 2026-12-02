@@ -9,7 +9,7 @@ export const whackDefinition: GameDefinition<WhackPlan> = {
   id: 'whack',
   name: 'Whack-a-Mole',
   hint: 'Bonk them. The last one has your prize.',
-  aspect: 1,
+  aspect: 0.88,
   mascot: 'clover',
   skins: whackSkins,
   plan: planWhack,

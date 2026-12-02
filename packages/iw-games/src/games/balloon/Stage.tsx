@@ -8,12 +8,13 @@ import type { BalloonPlan } from './plan';
 
 const css = /* css */ `
 .iw-balloon{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:2%}
-.iw-balloon-left{justify-self:center;display:flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;border:2px solid var(--iw-highlight);box-shadow:0 0 14px -4px var(--iw-glow);font-weight:900;font-style:italic;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.iw-balloon-left{justify-self:center;display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:3px solid var(--iw-highlight);background:color-mix(in oklab,var(--iw-surface) 80%,transparent);box-shadow:0 0 14px -4px var(--iw-glow);font-weight:900;font-style:italic;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .iw-balloon-left i{width:14px;height:14px;border-radius:50%;background:var(--iw-highlight);box-shadow:0 0 8px var(--iw-glow)}
 .iw-balloon-left i[data-used="1"]{background:var(--iw-surface2);box-shadow:none}
-.iw-balloon-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:1% 2%;aspect-ratio:1/.98;height:100%;max-width:100%;justify-self:center}
+.iw-balloon-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:0 3%;aspect-ratio:1/1.26;height:100%;max-width:100%;justify-self:center}
 .iw-balloon-b{position:relative;appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;min-width:44px;min-height:44px;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .iw-balloon-b:disabled{cursor:default}
+.iw-balloon-b{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}.iw-balloon[data-done] .iw-balloon-b:has([data-prize="1"]){transform:scale(1.7);z-index:2}
 .iw-balloon-b svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:50% 40%;animation:iw-balloon-bob 2.8s calc(var(--i)*-330ms) ease-in-out infinite;will-change:transform}
 @keyframes iw-balloon-bob{0%,100%{transform:translateY(-3%) rotate(-3deg)}50%{transform:translateY(3%) rotate(3deg)}}
 .iw-balloon-b:not(:disabled):active svg{transform:scale(.92);animation:none}
@@ -83,7 +84,12 @@ export function BalloonStage({
   const prize = 'tier' in last ? tiers.find((t) => t.id === last.tier) : undefined;
 
   return (
-    <div className="iw-balloon" data-iw-balloon data-iw-pops-left={Math.max(0, total - popped.length)}>
+    <div
+      className="iw-balloon"
+      data-done={steps.done ? 1 : undefined}
+      data-iw-balloon
+      data-iw-pops-left={Math.max(0, total - popped.length)}
+    >
       <style href="iw-balloon" precedence="iw">
         {css}
       </style>

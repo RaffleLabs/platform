@@ -9,7 +9,7 @@ export const pinataDefinition: GameDefinition<PinataPlan> = {
   id: 'pinata',
   name: 'Piñata',
   hint: 'Tap until it bursts.',
-  aspect: 0.85,
+  aspect: 0.77,
   mascot: 'sweet',
   skins: pinataSkins,
   plan: planPinata,

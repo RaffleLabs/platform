@@ -56,8 +56,16 @@ export type GameDefinition<P> = {
   /** Shown under the title and as the stage hint. Never implies skill. */
   hint: string;
   skins: readonly Skin[];
-  /** Width / height of the stage box. */
+  /** Width / height of the stage box at its widest (landscape, or when height is short). */
   aspect: number;
+  /**
+   * Width / height at its tallest. On a tall screen the stage grows downwards to this shape, so the
+   * game fills a phone instead of sitting in the middle of it. Defaults to `aspect`.
+   */
+  tall?: number;
+  /** Where the win or no-win stamp sits: by the controls (the default), or at the top for a game
+   *  whose reveal happens at the bottom. */
+  stamp?: 'top';
   /** Symbol id used as the title-screen mascot. */
   mascot: string;
   /** Pure and deterministic: the same input always gives the same plan. */

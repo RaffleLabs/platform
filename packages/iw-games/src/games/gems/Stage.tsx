@@ -8,11 +8,11 @@ import { matchedGem, PICKS, TILES } from './plan';
 import type { GemsPlan } from './plan';
 
 const css = /* css */ `
-.iw-gems{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:3%}
-.iw-gems-tray{justify-self:center;max-width:100%;display:flex;align-items:center;gap:clamp(4px,1.6cqw,8px);padding:6px 10px;border-radius:999px;border:2px solid var(--iw-highlight);background:color-mix(in oklab,var(--iw-surface) 80%,transparent);box-shadow:0 0 14px -4px var(--iw-glow)}
+.iw-gems{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:3%;align-content:center}
+.iw-gems-tray{justify-self:center;max-width:100%;display:flex;align-items:center;gap:clamp(4px,1.8cqw,10px);padding:8px 12px;border-radius:999px;border:3px solid var(--iw-highlight);background:color-mix(in oklab,var(--iw-surface) 80%,transparent);box-shadow:0 0 14px -4px var(--iw-glow)}
 .iw-gems-tray small{font-weight:900;font-style:italic;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:0 4px;white-space:nowrap}
 .iw-gems-tray small b{color:var(--iw-accent-text);font-size:14px;margin-left:3px}
-.iw-gems-slot{position:relative;flex:1 1 40px;min-width:0;max-width:40px;width:40px;aspect-ratio:1;border-radius:30%;background:var(--iw-base);box-shadow:inset 0 2px 5px rgba(0,0,0,.55)}
+.iw-gems-slot{position:relative;flex:1 1 40px;min-width:0;max-width:clamp(40px,12cqw,60px);width:clamp(40px,12cqw,60px);aspect-ratio:1;border-radius:30%;background:var(--iw-base);box-shadow:inset 0 2px 5px rgba(0,0,0,.55)}
 .iw-gems-slot[data-next="1"]{box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 0 0 2px var(--iw-highlight);animation:iw-pulse 1.1s ease-in-out infinite}
 .iw-gems-slot .iw-sym{position:absolute;inset:8%;width:84%;height:84%;animation:iw-pop .4s var(--land,0s) cubic-bezier(.3,1.5,.5,1) both}
 .iw-gems-slot[data-won="1"]{background:color-mix(in oklab,var(--iw-gold) 35%,var(--iw-base));box-shadow:0 0 0 2px var(--iw-gold),0 0 16px -2px var(--iw-gold);animation:iw-gems-hop .5s calc(var(--k)*90ms) cubic-bezier(.3,1.5,.5,1) both}

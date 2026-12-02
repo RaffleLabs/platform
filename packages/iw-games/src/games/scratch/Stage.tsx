@@ -10,8 +10,12 @@ import { matchedTier, PANELS } from './plan';
 import type { ScratchPlan } from './plan';
 
 const css = /* css */ `
-.iw-scratch{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4%}
-.iw-scratch-card{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3%;padding:4%;touch-action:none;aspect-ratio:1;height:100%;max-width:100%;justify-self:center}
+.iw-scratch{position:absolute;inset:0;container-type:size;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;justify-items:center;align-content:center}
+.iw-scratch-ticket{align-self:center;width:min(100cqw,calc((100cqh - 66px) / 1.21));padding:0 3% 3%;border-radius:22px;background:linear-gradient(165deg,color-mix(in oklab,var(--iw-highlight) 72%,white),var(--iw-highlight) 42%,var(--iw-highlight-deep));box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.18),0 12px 30px rgba(0,0,0,.5),0 0 34px -6px var(--iw-glow)}
+.iw-scratch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;height:0;padding:9.6% 2%;color:var(--iw-on-highlight);font:italic 900 clamp(18px,8.4cqw,42px)/.9 "Arial Black",Impact,sans-serif;text-transform:uppercase;white-space:nowrap}
+.iw-scratch-head small{display:block;font:800 clamp(8px,2.7cqw,13px)/1.5 system-ui,sans-serif;letter-spacing:.18em}
+.iw-scratch-head b{display:block;padding:.4em .7em;border-radius:.6em;background:#14181c;color:var(--iw-gold);font-size:.6em;line-height:1;text-align:center;box-shadow:inset 0 0 0 2px var(--iw-gold)}.iw-scratch-head b small{color:#fff;letter-spacing:.14em}
+.iw-scratch-card{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3%;padding:4%;touch-action:none;aspect-ratio:1;width:100%;border-radius:16px;background:#0e1114;box-shadow:inset 0 3px 12px rgba(0,0,0,.7)}
 .iw-scratch-cell{position:relative;appearance:none;border:0;padding:9%;margin:0;border-radius:18%;background:radial-gradient(circle at 50% 40%,color-mix(in oklab,var(--iw-highlight) 22%,var(--iw-base)),var(--iw-base) 75%);box-shadow:inset 0 3px 10px rgba(0,0,0,.5);cursor:pointer;overflow:hidden;min-width:44px;min-height:44px;font:inherit;color:inherit}
 .iw-scratch-cell canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;transition:opacity .28s,transform .28s;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
 .iw-scratch-cell[data-open="1"] canvas{opacity:0;transform:scale(1.12)}
@@ -219,74 +223,86 @@ export function ScratchStage({
 
   const allOpen = open.length >= PANELS;
   const matched = allOpen ? matchedTier(plan.cells) : null;
+  const top = tiers.reduce((a, b) => (b.rank < a.rank ? b : a));
 
   return (
     <div className="iw-scratch" data-iw-scratch>
       <style href="iw-scratch" precedence="iw">
         {css}
       </style>
-      <div
-        ref={card}
-        className="iw-scratch-card iw-panel"
-        onPointerDown={scratchAt}
-        onPointerMove={scratchAt}
-        onPointerUp={lift}
-        onPointerLeave={lift}
-        onPointerCancel={lift}
-      >
-        <span ref={coin} className="iw-scratch-coin" data-on="0" aria-hidden="true" />
-        {plan.cells.map((cell, i) => {
-          const isOpen = open.includes(i);
-          const sym = cellSymbol(cell, tiers, skin, config);
-          const image = 'tier' in cell ? config.tierSymbols[cell.tier]?.imageUrl : undefined;
-          const tierName = 'tier' in cell ? tiers.find((t) => t.id === cell.tier)?.name : undefined;
-          const label = image && tierName ? tierName : symbolArt(sym).label;
-          const isMatch = matched !== null && 'tier' in cell && cell.tier === matched;
-          return (
-            <button
-              key={i}
-              type="button"
-              className="iw-scratch-cell"
-              data-panel={i}
-              data-open={isOpen ? 1 : 0}
-              data-match={matched !== null ? (isMatch ? 1 : 0) : undefined}
-              style={{ ['--n' as string]: i % 3 }}
-              aria-label={
-                isOpen
-                  ? `Panel ${i + 1}: ${label}${isMatch ? ', match' : ''}`
-                  : `Panel ${i + 1}: covered. Scratch or press to reveal`
-              }
-              onClick={(e) => e.detail === 0 && reveal(i)}
-            >
-              <Sym id={sym} base={config.assetBase} imageUrl={image} hidden />
-              <canvas ref={(el) => void (canvases.current[i] = el)} aria-hidden="true" />
-              {isOpen &&
-                pace === 'normal' &&
-                !allOpen &&
-                [0, 1, 2, 3, 4, 5].map((k) => (
-                  <span
-                    key={k}
-                    className="iw-fleck"
-                    style={{
-                      ['--dx' as string]: `${Math.cos(k * 1.05 + i) * 320}%`,
-                      ['--dy' as string]: `${Math.sin(k * 1.05 + i) * 320}%`,
-                    }}
-                  />
-                ))}
-              {isOpen && pace === 'normal' && !allOpen && <span className="iw-scratch-twinkle" />}
-              {isMatch && (
-                <span className="iw-scratch-tick" aria-hidden="true">
-                  ✓
-                </span>
-              )}
-            </button>
-          );
-        })}
+      <div className="iw-scratch-ticket">
+        <div className="iw-scratch-head" aria-hidden="true">
+          <span>
+            Match 3<small>to win a prize</small>
+          </span>
+          <b>
+            <small>Top prize</small>
+            {top.valueLabel ?? top.name}
+          </b>
+        </div>
+        <div
+          ref={card}
+          className="iw-scratch-card"
+          onPointerDown={scratchAt}
+          onPointerMove={scratchAt}
+          onPointerUp={lift}
+          onPointerLeave={lift}
+          onPointerCancel={lift}
+        >
+          <span ref={coin} className="iw-scratch-coin" data-on="0" aria-hidden="true" />
+          {plan.cells.map((cell, i) => {
+            const isOpen = open.includes(i);
+            const sym = cellSymbol(cell, tiers, skin, config);
+            const image = 'tier' in cell ? config.tierSymbols[cell.tier]?.imageUrl : undefined;
+            const tierName = 'tier' in cell ? tiers.find((t) => t.id === cell.tier)?.name : undefined;
+            const label = image && tierName ? tierName : symbolArt(sym).label;
+            const isMatch = matched !== null && 'tier' in cell && cell.tier === matched;
+            return (
+              <button
+                key={i}
+                type="button"
+                className="iw-scratch-cell"
+                data-panel={i}
+                data-open={isOpen ? 1 : 0}
+                data-match={matched !== null ? (isMatch ? 1 : 0) : undefined}
+                style={{ ['--n' as string]: i % 3 }}
+                aria-label={
+                  isOpen
+                    ? `Panel ${i + 1}: ${label}${isMatch ? ', match' : ''}`
+                    : `Panel ${i + 1}: covered. Scratch or press to reveal`
+                }
+                onClick={(e) => e.detail === 0 && reveal(i)}
+              >
+                <Sym id={sym} base={config.assetBase} imageUrl={image} hidden />
+                <canvas ref={(el) => void (canvases.current[i] = el)} aria-hidden="true" />
+                {isOpen &&
+                  pace === 'normal' &&
+                  !allOpen &&
+                  [0, 1, 2, 3, 4, 5].map((k) => (
+                    <span
+                      key={k}
+                      className="iw-fleck"
+                      style={{
+                        ['--dx' as string]: `${Math.cos(k * 1.05 + i) * 320}%`,
+                        ['--dy' as string]: `${Math.sin(k * 1.05 + i) * 320}%`,
+                      }}
+                    />
+                  ))}
+                {isOpen && pace === 'normal' && !allOpen && <span className="iw-scratch-twinkle" />}
+                {isMatch && (
+                  <span className="iw-scratch-tick" aria-hidden="true">
+                    ✓
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
       <div className="iw-scratch-actions" style={{ visibility: allOpen ? 'hidden' : undefined }}>
         <button
           type="button"
-          className="iw-btn iw-btn-xl"
+          className="iw-btn"
           disabled={!interactive || allOpen}
           onClick={() => steps.advance(PANELS)}
           data-iw-action="scratch-all"
