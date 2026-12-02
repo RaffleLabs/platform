@@ -127,7 +127,7 @@ class SeoPagesTest extends TestCase
         foreach ($pages as $page) {
             preg_match_all('#href="(/[^"\#]*)#', $this->browse(self::BASE.$page)->getContent(), $m);
             foreach (array_unique($m[1]) as $link) {
-                if (isset($checked[$link]) || str_starts_with($link, '/build/') || preg_match('#\.(png|svg|ico|xml|txt)$#', $link)) {
+                if (isset($checked[$link]) || str_starts_with($link, '/build/') || preg_match('#\.(png|svg|ico|xml|txt|woff2)$#', $link)) {
                     continue;
                 }
                 $checked[$link] = true;

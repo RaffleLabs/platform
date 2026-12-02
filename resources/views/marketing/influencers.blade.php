@@ -49,6 +49,8 @@
             <div class="g4">@foreach (['Consultation', 'Build & branding', 'Payments & setup', 'Launch to your followers'] as $i => $t)<div class="cd pad tile"><span class="num d">0{{ $i + 1 }}</span><h3>{{ $t }}</h3></div>@endforeach</div>
         </div>
     </section>
+    <x-mk.testimonials :only="['ca-competitions']" title="From promoting others to selling out" />
+    <x-mk.reading path="/influencers/" />
     <x-mk.faq :faqs="$faqs" :open="0" />
     <x-mk.cta title="Ready to launch your own competitions?" />
 </x-mk.layout>

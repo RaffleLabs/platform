@@ -46,6 +46,8 @@
         </div>
     </section>
 
+    <x-mk.testimonials :only="['pitlane-comps']" title="Done right the first time" />
+    <x-mk.reading path="/pricing/" />
     <x-mk.faq :faqs="$faqs" />
     <x-mk.cta title="Not sure which option fits?" text="Book a free live demo and we’ll walk you through the platform and the setup options." />
 </x-mk.layout>

@@ -31,5 +31,6 @@
         </div>
     </section>
 
+    <x-mk.reading path="/mini-games/" />
     <x-mk.cta title="See every mini game in action" text="Book a live demo to walk through the games, and we’ll send you a private link to play them yourself." />
 </x-mk.layout>

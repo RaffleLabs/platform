@@ -16,7 +16,7 @@
         'abstract' => MC::plain($guide['answer']),
     ];
 @endphp
-<x-mk.layout :title="$guide['title']" :description="$guide['description']" :path="$path" type="article"
+<x-mk.layout :title="$guide['title']" :description="$guide['description']" :path="$path" type="article" :image="'/images/og/guides/'.$slug.'.png'"
     :breadcrumbs="[['Guides', '/guides/'], [$guide['h1'], $path]]" :schema="[$article, MC::faqSchema($guide['faqs'])]">
     <section class="page-hero">
         <div class="w narrow">

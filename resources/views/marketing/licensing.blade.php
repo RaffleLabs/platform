@@ -41,5 +41,7 @@
     </section>
     <section class="s" id="start"><div class="w narrow"><div class="sh"><h2 class="d">Start your application</h2><p class="mu">Available for any prize competition website.</p></div>
         <x-mk.enquiry type="licensing" button="Apply now" company /></div></section>
+    <x-mk.testimonials :only="['wild-win']" title="Help with the legal side too" />
+    <x-mk.reading path="/licensing/" />
     <x-mk.faq :faqs="$faqs" :open="0" />
 </x-mk.layout>
