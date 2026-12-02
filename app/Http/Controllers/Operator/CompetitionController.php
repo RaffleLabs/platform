@@ -14,6 +14,8 @@ use App\Models\Tenant\OrderLine;
 use App\Models\Tenant\PostalEntry;
 use App\Pricing\Money;
 use App\Rules\Pounds;
+use App\Storefront\Games;
+use App\Storefront\Theme;
 use App\Support\LocalTime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -95,6 +97,7 @@ class CompetitionController extends Controller
         return Inertia::render('operator/competitions/form', [
             'competition' => null,
             'categories' => Category::orderBy('sort_order')->get(['id', 'name']),
+            'games' => $this->games($operator),
         ]);
     }
 
@@ -171,6 +174,7 @@ class CompetitionController extends Controller
         return Inertia::render('operator/competitions/form', [
             'competition' => CompetitionPresenter::form($competition, $operator),
             'categories' => Category::orderBy('sort_order')->get(['id', 'name']),
+            'games' => $this->games($operator),
         ]);
     }
 
@@ -280,6 +284,8 @@ class CompetitionController extends Controller
             'ticket_allocation' => ['nullable', Rule::in(Competition::ALLOCATIONS)],
             'cash_alternative' => ['nullable', new Pounds],
             'is_featured' => ['boolean'],
+            'instant_game' => ['nullable', Rule::in(Games::revealOptions())],
+            'instant_game_skin' => ['nullable', 'string', 'max:20'],
             'sale_price' => ['nullable', new Pounds(100_000)],
             'sale_ends_at' => ['nullable', 'date'],
             'bundles' => ['array', 'max:6'],
@@ -319,6 +325,12 @@ class CompetitionController extends Controller
     }
 
     /** @return array<string, mixed> */
+    /** The games a competition can use, and the site's default (Design → Engage). */
+    private function games(Operator $operator): array
+    {
+        return ['options' => Games::forPicker(), 'site_default' => Theme::for($operator)->get('reveal_style')];
+    }
+
     private function fields(array $data): array
     {
         return [
@@ -335,6 +347,8 @@ class CompetitionController extends Controller
             'ticket_allocation' => $data['ticket_allocation'] ?? 'random',
             'cash_alternative_pence' => Money::parse($data['cash_alternative'] ?? null),
             'is_featured' => (bool) ($data['is_featured'] ?? false),
+            'instant_game' => $data['instant_game'] ?? null,
+            'instant_game_skin' => Games::isGame($data['instant_game'] ?? null) ? Games::skin($data['instant_game'], $data['instant_game_skin'] ?? null) : null,
             'sale_price_pence' => Money::parse($data['sale_price'] ?? null),
             'sale_ends_at' => LocalTime::fromInput($data['sale_ends_at'] ?? null),
             'bundles' => collect($data['bundles'] ?? [])->map(fn ($b) => ['quantity' => (int) $b['quantity'], 'price_pence' => Money::parse($b['price'])])

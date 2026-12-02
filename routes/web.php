@@ -292,6 +292,7 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::post('checkout/test-payment/{order}', [CheckoutController::class, 'completeTestPayment']);
         Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
         Route::post('orders/{order}/reveal', [OrderController::class, 'reveal'])->middleware('throttle:30,1')->name('orders.reveal');
+        Route::post('orders/{order}/play/{line}', [OrderController::class, 'play'])->whereNumber('line')->middleware('throttle:60,1')->name('orders.play');
         Route::get('account', [AccountController::class, 'tickets'])->name('account');
         Route::get('account/orders', [AccountController::class, 'orders'])->name('account.orders');
         Route::get('account/wallet', [AccountController::class, 'wallet'])->name('account.wallet');

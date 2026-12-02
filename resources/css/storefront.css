@@ -4811,3 +4811,21 @@ a.banner:hover img {
     padding-left: 18px;
     list-style: disc;
 }
+
+/* An instant-win game on the order page (resources/js/storefront-games.tsx). */
+.iw-mount {
+    position: relative;
+    height: min(100dvh - 120px, 680px);
+    min-height: 460px;
+    border-radius: var(--rs, 14px);
+    overflow: hidden;
+    background: var(--b1, #0f1117);
+}
+.iw-mount > .iw-loading {
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+.iw-done {
+    align-self: flex-start;
+}

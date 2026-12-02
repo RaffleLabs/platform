@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Media\Uploads;
 use App\Models\Operator;
 use App\Models\Tenant\Category;
+use App\Storefront\Games;
 use App\Storefront\Sections;
 use App\Storefront\Theme;
 use Illuminate\Http\JsonResponse;
@@ -34,7 +35,7 @@ class DesignController extends Controller
         'brand', 'accent', 'background', 'cards', 'text', 'muted', 'heading_style', 'heading_italic', 'heading_upper',
         'body_font', 'corners', 'pill_buttons', 'glow', 'button_style', 'card_style', 'image_ratio', 'mobile_columns',
         'background_style', 'container', 'ticker', 'ticker_scroll', 'show_wins_today', 'mobile_bar', 'sections',
-        'activity_toasts', 'selling_fast', 'motion', 'confetti', 'reveal_style', 'daily_spin', 'spin_prizes', 'vip', 'vip_tiers', 'menu',
+        'activity_toasts', 'selling_fast', 'motion', 'confetti', 'reveal_style', 'game_skin', 'daily_spin', 'spin_prizes', 'vip', 'vip_tiers', 'menu',
     ];
 
     public function edit(Operator $operator): Response
@@ -52,6 +53,8 @@ class DesignController extends Controller
             'previewUrl' => $operator->url(),
             'catalogue' => Sections::catalogue(),
             'categories' => Category::orderBy('sort_order')->get(['name', 'slug']),
+            'games' => Games::forPicker(),
+            'studioUrl' => 'https://'.config('platform.marketing_host').'/games/',
             'options' => [
                 'heading_style' => collect(Theme::HEADINGS)->map(fn ($h, $k) => ['value' => $k, 'label' => $h[6], 'family' => $h[5]])->values(),
                 'body_font' => collect(Theme::BODY_FONTS)->map(fn ($f, $k) => ['value' => $k, 'label' => $f[2], 'family' => $f[1]])->values(),

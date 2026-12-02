@@ -11,7 +11,7 @@ Site credit is money in a player's account on your site. It can only be spent on
 - **Instant wins** with a site credit prize, paid straight away.
 - **Refunds** when a competition closed or sold out during checkout.
 - **Refer a friend** rewards. See [Refer a friend](/docs/refer-a-friend/).
-- **The daily free spin**. See [Live activity, reveals and the daily spin](/docs/engagement-tools/).
+- **The daily free spin**. See [Games, live activity and the daily spin](/docs/engagement-tools/).
 - **You**, from a customer's page in the dashboard.
 
 ## Spending it

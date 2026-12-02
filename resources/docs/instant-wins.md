@@ -27,7 +27,7 @@ Site credit is paid into the winner's account straight away and can be spent on 
 
 ## How players reveal them
 
-After paying, players reveal each ticket with the reveal style you choose in the website builder. See [Live activity, reveals and the daily spin](/docs/engagement-tools/).
+After paying, players play an instant-win game with their tickets: Scratch Card, Spin the Wheel, Claw Machine and eight more. Your site has a default game, set in **Design → Engage**. To use a different one for this competition, pick it under **Game players use to reveal their tickets** in the **Instant wins** section. You can change it after publishing; the results stay the same. See [Games, live activity and the daily spin](/docs/engagement-tools/).
 
 ## Rules to know
 

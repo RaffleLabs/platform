@@ -143,7 +143,7 @@ class CheckoutTest extends StorefrontTestCase
         $order = $this->buy($customer, $c->id, 2);
         $this->post($this->url("/checkout/test-payment/{$order->reference}"), ['outcome' => 'pay']);
         $this->get($this->url("/checkout/return/{$order->reference}"));
-        $this->get($this->url("/orders/{$order->reference}"))->assertSee('Reveal all');
+        $this->get($this->url("/orders/{$order->reference}"))->assertSee('data-iw-game', false); // the default reveal is the Scratch Card game
 
         $results = $this->postJson($this->url("/orders/{$order->reference}/reveal"))->assertOk()->json('results');
         $this->assertCount(2, $results);
