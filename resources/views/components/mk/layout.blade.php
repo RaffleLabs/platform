@@ -152,23 +152,19 @@
                 <p class="mu">{{ $company['definition'] }}</p>
                 <div class="foot-cta"><a href="/book-a-demo/" class="btn btn-lime">Book a demo</a><a href="mailto:{{ $company['email'] }}" class="btn">{{ $company['email'] }}</a></div>
             </div>
+            {{-- Short columns that match the header menus. Each page links on to the detail. --}}
             <nav class="foot-cols" aria-label="Footer">
-                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Services</button></h2><ul>
-                    <li><a href="/pricing/">Pricing</a></li><li><a href="/platform/">Pay-monthly platform</a></li><li><a href="/portfolio/">Portfolio</a></li>
-                    <li><a href="/payment-gateway/">Payment gateway</a></li><li><a href="/licensing/">Meta RMG licensing</a></li><li><a href="/funding/">Funding</a></li><li><a href="/influencers/">For influencers</a></li>
+                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Platform</button></h2><ul>
+                    <li><a href="/platform/">Website builder</a></li><li><a href="/features/">Features</a></li><li><a href="/mini-games/">Instant-win games</a></li><li><a href="/games/">Game studio</a></li><li><a href="/verity/">Verifiable draws</a></li>
                 </ul></div>
-                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Features</button></h2><ul>
-                    <li><a href="/features/">All features</a></li><li><a href="/mini-games/">Instant-win games</a></li><li><a href="/games/">Game studio</a></li><li><a href="/features/#site-credit">Site credit</a></li>
-                    <li><a href="/features/#play-safe">Play-safe limits</a></li><li><a href="/verity/">Verifiable draws</a></li><li><a href="/features/#hosting-support">Hosting and support</a></li>
+                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Services</button></h2><ul>
+                    <li><a href="/pricing/">Pricing</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/payment-gateway/">Payment gateway</a></li><li><a href="/licensing/">Meta RMG licensing</a></li><li><a href="/funding/">Funding</a></li><li><a href="/influencers/">For influencers</a></li>
                 </ul></div>
                 <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Switch to us</button></h2><ul>
-                    <li><a href="/migrate/">How moving works</a></li><li><a href="/migrate/rafflex/">From RaffleX</a></li><li><a href="/migrate/compengine/">From CompEngine</a></li>
-                    <li><a href="/migrate/wordpress/">From WordPress</a></li><li><a href="/migrate/nera-marketing/">From Nera Marketing</a></li><li><a href="/migrate/zap/">From Zap</a></li><li><a href="/compare/">Compare platforms</a></li>
+                    <li><a href="/migrate/">How moving works</a></li><li><a href="/migrate/#tabs">What you could save</a></li><li><a href="/compare/">Compare platforms</a></li><li><a href="/book-a-demo/">Book a migration call</a></li>
                 </ul></div>
                 <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Resources</button></h2><ul>
-                    <li><a href="/guides/start-a-competition-website/">Start a competition business</a></li><li><a href="/guides/licence-for-prize-competitions/">Do you need a licence?</a></li>
-                    <li><a href="/guides/competition-website-cost/">Website costs</a></li><li><a href="/guides/meta-rmg-approval/">Meta approval</a></li>
-                    <li><a href="/tools/">Free calculators</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/docs/">Help docs</a></li><li><a href="/guides/">All guides</a></li>
+                    <li><a href="/guides/">Guides</a></li><li><a href="/docs/">Help docs</a></li><li><a href="/tools/">Free calculators</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/contact/">Contact us</a></li>
                 </ul></div>
             </nav>
         </div>

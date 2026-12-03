@@ -114,11 +114,18 @@ class SeoPagesTest extends TestCase
         $this->assertSame(3, substr_count($html, 'class="mega-trigger"'));
         $this->assertStringContainsString('<a href="/migrate/" class="menu-link"', $html);
         $this->assertLessThanOrEqual(6, max(array_map(fn ($m) => is_array($m) ? count($m['items']) : 0, app(MarketingContent::class)->get('nav'))));
-        // Hubs and migration pages are one click from every page (menus or footer); each guide is on the Guides page.
+        // Hubs are one click from every page (menus or footer); each guide is on the Guides page, and each
+        // platform's migration page is a tab on /migrate/, so competitors aren't named in the site-wide menus.
         $guides = $this->browse(self::BASE.'/guides/')->getContent();
+        $migrate = $this->browse(self::BASE.'/migrate/')->getContent();
+        $this->assertStringNotContainsString('href="/migrate/rafflex/"', $html);
         foreach ($this->newPages() as $path) {
-            $on = str_starts_with($path, '/guides/') && $path !== '/guides/' ? $guides : $html;
-            $this->assertStringContainsString('href="'.$path.'"', $on, "{$path} is linked");
+            $on = match (true) {
+                str_starts_with($path, '/guides/') && $path !== '/guides/' => $guides,
+                str_starts_with($path, '/migrate/') && $path !== '/migrate/' => $migrate,
+                default => $html,
+            };
+            $this->assertMatchesRegularExpression('~href="'.preg_quote($path, '~').'(#[a-z-]+)?"~', $on, "{$path} is linked");
         }
     }
 

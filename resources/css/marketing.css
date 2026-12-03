@@ -3112,3 +3112,44 @@ a.cd:hover .link {
         font-size: 24px;
     }
 }
+
+/* Homepage feature checklist: two columns of short lines with a tick, lighter than a grid of cards. */
+.feat-list {
+    display: grid;
+    gap: 2px 32px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+.feat-list a {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    column-gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.feat-list a::before {
+    content: '';
+    grid-row: span 2;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    border-radius: 50%;
+    background: rgba(180, 240, 60, 0.15)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4f03c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")
+        center / 11px no-repeat;
+}
+.feat-list b {
+    font-size: 16px;
+    color: #ededef;
+}
+.feat-list span {
+    font-size: 14px;
+}
+.feat-list a:hover b {
+    color: #b4f03c;
+}
+@media (min-width: 760px) {
+    .feat-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
