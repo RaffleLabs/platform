@@ -106,16 +106,19 @@ class SeoPagesTest extends TestCase
         $this->assertStringContainsString('<a class="link" href="/payment-gateway/">payment gateway</a>', $html, 'inline links render');
     }
 
-    public function test_the_mega_menu_lists_every_migration_page_and_guide(): void
+    public function test_the_menus_stay_short_and_every_new_page_is_linked_from_every_page(): void
     {
         $html = $this->browse(self::BASE.'/')->getContent();
 
-        $this->assertSame(4, substr_count($html, 'class="mega-trigger"'));
-        $this->assertStringContainsString('aria-controls="mega-migrate"', $html);
+        // Three short dropdowns, plus "Switch to us" and "Pricing" as plain links.
+        $this->assertSame(3, substr_count($html, 'class="mega-trigger"'));
+        $this->assertStringContainsString('<a href="/migrate/" class="menu-link"', $html);
+        $this->assertLessThanOrEqual(6, max(array_map(fn ($m) => is_array($m) ? count($m['items']) : 0, app(MarketingContent::class)->get('nav'))));
+        // Hubs and migration pages are one click from every page (menus or footer); each guide is on the Guides page.
+        $guides = $this->browse(self::BASE.'/guides/')->getContent();
         foreach ($this->newPages() as $path) {
-            if ($path !== '/guides/' || true) {
-                $this->assertStringContainsString('href="'.$path.'"', $html, "{$path} is linked from every page");
-            }
+            $on = str_starts_with($path, '/guides/') && $path !== '/guides/' ? $guides : $html;
+            $this->assertStringContainsString('href="'.$path.'"', $on, "{$path} is linked");
         }
     }
 

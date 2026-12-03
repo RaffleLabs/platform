@@ -38,6 +38,7 @@
 
     <section class="s mig-tabs-wrap" id="tabs" aria-label="Choose where you’re moving from">
         <div class="w">
+            <p class="mig-tabs-h">Where are you moving from?</p>
             <nav class="mig-tabs" aria-label="Moving from">
                 <a href="/migrate/#tabs" @if ($hub) aria-current="page" @endif>Overview</a>
                 @foreach ($providers as $slug => $prov)
@@ -46,21 +47,35 @@
             </nav>
 
             @if ($hub)
-                <div class="g3 mig-cards">
-                    @foreach ($providers as $slug => $prov)
-                        <a href="/migrate/{{ $slug }}/#tabs" class="cd pad tile">
-                            <span class="pill">From {{ $prov['name'] }}</span>
-                            <h2 class="d" style="font-size:22px;margin-top:12px">{{ $prov['h1'] }}</h2>
-                            <p class="mu">{{ $prov['lead'] }}</p>
-                            <p class="link" style="margin-top:10px;font-size:14px">See the move →</p>
-                        </a>
-                    @endforeach
-                    <a href="/contact/" class="cd pad tile">
-                        <span class="pill">Anywhere else</span>
-                        <h2 class="d" style="font-size:22px;margin-top:12px">Moving from another platform</h2>
-                        <p class="mu">A custom build, Shopify, a developer who’s gone quiet? If you can export your customers, we can move you.</p>
-                        <p class="link" style="margin-top:10px;font-size:14px">Tell us about your site →</p>
-                    </a>
+                {{-- What switching saves, from each platform's published prices (the same figures as /compare/). --}}
+                @php
+                    $fees = $content->feeTable();
+                    $at = array_search(1000, $fees['volumes'], true);
+                    $oursRow = collect($fees['rows'])->firstWhere('ours', true);
+                    $savings = $oursRow && $at !== false ? collect($fees['rows'])->reject(fn ($r) => $r['ours'])->map(fn ($r) => ['label' => $r['label'], 'save' => $r['costs'][$at] - $oursRow['costs'][$at]])->values() : collect();
+                @endphp
+                @if ($savings->isNotEmpty())
+                    <div class="mig-save">
+                        <div class="sh left"><h2 class="d">What you could save</h2><p class="mu">Monthly platform fees at 1,000 paid orders a month, from each platform’s published prices, including VAT. Card processing is charged by your payment provider whichever platform you use.</p></div>
+                        <div class="g4 no-rail mig-save-grid">
+                            @foreach ($savings as $row)
+                                <div class="cd pad">
+                                    <p class="su">From {{ $row['label'] }}</p>
+                                    @if ($row['save'] > 0)
+                                        <p class="d mig-save-n">{{ \App\Pricing\Money::format($row['save']) }}<span class="mu"> a month</span></p>
+                                        <p class="mu">{{ \App\Pricing\Money::format($row['save'] * 12) }} a year</p>
+                                    @else
+                                        <p class="mu" style="margin-top:8px">About the same at this volume. See every volume in the comparison.</p>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                        <p class="mu" style="margin-top:12px;font-size:14px">Savings change with your volume. <a class="link" href="/compare/">See the full comparison</a>, or pick your platform above for its details.</p>
+                    </div>
+                @endif
+                <div class="cd pad mig-else">
+                    <h2 class="d" style="font-size:20px">Moving from somewhere else?</h2>
+                    <p class="mu" style="margin-top:6px">A custom build, Shopify, a developer who’s gone quiet? If you can export your customers, we can move you. <a class="link" href="/contact/">Tell us about your site →</a></p>
                 </div>
             @else
                 <div class="mig-panel g2">
@@ -100,7 +115,7 @@
                     </div>
                 @endif
 
-                <div class="sh left" style="margin:48px 0 20px"><h2 class="d">Why operators move from {{ $p['name'] }}</h2></div>
+                <div class="sh left" style="margin:48px 0 20px"><h2 class="d">What you get when you switch</h2></div>
                 <div class="g4">
                     @foreach ($p['reasons'] as [$t, $d])<div class="cd pad tile"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p></div>@endforeach
                 </div>

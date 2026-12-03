@@ -1564,7 +1564,7 @@ a.cd:hover .link {
 }
 .mega-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 300px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     gap: 28px;
     padding-top: 26px;
     padding-bottom: 30px;
@@ -1654,7 +1654,7 @@ a.cd:hover .link {
 }
 @media (min-width: 1024px) and (max-width: 1180px) {
     .mega-grid {
-        grid-template-columns: 1fr 1fr 250px;
+        grid-template-columns: minmax(0, 1fr) 250px;
         gap: 18px;
     }
 }
@@ -3069,4 +3069,46 @@ a.cd:hover .link {
 }
 .docs-q::-webkit-search-cancel-button {
     display: none;
+}
+
+/* Menu items sit two to a row, with the feature card beside them. */
+.mega-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 20px;
+    align-content: start;
+    max-width: 680px;
+}
+
+/* Migration hub: "Where are you moving from?" tabs and the savings cards. */
+.mig-tabs-h {
+    font-size: 14px;
+    font-weight: 600;
+    color: #a8acb4;
+    margin-bottom: 10px;
+}
+.mig-save {
+    margin-top: 32px;
+}
+.mig-save-n {
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 6px;
+    color: #b4f03c;
+}
+.mig-save-n .mu {
+    font-size: 15px;
+    font-weight: 500;
+}
+.mig-else {
+    margin-top: 20px;
+}
+@media (max-width: 699px) {
+    .mig-save-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .mig-save-n {
+        font-size: 24px;
+    }
 }

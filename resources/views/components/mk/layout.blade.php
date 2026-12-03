@@ -36,7 +36,13 @@
     $nav = $content->get('nav');
     $app = 'https://'.config('platform.app_host');
     $href = fn (string $h) => str_starts_with($h, 'app:') ? $app.substr($h, 4) : $h;
-    $section = str_starts_with($path, '/guides/') ? 'Resources' : collect($nav)->search(fn ($menu) => collect($menu['columns'])->flatMap(fn ($c) => $c[1])->contains(fn ($i) => strtok($i[1], '#') === $path));
+    $inSection = fn ($menu, string $label) => is_string($menu)
+        ? ($menu === '/' ? $path === '/' : str_starts_with($path, $menu))
+        : collect($menu['items'])->contains(fn ($i) => strtok($i[1], '#') === $path);
+    $section = match (true) {
+        str_starts_with($path, '/guides/') || str_starts_with($path, '/docs/') || str_starts_with($path, '/tools/') => 'Resources',
+        default => collect($nav)->search(fn ($menu, $label) => $inSection($menu, $label)),
+    };
     if ($breadcrumbs) {
         $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => collect([['Home', '/'], ...$breadcrumbs])->values()->map(fn ($b, $i) => [
             '@type' => 'ListItem', 'position' => $i + 1, 'name' => $b[0], 'item' => $site.$b[1],
@@ -86,21 +92,20 @@
         <nav aria-label="Main">
             <ul class="menu">
                 @foreach ($nav as $label => $menu)
+                    @if (is_string($menu))
+                        <li><a href="{{ $menu }}" class="menu-link" @if ($section === $label) aria-current="page" @endif>{{ $label }}</a></li>
+                        @continue
+                    @endif
                     @php($id = 'mega-'.\Illuminate\Support\Str::slug($label))
                     <li class="mega-item" data-mega>
                         <button type="button" class="mega-trigger" aria-expanded="false" aria-controls="{{ $id }}" @if ($section === $label) data-current @endif>{{ $label }}<x-mk.icon name="chevron" :size="14" class="chev" /></button>
                         <div class="mega" id="{{ $id }}">
                             <div class="w mega-grid">
-                                @foreach ($menu['columns'] as [$heading, $items])
-                                    <div class="mega-col">
-                                        <p class="mega-h">{{ $heading }}</p>
-                                        <ul>
-                                            @foreach ($items as [$t, $h, $d, $ico])
-                                                <li><a href="{{ $href($h) }}" class="mega-link" @if ($h === $path) aria-current="page" @endif><span class="mega-ico"><x-mk.icon :name="$ico" /></span><span><span class="mega-t">{{ $t }}</span><span class="mega-d">{{ $d }}</span></span></a></li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                @endforeach
+                                <ul class="mega-list">
+                                    @foreach ($menu['items'] as [$t, $h, $d, $ico])
+                                        <li><a href="{{ $href($h) }}" class="mega-link" @if ($h === $path) aria-current="page" @endif><span class="mega-ico"><x-mk.icon :name="$ico" /></span><span><span class="mega-t">{{ $t }}</span><span class="mega-d">{{ $d }}</span></span></a></li>
+                                    @endforeach
+                                </ul>
                                 @php([$eyebrow, $ft, $fd, $fh, $fcta] = $menu['feature'])
                                 <a href="{{ $href($fh) }}" class="mega-feature">
                                     <span class="pill">{{ $eyebrow }}</span>
@@ -112,7 +117,6 @@
                         </div>
                     </li>
                 @endforeach
-                <li><a href="/pricing/" class="menu-link" @if ($path === '/pricing/') aria-current="page" @endif>Pricing</a></li>
             </ul>
         </nav>
         <div class="top-actions">
@@ -123,15 +127,15 @@
     </div>
     <nav id="mobile-menu" class="mobile" hidden aria-label="Mobile">
         @foreach ($nav as $label => $menu)
+            @if (is_string($menu))
+                <a href="{{ $menu }}" class="m-top">{{ $label }}</a>
+                @continue
+            @endif
             <details class="m-group" @if ($section === $label) open @endif>
                 <summary>{{ $label }}<x-mk.icon name="chevron" :size="16" /></summary>
-                @foreach ($menu['columns'] as [$heading, $items])
-                    <p class="group">{{ $heading }}</p>
-                    @foreach ($items as [$t, $h, $d, $ico])<a href="{{ $href($h) }}">{{ $t }}</a>@endforeach
-                @endforeach
+                @foreach ($menu['items'] as [$t, $h, $d, $ico])<a href="{{ $href($h) }}">{{ $t }}</a>@endforeach
             </details>
         @endforeach
-        <a href="/pricing/" class="m-top">Pricing</a>
         <a href="{{ $app }}/login" class="m-top">Sign in</a>
     </nav>
 </header>
