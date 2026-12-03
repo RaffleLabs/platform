@@ -13,20 +13,20 @@ return [
         'company_number' => '15611247',
         'address' => '75 Pinders Road, Hastings, England, TN35 5HE',
         'email' => 'info@rafflelabs.co.uk',
-        'definition' => 'RaffleLabs is a pay-monthly platform for UK prize competition and raffle websites: build it yourself, or have us build it for you.',
+        'definition' => 'RaffleLabs designs and builds UK prize competition and raffle websites: custom platforms you own outright, or a pay-monthly platform you can build yourself.',
         'socials' => [],
     ],
 
     // The nine questions repeated on the home, features and pricing pages (the site's strongest long-tail content).
     'faqs' => [
-        ['What does RaffleLabs build?', 'Prize competition and raffle websites on our own platform. Build your site yourself in our builder, have us build it from our template, commission a bespoke design, or have new features built to your brief. Every site gets every platform feature.'],
+        ['What does RaffleLabs build?', 'Prize competition and raffle websites, two ways. We design and build [custom platforms](/custom-platforms/) that you own outright once they’re paid for, with no per-order fees. Or you can launch on our pay-monthly platform: build your site yourself in our builder, have us build it from our template, or commission a bespoke design. Every site gets every platform feature.'],
         ['How much does a competition website cost?', 'Every site is {monthly} a month plus {per_order} per paid order. Setting it up yourself is free. If you’d like us to build it from our template it’s {we_build}, a bespoke design is {bespoke_design}, and new features built to your brief are quoted.'],
         ['I’m starting a brand-new competition business – can you help me launch from scratch?', 'Yes. Every site includes instant wins, site credit and live draws from day one. Build it yourself with our setup guide, or have us build it for you so you can launch quickly.'],
         ['Can you migrate my existing competition site to a new platform?', 'Yes. We plan the move around your existing draws, customers and data, onto our platform with our template or a bespoke design.'],
         ['What features come as standard?', 'Every site gets the full platform: the website builder, unlimited competitions, instant wins and games, live and auto draws with Verity, site credit and VIP levels, discount codes, responsible-play controls, card payments, your own domain, team accounts and reports. Credit card rules from the government’s prize draw code are built in.'],
         ['How are draws and winners chosen?', 'Draws run from your admin dashboard: scheduled auto draws, live winner reveals on stream, or instant wins. Every draw is made by Verity, our verifiable draw engine, so players can check any result for themselves.'],
         ['How long does it take to build and launch?', 'You can build your own site in a day. Sites we build from our template usually go live within a few weeks. Bespoke designs and features take longer, and we give you a timeline once we’ve reviewed your brief.'],
-        ['Do you host the website, or do I?', 'We host and manage every site on our platform, so you never have to worry about servers, updates or security.'],
+        ['Do you host the website, or do I?', 'We host and manage every site on our pay-monthly platform, so you never have to worry about servers, updates or security. A custom platform is yours: we can host and support it for you, or hand it over to your own hosting.'],
         ['Will my platform be compliant with UK prize-competition rules?', 'The platform is built around the government’s Voluntary Code of Good Practice for Prize Draw Operators: free postal entry on every competition, spending limits and breaks, 18+ checks, no credit cards on instant wins and a £250 monthly credit card limit per player. If we build your site, we also apply for your Meta RMG licence. Take your own legal advice on your specific competitions.'],
     ],
 
@@ -51,7 +51,7 @@ return [
     ],
 
     // The instant-win games in the game studio (/games/), in the package's order. Each has a looping clip at
-    // public/images/games/{id}.mp4 and a still at {id}.webp, recorded from the game's own preview mode.
+    // public/images/games/{id}.mp4 and a still at {id}.webp (480px square), recorded in the game studio.
     'games' => [
         ['scratch', 'Scratch Card', 'Scratch the foil with a finger or mouse. Three matching symbols win.'],
         ['wheel', 'Spin the Wheel', 'Flick the wheel or tap Spin. One spin per ticket, with no unwon prizes dangled.'],
@@ -111,7 +111,7 @@ return [
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        'reg-raffle' => ['name' => 'The Reg Raffle', 'url' => 'https://theregraffle.co.uk', 'summary' => 'A monthly prize draw where your registration plate is your ticket, drawn live.', 'services' => ['Website build'],
+        'reg-raffle' => ['name' => 'The Reg Raffle', 'url' => 'https://theregraffle.co.uk', 'summary' => 'A monthly prize draw where your registration plate is your ticket, drawn live.', 'services' => ['Branding', 'Bespoke platform', 'Website build'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
@@ -228,7 +228,7 @@ return [
         ],
         'Services' => [
             'items' => [
-                ['We build it for you', '/pricing/#we_build', 'Your site, ready to launch', 'briefcase'],
+                ['Custom platforms', '/custom-platforms/', 'Bespoke builds you own outright', 'briefcase'],
                 ['Portfolio', '/portfolio/', 'Sites we’ve launched', 'layout'],
                 ['Payment gateway', '/payment-gateway/', 'Card payments for competitions', 'card'],
                 ['Meta RMG licensing', '/licensing/', 'Advertise on Facebook and Instagram', 'megaphone'],

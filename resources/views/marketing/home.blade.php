@@ -7,8 +7,8 @@
         <div class="w">
             <span class="pill">Prize competition &amp; raffle websites · built in the UK</span>
             <h1 class="d">Experts in raffle web design <span class="lime">&amp; development.</span></h1>
-            <p class="lead mu">Prize competition websites on one simple monthly price, with every feature included. Build it yourself in our builder, or have us build it for you.</p>
-            <div class="ctas"><a href="/book-a-demo/" class="btn btn-lime btn-lg btn-shine">Book a live demo</a><a href="#packages" class="btn btn-lg">See pricing</a></div>
+            <p class="lead mu">Custom competition platforms designed around your brand and owned by you, or a pay-monthly site with every feature included. Built in the UK by the team behind the sites below.</p>
+            <div class="ctas"><a href="/book-a-demo/" class="btn btn-lime btn-lg btn-shine">Book a live demo</a><a href="/custom-platforms/" class="btn btn-lg">Custom platforms</a><a href="#packages" class="btn btn-lg">See pricing</a></div>
             <div class="dash" aria-hidden="true" data-in>
                 <div class="dash-bar"><i></i><i></i><i></i><span>app.rafflelabs.co.uk</span></div>
                 <div class="dash-body">
@@ -43,7 +43,7 @@
     <section class="s" style="padding-top:56px">
         <div class="w" style="text-align:center">
             <p class="su" style="font-size:13px;margin-bottom:16px">Trusted by UK competition operators</p>
-            <div class="marquee"><div class="clients marquee-track">@foreach ([1, 2] as $copy)@foreach ($content->get('portfolio') as $slug => $p)<a href="/portfolio/{{ $slug }}/" @if ($copy === 2) aria-hidden="true" tabindex="-1" @endif>{{ $p['name'] }}</a>@endforeach @endforeach</div></div>
+            <div class="marquee"><div class="clients client-logos marquee-track">@foreach ([1, 2] as $copy)@foreach ($content->get('portfolio') as $slug => $p)<a href="/portfolio/{{ $slug }}/" title="{{ $p['name'] }} case study" @if ($copy === 2) aria-hidden="true" tabindex="-1" @endif>@if ($logo = @getimagesize(public_path("images/clients/{$slug}.webp")))<img src="/images/clients/{{ $slug }}.webp" alt="{{ $copy === 1 ? $p['name'] : '' }}" width="{{ round($logo[0] * 56 / $logo[1]) }}" height="56" loading="lazy" decoding="async">@else{{ $p['name'] }}@endif</a>@endforeach @endforeach</div></div>
         </div>
     </section>
 
@@ -52,12 +52,12 @@
             <div class="sh"><span class="pill">Services</span><h2 class="d">Our prize competition solutions</h2><p class="mu">Everything you need to launch, take payments, advertise and grow.</p></div>
             <div class="g4 rail">
                 @foreach ([
-                    ['Web Design & Development', 'Branded competition websites: a proven template package or a fully bespoke build.', '/features/'],
+                    ['Custom Platforms', 'Bespoke competition platforms designed and built for you. Once it’s paid for, you own it outright.', '/custom-platforms/'],
                     ['Payment Processing & Gateways', 'Merchant accounts and checkout set up for prize competitions, with next-day payouts.', '/payment-gateway/'],
                     ['META RMG Licensing', 'Get approved to run paid ads for your competitions on Facebook and Instagram.', '/licensing/'],
                     ['Funding', 'Funding for bigger prizes and growth, repaid as a share of your card sales.', '/funding/'],
                 ] as [$t, $d, $href])
-                    @php($ico = ['/features/' => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>', '/payment-gateway/' => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', '/licensing/' => '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>', '/funding/' => '<path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/>'][$href])
+                    @php($ico = ['/custom-platforms/' => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>', '/payment-gateway/' => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', '/licensing/' => '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>', '/funding/' => '<path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/>'][$href])
                     <a href="{{ $href }}" class="cd pad tile"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $ico !!}</svg></span><h3>{{ $t }}</h3><p class="mu">{{ $d }}</p><p class="link" style="margin-top:10px;font-size:14px">Learn more →</p></a>
                 @endforeach
             </div>

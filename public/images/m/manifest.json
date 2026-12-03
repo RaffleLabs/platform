@@ -103,6 +103,19 @@
             "jpg"
         ]
     },
+    "portfolio/vaultnine": {
+        "width": 1117,
+        "height": 698,
+        "widths": [
+            480,
+            960,
+            1117
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
     "portfolio/wds-competitions": {
         "width": 1190,
         "height": 744,

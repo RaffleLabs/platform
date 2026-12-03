@@ -79,7 +79,26 @@ class TrustAndLinksTest extends TestCase
         $this->assertSame(1, substr_count($this->browse('/pricing/')->getContent(), '<figure class="cd pad tq">'));
     }
 
-    public function test_case_study_fields_show_once_supplied(): void
+    public function test_every_build_has_a_full_case_study_with_links_in_and_out(): void
+    {
+        $content = app(MarketingContent::class);
+        foreach (array_keys($content->get('portfolio')) as $slug) {
+            $cs = $content->caseStudy($slug);
+            $this->assertNotNull($cs, "{$slug} has a case study");
+            foreach (['headline', 'title', 'meta', 'intro', 'brief', 'sections', 'features', 'result', 'read', 'sources', 'updated'] as $field) {
+                $this->assertNotEmpty($cs[$field] ?? null, "{$slug} has {$field}");
+            }
+            $this->assertLessThanOrEqual(160, mb_strlen($cs['meta']), "{$slug}: meta description fits in results");
+
+            $html = $this->browse("/portfolio/{$slug}/")->getContent();
+            $this->assertStringContainsString('<h2>The brief</h2>', $html);
+            $this->assertStringContainsString('"@type":"Article"', $html);
+            $this->assertMatchesRegularExpression('~<article class="prose">.*href="/(custom-platforms|platform|mini-games|docs|guides|verity|licensing)/~s', $html, "{$slug} links on to our own pages");
+            $this->assertMatchesRegularExpression('~href="https://[^"]+" rel="noopener" target="_blank"~', $html, "{$slug} links out safely");
+        }
+    }
+
+    public function test_a_portfolio_entry_without_a_long_case_study_still_shows_its_short_fields(): void
     {
         $portfolio = app(MarketingContent::class)->get('portfolio');
         foreach ($portfolio as $study) {
@@ -87,7 +106,7 @@ class TrustAndLinksTest extends TestCase
             $this->assertArrayHasKey('built', $study);
             $this->assertArrayHasKey('result', $study);
         }
-        $html = view('marketing.case-study', ['slug' => 'wild-win', 'path' => '/portfolio/wild-win/', 'study' => ['challenge' => 'A mock-up to make real.', 'built' => ['Instant wins'], 'result' => 'Live in two weeks.'] + $portfolio['wild-win']])->render();
+        $html = view('marketing.case-study', ['slug' => 'not-written-yet', 'path' => '/portfolio/not-written-yet/', 'study' => ['challenge' => 'A mock-up to make real.', 'built' => ['Instant wins'], 'result' => 'Live in two weeks.'] + $portfolio['wild-win']])->render();
         $this->assertStringContainsString('The challenge', $html);
         $this->assertStringContainsString('Live in two weeks.', $html);
     }

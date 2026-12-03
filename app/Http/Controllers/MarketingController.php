@@ -23,7 +23,7 @@ class MarketingController extends Controller
     /** Pages that are just a view (URL path => view). */
     public const PAGES = [
         '/' => 'home', '/features/' => 'features', '/mini-games/' => 'mini-games', '/pricing/' => 'pricing',
-        '/portfolio/' => 'portfolio', '/payment-gateway/' => 'payment-gateway', '/licensing/' => 'licensing',
+        '/portfolio/' => 'portfolio', '/custom-platforms/' => 'custom-platforms', '/payment-gateway/' => 'payment-gateway', '/licensing/' => 'licensing',
         '/funding/' => 'funding', '/influencers/' => 'influencers', '/contact/' => 'contact', '/book-a-demo/' => 'book-a-demo',
         '/privacy-policy/' => 'legal.privacy', '/terms-of-use/' => 'legal.terms',
         '/complaints-policy/' => 'legal.complaints', '/platform/' => 'platform', '/verity/' => 'verity',

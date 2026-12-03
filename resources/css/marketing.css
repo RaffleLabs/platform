@@ -1271,7 +1271,7 @@ a.cd:hover .link {
 
 /* Instant-win game clips (components/mk/game.blade.php): a still until in view, then a muted loop. */
 .game-clip {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1 / 1;
     border-radius: 12px;
     overflow: hidden;
     background: #0b0c0f;
@@ -1360,7 +1360,7 @@ a.cd:hover .link {
 .gs-poster {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1 / 1;
     border-radius: 10px;
     overflow: hidden;
     margin-bottom: 6px;
@@ -3152,4 +3152,103 @@ a.cd:hover .link {
     .feat-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+/* Case studies (marketing/case-study.blade.php): a facts bar, then the write-up with a sidebar. */
+.cs-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+}
+@media (min-width: 900px) {
+    .cs-meta {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+.cs-meta dt {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8b8f98;
+}
+.cs-meta dd {
+    margin-top: 4px;
+    color: #ededef;
+    font-size: 15px;
+    overflow-wrap: break-word;
+}
+@media (max-width: 899px) {
+    .cs-meta > div:nth-child(6) {
+        grid-column: 1 / -1;
+    }
+}
+.cs-layout {
+    display: grid;
+    gap: 32px;
+}
+.cs-layout .prose > p:first-child {
+    font-size: 18px;
+    color: #ededef;
+}
+.cs-layout .prose h2:first-of-type {
+    margin-top: 28px;
+}
+.cs-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+@media (min-width: 1000px) {
+    .cs-layout {
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 56px;
+        align-items: start;
+    }
+    .cs-side {
+        position: sticky;
+        top: 90px;
+    }
+}
+
+/* Client logos under the home hero (images in public/images/clients, transparent, 160px tall). */
+.client-logos {
+    gap: 22px 56px;
+    align-items: center;
+}
+.client-logos a {
+    display: flex;
+    align-items: center;
+    height: 64px;
+}
+.client-logos img {
+    display: block;
+    height: 56px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
+    opacity: 0.85;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+.client-logos a:hover img {
+    opacity: 1;
+    transform: scale(1.04);
+}
+@media (max-width: 699px) {
+    .client-logos {
+        gap: 16px 36px;
+    }
+    .client-logos a {
+        height: 48px;
+    }
+    .client-logos img {
+        height: 42px;
+        max-width: 140px;
+    }
+}
+
+.steps-list {
+    list-style: none;
+    padding: 0;
 }

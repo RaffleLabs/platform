@@ -66,6 +66,12 @@ class MarketingContent
         return $slug === null ? $all : ($all[$slug] ?? null);
     }
 
+    /** The long-form case study for a portfolio entry (resources/content/case-studies.php), or null if it has none. */
+    public function caseStudy(string $slug): ?array
+    {
+        return (require resource_path('content/case-studies.php'))[$slug] ?? null;
+    }
+
     /** The glossary (resources/content/glossary.php), alphabetical by term. */
     public function glossary(): array
     {
