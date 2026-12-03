@@ -27,6 +27,7 @@
     {{-- Entrance animations only run with JavaScript; if the script never loads, show everything after a moment. --}}
     <script>document.documentElement.classList.add('js');setTimeout(function(){if(window.sfReady)return;document.querySelectorAll('[data-in]').forEach(function(e){e.classList.add('in')})},2500)</script>
     @vite(['resources/css/storefront.css', 'resources/js/storefront.ts'])
+    @stack('head')
     {{ $head ?? '' }}
 </head>
 <body>

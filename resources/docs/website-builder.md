@@ -11,7 +11,7 @@ Open **Design** in your dashboard. The builder has four tabs down the side and a
 | **Sections** | Your home page, top to bottom. See [Home page sections](/docs/home-page-sections/).                                                               |
 | **Style**    | Logo, colours, fonts, buttons and competition cards. See [Style and branding](/docs/style-and-branding/).                                         |
 | **Header**   | The scrolling top bar, your menu and the bottom tab bar on phones. See [Header and menu](/docs/header-and-menu/).                                 |
-| **Engage**   | Live activity, instant-win reveals, the daily free spin and VIP levels. See [Live activity, reveals and the daily spin](/docs/engagement-tools/). |
+| **Engage**   | Live activity, instant-win reveals, the daily free spin and VIP levels. See [Games, live activity and the daily spin](/docs/engagement-tools/). |
 
 ## Previewing
 

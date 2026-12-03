@@ -1,4 +1,9 @@
 @php($M = \App\Pricing\Money::class)
+@if ($lines->contains(fn ($i) => $i['game'] !== null))
+    @push('head')
+        @vite(['resources/js/storefront-games.tsx'])
+    @endpush
+@endif
 <x-sf.layout title="Order {{ $order->reference }}">
     <div class="w">
         <div class="page-head stack" style="--gap:8px">
@@ -33,7 +38,14 @@
                         @if ($line->status === 'refused')
                             <div class="notice bad">We couldn’t enter these tickets ({{ $line->refused_reason }}), so {{ $M::format($line->total_pence) }} has gone back to you as site credit.</div>
                         @elseif ($item['entries']->isNotEmpty())
-                            @if ($item['hasInstant'] && $item['unrevealed'] > 0)
+                            @if ($item['game'])
+                                {{-- An instant-win game from packages/iw-games, played with this line's tickets (resources/js/storefront-games.tsx). --}}
+                                <div class="stack" style="--gap:10px">
+                                    <div class="stack" style="--gap:2px"><span class="lab">Instant win game</span><b class="hf" style="font-size:18px">Play your {{ $item['unrevealed'] === 1 ? 'ticket' : $item['unrevealed'].' tickets' }}</b></div>
+                                    <div class="iw-mount" data-iw-game='@json($item['game'])'><p class="mu iw-loading" role="status">Loading your game…</p></div>
+                                    <p class="mu" style="font-size:12px">Results were fixed when you paid. The game just shows them.</p>
+                                </div>
+                            @elseif ($item['hasInstant'] && $item['unrevealed'] > 0)
                                 <div class="stack" style="--gap:14px" data-reveal="{{ url('/orders/'.$order->reference.'/reveal') }}">
                                     <div class="stack" style="--gap:2px"><span class="lab">Instant win reveal</span><b class="hf" style="font-size:18px">Reveal your tickets</b></div>
                                     <div class="reveal-grid">

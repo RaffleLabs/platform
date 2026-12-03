@@ -33,6 +33,7 @@ export default defineConfig({
                 'resources/css/marketing.css',
                 'resources/js/marketing.ts',
                 'resources/js/games-showcase.tsx',
+                'resources/js/storefront-games.tsx',
             ],
             ssr: 'resources/js/ssr.jsx',
             refresh: true,

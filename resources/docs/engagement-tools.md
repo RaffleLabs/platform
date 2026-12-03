@@ -1,6 +1,6 @@
 ---
-title: Live activity, reveals and the daily spin
-description: Live activity pop-ups, how players reveal instant wins, the daily free spin and VIP levels.
+title: Games, live activity and the daily spin
+description: Live activity pop-ups, the instant-win games players reveal their tickets with, the daily free spin and VIP levels.
 updated: 2026-12-02
 ---
 
@@ -15,20 +15,31 @@ For a scrolling feed on your home page, add the **Live activity** section. See [
 
 All activity shown is real. Nothing is made up.
 
-## Instant win reveal
+## Instant win game
 
-Choose how players reveal their instant wins after paying:
+Choose the game players use to reveal their instant wins after paying. There are 11 to pick from, each with two or three styles, and all of them use your brand colour:
 
-| Style         | How it plays                      |
-| ------------- | --------------------------------- |
-| Scratch cards | Scratch the foil off each ticket. |
-| Prize wheel   | Spin a wheel for each ticket.     |
-| Slot machine  | Three reels; three trophies wins. |
-| Flip tiles    | Tap to flip, or reveal all.       |
+| Game | How it plays |
+| --- | --- |
+| Scratch Card | Scratch the foil. Three matching symbols win. |
+| Spin the Wheel | One spin per ticket. |
+| Gems | Smash six tiles. Three matching gems win. |
+| Slots | Spin for a full line. |
+| Plinko | Drop the ball and watch it bounce. |
+| Bingo | Numbers are called until a line lands, or doesn't. |
+| Piñata | Tap until it bursts. |
+| Whack-a-Mole | Bonk the moles. The last one holds the result. |
+| Claw Machine | Line up the claw and grab a capsule. |
+| Hook a Duck | Hook a duck to see what's underneath. |
+| Balloon Pop | Pop balloons to find the prize. |
 
-The result is fixed at payment either way. The reveal just shows it. Under **Motion** you can turn **animations** and **confetti** on or off.
+Prefer no game? Choose **Flip tiles** for a simple tap-to-reveal.
 
-> **Note:** Our game studio has more instant-win games to try at [rafflelabs.co.uk/games](/games/). [Talk to us](/contact/) about using them on your site.
+This is your site's default. Each competition can use a different game, chosen in its **Instant wins** section. See [Instant wins](/docs/instant-wins/).
+
+> **Tip:** Try every game, in any colour, in the [game studio](/games/) before you choose.
+
+The result of every ticket is fixed when the order is paid. The game only shows it, and nothing the player does can change it. Under **Motion** you can turn **animations** and **confetti** on or off.
 
 ## Daily free spin
 

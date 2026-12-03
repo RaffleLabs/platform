@@ -1,4 +1,5 @@
 import { Affix, Choices, Field, FormSection, Toggle } from '@/components/dash/fields';
+import { GamePicker, type GameOption } from '@/components/dash/game-picker';
 import { Page } from '@/components/dash/page';
 import { Thumb } from '@/components/dash/thumb';
 import { Flash } from '@/components/flash';
@@ -25,7 +26,7 @@ import {
     Trophy,
     Zap,
 } from 'lucide-react';
-import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 
 type PrizeType = 'item' | 'cash' | 'credit';
 type PrizeInput = {
@@ -55,6 +56,8 @@ interface CompetitionForm {
     ticket_allocation: 'random' | 'sequential' | 'chosen';
     cash_alternative: string;
     is_featured: boolean;
+    instant_game: string;
+    instant_game_skin: string;
     sale_price: string;
     sale_ends_at: string;
     bundles: { quantity: number | string; price: string }[];
@@ -65,6 +68,7 @@ interface CompetitionForm {
 interface Props {
     competition: CompetitionForm | null;
     categories: { id: number; name: string }[];
+    games: { options: GameOption[]; site_default: string };
 }
 
 const SECTIONS = [
@@ -92,7 +96,7 @@ function pence(v: string | number | null | undefined): number | null {
     return Number.isFinite(n) ? Math.round(n * 100) : null;
 }
 
-export default function CompetitionFormPage({ competition, categories }: Props) {
+export default function CompetitionFormPage({ competition, categories, games }: Props) {
     const site = usePage<SharedData>().props.site!;
     const base = `/sites/${site.slug}`;
     const locked = competition?.published ?? false;
@@ -110,6 +114,8 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
         ticket_allocation: competition?.ticket_allocation ?? 'random',
         cash_alternative: competition?.cash_alternative ?? '',
         is_featured: competition?.is_featured ?? false,
+        instant_game: competition?.instant_game ?? '',
+        instant_game_skin: competition?.instant_game_skin ?? '',
         sale_price: competition?.sale_price ?? '',
         sale_ends_at: competition?.sale_ends_at ?? '',
         bundles: competition?.bundles ?? ([] as { quantity: number | string; price: string }[]),
@@ -670,6 +676,21 @@ export default function CompetitionFormPage({ competition, categories }: Props) 
                                         <Plus className="size-3.5" /> Add instant win
                                     </button>
                                 </div>
+                                {data.prizes.some((p) => p.kind === 'instant') && (
+                                    <div className="grid gap-2 border-t pt-4">
+                                        <span className="field-label">Game players use to reveal their tickets</span>
+                                        <GamePicker
+                                            games={games.options}
+                                            value={data.instant_game}
+                                            skin={data.instant_game_skin}
+                                            onChange={(game, skin) => setData((d) => ({ ...d, instant_game: game, instant_game_skin: skin }))}
+                                            defaultLabel={`Your site’s default: ${games.options.find((g) => g.id === games.site_default)?.name ?? 'Flip tiles'}`}
+                                        />
+                                        <p className="text-subtle text-[12px]">
+                                            You can change the game after publishing. The results stay the same.
+                                        </p>
+                                    </div>
+                                )}
                             </FormSection>
 
                             <FormSection id="tickets" n={5} title="Tickets & rules" done={done.tickets}>

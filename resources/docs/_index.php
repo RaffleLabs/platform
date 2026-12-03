@@ -30,7 +30,7 @@ return [
         'home-page-sections' => 'Home page sections',
         'style-and-branding' => 'Style and branding',
         'header-and-menu' => 'Header and menu',
-        'engagement-tools' => 'Live activity, reveals and the daily spin',
+        'engagement-tools' => 'Games, live activity and the daily spin',
         'pages-and-legal' => 'Terms, privacy and other pages',
     ],
     'Customers and orders' => [

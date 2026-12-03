@@ -41,7 +41,8 @@ final class Theme
         'selling_fast' => true,      // "Selling fast" badges on competitions moving quickly
         'motion' => true,            // tilt, glow and scroll animations
         'confetti' => true,          // confetti on instant wins and live draws
-        'reveal_style' => 'scratch', // how instant wins are revealed: tiles | scratch | wheel | slots
+        'reveal_style' => 'scratch', // how instant wins are revealed: a game from App\Storefront\Games, or 'tiles'
+        'game_skin' => null,         // the game's style (skin); null for its first
         'daily_spin' => false,       // a free daily spin for site credit
         'spin_prizes' => [
             ['label' => '10p credit', 'credit_pence' => 10, 'weight' => 40],
@@ -119,7 +120,7 @@ final class Theme
         'image_ratio' => ['square', 'portrait', 'landscape'],
         'background_style' => ['plain', 'glow', 'grid'],
         'container' => ['normal', 'wide'],
-        'reveal_style' => ['tiles', 'scratch', 'wheel', 'slots'],
+        'reveal_style' => ['tiles', 'scratch', 'wheel', 'gems', 'slots', 'plinko', 'bingo', 'pinata', 'whack', 'claw', 'duck', 'balloon'],
     ];
 
     public const BOOLEANS = [
@@ -228,6 +229,10 @@ final class Theme
                 $tiers[0]['min_pence'] = 0; // everyone starts in the first level
                 $out['vip_tiers'] = $tiers;
             }
+        }
+        if (array_key_exists('game_skin', $input)) {
+            $game = $out['reveal_style'] ?? ($input['reveal_style'] ?? null);
+            $out['game_skin'] = is_string($game) && Games::isGame($game) ? Games::skin($game, $input['game_skin']) : null;
         }
         if (array_key_exists('menu', $input)) {
             $out['menu'] = self::cleanMenu($input['menu']);

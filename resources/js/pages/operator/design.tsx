@@ -1,5 +1,6 @@
 import { type CatalogueItem, type Section, SectionEditor, Seg, type Settings } from '@/components/builder/section-editors';
 import { Field, Toggle } from '@/components/dash/fields';
+import { type GameOption, GamePicker } from '@/components/dash/game-picker';
 import { Flash } from '@/components/flash';
 import InputError from '@/components/input-error';
 import AppLayout from '@/layouts/app-layout';
@@ -71,7 +72,8 @@ type Design = {
     selling_fast: boolean;
     motion: boolean;
     confetti: boolean;
-    reveal_style: 'tiles' | 'scratch' | 'wheel' | 'slots';
+    reveal_style: string;
+    game_skin: string | null;
     daily_spin: boolean;
     spin_prizes: { label: string; credit_pence: number; weight: number }[];
     vip: boolean;
@@ -90,6 +92,8 @@ interface Props {
     catalogue: CatalogueItem[];
     categories: { name: string; slug: string }[];
     options: { heading_style: FontOption[]; body_font: FontOption[]; corners: string[] };
+    games: GameOption[];
+    studioUrl: string;
 }
 
 const ICONS: Record<string, LucideIcon> = {
@@ -192,7 +196,7 @@ function Group({ title, children, sub }: { title: string; sub?: string; children
     );
 }
 
-export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, previewUrl, catalogue, categories, options }: Props) {
+export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, previewUrl, catalogue, categories, options, games, studioUrl }: Props) {
     const site = usePage<SharedData>().props.site!;
     const errors = usePage().props.errors as Record<string, string>;
     const base = `/sites/${site.slug}`;
@@ -853,33 +857,21 @@ export default function DesignPage({ theme, fontDefaults, logoUrl, mediaBase, pr
                                 </Group>
                                 <Group
                                     title="Instant win reveal"
-                                    sub="How players reveal their instant wins after paying. The result is fixed at payment either way."
+                                    sub="The game players use to reveal their instant wins after paying. The result is fixed at payment, whichever game they play."
                                 >
-                                    <div className="grid grid-cols-2 gap-1.5">
-                                        {(
-                                            [
-                                                ['scratch', 'Scratch cards', 'Scratch the foil off each ticket'],
-                                                ['wheel', 'Prize wheel', 'Spin a wheel for each ticket'],
-                                                ['slots', 'Slot machine', 'Three reels, three trophies wins'],
-                                                ['tiles', 'Flip tiles', 'Tap to flip, or reveal all'],
-                                            ] as const
-                                        ).map(([v, l, d]) => (
-                                            <button
-                                                key={v}
-                                                type="button"
-                                                onClick={() => set('reveal_style', v)}
-                                                className={cn(
-                                                    'rounded-lg border px-3 py-2.5 text-left transition-colors',
-                                                    design.reveal_style === v
-                                                        ? 'border-primary/60 bg-primary/5'
-                                                        : 'border-border hover:border-foreground/20',
-                                                )}
-                                            >
-                                                <span className="block text-[13px] font-semibold">{l}</span>
-                                                <span className="text-subtle block text-[11.5px]">{d}</span>
-                                            </button>
-                                        ))}
-                                    </div>
+                                    <GamePicker
+                                        games={games}
+                                        value={design.reveal_style}
+                                        skin={design.game_skin ?? ''}
+                                        onChange={(game, skin) => {
+                                            set('reveal_style', game);
+                                            set('game_skin', skin || null);
+                                        }}
+                                        studioUrl={studioUrl}
+                                    />
+                                    <p className="text-subtle text-[12px]">
+                                        Each competition can use a different game, chosen in its Instant wins section.
+                                    </p>
                                 </Group>
                                 <Group title="Motion">
                                     <Toggle
