@@ -75,25 +75,25 @@ return [
 
     // Case studies: /portfolio/{slug}/. Add a screenshot at public/images/portfolio/{slug}.jpg to show it.
     'portfolio' => [
-        'topnotch-superior-prizes' => ['name' => 'Topnotch & Superior Prizes', 'url' => null, 'summary' => 'Home makeovers, landscaping, tools, tech and cash prizes, launched from scratch with round-the-clock support.', 'services' => ['Website build', 'Instant wins', 'Launch support', 'Ongoing support'],
+        'topnotch-superior-prizes' => ['name' => 'Topnotch & Superior Prizes', 'url' => 'https://topnotchandsuperiorprizes.co.uk', 'summary' => 'Home makeovers, landscaping, tools, tech and cash prizes, launched from scratch with round-the-clock support.', 'services' => ['Website build', 'Instant wins', 'Launch support', 'Ongoing support'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        '74-competitions' => ['name' => '74 Competitions', 'url' => null, 'summary' => 'A bold, high-energy competition site with instant wins, built to the owner’s specification.', 'services' => ['Website build', 'Instant wins'],
+        '74-competitions' => ['name' => '74 Competitions', 'url' => 'https://74competitions.co.uk', 'summary' => 'A bold, high-energy competition site with instant wins, built to the owner’s specification.', 'services' => ['Website build', 'Instant wins'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        'ftp-competitions' => ['name' => 'FTP Competitions', 'url' => null, 'summary' => 'Weekly sport, lifestyle and cash prizes, with capped ticket numbers and live draws.', 'services' => ['Website build'],
+        'ftp-competitions' => ['name' => 'FTP Competitions', 'url' => 'https://ftpcompetitions.co.uk', 'summary' => 'Weekly sport, lifestyle and cash prizes, with capped ticket numbers and live draws.', 'services' => ['Website build'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        'wild-win' => ['name' => 'Wild Win', 'url' => null, 'summary' => 'A self-built mock-up turned into a polished, launch-ready competition site in a couple of weeks.', 'services' => ['Website build', 'Launch support', 'Legal & licensing'],
+        'wild-win' => ['name' => 'Wild Win', 'url' => 'https://wildwin.co.uk', 'summary' => 'A self-built mock-up turned into a polished, launch-ready competition site in a couple of weeks.', 'services' => ['Website build', 'Launch support', 'Legal & licensing'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
@@ -105,7 +105,31 @@ return [
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        'pitlane-comps' => ['name' => 'Pitlane Comps', 'url' => null, 'summary' => 'A clean, professional rebuild after a poor experience with a previous developer.', 'services' => ['Website build', 'Migration'],
+        'pitlane-comps' => ['name' => 'Pitlane Comps', 'url' => 'https://pit-lanecomps.co.uk', 'summary' => 'A clean, professional rebuild after a poor experience with a previous developer.', 'services' => ['Website build', 'Migration'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'reg-raffle' => ['name' => 'The Reg Raffle', 'url' => 'https://theregraffle.co.uk', 'summary' => 'A monthly prize draw where your registration plate is your ticket, drawn live.', 'services' => ['Website build'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'wds-competitions' => ['name' => 'WDS Competitions', 'url' => 'https://wdscompetitions.co.uk', 'summary' => 'Genuine WDS Originals car builds to win, with low ticket numbers, bundle pricing and live draws.', 'services' => ['Website build'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'real-people-competitions' => ['name' => 'Real People Competitions', 'url' => 'https://realpeoplecompetitions.co.uk', 'summary' => 'Cash and tech prizes with instant wins, live draws and free postal entry on every competition.', 'services' => ['Website build', 'Instant wins'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'cash-grab-competitions' => ['name' => 'Cash Grab Competitions', 'url' => 'https://cashgrabcompetitions.co.uk', 'summary' => 'Cash prizes from 17p a ticket, with every draw streamed live and free entry by post.', 'services' => ['Website build'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
