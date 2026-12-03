@@ -36,7 +36,13 @@
     $nav = $content->get('nav');
     $app = 'https://'.config('platform.app_host');
     $href = fn (string $h) => str_starts_with($h, 'app:') ? $app.substr($h, 4) : $h;
-    $section = str_starts_with($path, '/guides/') ? 'Resources' : collect($nav)->search(fn ($menu) => collect($menu['columns'])->flatMap(fn ($c) => $c[1])->contains(fn ($i) => strtok($i[1], '#') === $path));
+    $inSection = fn ($menu, string $label) => is_string($menu)
+        ? ($menu === '/' ? $path === '/' : str_starts_with($path, $menu))
+        : collect($menu['items'])->contains(fn ($i) => strtok($i[1], '#') === $path);
+    $section = match (true) {
+        str_starts_with($path, '/guides/') || str_starts_with($path, '/docs/') || str_starts_with($path, '/tools/') => 'Resources',
+        default => collect($nav)->search(fn ($menu, $label) => $inSection($menu, $label)),
+    };
     if ($breadcrumbs) {
         $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => collect([['Home', '/'], ...$breadcrumbs])->values()->map(fn ($b, $i) => [
             '@type' => 'ListItem', 'position' => $i + 1, 'name' => $b[0], 'item' => $site.$b[1],
@@ -86,21 +92,20 @@
         <nav aria-label="Main">
             <ul class="menu">
                 @foreach ($nav as $label => $menu)
+                    @if (is_string($menu))
+                        <li><a href="{{ $menu }}" class="menu-link" @if ($section === $label) aria-current="page" @endif>{{ $label }}</a></li>
+                        @continue
+                    @endif
                     @php($id = 'mega-'.\Illuminate\Support\Str::slug($label))
                     <li class="mega-item" data-mega>
                         <button type="button" class="mega-trigger" aria-expanded="false" aria-controls="{{ $id }}" @if ($section === $label) data-current @endif>{{ $label }}<x-mk.icon name="chevron" :size="14" class="chev" /></button>
                         <div class="mega" id="{{ $id }}">
                             <div class="w mega-grid">
-                                @foreach ($menu['columns'] as [$heading, $items])
-                                    <div class="mega-col">
-                                        <p class="mega-h">{{ $heading }}</p>
-                                        <ul>
-                                            @foreach ($items as [$t, $h, $d, $ico])
-                                                <li><a href="{{ $href($h) }}" class="mega-link" @if ($h === $path) aria-current="page" @endif><span class="mega-ico"><x-mk.icon :name="$ico" /></span><span><span class="mega-t">{{ $t }}</span><span class="mega-d">{{ $d }}</span></span></a></li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                @endforeach
+                                <ul class="mega-list">
+                                    @foreach ($menu['items'] as [$t, $h, $d, $ico])
+                                        <li><a href="{{ $href($h) }}" class="mega-link" @if ($h === $path) aria-current="page" @endif><span class="mega-ico"><x-mk.icon :name="$ico" /></span><span><span class="mega-t">{{ $t }}</span><span class="mega-d">{{ $d }}</span></span></a></li>
+                                    @endforeach
+                                </ul>
                                 @php([$eyebrow, $ft, $fd, $fh, $fcta] = $menu['feature'])
                                 <a href="{{ $href($fh) }}" class="mega-feature">
                                     <span class="pill">{{ $eyebrow }}</span>
@@ -112,7 +117,6 @@
                         </div>
                     </li>
                 @endforeach
-                <li><a href="/pricing/" class="menu-link" @if ($path === '/pricing/') aria-current="page" @endif>Pricing</a></li>
             </ul>
         </nav>
         <div class="top-actions">
@@ -123,15 +127,15 @@
     </div>
     <nav id="mobile-menu" class="mobile" hidden aria-label="Mobile">
         @foreach ($nav as $label => $menu)
+            @if (is_string($menu))
+                <a href="{{ $menu }}" class="m-top">{{ $label }}</a>
+                @continue
+            @endif
             <details class="m-group" @if ($section === $label) open @endif>
                 <summary>{{ $label }}<x-mk.icon name="chevron" :size="16" /></summary>
-                @foreach ($menu['columns'] as [$heading, $items])
-                    <p class="group">{{ $heading }}</p>
-                    @foreach ($items as [$t, $h, $d, $ico])<a href="{{ $href($h) }}">{{ $t }}</a>@endforeach
-                @endforeach
+                @foreach ($menu['items'] as [$t, $h, $d, $ico])<a href="{{ $href($h) }}">{{ $t }}</a>@endforeach
             </details>
         @endforeach
-        <a href="/pricing/" class="m-top">Pricing</a>
         <a href="{{ $app }}/login" class="m-top">Sign in</a>
     </nav>
 </header>
@@ -148,23 +152,19 @@
                 <p class="mu">{{ $company['definition'] }}</p>
                 <div class="foot-cta"><a href="/book-a-demo/" class="btn btn-lime">Book a demo</a><a href="mailto:{{ $company['email'] }}" class="btn">{{ $company['email'] }}</a></div>
             </div>
+            {{-- Short columns that match the header menus. Each page links on to the detail. --}}
             <nav class="foot-cols" aria-label="Footer">
-                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Services</button></h2><ul>
-                    <li><a href="/pricing/">Pricing</a></li><li><a href="/platform/">Pay-monthly platform</a></li><li><a href="/portfolio/">Portfolio</a></li>
-                    <li><a href="/payment-gateway/">Payment gateway</a></li><li><a href="/licensing/">Meta RMG licensing</a></li><li><a href="/funding/">Funding</a></li><li><a href="/influencers/">For influencers</a></li>
+                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Platform</button></h2><ul>
+                    <li><a href="/platform/">Website builder</a></li><li><a href="/features/">Features</a></li><li><a href="/mini-games/">Instant-win games</a></li><li><a href="/games/">Game studio</a></li><li><a href="/verity/">Verifiable draws</a></li>
                 </ul></div>
-                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Features</button></h2><ul>
-                    <li><a href="/features/">All features</a></li><li><a href="/mini-games/">Instant-win games</a></li><li><a href="/games/">Game studio</a></li><li><a href="/features/#site-credit">Site credit</a></li>
-                    <li><a href="/features/#play-safe">Play-safe limits</a></li><li><a href="/verity/">Verifiable draws</a></li><li><a href="/features/#hosting-support">Hosting and support</a></li>
+                <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Services</button></h2><ul>
+                    <li><a href="/pricing/">Pricing</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/payment-gateway/">Payment gateway</a></li><li><a href="/licensing/">Meta RMG licensing</a></li><li><a href="/funding/">Funding</a></li><li><a href="/influencers/">For influencers</a></li>
                 </ul></div>
                 <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Switch to us</button></h2><ul>
-                    <li><a href="/migrate/">How moving works</a></li><li><a href="/migrate/rafflex/">From RaffleX</a></li><li><a href="/migrate/compengine/">From CompEngine</a></li>
-                    <li><a href="/migrate/wordpress/">From WordPress</a></li><li><a href="/migrate/nera-marketing/">From Nera Marketing</a></li><li><a href="/migrate/zap/">From Zap</a></li><li><a href="/compare/">Compare platforms</a></li>
+                    <li><a href="/migrate/">How moving works</a></li><li><a href="/migrate/#tabs">What you could save</a></li><li><a href="/compare/">Compare platforms</a></li><li><a href="/book-a-demo/">Book a migration call</a></li>
                 </ul></div>
                 <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Resources</button></h2><ul>
-                    <li><a href="/guides/start-a-competition-website/">Start a competition business</a></li><li><a href="/guides/licence-for-prize-competitions/">Do you need a licence?</a></li>
-                    <li><a href="/guides/competition-website-cost/">Website costs</a></li><li><a href="/guides/meta-rmg-approval/">Meta approval</a></li>
-                    <li><a href="/tools/">Free calculators</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/docs/">Help docs</a></li><li><a href="/guides/">All guides</a></li>
+                    <li><a href="/guides/">Guides</a></li><li><a href="/docs/">Help docs</a></li><li><a href="/tools/">Free calculators</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/contact/">Contact us</a></li>
                 </ul></div>
             </nav>
         </div>

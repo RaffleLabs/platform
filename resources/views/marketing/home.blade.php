@@ -2,7 +2,7 @@
 @php($packages = $content->catalog()['packages'])
 <x-mk.layout title="Prize Competition & Raffle Website Development | RaffleLabs"
     description="Prize competition & raffle websites for {{ $content->plan()['monthly_price'] ?? '£80' }} a month: instant wins, verified draws, payments and every feature. Build it yourself or we’ll build it for you."
-    :path="$path" :schema="[$content->platformSchema(), $content->packagesSchema(), \App\Marketing\MarketingContent::faqSchema($faqs)]">
+    :path="$path" :schema="[$content->platformSchema(), $content->packagesSchema(), \App\Marketing\MarketingContent::faqSchema(array_slice($faqs, 0, 6))]">
     <section class="hero">
         <div class="w">
             <span class="pill">Prize competition &amp; raffle websites · built in the UK</span>
@@ -91,8 +91,10 @@
 
     <section class="s">
         <div class="w">
-            <div class="sh"><span class="pill">Features</span><h2 class="d">Our raffle website builds</h2></div>
-            <div class="g4 rail">@foreach ($content->get('features') as [$id, $t, $d])<a href="/features/#{{ $id }}" class="cd pad tile"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p></a>@endforeach</div>
+            <div class="sh"><span class="pill">Features</span><h2 class="d">Everything included, on every site</h2></div>
+            {{-- A compact checklist rather than eight cards: the features page has the detail. --}}
+            <ul class="feat-list">@foreach ($content->get('features') as [$id, $t, $d])<li><a href="/features/#{{ $id }}"><b>{{ $t }}</b><span class="mu">{{ $d }}</span></a></li>@endforeach</ul>
+            <p style="text-align:center;margin-top:20px"><a href="/features/" class="link">See every feature →</a></p>
         </div>
     </section>
 
@@ -110,7 +112,8 @@
         </div>
     </section>
 
-    <x-mk.testimonials lead="From competition businesses we’ve built for, in their own words." />
-    <x-mk.faq :faqs="$faqs" />
+    <x-mk.testimonials :only="['vaultnine', 'pitlane-comps', 'ca-competitions']" lead="From competition businesses we’ve built for, in their own words." />
+    <x-mk.faq :faqs="array_slice($faqs, 0, 6)" />
+    <div class="w"><p style="text-align:center;margin-top:18px"><a href="/pricing/#faq" class="link">More questions and answers →</a></p></div>
     <x-mk.cta />
 </x-mk.layout>

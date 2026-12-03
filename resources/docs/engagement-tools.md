@@ -19,19 +19,19 @@ All activity shown is real. Nothing is made up.
 
 Choose the game players use to reveal their instant wins after paying. There are 11 to pick from, each with two or three styles, and all of them use your brand colour:
 
-| Game | How it plays |
-| --- | --- |
-| Scratch Card | Scratch the foil. Three matching symbols win. |
-| Spin the Wheel | One spin per ticket. |
-| Gems | Smash six tiles. Three matching gems win. |
-| Slots | Spin for a full line. |
-| Plinko | Drop the ball and watch it bounce. |
-| Bingo | Numbers are called until a line lands, or doesn't. |
-| Piñata | Tap until it bursts. |
-| Whack-a-Mole | Bonk the moles. The last one holds the result. |
-| Claw Machine | Line up the claw and grab a capsule. |
-| Hook a Duck | Hook a duck to see what's underneath. |
-| Balloon Pop | Pop balloons to find the prize. |
+| Game           | How it plays                                       |
+| -------------- | -------------------------------------------------- |
+| Scratch Card   | Scratch the foil. Three matching symbols win.      |
+| Spin the Wheel | One spin per ticket.                               |
+| Gems           | Smash six tiles. Three matching gems win.          |
+| Slots          | Spin for a full line.                              |
+| Plinko         | Drop the ball and watch it bounce.                 |
+| Bingo          | Numbers are called until a line lands, or doesn't. |
+| Piñata         | Tap until it bursts.                               |
+| Whack-a-Mole   | Bonk the moles. The last one holds the result.     |
+| Claw Machine   | Line up the claw and grab a capsule.               |
+| Hook a Duck    | Hook a duck to see what's underneath.              |
+| Balloon Pop    | Pop balloons to find the prize.                    |
 
 Prefer no game? Choose **Flip tiles** for a simple tap-to-reveal.
 

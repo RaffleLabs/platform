@@ -61,7 +61,7 @@ return [
             'description' => 'Thinking of leaving RaffleX? Compare published fees, see what moves across (customers, site credit, domain) and how we switch your site between draws.',
             'h1' => 'Moving from RaffleX',
             'lead' => 'A RaffleX alternative with lower published fees, draws your players can verify and a choice of payment providers. We move your customers, balances and domain between draws.',
-            'about' => 'RaffleX is a hosted, no-code platform for UK competition websites. It offers a do-it-yourself plan, a done-for-you build (RaffleXpert) and a Pro plan quoted on a call. Its platform is closed source, and card payments go through Cashflows.',
+            'about' => 'RaffleX is a hosted, no-code platform for UK competition websites. It offers a do-it-yourself plan, a done-for-you build (RaffleXpert) and a Pro plan quoted on a call. Card payments go through Cashflows.',
             'published' => [
                 ['RaffleX DIY', '£89 a month (including VAT) plus 17p per order (excluding VAT)'],
                 ['RaffleXpert', '£1,999 setup, then £74.17 a month plus 17p per order (excluding VAT)'],
@@ -71,7 +71,7 @@ return [
             'reasons' => [
                 ['Lower fees per order', 'RaffleX lists 17p per order plus VAT. RaffleLabs is {per_order} per paid order, and free postal entries and site-credit orders don’t count.'],
                 ['Two payment providers, not one', 'RaffleX names Cashflows for card payments. On RaffleLabs you can use Cashflows or DNA Payments, so you can compare rates.'],
-                ['Verifiable draws', 'Every RaffleLabs draw comes from a public random beacon that players can check, not just an automatic pick.'],
+                ['Verifiable draws', 'Every RaffleLabs draw comes from a public random beacon, so players can check every result for themselves.'],
                 ['A team behind you', 'Need a hand? We can build the site for you, help with your Meta RMG licence and payment gateway, and stay on hand after launch.'],
             ],
             'export' => 'RaffleX says you can export your customer data as a CSV at any time. That export is what we import.',
@@ -124,7 +124,7 @@ return [
             ],
             'reasons' => [
                 ['Nothing to update or patch', 'We run the servers, updates, backups and security. No plugin conflicts after an update.'],
-                ['Built for draw nights', 'A platform made for competition traffic, not a shop with a plugin on top.'],
+                ['Built for draw nights', 'A platform made for competition traffic, ready for launch-day spikes.'],
                 ['Compliance built in', 'Free postal entry, spending limits, 18+ checks and the credit card rules from the government’s code, on every site.'],
                 ['Draws players can check', 'Verity draws from a public random beacon, so every result can be verified.'],
             ],

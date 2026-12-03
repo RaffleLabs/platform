@@ -64,7 +64,8 @@ class TrustAndLinksTest extends TestCase
     public function test_testimonials_are_word_for_word_and_have_no_review_schema(): void
     {
         $home = $this->browse('/')->getContent();
-        $this->assertSame(7, substr_count($home, '<figure class="cd pad tq">'));
+        $this->assertSame(3, substr_count($home, '<figure class="cd pad tq">'), 'three on the homepage');
+        $this->assertSame(7, substr_count($this->browse('/portfolio/')->getContent(), '<figure class="cd pad tq">'), 'every one on the portfolio');
         $this->assertStringContainsString('buying cheap often means buying twice', $home);
         foreach (['Review', 'AggregateRating'] as $type) {
             $this->assertNotContains($type, array_column($this->jsonLd($home), '@type'));

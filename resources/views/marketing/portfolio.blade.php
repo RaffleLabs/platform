@@ -13,5 +13,6 @@
             @endforeach
         </div>
     </section>
+    <x-mk.testimonials lead="Every client, in their own words." />
     <x-mk.cta title="Want a competition site like these?" />
 </x-mk.layout>
