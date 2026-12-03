@@ -74,7 +74,7 @@ function Tile({ game, onOpen }: { game: GameEntry; onOpen: () => void }) {
         >
             {POSTERS.has(game.id) ? (
                 <span className="gs-poster" aria-hidden="true">
-                    <img src={`/images/games/${game.id}.webp`} width={640} height={400} alt="" loading="lazy" decoding="async" />
+                    <img src={`/images/games/${game.id}.webp`} width={480} height={480} alt="" loading="lazy" decoding="async" />
                 </span>
             ) : (
                 <span className="gs-art" aria-hidden="true">

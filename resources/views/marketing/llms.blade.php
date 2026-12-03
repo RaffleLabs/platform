@@ -9,7 +9,8 @@
 RaffleLabs is a trading name of {{ $c['legal_name'] }} (company no. {{ $c['company_number'] }}), England & Wales. Contact: {{ $c['email'] }}.
 
 ## Key facts
-- Price: every site is {{ $plan['monthly_price'] ?? '' }} a month plus {{ $plan['per_order_fee'] ?? '' }} per paid order, every feature included ({{ $content->catalog()['vat_inclusive'] ? 'including VAT' : 'excluding VAT' }}). Free postal entries and orders paid with site credit don't count. Rolling monthly, 30 days' notice. No monthly charge until a site goes live.
+- Custom platforms: we design and build bespoke competition platforms that the client owns outright once paid for (code, design and data), with no per-order fees from us. Priced to the brief. Optional hosting and support, or hand-over to the client's own hosting.
+- Pay-monthly platform price: every site is {{ $plan['monthly_price'] ?? '' }} a month plus {{ $plan['per_order_fee'] ?? '' }} per paid order, every feature included ({{ $content->catalog()['vat_inclusive'] ? 'including VAT' : 'excluding VAT' }}). Free postal entries and orders paid with site credit don't count. Rolling monthly, 30 days' notice. No monthly charge until a site goes live.
 - Setup: build it yourself (free), we build it from our template ({{ $content->package('we_build')['setup_price'] ?? '' }}), bespoke design ({{ $content->package('bespoke_design')['setup_price'] ?? '' }}), bespoke features (quoted).
 - Draws: every draw runs on Verity, which locks the entries before the draw and picks the winner from a public random beacon, so players can verify results.
 - Payments: Cashflows or DNA Payments, embedded checkout, Apple Pay and Google Pay. Credit cards are refused on instant-win competitions and capped at £250 per player per month, as the government's Voluntary Code asks.
@@ -17,6 +18,7 @@ RaffleLabs is a trading name of {{ $c['legal_name'] }} (company no. {{ $c['compa
 - Extras: help with payment gateway approval, Meta RMG licensing (advertising on Facebook and Instagram) and funding.
 
 ## Pages
+- [Custom competition platforms you own]({{ $site }}/custom-platforms/)
 - [Pricing]({{ $site }}/pricing/)
 - [Competition website builder (platform)]({{ $site }}/platform/)
 - [Features]({{ $site }}/features/): instant wins, player wallets and site credit, secure payments, admin, analytics, play-safe limits.
@@ -25,6 +27,9 @@ RaffleLabs is a trading name of {{ $c['legal_name'] }} (company no. {{ $c['compa
 - [Help docs: how to run your site on RaffleLabs]({{ $site }}/docs/) (every page is also available as Markdown at /docs/{page}.md)
 - [Verifiable draws (Verity)]({{ $site }}/verity/)
 - [Portfolio]({{ $site }}/portfolio/)
+@foreach ($content->get('portfolio') as $slug => $p)
+  - [{{ $p['name'] }} case study]({{ $site }}/portfolio/{{ $slug }}/): {{ $p['summary'] }}
+@endforeach
 - [Payment gateway]({{ $site }}/payment-gateway/), [META RMG licensing]({{ $site }}/licensing/), [Funding]({{ $site }}/funding/), [For influencers]({{ $site }}/influencers/)
 
 ## Moving to RaffleLabs

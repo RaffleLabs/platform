@@ -158,7 +158,7 @@
                     <li><a href="/platform/">Website builder</a></li><li><a href="/features/">Features</a></li><li><a href="/mini-games/">Instant-win games</a></li><li><a href="/games/">Game studio</a></li><li><a href="/verity/">Verifiable draws</a></li>
                 </ul></div>
                 <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Services</button></h2><ul>
-                    <li><a href="/pricing/">Pricing</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/payment-gateway/">Payment gateway</a></li><li><a href="/licensing/">Meta RMG licensing</a></li><li><a href="/funding/">Funding</a></li><li><a href="/influencers/">For influencers</a></li>
+                    <li><a href="/custom-platforms/">Custom platforms</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/payment-gateway/">Payment gateway</a></li><li><a href="/licensing/">Meta RMG licensing</a></li><li><a href="/funding/">Funding</a></li><li><a href="/influencers/">For influencers</a></li>
                 </ul></div>
                 <div class="fcol" data-fcol><h2><button type="button" aria-expanded="false">Switch to us</button></h2><ul>
                     <li><a href="/migrate/">How moving works</a></li><li><a href="/migrate/#tabs">What you could save</a></li><li><a href="/compare/">Compare platforms</a></li><li><a href="/book-a-demo/">Book a migration call</a></li>

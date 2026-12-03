@@ -14,7 +14,7 @@
 
     <section class="s" id="mini-games" style="scroll-margin-top:70px">
         <div class="w">
-            <div class="sh"><h2 class="d">{{ count($content->get('games')) }} ways to reveal an instant win</h2><p class="mu">Each clip is the real game playing a sample win and then a no-win. Tap any game to play it.</p></div>
+            <div class="sh"><h2 class="d">{{ count($content->get('games')) }} ways to reveal an instant win</h2><p class="mu">Each clip is the real game playing three sample tickets through to the result. Tap any game to play it.</p></div>
             <div class="g3 no-rail games-grid">@foreach ($content->get('games') as [$id, $name, $desc])<a href="/games/#{{ $id }}" id="{{ $id }}" class="cd pad tile game-tile" style="scroll-margin-top:90px"><x-mk.game :id="$id" :name="$name" /><h3>{{ $name }}</h3><p class="mu">{{ $desc }}</p><span class="link game-play">Play it →</span></a>@endforeach</div>
             <div class="cd pad" style="margin-top:16px"><h3 style="font-size:17px;font-weight:700">Want a game that’s all yours?</h3><p class="mu" style="margin-top:6px">We design custom games around your competitions and your audience. Book a demo and we’ll talk through what it could look like.</p></div>
         </div>
