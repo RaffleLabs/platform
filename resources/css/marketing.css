@@ -1564,7 +1564,7 @@ a.cd:hover .link {
 }
 .mega-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 300px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     gap: 28px;
     padding-top: 26px;
     padding-bottom: 30px;
@@ -1654,7 +1654,7 @@ a.cd:hover .link {
 }
 @media (min-width: 1024px) and (max-width: 1180px) {
     .mega-grid {
-        grid-template-columns: 1fr 1fr 250px;
+        grid-template-columns: minmax(0, 1fr) 250px;
         gap: 18px;
     }
 }
@@ -3069,4 +3069,87 @@ a.cd:hover .link {
 }
 .docs-q::-webkit-search-cancel-button {
     display: none;
+}
+
+/* Menu items sit two to a row, with the feature card beside them. */
+.mega-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 20px;
+    align-content: start;
+    max-width: 680px;
+}
+
+/* Migration hub: "Where are you moving from?" tabs and the savings cards. */
+.mig-tabs-h {
+    font-size: 14px;
+    font-weight: 600;
+    color: #a8acb4;
+    margin-bottom: 10px;
+}
+.mig-save {
+    margin-top: 32px;
+}
+.mig-save-n {
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 6px;
+    color: #b4f03c;
+}
+.mig-save-n .mu {
+    font-size: 15px;
+    font-weight: 500;
+}
+.mig-else {
+    margin-top: 20px;
+}
+@media (max-width: 699px) {
+    .mig-save-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .mig-save-n {
+        font-size: 24px;
+    }
+}
+
+/* Homepage feature checklist: two columns of short lines with a tick, lighter than a grid of cards. */
+.feat-list {
+    display: grid;
+    gap: 2px 32px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+.feat-list a {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    column-gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.feat-list a::before {
+    content: '';
+    grid-row: span 2;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    border-radius: 50%;
+    background: rgba(180, 240, 60, 0.15)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4f03c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")
+        center / 11px no-repeat;
+}
+.feat-list b {
+    font-size: 16px;
+    color: #ededef;
+}
+.feat-list span {
+    font-size: 14px;
+}
+.feat-list a:hover b {
+    color: #b4f03c;
+}
+@media (min-width: 760px) {
+    .feat-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }

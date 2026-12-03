@@ -1,7 +1,6 @@
-@php($faqs = $content->get('faqs'))
 <x-mk.layout title="Raffle & Prize Competition Website Features | RaffleLabs"
     description="Raffle website features: instant wins, player wallets and site credit, secure payments, admin, analytics, verified draws and play-safe limits."
-    :path="$path" :schema="[\App\Marketing\MarketingContent::faqSchema($faqs)]" :breadcrumbs="[['Features', '/features/']]">
+    :path="$path" :breadcrumbs="[['Features', '/features/']]">
     <x-mk.page-hero eyebrow="Features" title="Everything your prize competition website needs, built in"
         lead="Every RaffleLabs build ships with the core competition features: instant wins, player wallets, payments, analytics and responsible-play controls.">
         <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><a href="/book-a-demo/" class="btn btn-lime btn-lg">Book a live demo</a><a href="/pricing/" class="btn btn-lg">See pricing</a></div>
@@ -40,6 +39,5 @@
 
     <x-mk.testimonials :only="['vaultnine']" title="Instant wins, site credit and an admin that’s easy to use" />
     <x-mk.reading path="/features/" />
-    <x-mk.faq :faqs="$faqs" />
     <x-mk.cta />
 </x-mk.layout>

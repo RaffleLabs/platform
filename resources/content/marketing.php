@@ -75,25 +75,25 @@ return [
 
     // Case studies: /portfolio/{slug}/. Add a screenshot at public/images/portfolio/{slug}.jpg to show it.
     'portfolio' => [
-        'topnotch-superior-prizes' => ['name' => 'Topnotch & Superior Prizes', 'url' => null, 'summary' => 'Home makeovers, landscaping, tools, tech and cash prizes, launched from scratch with round-the-clock support.', 'services' => ['Website build', 'Instant wins', 'Launch support', 'Ongoing support'],
+        'topnotch-superior-prizes' => ['name' => 'Topnotch & Superior Prizes', 'url' => 'https://topnotchandsuperiorprizes.co.uk', 'summary' => 'Home makeovers, landscaping, tools, tech and cash prizes, launched from scratch with round-the-clock support.', 'services' => ['Website build', 'Instant wins', 'Launch support', 'Ongoing support'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        '74-competitions' => ['name' => '74 Competitions', 'url' => null, 'summary' => 'A bold, high-energy competition site with instant wins, built to the owner’s specification.', 'services' => ['Website build', 'Instant wins'],
+        '74-competitions' => ['name' => '74 Competitions', 'url' => 'https://74competitions.co.uk', 'summary' => 'A bold, high-energy competition site with instant wins, built to the owner’s specification.', 'services' => ['Website build', 'Instant wins'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        'ftp-competitions' => ['name' => 'FTP Competitions', 'url' => null, 'summary' => 'Weekly sport, lifestyle and cash prizes, with capped ticket numbers and live draws.', 'services' => ['Website build'],
+        'ftp-competitions' => ['name' => 'FTP Competitions', 'url' => 'https://ftpcompetitions.co.uk', 'summary' => 'Weekly sport, lifestyle and cash prizes, with capped ticket numbers and live draws.', 'services' => ['Website build'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        'wild-win' => ['name' => 'Wild Win', 'url' => null, 'summary' => 'A self-built mock-up turned into a polished, launch-ready competition site in a couple of weeks.', 'services' => ['Website build', 'Launch support', 'Legal & licensing'],
+        'wild-win' => ['name' => 'Wild Win', 'url' => 'https://wildwin.co.uk', 'summary' => 'A self-built mock-up turned into a polished, launch-ready competition site in a couple of weeks.', 'services' => ['Website build', 'Launch support', 'Legal & licensing'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
@@ -105,7 +105,31 @@ return [
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        'pitlane-comps' => ['name' => 'Pitlane Comps', 'url' => null, 'summary' => 'A clean, professional rebuild after a poor experience with a previous developer.', 'services' => ['Website build', 'Migration'],
+        'pitlane-comps' => ['name' => 'Pitlane Comps', 'url' => 'https://pit-lanecomps.co.uk', 'summary' => 'A clean, professional rebuild after a poor experience with a previous developer.', 'services' => ['Website build', 'Migration'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'reg-raffle' => ['name' => 'The Reg Raffle', 'url' => 'https://theregraffle.co.uk', 'summary' => 'A monthly prize draw where your registration plate is your ticket, drawn live.', 'services' => ['Website build'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'wds-competitions' => ['name' => 'WDS Competitions', 'url' => 'https://wdscompetitions.co.uk', 'summary' => 'Genuine WDS Originals car builds to win, with low ticket numbers, bundle pricing and live draws.', 'services' => ['Website build'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'real-people-competitions' => ['name' => 'Real People Competitions', 'url' => 'https://realpeoplecompetitions.co.uk', 'summary' => 'Cash and tech prizes with instant wins, live draws and free postal entry on every competition.', 'services' => ['Website build', 'Instant wins'],
+            // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
+            'challenge' => null, // What they needed or what was wrong before (one or two sentences).
+            'built' => [],       // What we built, as short bullet points.
+            'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
+        ],
+        'cash-grab-competitions' => ['name' => 'Cash Grab Competitions', 'url' => 'https://cashgrabcompetitions.co.uk', 'summary' => 'Cash prizes from 17p a ticket, with every draw streamed live and free entry by post.', 'services' => ['Website build'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
@@ -189,83 +213,42 @@ return [
     ],
 
     // The header's mega menus: label => columns of [title, href, one-line description, icon], plus a featured card.
+    // The header menus. A menu is [items, feature card]; each item is [title, link, one short line, icon]. A plain
+    // string is a link with no menu. Keep each menu short: the pages themselves carry the detail.
     'nav' => [
         'Platform' => [
-            'columns' => [
-                ['Build your site', [
-                    ['Competition website builder', '/platform/', 'Build and run your own site, pay monthly', 'layout'],
-                    ['All features', '/features/', 'Everything a competition business needs', 'sparkles'],
-                    ['Instant-win games', '/mini-games/', 'Branded games that reveal every win', 'gamepad'],
-                    ['Game studio', '/games/', 'Play every game in your brand colour', 'sparkles'],
-                    ['Verifiable draws', '/verity/', 'Results any player can check', 'shield'],
-                    ['Pricing', '/pricing/', '{monthly} a month plus {per_order} per order', 'tag'],
-                ]],
-                ['Run your competitions', [
-                    ['Instant wins', '/features/#instant-wins', 'Prizes won the moment tickets are bought', 'gift'],
-                    ['Wallets & site credit', '/features/#site-credit', 'Credit that brings winners back', 'wallet'],
-                    ['Admin & analytics', '/features/#admin', 'Sales, draws and customers in one place', 'chart'],
-                    ['Play-safe limits', '/features/#play-safe', 'Spending limits and breaks for players', 'heart'],
-                    ['Hosting & support', '/features/#hosting-support', 'Servers, updates and backups handled', 'server'],
-                ]],
+            'items' => [
+                ['Website builder', '/platform/', 'Build your site, pay monthly', 'layout'],
+                ['Features', '/features/', 'Everything included on every site', 'sparkles'],
+                ['Instant-win games', '/mini-games/', '11 games in your brand colours', 'gamepad'],
+                ['Game studio', '/games/', 'Play every game now', 'zap'],
+                ['Verifiable draws', '/verity/', 'Results anyone can check', 'shield'],
             ],
             'feature' => ['Start free', 'Build your site today', 'Free to set up, with no monthly charge until your site goes live.', 'app:/get-started', 'Start your site'],
         ],
         'Services' => [
-            'columns' => [
-                ['We build it for you', [
-                    ['Done-for-you build', '/pricing/#we_build', '{we_build}, built from our template', 'briefcase'],
-                    ['Bespoke design', '/pricing/#bespoke_design', '{bespoke_design}, designed around your brand', 'brush'],
-                    ['Bespoke features', '/pricing/#bespoke_build', 'New features built to your brief', 'code'],
-                    ['Portfolio', '/portfolio/', 'Competition sites we’ve launched', 'layout'],
-                ]],
-                ['Grow your business', [
-                    ['Payment gateway', '/payment-gateway/', 'Card payments approved for competitions', 'card'],
-                    ['Meta RMG licensing', '/licensing/', 'Advertise on Facebook and Instagram', 'megaphone'],
-                    ['Funding', '/funding/', 'Revenue-based funding to scale', 'growth'],
-                    ['For influencers', '/influencers/', 'Turn your following into a business', 'users'],
-                ]],
+            'items' => [
+                ['We build it for you', '/pricing/#we_build', 'Your site, ready to launch', 'briefcase'],
+                ['Portfolio', '/portfolio/', 'Sites we’ve launched', 'layout'],
+                ['Payment gateway', '/payment-gateway/', 'Card payments for competitions', 'card'],
+                ['Meta RMG licensing', '/licensing/', 'Advertise on Facebook and Instagram', 'megaphone'],
+                ['Funding', '/funding/', 'Funding to grow faster', 'growth'],
+                ['For influencers', '/influencers/', 'Your own competition site', 'users'],
             ],
-            'feature' => ['Live demo', 'See it in action', 'A free 30-minute walkthrough, tailored to your competitions.', '/book-a-demo/', 'Book a live demo'],
+            'feature' => ['Live demo', 'See it in action', 'A free 30-minute walkthrough, set up around your competitions.', '/book-a-demo/', 'Book a live demo'],
         ],
-        'Migrate' => [
-            'columns' => [
-                ['Moving from', [
-                    ['RaffleX', '/migrate/rafflex/', 'Lower fees and two payment providers', 'switch'],
-                    ['CompEngine', '/migrate/compengine/', 'No £200 monthly charge', 'switch'],
-                    ['WordPress', '/migrate/wordpress/', 'No plugins, updates or servers', 'wordpress'],
-                    ['Nera Marketing', '/migrate/nera-marketing/', 'Updates included, one monthly price', 'switch'],
-                    ['Zap', '/migrate/zap/', 'Published prices, every feature', 'zap'],
-                ]],
-                ['Plan your move', [
-                    ['How migration works', '/migrate/', 'Customers, credit and domain moved for you', 'box'],
-                    ['Compare platforms', '/compare/', 'Published prices side by side', 'scale'],
-                    ['Competition website costs', '/guides/competition-website-cost/', 'What to budget for in 2026', 'pound'],
-                ]],
-            ],
-            'feature' => ['Switch between draws', 'Your live competitions stay untouched', 'Book a free migration call and get a plan and a go-live date.', '/book-a-demo/', 'Book a migration call'],
-        ],
+        'Switch to us' => '/migrate/',
         'Resources' => [
-            'columns' => [
-                ['Starting out', [
-                    ['How to start a competition business', '/guides/start-a-competition-website/', 'Step by step, from company to first 90 days', 'book'],
-                    ['Do you need a licence?', '/guides/licence-for-prize-competitions/', 'Raffles, lotteries and prize competitions', 'scale'],
-                    ['What it costs to start, and does it pay?', '/guides/cost-to-start-a-competition-business/', 'Start-up costs, prizes and profit', 'chart'],
-                    ['Free entry and skill questions', '/guides/free-entry-route-and-skill-questions/', 'The rules that keep you out of lottery law', 'mail'],
-                    ['Your first 90 days of marketing', '/guides/marketing-a-competition-site/', 'From first draw to regular players', 'growth'],
-                ]],
-                ['Running your site', [
-                    ['What a competition website costs', '/guides/competition-website-cost/', 'Setup, monthly fees and extras', 'pound'],
-                    ['Payment gateways for competition sites', '/guides/payment-gateways-for-competition-websites/', 'Who says yes, and what they check', 'card'],
-                    ['Meta approval, step by step', '/guides/meta-rmg-approval/', 'Advertise on Facebook and Instagram', 'megaphone'],
-                    ['The prize draw Voluntary Code', '/guides/prize-draw-voluntary-code/', 'What UK sites must do, in plain English', 'shield'],
-                    ['WordPress vs a platform', '/guides/wordpress-vs-competition-platform/', 'When it’s time to move', 'wordpress'],
-                    ['Free tools and glossary', '/tools/', 'Calculators and plain-English terms', 'chart'],
-                    ['All guides', '/guides/', 'Answers for competition businesses', 'book'],
-                    ['Help docs', '/docs/', 'How to run your site on RaffleLabs', 'book'],
-                ]],
+            'items' => [
+                ['Guides', '/guides/', 'Plain-English answers', 'book'],
+                ['Help docs', '/docs/', 'How to run your site', 'box'],
+                ['Free calculators', '/tools/', 'Odds and break-even', 'chart'],
+                ['Compare platforms', '/compare/', 'Published prices side by side', 'scale'],
+                ['Glossary', '/glossary/', 'Competition terms explained', 'tag'],
             ],
-            'feature' => ['Compare', 'How RaffleLabs stacks up', 'Monthly fees, per-order fees, payments and draws, from published prices.', '/compare/', 'See the comparison'],
+            'feature' => ['Start here', 'How to start a competition business', 'Step by step, from setting up a company to your first 90 days.', '/guides/start-a-competition-website/', 'Read the guide'],
         ],
+        'Pricing' => '/pricing/',
     ],
 
     'volumes' => ['Startup business', '£0 – £5,000', '£5,000 – £20,000', '£20,000 – £50,000', '£50,000+'],

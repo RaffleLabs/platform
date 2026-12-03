@@ -1,0 +1,132 @@
+{
+    "portfolio/74-competitions": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
+    "portfolio/ca-competitions": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
+    "portfolio/cash-grab-competitions": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
+    "portfolio/ftp-competitions": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
+    "portfolio/pitlane-comps": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
+    "portfolio/real-people-competitions": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
+    "portfolio/reg-raffle": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
+    "portfolio/topnotch-superior-prizes": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
+    "portfolio/wds-competitions": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    },
+    "portfolio/wild-win": {
+        "width": 1190,
+        "height": 744,
+        "widths": [
+            480,
+            960,
+            1190
+        ],
+        "formats": [
+            "webp",
+            "jpg"
+        ]
+    }
+}
