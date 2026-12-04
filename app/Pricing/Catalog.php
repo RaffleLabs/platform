@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Cache;
  */
 class Catalog
 {
-    private const KEY = 'pricing_catalog:v1';
+    private const KEY = 'pricing_catalog:v2';
 
     public static function flush(): void
     {
@@ -34,12 +34,13 @@ class Catalog
                 'features' => $p->features ?? [],
             ])->all(),
             'packages' => Package::where('is_active', true)->orderBy('sort_order')->get()->map(fn (Package $p) => [
-                'key' => $p->key, 'name' => $p->name, 'description' => $p->description,
+                'key' => $p->key, 'kind' => $p->kind ?? 'platform', 'name' => $p->name, 'description' => $p->description,
                 'setup_price_pence' => $p->setup_price_pence, 'was_price_pence' => $p->was_price_pence,
                 'setup_price' => Money::format($p->setup_price_pence, 'Let’s talk'),
                 'was_price' => $p->was_price_pence ? Money::format($p->was_price_pence) : null,
+                'hosting_monthly_pence' => $p->hosting_monthly_pence,
                 'hosting_monthly' => Money::format($p->hosting_monthly_pence),
-                'per_order_fee' => Money::format($p->per_order_fee_pence, '0p'),
+                'per_order_fee' => $p->per_order_fee_pence ? Money::format($p->per_order_fee_pence) : '0p',
                 'includes' => $p->includes ?? [],
             ])->all(),
             'addons' => Addon::where('is_active', true)->orderBy('sort_order')->get()->map(fn (Addon $a) => [

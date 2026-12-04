@@ -1,5 +1,4 @@
 @php($faqs = $content->get('faqs'))
-@php($packages = $content->catalog()['packages'])
 <x-mk.layout title="Prize Competition & Raffle Website Development | RaffleLabs"
     description="RaffleLabs builds prize competition and raffle websites, from ready-to-launch sites to fully bespoke platforms. Secure payments, META RMG licensing and funding built in."
     :path="$path" :schema="[$content->platformSchema(), $content->packagesSchema(), \App\Marketing\MarketingContent::faqSchema($faqs)]">
@@ -10,7 +9,7 @@
             <p class="lead mu">With over six years in the prize competition industry, we build competition websites, payment gateways and META RMG licensing (to advertise on Instagram and Facebook) - whether you want a ready-to-launch package or a fully bespoke platform.</p>
             <ul class="hero-points mu">
                 <li class="check">Purpose-built for prize competitions</li>
-                <li class="check">No per-order fees on custom platforms</li>
+                <li class="check">No per-order fees</li>
                 <li class="check">Instant wins, wallets &amp; site credit built in</li>
                 <li class="check">Ongoing support whenever you need it</li>
                 <li class="check">Choose the packages that suit you</li>
@@ -82,14 +81,9 @@
 
     <section class="s" id="packages">
         <div class="w">
-            <div class="sh"><span class="pill">Packages</span><h2 class="d">Pick the package that fits your business</h2><p class="mu">Start with a proven, fully supported raffle platform, add the features that drive repeat play, or go fully bespoke. Whatever the size of your competition business, our builds scale with you. Every site on our platform is {{ $content->plan()['monthly_price'] ?? 'Price coming soon' }} a month plus {{ $content->plan()['per_order_fee'] ?? 'Price coming soon' }} per paid order; a <a class="link" href="/custom-platforms/">custom platform</a> you own has no per-order fees.</p></div>
-            <x-mk.packages :packages="$packages" :rail="true" />
-            <div class="cd pad" style="margin-top:22px">
-                <h3 class="d" style="font-size:22px;margin-top:0">Bespoke</h3>
-                <p class="mu">For competition businesses that want full freedom over design and layout, specialised features and tighter ongoing support, we build <a class="link" href="/custom-platforms/">custom platforms you own outright</a>.</p>
-                <ul class="hero-points mu"><li class="check">Fully bespoke design &amp; custom layouts</li><li class="check">Specialised feature development</li><li class="check">Custom game types</li><li class="check">Advanced reporting &amp; analytics</li><li class="check">Priority onboarding &amp; dedicated support</li><li class="check">Hands-on marketing &amp; compliance guidance</li></ul>
-                <p style="margin-top:14px"><a class="btn" href="/contact/">Contact us</a></p>
-            </div>
+            <div class="sh"><span class="pill">Packages</span><h2 class="d">Pick the package that fits your business</h2><p class="mu">Start with a proven, fully supported raffle platform, add the features that drive repeat play, or go fully bespoke. Whatever the size of your competition business, our builds scale with you.</p></div>
+            <x-mk.packages :packages="$content->packages('build')" :rail="true" />
+            <p class="mu" style="text-align:center;margin-top:16px">New: prefer to pay monthly? Run your site on our platform for {{ $content->plan()['monthly_price'] ?? 'Price coming soon' }} a month plus {{ $content->plan()['per_order_fee'] ?? 'Price coming soon' }} per paid order. <a class="link" href="/pricing/#pay-monthly">See pay-monthly options</a></p>
             <div class="cd pad" style="margin-top:28px">
                 <h3 class="d" style="font-size:22px;margin-top:0">Optional bolt-ons</h3>
                 <p class="mu">Available on any package - add extra firepower as your business grows.</p>
@@ -111,7 +105,7 @@
 
     <section class="s">
         <div class="w">
-            <div class="sh"><span class="pill">Features</span><h2 class="d">Our Raffle Website Builds</h2><p class="mu">Our builds come loaded with the latest in prize competition development, from live draws and secure payments to responsible-play settings - with instant wins and site credit on every site.</p></div>
+            <div class="sh"><span class="pill">Features</span><h2 class="d">Our Raffle Website Builds</h2><p class="mu">Our builds come loaded with the latest in prize competition development, from live draws and secure payments to responsible-play settings - with instant wins and site credit from Growth upwards.</p></div>
             {{-- A compact checklist rather than eight cards: the features page has the detail. --}}
             <ul class="feat-list">@foreach ($content->get('features') as [$id, $t, $d])<li><a href="/features/#{{ $id }}"><b>{{ $t }}</b><span class="mu">{{ $d }}</span></a></li>@endforeach</ul>
             <p style="text-align:center;margin-top:20px"><a href="/features/" class="link">See every feature →</a></p>

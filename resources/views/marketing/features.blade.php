@@ -17,7 +17,7 @@
 
     <section class="s">
         <div class="w">
-            <div class="sh"><h2 class="d">Our Raffle Website Builds</h2><p class="mu">Our builds come loaded with the latest in prize competition development, from live draws and secure payments to responsible-play settings - with instant wins and site credit on every site.</p></div>
+            <div class="sh"><h2 class="d">Our Raffle Website Builds</h2><p class="mu">Our builds come loaded with the latest in prize competition development, from live draws and secure payments to responsible-play settings - with instant wins and site credit from Growth upwards.</p></div>
             <div class="g4 no-rail">@foreach ($content->get('features') as [$id, $t, $d])<div id="{{ $id }}" class="cd pad tile" style="scroll-margin-top:90px"><h3 style="margin-top:0">{{ $t }}</h3><p class="mu">{{ $d }}</p></div>@endforeach</div>
         </div>
     </section>

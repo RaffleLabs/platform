@@ -86,19 +86,19 @@ class MarketingSiteTest extends TestCase
         $this->browse('http://www.rafflelabs.test/pricing/')->assertMovedPermanently()->assertHeader('Location', 'https://rafflelabs.test/pricing/');
     }
 
-    public function test_pricing_shows_the_plan_and_every_setup_option_with_offer_schema(): void
+    public function test_pricing_shows_the_build_packages_then_pay_monthly_with_offer_schema(): void
     {
         $html = $this->browse(self::BASE.'/pricing/')->assertOk()->getContent();
 
-        foreach (['id="monthly"', 'id="diy"', 'id="we_build"', 'id="bespoke_design"', 'id="bespoke_build"', 'id="bolt-ons"'] as $anchor) {
+        foreach (['id="starter"', 'id="growth"', 'id="bespoke"', 'id="pay-monthly"', 'id="monthly"', 'id="diy"', 'id="we_build"', 'id="bespoke_design"', 'id="bespoke_build"', 'id="bolt-ons"'] as $anchor) {
             $this->assertStringContainsString($anchor, $html);
         }
-        foreach (['£80', '10p per', '£1,750', '£3,999', 'Free', 'Quoted from your brief'] as $text) {
+        foreach (['£1,995', '£2,495', '£2,999', '£99 a month', '0p per order', 'Priced to your requirements', '£80', '10p per', '£1,750', '£3,999', 'Free', 'Quoted from your brief'] as $text) {
             $this->assertStringContainsString($text, $html);
         }
         $this->assertStringContainsString('"@type":"Offer"', str_replace(' ', '', $html));
         $this->assertStringNotContainsString('£0', $html);
-        $this->assertStringNotContainsString('Starter', $html);
+        $this->assertLessThan(strpos($html, 'id="pay-monthly"'), strpos($html, 'id="starter"'), 'the build packages come first');
     }
 
     public function test_faqs_are_h3s_with_faq_schema_and_organization_schema_is_on_every_page(): void
