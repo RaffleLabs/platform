@@ -5,7 +5,7 @@
 <x-mk.layout title="Book a Live Demo | RaffleLabs"
     description="Book a free 30-minute live demo of a RaffleLabs competition website: pick a time that suits you and see the platform, payments, RMG licensing and funding."
     :path="$path" :breadcrumbs="[['Book a live demo', '/book-a-demo/']]">
-    <x-mk.page-hero eyebrow="Live demo" title="See the platform in action" lead="Pick a time for a free {{ $settings['duration'] }}-minute walkthrough with {{ $settings['host'] }}, set up around your competition business." />
+    <x-mk.page-hero eyebrow="Live demo" title="See the platform in action" lead="Grab a free {{ $settings['duration'] }}-minute walkthrough with {{ $settings['host'] }}. We’ll show you the platform live, answer your questions, and talk through how we’d build for your competition - web build, payments and RMG licensing. No pressure, no obligation." />
 
     <section class="s" id="book" style="padding-top:36px;scroll-margin-top:80px">
         <div class="w">
@@ -22,11 +22,12 @@
                     @if ($chosen)
                         <p class="bk-chosen"><x-mk.icon name="calendar" /> {{ $chosen->format('l j F Y') }}<br>{{ $chosen->format('g:ia') }} to {{ $chosen->copy()->addMinutes($settings['duration'])->format('g:ia') }} (UK time)</p>
                     @endif
+                    <p class="mu" style="font-size:14px;margin-top:14px">“Hi, I’m Liam. On the call I’ll give you a proper look under the hood and help you work out the right setup for your business - bring your questions.”</p>
                     <p class="mu bk-cover-h" style="font-size:14px;margin-top:16px">What we’ll cover:</p>
                     <ul class="bk-cover mu">
-                        <li class="check">A live tour of the platform, set up around your competitions</li>
-                        <li class="check">Payments, Meta RMG licensing and funding, with straight answers</li>
-                        <li class="check">What moving or launching with RaffleLabs would look like</li>
+                        <li class="check">A live tour of the platform, tailored to your competition</li>
+                        <li class="check">Straight answers on payments, licensing and funding</li>
+                        <li class="check">A clear picture of what a build with us looks like</li>
                     </ul>
                 </aside>
 

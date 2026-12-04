@@ -76,7 +76,8 @@ class TrustAndLinksTest extends TestCase
         $this->assertStringContainsString('What CA Competitions says', $case);
         $this->assertStringContainsString('my first competition had sold out', $case);
         $this->assertStringNotContainsString('The challenge', $case, 'empty case-study fields stay hidden');
-        $this->assertSame(1, substr_count($this->browse('/pricing/')->getContent(), '<figure class="cd pad tq">'));
+        // Pricing shows every testimonial, as the live site did.
+        $this->assertSame(count(app(MarketingContent::class)->get('testimonials')), substr_count($this->browse('/pricing/')->getContent(), '<figure class="cd pad tq">'));
     }
 
     public function test_every_build_has_a_full_case_study_with_links_in_and_out(): void

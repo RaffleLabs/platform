@@ -18,47 +18,61 @@ return [
     ],
 
     // The nine questions repeated on the home, features and pricing pages (the site's strongest long-tail content).
+    // The live site's nine questions, with the live wording kept except where our packages or prices changed
+    // (prices come from the catalogue: {monthly}, {per_order}, {we_build}, {bespoke_design}).
     'faqs' => [
-        ['What does RaffleLabs build?', 'Prize competition and raffle websites, two ways. We design and build [custom platforms](/custom-platforms/) that you own outright once they’re paid for, with no per-order fees. Or you can launch on our pay-monthly platform: build your site yourself in our builder, have us build it from our template, or commission a bespoke design. Every site gets every platform feature.'],
-        ['How much does a competition website cost?', 'Every site is {monthly} a month plus {per_order} per paid order. Setting it up yourself is free. If you’d like us to build it from our template it’s {we_build}, a bespoke design is {bespoke_design}, and new features built to your brief are quoted.'],
-        ['I’m starting a brand-new competition business – can you help me launch from scratch?', 'Yes. Every site includes instant wins, site credit and live draws from day one. Build it yourself with our setup guide, or have us build it for you so you can launch quickly.'],
-        ['Can you migrate my existing competition site to a new platform?', 'Yes. We plan the move around your existing draws, customers and data, onto our platform with our template or a bespoke design.'],
-        ['What features come as standard?', 'Every site gets the full platform: the website builder, unlimited competitions, instant wins and games, live and auto draws with Verity, site credit and VIP levels, discount codes, responsible-play controls, card payments, your own domain, team accounts and reports. Credit card rules from the government’s prize draw code are built in.'],
-        ['How are draws and winners chosen?', 'Draws run from your admin dashboard: scheduled auto draws, live winner reveals on stream, or instant wins. Every draw is made by Verity, our verifiable draw engine, so players can check any result for themselves.'],
-        ['How long does it take to build and launch?', 'You can build your own site in a day. Sites we build from our template usually go live within a few weeks. Bespoke designs and features take longer, and we give you a timeline once we’ve reviewed your brief.'],
-        ['Do you host the website, or do I?', 'We host and manage every site on our pay-monthly platform, so you never have to worry about servers, updates or security. A custom platform is yours: we can host and support it for you, or hand it over to your own hosting.'],
-        ['Will my platform be compliant with UK prize-competition rules?', 'The platform is built around the government’s Voluntary Code of Good Practice for Prize Draw Operators: free postal entry on every competition, spending limits and breaks, 18+ checks, no credit cards on instant wins and a £250 monthly credit card limit per player. If we build your site, we also apply for your Meta RMG licence. Take your own legal advice on your specific competitions.'],
+        ['What does RaffleLabs build?', 'We design and develop prize-competition and raffle websites. You can start fast on our platform - a fully supported platform built on a proven template - with instant wins and player wallets included, or go fully bespoke with custom design and specialised features, as a [custom platform](/custom-platforms/) you own outright. Whichever you pick, you get the tools modern competition businesses need, from live draws and discount codes to responsible-play controls.'],
+        ['How much does a competition website cost?', 'On our platform every site is {monthly} a month plus {per_order} per paid order, and everything you need to launch is included as standard. Setting it up yourself is free; if you’d like us to build it from our proven template it’s {we_build}, and a bespoke design is {bespoke_design}. If you want full freedom over design and layout, specialised features, and tighter ongoing support, a fully bespoke [custom platform](/custom-platforms/) is priced to your requirements - just get in touch.'],
+        ['I’m starting a brand-new competition business - can you help me launch from scratch?', 'Absolutely - it’s exactly who our platform is built for. You get a fully supported platform with everything you need to launch, including instant wins and site credit from day one, and we’ll guide you through the features and go-live so you start with confidence. Build it yourself with our setup guide, or have us build it for you.'],
+        ['Can you migrate my existing competition site to a new platform?', 'Yes. If you’ve outgrown your current setup or want a fresh, faster platform, we’ll plan the migration around your existing draws, customers, and data so the move is smooth and low-risk - onto our platform or a fully bespoke build. See [how moving to RaffleLabs works](/migrate/).'],
+        ['What features come as standard?', 'Every site includes template design and build, live draw winner reveal and auto draws, instant wins and site credit with player wallets, discount codes, responsible-play controls, an admin dashboard, reporting, payment gateway setup and integration, and your own domain. Credit card rules from the government’s prize draw code are built in. You can also add bolt-ons like priority build, advanced reporting, extra game types, or a fully managed service as you grow.'],
+        ['How are draws and winners chosen?', 'Your admin dashboard runs fair, transparent draws - schedule auto draws, host a live draw winner reveal, or trigger instant wins - so you can select and announce winners cleanly, with a clear record for your players. Every draw is made by [Verity](/verity/), our verifiable draw engine, so players can check any result for themselves.'],
+        ['How long does it take to build and launch?', 'Sites built on our proven template move from first conversation to live quickly, often in a matter of weeks, and you can build your own in a day. Fully bespoke builds take a little longer depending on the design and features involved - we’ll give you a realistic timeline once we understand your requirements. If you need to be live sooner than our standard timeline, our Priority Build bolt-on moves you to the front of the queue - tell us your launch date and we’ll quote it.'],
+        ['Do you host the website, or do I?', 'Sites on our platform are fully hosted and managed by us, so you can focus on running competitions without worrying about servers or uptime. If you need to host and manage the platform with your own team in-house, that’s available with a fully bespoke [custom platform](/custom-platforms/) that you own.'],
+        ['Will my platform be compliant with UK prize-competition rules?', 'Our platforms are built to support compliant prize-competition models, including free-entry and skill-question routes and responsible-play limits, and they follow the government’s Voluntary Code of Good Practice for Prize Draw Operators: free postal entry on every competition, 18+ checks, no credit cards on instant wins and a monthly credit card limit per player. If we build your site, we also handle your Facebook (Meta) RMG licence application. We build to your requirements, though we always recommend taking your own legal advice on your specific competitions.'],
     ],
 
+    // Wording kept word for word from the live rafflelabs.co.uk (Dec 2026), which ranks for it.
     'features' => [
-        ['scale', 'Built specifically to scale', 'Lightweight pages and a platform built for launch-day traffic spikes and big draw nights.'],
-        ['instant-wins', 'Instant wins', 'Reveal-and-win prizes alongside your main draws, played as branded mini games.'],
-        ['site-credit', 'Site credit', 'Player wallets: credit prizes, refunds and rewards that bring winners back to play again.'],
-        ['payments', 'Secure payment gateway', 'PCI-compliant hosted checkout with fraud protection, Apple Pay and Google Pay.'],
-        ['admin', 'Easy to use admin', 'Launch competitions, run draws, manage winners and customers from one dashboard.'],
-        ['analytics', 'Built-in analytics', 'Sales by day, best-selling competitions, orders, customers and what offers cost you.'],
-        ['compliance', 'Fully compliant', 'Designed around UK prize-competition rules, with free postal entry on every competition.'],
-        ['play-safe', 'Play safe limits', 'Spending limits, cool-off periods and self-exclusion that players control themselves.'],
+        ['scale', 'Built Specifically to Scale', 'Architected to handle traffic spikes and big-draw launches without breaking a sweat, from your first competition to your hundred-thousandth ticket.'],
+        ['instant-wins', 'Instant Wins', 'Reveal-and-win mechanics built in, so players get the thrill of an immediate prize alongside your headline draws.'],
+        ['site-credit', 'Site Credit', 'Reward winners and returning players with wallet credit they can spend on more entries, driving repeat play.'],
+        ['payments', 'Secure Payment Gateway', 'PCI-compliant checkout with trusted gateways and fraud protection, so every entry is taken safely.'],
+        ['admin', 'Easy to Use Admin', 'A clean dashboard to launch competitions, manage draws, and pick winners without touching a line of code.'],
+        ['analytics', 'Built-in Analytics', 'Track entries, revenue, and player behaviour in real time to see exactly what’s driving your competitions.'],
+        ['compliance', 'Fully Compliant', 'Built to meet UK prize-competition and skill-question rules, keeping your platform on the right side of the law.'],
+        ['play-safe', 'Play Safe Limits', 'Responsible-play controls including spend limits, cool-off periods, and self-exclusion to keep players protected.'],
+    ],
+
+    // Bolt-ons as described on the live site (prices are on /pricing/, from the catalogue).
+    'bolt_ons' => [
+        ['Priority Build', 'Need to be live sooner than our standard timeline? We can move your build to the front of the queue. It’s priced on the turnaround you need, so just tell us your launch date and we’ll quote it.'],
+        ['Chargeback Assistance Tool', 'Fight disputes and recover revenue with guided chargeback handling.'],
+        ['Additional Game Types', 'Slots, scratchcards, custom mechanics and more to keep players engaged.'],
+        ['Advanced Reporting', 'Deeper analytics on entries, revenue and player behaviour.'],
+        ['Marketing Support', 'Campaign help to grow entries and lift repeat play.'],
+        ['Legal & Compliance Guidance', 'Expert steer on prize-competition rules and RMG requirements.'],
+        ['Dedicated Support', 'A named point of contact and priority response when you need a hand.'],
     ],
 
     'hosting' => [
-        ['Deployment', 'Updates go live without downtime.'],
-        ['Backups', 'Automated backups of your site and data.'],
-        ['Uptime', 'Hosting and monitoring sized for traffic spikes.'],
-        ['Email', 'Order confirmations and winner emails delivered reliably.'],
-        ['General support', 'Day-to-day help when you need it.'],
-        ['Dedicated support', 'A named contact and priority response (bolt-on).'],
+        ['Deployment', 'We handle getting your platform live and shipping updates, so new features and fixes roll out smoothly without downtime or technical headaches.'],
+        ['Backups', 'Regular automated backups of your site and data, so your competitions, customers, and content are protected and recoverable if anything goes wrong.'],
+        ['Uptime', 'Reliable hosting and monitoring built to handle big-draw traffic spikes, keeping your site online and fast when it matters most.'],
+        ['Email', 'Dependable delivery of the transactional emails your players rely on - order confirmations, account messages, and draw notifications.'],
+        ['General Support', 'A team on hand for the day-to-day - questions, tweaks, and issues - so there’s always someone to turn to as you run and grow your competitions.'],
+        ['Dedicated Support', 'A named point of contact who knows your platform inside out, with priority response when you need a hand - not a general queue.'],
     ],
 
     // The instant-win games in the game studio (/games/), in the package's order. Each has a looping clip at
     // public/images/games/{id}.mp4 and a still at {id}.webp (480px square), recorded in the game studio.
     'games' => [
-        ['scratch', 'Scratch Card', 'Scratch the foil with a finger or mouse. Three matching symbols win.'],
-        ['wheel', 'Spin the Wheel', 'Flick the wheel or tap Spin. One spin per ticket, with no unwon prizes dangled.'],
-        ['gems', 'Gems', 'Smash six tiles. Three matching gems win. Works by touch or keyboard.'],
-        ['slots', 'Slots', 'One spin per ticket. A full line wins, with no near-miss teasing on losing spins.'],
-        ['plinko', 'Plinko', 'Carry the ball along the top and let it drop. The result was settled at checkout.'],
-        ['bingo', 'Bingo', 'Numbers are called until a full line lands, or doesn’t.'],
+        ['scratch', 'Scratch Card', 'Players scratch branded foil off the panel with a finger or mouse, with a one-tap reveal for anyone who’d rather not. Three matching symbols win.'],
+        ['wheel', 'Spin the Wheel', 'Flick the wheel or tap Spin. One spin per ticket, and no prize amounts on show that nobody’s won.'],
+        ['gems', 'Gems', 'Smash six tiles and three matching gems win. Satisfying on a phone, and just as playable with a keyboard.'],
+        ['slots', 'Slots', 'One spin per ticket. Losing spins never land two of a kind, so nobody is teased with a near miss.'],
+        ['plinko', 'Plinko', 'Carry the ball along the top and drop it for each ticket. The bounce is theirs; the result was settled at checkout.'],
+        ['bingo', 'Bingo', 'Every ticket gets its own card, with numbers called one at a time until a line lands - or doesn’t.'],
         ['pinata', 'Piñata', 'Tap until it bursts and see what falls out.'],
         ['whack', 'Whack-a-Mole', 'Bonk the moles as they pop up. The last one holds the result.'],
         ['claw', 'Claw Machine', 'Line up the claw, press Grab and open the capsule.'],
@@ -67,27 +81,27 @@ return [
     ],
 
     'steps' => [
-        ['Contact our team', 'Tell us about your competition business, or book a live demo.'],
-        ['Discuss your requirements', 'We agree the package, features, payments and licensing you need.'],
-        ['We bring your ideas to life', 'We design and build your site, set up payments and apply for your RMG licence.'],
-        ['Launch', 'We host and manage your site, and you run it from your dashboard.'],
+        ['Contact our team', 'Get in touch and tell us a little about your competition business and what you’re hoping to build.'],
+        ['Discuss your requirements', 'We sit down with you to understand your goals, must-have features, branding, and how you want your platform to work.'],
+        ['We bring your ideas to life', 'Our team designs and builds your raffle website, keeping you in the loop at every stage until it’s exactly right.'],
+        ['Launch', 'Go live with confidence. We host and manage everything for you on our platform, or with a fully bespoke build you can take it in-house and host it yourself.'],
     ],
 
     // Case studies: /portfolio/{slug}/. Add a screenshot at public/images/portfolio/{slug}.jpg to show it.
     'portfolio' => [
-        'topnotch-superior-prizes' => ['name' => 'Topnotch & Superior Prizes', 'url' => 'https://topnotchandsuperiorprizes.co.uk', 'summary' => 'Home makeovers, landscaping, tools, tech and cash prizes, launched from scratch with round-the-clock support.', 'services' => ['Website build', 'Instant wins', 'Launch support', 'Ongoing support'],
+        'topnotch-superior-prizes' => ['name' => 'Topnotch & Superior Prizes', 'url' => 'https://topnotchandsuperiorprizes.co.uk', 'summary' => 'Home makeovers, landscaping, tools, tech and cash prizes, launched from scratch with support around the clock.', 'services' => ['Website build', 'Instant wins', 'Launch support', 'Ongoing support'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        '74-competitions' => ['name' => '74 Competitions', 'url' => 'https://74competitions.co.uk', 'summary' => 'A bold, high-energy competition site with instant wins, built to the owner’s specification.', 'services' => ['Website build', 'Instant wins'],
+        '74-competitions' => ['name' => '74 Competitions', 'url' => 'https://74competitions.co.uk', 'summary' => 'A bold, high-energy competition site with instant wins, built exactly how the owner wanted it.', 'services' => ['Website build', 'Instant wins'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.
             'result' => null,    // A result you can stand behind (e.g. launch date, first sell-out), ideally with the client's OK.
         ],
-        'ftp-competitions' => ['name' => 'FTP Competitions', 'url' => 'https://ftpcompetitions.co.uk', 'summary' => 'Weekly sport, lifestyle and cash prizes, with capped ticket numbers and live draws.', 'services' => ['Website build'],
+        'ftp-competitions' => ['name' => 'FTP Competitions', 'url' => 'https://ftpcompetitions.co.uk', 'summary' => 'Sport, lifestyle and cash prizes every week, with capped ticket numbers and live draws.', 'services' => ['Website build'],
             // TODO(Liam): the facts below are yours to supply; sections stay hidden while they're empty. Never invent them.
             'challenge' => null, // What they needed or what was wrong before (one or two sentences).
             'built' => [],       // What we built, as short bullet points.

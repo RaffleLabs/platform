@@ -36,7 +36,7 @@ class MarketingSiteTest extends TestCase
     {
         return [
             'home' => ['/', 'Prize Competition & Raffle Website Development', 'raffle web design'],
-            'features' => ['/features/', 'Website Features', 'prize competition website'],
+            'features' => ['/features/', 'Website Features', 'prize competition needs'],
             'mini games' => ['/mini-games/', 'Instant Win Mini Games', 'instant win'],
             'pricing' => ['/pricing/', 'Website Pricing', 'Pricing'],
             'portfolio' => ['/portfolio/', 'Portfolio', 'Competition sites'],

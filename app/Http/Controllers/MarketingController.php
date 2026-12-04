@@ -24,7 +24,7 @@ class MarketingController extends Controller
     public const PAGES = [
         '/' => 'home', '/features/' => 'features', '/mini-games/' => 'mini-games', '/pricing/' => 'pricing',
         '/portfolio/' => 'portfolio', '/custom-platforms/' => 'custom-platforms', '/payment-gateway/' => 'payment-gateway', '/licensing/' => 'licensing',
-        '/funding/' => 'funding', '/influencers/' => 'influencers', '/contact/' => 'contact', '/book-a-demo/' => 'book-a-demo',
+        '/funding/' => 'funding', '/influencers/' => 'influencers', '/contact/' => 'contact', '/lets-talk/' => 'lets-talk', '/book-a-demo/' => 'book-a-demo',
         '/privacy-policy/' => 'legal.privacy', '/terms-of-use/' => 'legal.terms',
         '/complaints-policy/' => 'legal.complaints', '/platform/' => 'platform', '/verity/' => 'verity',
         '/compare/' => 'compare', '/guides/' => 'guides.index', '/glossary/' => 'glossary', '/tools/' => 'tools.index',

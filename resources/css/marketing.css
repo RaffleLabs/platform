@@ -3252,3 +3252,12 @@ a.cd:hover .link {
     list-style: none;
     padding: 0;
 }
+
+/* Hero checklist under the lead (home). */
+.hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 18px;
+    font-size: 15px;
+}
