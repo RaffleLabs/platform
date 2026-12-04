@@ -39,13 +39,19 @@ class CatalogTest extends TestCase
         $this->assertSame('Price coming soon', Money::format(null));
     }
 
-    public function test_seeded_catalogue_has_one_plan_and_four_setup_options(): void
+    public function test_seeded_catalogue_has_the_build_packages_and_one_plan_with_four_setup_options(): void
     {
         $c = app(Catalog::class)->public();
         $this->assertSame(['platform'], array_column($c['plans'], 'key'));
         $this->assertSame('£80', $c['plans'][0]['monthly_price']);
         $this->assertSame('10p', $c['plans'][0]['per_order_fee']);
-        $this->assertSame(['diy', 'we_build', 'bespoke_design', 'bespoke_build'], array_column($c['packages'], 'key'));
+        $this->assertSame(['starter', 'growth', 'bespoke', 'diy', 'we_build', 'bespoke_design', 'bespoke_build'], array_column($c['packages'], 'key'));
+        $this->assertSame(['build', 'build', 'build', 'platform', 'platform', 'platform', 'platform'], array_column($c['packages'], 'kind'));
+        $this->assertSame('£1,995', collect($c['packages'])->firstWhere('key', 'starter')['setup_price']);
+        $this->assertSame('£2,999', collect($c['packages'])->firstWhere('key', 'growth')['was_price']);
+        $this->assertSame('£99', collect($c['packages'])->firstWhere('key', 'growth')['hosting_monthly']);
+        $this->assertSame('0p', collect($c['packages'])->firstWhere('key', 'growth')['per_order_fee']);
+        $this->assertSame('£1,000', collect($c['addons'])->firstWhere('key', 'rmg_licensing')['price']);
         $this->assertSame(0, collect($c['packages'])->firstWhere('key', 'diy')['setup_price_pence']);
         $this->assertSame('£1,750', collect($c['packages'])->firstWhere('key', 'we_build')['setup_price']);
         $this->assertSame('£3,999', collect($c['packages'])->firstWhere('key', 'bespoke_design')['setup_price']);

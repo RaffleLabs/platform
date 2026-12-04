@@ -85,8 +85,9 @@ class LaunchBlockersTest extends TestCase
             $this->browse("/videos/mini-games/{$game}.mp4")->assertStatus(301)->assertHeader('Location', self::BASE.'/mini-games/');
         }
         $this->browse('/videos/mini-games/other.mp4')->assertNotFound();
-        $this->browse('/lets-talk/')->assertStatus(301)->assertHeader('Location', self::BASE.'/contact/');
-        $this->assertStringNotContainsString('/lets-talk/', $this->get(self::BASE.'/sitemap.xml')->getContent());
+        // /lets-talk/ ranks on the old site, so it keeps its own page and its wording.
+        $this->browse('/lets-talk/')->assertOk()->assertSee('Let’s talk about your competition business');
+        $this->assertStringContainsString('/lets-talk/', $this->get(self::BASE.'/sitemap.xml')->getContent());
         $this->browse('/migrate/rafflex/')->assertOk();
     }
 

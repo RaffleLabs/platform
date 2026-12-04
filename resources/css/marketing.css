@@ -2593,6 +2593,12 @@ a.cd:hover .link {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
+/* The three build packages (Starter, Growth, Bespoke) sit three across. */
+@media (min-width: 900px) {
+    .pkgs.g3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
 @media (max-width: 699px) {
     .pkgs.pkg-rail {
         display: flex;
@@ -3251,4 +3257,13 @@ a.cd:hover .link {
 .steps-list {
     list-style: none;
     padding: 0;
+}
+
+/* Hero checklist under the lead (home). */
+.hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 18px;
+    font-size: 15px;
 }

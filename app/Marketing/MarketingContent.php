@@ -147,6 +147,12 @@ class MarketingContent
         return collect($this->catalog()['packages'])->firstWhere('key', $key);
     }
 
+    /** Build packages (Starter, Growth, Bespoke: our main offer) or the pay-monthly setup options, from the catalogue. */
+    public function packages(string $kind): array
+    {
+        return array_values(array_filter($this->catalog()['packages'], fn ($p) => ($p['kind'] ?? 'platform') === $kind));
+    }
+
     /** The platform plan (one for every site), from the catalogue. */
     public function plan(): ?array
     {
@@ -163,6 +169,11 @@ class MarketingContent
             '{per_order}' => $plan['per_order_fee'] ?? 'Price coming soon',
             '{we_build}' => $this->package('we_build')['setup_price'] ?? 'Price coming soon',
             '{bespoke_design}' => $this->package('bespoke_design')['setup_price'] ?? 'Price coming soon',
+            '{starter}' => $this->package('starter')['setup_price'] ?? 'Price coming soon',
+            '{growth}' => $this->package('growth')['setup_price'] ?? 'Price coming soon',
+            '{growth_was}' => $this->package('growth')['was_price'] ?? 'Price coming soon',
+            '{hosting}' => $this->package('starter')['hosting_monthly'] ?? 'Price coming soon',
+            '{rmg}' => collect($this->catalog()['addons'])->firstWhere('key', 'rmg_licensing')['price'] ?? 'Price coming soon',
         ];
     }
 
