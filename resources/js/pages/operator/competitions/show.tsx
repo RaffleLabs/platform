@@ -20,7 +20,7 @@ import { formatPence } from '@/lib/money';
 import { cn } from '@/lib/utils';
 import { type CompetitionDetail, type SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { Check, Copy, ExternalLink, Eye, EyeOff, Pencil, Play, Radio, ShieldCheck, Trash2, Trophy, Zap } from 'lucide-react';
+import { Ban, Check, Copy, CopyPlus, Download, ExternalLink, Eye, EyeOff, Pencil, Play, Radio, ShieldCheck, Trash2, Trophy, Zap } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 interface LiveStatus {
@@ -232,6 +232,136 @@ function ReasonDialog({
                 </form>
             </DialogContent>
         </Dialog>
+    );
+}
+
+/**
+ * Cancel before the draw: sales stop at once and everyone is refunded in the background (to their card, or as
+ * site credit), then the competition is voided in Verity with the public reason.
+ */
+function CancelDialog({ action }: { action: string }) {
+    const [open, setOpen] = useState(false);
+    const form = useForm({ reason: '', method: 'original' as 'original' | 'credit', confirm: false as boolean });
+    const submit = (e: FormEvent) => {
+        e.preventDefault();
+        form.post(action, { preserveScroll: true, onSuccess: () => setOpen(false) });
+    };
+    const errors = form.errors as Record<string, string>;
+
+    return (
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+                <button type="button" className="btn btn-ghost text-[#f87171] hover:text-[#fca5a5]">
+                    <Ban className="size-[15px]" /> Cancel and refund
+                </button>
+            </DialogTrigger>
+            <DialogContent>
+                <form onSubmit={submit} className="grid gap-4">
+                    <DialogHeader>
+                        <DialogTitle className="font-display text-lg">Cancel this competition</DialogTitle>
+                        <DialogDescription className="text-muted-foreground text-[13px]">
+                            Sales stop straight away, every entry is withdrawn and everyone who entered gets their money back and an email. There is
+                            no draw. The prize draw code doesn’t allow cancelling because of low ticket sales: use this only when the competition
+                            can’t go ahead.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <Field
+                        label="Public reason"
+                        htmlFor="cancel-reason"
+                        error={errors.reason}
+                        hint="Shown on the site, the verification page and the refund emails."
+                    >
+                        <textarea
+                            id="cancel-reason"
+                            rows={3}
+                            className="field"
+                            value={form.data.reason}
+                            onChange={(e) => form.setData('reason', e.target.value)}
+                        />
+                    </Field>
+                    <fieldset className="grid gap-2 text-[13px]">
+                        <legend className="mb-1 font-medium">Refund to</legend>
+                        <label className="flex items-start gap-2">
+                            <input type="radio" checked={form.data.method === 'original'} onChange={() => form.setData('method', 'original')} />
+                            <span>
+                                Their card <span className="text-subtle">(anything paid with site credit goes back as site credit)</span>
+                            </span>
+                        </label>
+                        <label className="flex items-start gap-2">
+                            <input type="radio" checked={form.data.method === 'credit'} onChange={() => form.setData('method', 'credit')} />
+                            <span>Site credit</span>
+                        </label>
+                    </fieldset>
+                    <label className="flex items-start gap-2 text-[13px]">
+                        <input type="checkbox" checked={form.data.confirm} onChange={(e) => form.setData('confirm', e.target.checked)} />
+                        <span>I understand this can’t be undone.</span>
+                    </label>
+                    {(errors.confirm || errors.competition) && (
+                        <div role="alert" className="rounded-[10px] border border-red-500/30 bg-red-500/10 px-3 py-2 text-[13px] text-red-200">
+                            {errors.competition ?? errors.confirm}
+                        </div>
+                    )}
+                    <DialogFooter className="gap-2">
+                        <DialogClose asChild>
+                            <button type="button" className="btn btn-ghost">
+                                Keep it running
+                            </button>
+                        </DialogClose>
+                        <button className="btn btn-primary" disabled={form.processing}>
+                            Cancel and refund everyone
+                        </button>
+                    </DialogFooter>
+                </form>
+            </DialogContent>
+        </Dialog>
+    );
+}
+
+function CancellationPanel({ cancellation }: { cancellation: NonNullable<CompetitionDetail['cancellation']> }) {
+    const r = cancellation.report;
+    useEffect(() => {
+        if (r?.state !== 'refunding') {
+            return;
+        }
+        const t = window.setInterval(() => router.reload({ only: ['competition'] }), 4000);
+
+        return () => window.clearInterval(t);
+    }, [r?.state]);
+
+    return (
+        <Panel title="Cancelled" sub={formatDateTime(cancellation.at)}>
+            <div className="grid gap-2 text-[13px]">
+                <p>{cancellation.reason}</p>
+                {r && (
+                    <>
+                        <p className="text-muted-foreground">
+                            {r.state === 'refunding'
+                                ? 'Refunding everyone now…'
+                                : r.state === 'done'
+                                  ? 'Everyone has been refunded and emailed, and the draw record shows it as cancelled.'
+                                  : 'Some refunds need your attention:'}
+                        </p>
+                        <p>
+                            {r.refunded_lines.toLocaleString('en-GB')} {r.refunded_lines === 1 ? 'entry' : 'entries'} refunded:{' '}
+                            {formatPence(r.to_card_pence, '£0')} to cards, {formatPence(r.to_credit_pence, '£0')} as site credit.
+                        </p>
+                        {r.fell_back > 0 && (
+                            <p className="text-amber-300">
+                                {r.fell_back} card {r.fell_back === 1 ? 'refund was' : 'refunds were'} refused by the payment provider, so{' '}
+                                {r.fell_back === 1 ? 'it was' : 'they were'} given as site credit instead.
+                            </p>
+                        )}
+                        {r.problems.length > 0 && (
+                            <ul className="list-disc pl-5 text-red-300">
+                                {r.problems.map((p) => (
+                                    <li key={p}>{p}</li>
+                                ))}
+                            </ul>
+                        )}
+                    </>
+                )}
+            </div>
+        </Panel>
     );
 }
 
@@ -563,6 +693,19 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl, 
                             <Link href={`${url}/edit`} className={cn('btn', published && 'btn')}>
                                 <Pencil className="size-[15px]" /> Edit
                             </Link>
+                            <button
+                                type="button"
+                                className="btn"
+                                onClick={() => router.post(`${url}/duplicate`)}
+                                title="Make a new draft with the same prizes, pricing and length"
+                            >
+                                <CopyPlus className="size-[15px]" /> Run again
+                            </button>
+                            {published && site.canPublish && (
+                                <a href={`${url}/entries.csv`} className="btn" title="Every ticket with who holds it, as a spreadsheet">
+                                    <Download className="size-[15px]" /> Entry list
+                                </a>
+                            )}
                             {!published && site.canPublish && (
                                 <button
                                     type="button"
@@ -790,6 +933,7 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl, 
                                 )}
                             </Panel>
                         )}
+                        {c.cancellation && <CancellationPanel cancellation={c.cancellation} />}
                         {published && site.canPublish && <PostalPanel url={url} postal={postal} open={['live', 'sold_out'].includes(c.status)} />}
                         <Panel title="Details">
                             <dl className="grid gap-2.5 text-[13px]">
@@ -828,6 +972,7 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl, 
                                     />
                                 </>
                             )}
+                            {c.cancellable && site.canPublish && <CancelDialog action={`${url}/cancel`} />}
                             <button
                                 type="button"
                                 className="btn btn-ghost"

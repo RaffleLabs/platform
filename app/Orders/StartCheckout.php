@@ -36,7 +36,7 @@ class StartCheckout
         foreach ($lines as $line) {
             $c = $line['competition'];
             $v = $c->verity;
-            if ($v === null || ! $v->isOpenForEntries()) {
+            if ($v === null || $c->cancelled_at !== null || ! $v->isOpenForEntries()) {
                 $errors["line.{$c->id}"] = "{$c->title} has closed.";
 
                 continue;

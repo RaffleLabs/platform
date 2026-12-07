@@ -10,7 +10,7 @@
                 @forelse ($transactions as $t)
                     <tr>
                         <td class="mu" data-label="Date">{{ \App\Support\LocalTime::human($t->created_at) }}</td>
-                        <td data-label="What">{{ ['instant_win' => 'Instant win', 'order' => 'Spent on order', 'refund' => 'Refund', 'adjustment' => 'Adjustment', 'referral' => 'Refer a friend', 'daily_spin' => 'Daily free spin'][$t->reason] ?? $t->reason }}@if ($t->note) <span class="mu">· {{ $t->note }}</span>@endif</td>
+                        <td data-label="What">{{ ['instant_win' => 'Instant win', 'order' => 'Spent on order', 'refund' => 'Refund', 'adjustment' => 'Adjustment', 'referral' => 'Refer a friend', 'daily_spin' => 'Daily free spin', 'import' => 'Moved from your old site'][$t->reason] ?? $t->reason }}@if ($t->note) <span class="mu">· {{ $t->note }}</span>@endif</td>
                         <td style="text-align:right;font-weight:700" data-label="Amount">{{ $t->amount_pence > 0 ? '+' : '−' }}{{ ltrim($M::format(abs($t->amount_pence)), '-') }}</td>
                         <td style="text-align:right" class="mu" data-label="Balance">{{ $M::format($t->balance_after_pence) }}</td>
                     </tr>

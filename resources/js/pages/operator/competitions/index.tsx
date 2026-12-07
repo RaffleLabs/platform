@@ -61,6 +61,7 @@ function ends(c: Row): string {
         case 'drawn':
         case 'carried':
         case 'void':
+        case 'cancelled':
             return c.closes_at ? `Closed ${london.format(new Date(c.closes_at))}` : 'Closed';
         case 'draft':
             return c.closes_at ? `Would close ${london.format(new Date(c.closes_at))}` : 'No dates yet';

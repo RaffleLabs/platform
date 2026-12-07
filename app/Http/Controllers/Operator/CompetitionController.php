@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Operator;
 
+use App\Competitions\CancelCompetition;
 use App\Competitions\CompetitionPresenter;
 use App\Competitions\PublishCompetition;
 use App\Http\Controllers\Controller;
@@ -10,15 +11,20 @@ use App\Models\Operator;
 use App\Models\Tenant\Category;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\CompetitionPrize;
+use App\Models\Tenant\Customer;
+use App\Models\Tenant\Order;
 use App\Models\Tenant\OrderLine;
 use App\Models\Tenant\PostalEntry;
+use App\Orders\RefundOrder;
 use App\Pricing\Money;
 use App\Rules\Pounds;
 use App\Storefront\Games;
 use App\Storefront\Theme;
 use App\Support\LocalTime;
+use App\Tenancy\OperatorDatabase;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -28,6 +34,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use RaffleLabs\Verity\Engine\VerityException;
 use RaffleLabs\Verity\Facades\Verity;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CompetitionController extends Controller
 {
@@ -37,7 +44,7 @@ class CompetitionController extends Controller
         'scheduled' => ['scheduled'],
         'draft' => ['draft'],
         'to_draw' => ['closed', 'drawing'],
-        'ended' => ['drawn', 'carried', 'void'],
+        'ended' => ['drawn', 'carried', 'void', 'cancelled'],
     ];
 
     public function index(Request $request, Operator $operator): Response
@@ -246,6 +253,106 @@ class CompetitionController extends Controller
         return back()->with('success', 'Closing time moved to '.LocalTime::human($until).'.');
     }
 
+    /** Cancel before the draw and refund everyone (App\Competitions\CancelCompetition). */
+    public function cancel(Request $request, Operator $operator, Competition $competition, CancelCompetition $cancel): RedirectResponse
+    {
+        $data = $request->validate([
+            'reason' => ['required', 'string', 'min:15', 'max:300'],
+            'method' => ['required', Rule::in(RefundOrder::METHODS)],
+            'confirm' => ['accepted'],
+        ], [
+            'reason.min' => 'Give a reason of at least 15 characters. It is shown publicly and in the refund emails.',
+            'confirm.accepted' => 'Tick the box to confirm. Cancelling can’t be undone.',
+        ]);
+        $cancel->start($operator, $competition, trim($data['reason']), $data['method']);
+
+        return back()->with('success', 'Cancelled. Sales have stopped and everyone who entered is being refunded and emailed. This page shows the progress.');
+    }
+
+    /** A new draft with the same listing, prizes, pricing and length, ready to run again. */
+    public function duplicate(Operator $operator, Competition $competition): RedirectResponse
+    {
+        $competition->load('prizes');
+        $copy = DB::transaction(function () use ($operator, $competition) {
+            $start = $competition->opens_at ?? $competition->published_at ?? $competition->created_at;
+            $length = $competition->closes_at && $start && $competition->closes_at->gt($start)
+                ? (int) $start->diffInSeconds($competition->closes_at) : 7 * 86400;
+            $copy = $competition->replicate(['verity_ref', 'published_at', 'archived_at', 'cancelled_at', 'cancel_reason', 'cancel_refund_method', 'cancel_report', 'slug', 'image_path', 'gallery']);
+            $copy->forceFill([
+                'slug' => $this->uniqueSlug($competition->title),
+                'opens_at' => null,
+                'closes_at' => now()->addSeconds($length)->startOfHour()->addHour(),
+                'is_featured' => false,
+                'image_path' => $this->copyMedia($operator, $competition->image_path),
+                'gallery' => collect((array) $competition->gallery)->map(fn ($p) => $this->copyMedia($operator, $p))->filter()->values()->all() ?: null,
+            ])->save();
+            foreach ($competition->prizes as $prize) {
+                $copy->prizes()->create($prize->only(['kind', 'name', 'description', 'value_pence', 'quantity', 'prize_type', 'position'])
+                    + ['image_path' => $this->copyMedia($operator, $prize->image_path)]);
+            }
+
+            return $copy;
+        });
+
+        return to_route('operator.competitions.edit', [$operator, $copy])->with('success', 'Copied as a new draft. Check the dates, then publish.');
+    }
+
+    /** Everyone entered, ticket by ticket, for the operator's own records and live draws. */
+    public function entries(Operator $operator, Competition $competition): StreamedResponse
+    {
+        abort_unless($competition->isPublished(), 404);
+
+        return response()->streamDownload(fn () => app(OperatorDatabase::class)->run($operator, function () use ($competition) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['ticket', 'name', 'email', 'source', 'order', 'entry_code', 'entered_at']);
+            $verityId = Verity::competition($competition->verity_ref)->id;
+            // Reading Verity's tables is allowed; writing to them never is (INTEGRATION.md §16).
+            $rows = DB::table('verity_entries as e')->join('verity_entry_groups as g', 'g.id', '=', 'e.entry_group_id')
+                ->where('e.competition_id', $verityId)->orderBy('e.number')
+                ->select('e.number', 'e.source', 'g.owner_ref', 'g.host_ref', 'g.owner_tag', 'g.created_at');
+            $customers = [];
+            $orders = [];
+            $rows->chunk(2000, function ($chunk) use ($out, &$customers, &$orders) {
+                $ids = $chunk->map(fn ($r) => str_starts_with($r->owner_ref, 'customer:') ? (int) substr($r->owner_ref, 9) : null)->filter()->unique()->diff(array_keys($customers));
+                Customer::whereIn('id', $ids)->get(['id', 'first_name', 'last_name', 'email'])->each(function ($c) use (&$customers) {
+                    $customers[$c->id] = $c;
+                });
+                $orderIds = $chunk->map(fn ($r) => preg_match('/^order:(\d+):/', (string) $r->host_ref, $m) ? (int) $m[1] : null)->filter()->unique()->diff(array_keys($orders));
+                Order::whereIn('id', $orderIds)->pluck('reference', 'id')->each(function ($ref, $id) use (&$orders) {
+                    $orders[$id] = $ref;
+                });
+                foreach ($chunk as $r) {
+                    $c = str_starts_with($r->owner_ref, 'customer:') ? ($customers[(int) substr($r->owner_ref, 9)] ?? null) : null;
+                    $orderId = preg_match('/^order:(\d+):/', (string) $r->host_ref, $m) ? (int) $m[1] : null;
+                    fputcsv($out, [
+                        $r->number,
+                        $c ? $c->name() : ($r->source === 'postal' ? 'Postal entry' : ''),
+                        $c?->email ?? '',
+                        $r->source,
+                        $orderId ? ($orders[$orderId] ?? '') : '',
+                        $r->owner_tag,
+                        LocalTime::human(Carbon::parse($r->created_at)),
+                    ]);
+                }
+            });
+            fclose($out);
+        }), $competition->slug.'-entries-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv']);
+    }
+
+    private function copyMedia(Operator $operator, ?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+        $disk = Storage::disk(config('platform.media_disk'));
+        if (! $disk->exists($path)) {
+            return null;
+        }
+        $copy = "operators/{$operator->id}/competitions/".Str::random(24).'.'.pathinfo($path, PATHINFO_EXTENSION);
+
+        return $disk->copy($path, $copy) ? $copy : null;
+    }
+
     public function archive(Operator $operator, Competition $competition): RedirectResponse
     {
         $competition->forceFill(['archived_at' => $competition->archived_at ? null : now()])->save();
@@ -292,6 +399,11 @@ class CompetitionController extends Controller
             'bundles.*.quantity' => ['required', 'integer', 'min:2', 'max:5000'],
             'bundles.*.price' => ['required', new Pounds(10_000_000)],
             'image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp,gif', 'max:5120'],
+            'gallery_keep' => ['array', 'max:8'],
+            'gallery_keep.*' => ['string', 'max:255'],
+            'gallery_new' => ['array', 'max:8'],
+            'gallery_new.*' => ['image', 'mimes:png,jpg,jpeg,webp,gif', 'max:5120'],
+            'gallery_changed' => ['boolean'],
             'prizes' => ['array', 'max:200'],
             'prizes.*.id' => ['nullable', 'integer'],
             'prizes.*.kind' => ['required', Rule::in([CompetitionPrize::END, CompetitionPrize::INSTANT])],
@@ -377,8 +489,34 @@ class CompetitionController extends Controller
         $competition->prizes()->whereNotIn('id', $keep)->delete();
     }
 
+    /**
+     * Extra photos under the main image (up to 8). The form sends the ones it keeps, in order, plus new uploads;
+     * photos left out are deleted. Only when gallery_changed is sent, so other saves leave the gallery alone.
+     */
+    private function storeGallery(Request $request, Operator $operator, Competition $competition): void
+    {
+        if (! $request->boolean('gallery_changed')) {
+            return;
+        }
+        $current = (array) $competition->gallery;
+        $keep = array_values(array_intersect((array) $request->input('gallery_keep', []), $current));
+        $new = [];
+        foreach ((array) $request->file('gallery_new', []) as $file) {
+            if (count($keep) + count($new) >= 8) {
+                break;
+            }
+            $new[] = Uploads::image($file, "operators/{$operator->id}/competitions", 1600);
+        }
+        $disk = Storage::disk(config('platform.media_disk'));
+        foreach (array_diff($current, $keep) as $gone) {
+            $disk->delete($gone);
+        }
+        $competition->forceFill(['gallery' => array_merge($keep, $new) ?: null])->save();
+    }
+
     private function storeImage(Request $request, Operator $operator, Competition $competition): void
     {
+        $this->storeGallery($request, $operator, $competition);
         if (! $request->hasFile('image')) {
             return;
         }

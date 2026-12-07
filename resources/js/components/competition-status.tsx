@@ -11,6 +11,7 @@ const labels: Record<CompetitionStatus, string> = {
     drawn: 'Drawn',
     carried: 'Carried over',
     void: 'Void',
+    cancelled: 'Cancelled',
 };
 
 const tones: Record<CompetitionStatus, string> = {
@@ -23,6 +24,7 @@ const tones: Record<CompetitionStatus, string> = {
     drawn: 'pill-grey',
     carried: 'pill-grey',
     void: 'pill-red',
+    cancelled: 'pill-red',
 };
 
 export const competitionStatusLabels = labels;

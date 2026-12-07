@@ -36,6 +36,7 @@ return [
     'Customers and orders' => [
         'orders' => 'Orders',
         'customers' => 'Customers',
+        'moving-from-another-platform' => 'Move from another platform',
         'site-credit' => 'Site credit',
         'responsible-play-tools' => 'Responsible play and wellbeing',
     ],

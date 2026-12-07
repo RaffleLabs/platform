@@ -55,6 +55,13 @@ final class CompetitionPresenter
                 'id' => $p->id, 'kind' => $p->kind, 'name' => $p->name, 'value_pence' => $p->value_pence, 'quantity' => $p->quantity,
             ])->values(),
             'winners' => $c->winners->map(fn (Winner $w) => self::winner($w))->values(),
+            'cancellable' => $c->isPublished() && $c->cancelled_at === null && in_array($c->status(), ['scheduled', 'live', 'sold_out', 'paused'], true),
+            'cancellation' => $c->cancelled_at ? [
+                'at' => LocalTime::iso($c->cancelled_at),
+                'reason' => $c->cancel_reason,
+                'method' => $c->cancel_refund_method,
+                'report' => $c->cancel_report,
+            ] : null,
         ];
     }
 
@@ -84,6 +91,7 @@ final class CompetitionPresenter
             'sale_ends_at' => LocalTime::toInput($c->sale_ends_at) ?? '',
             'bundles' => collect($c->bundles ?? [])->map(fn ($b) => ['quantity' => $b['quantity'], 'price' => self::pounds($b['price_pence'])])->values(),
             'image_url' => self::imageUrl($c->image_path),
+            'gallery' => collect((array) $c->gallery)->map(fn ($p) => ['path' => $p, 'url' => self::imageUrl($p)])->values(),
             'prizes' => $c->prizes->map(fn (CompetitionPrize $p) => [
                 'id' => $p->id, 'kind' => $p->kind, 'name' => $p->name, 'description' => $p->description ?? '',
                 'value' => self::pounds($p->value_pence), 'quantity' => $p->quantity, 'prize_type' => $p->prize_type ?? 'item',

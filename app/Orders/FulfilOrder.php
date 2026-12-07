@@ -49,6 +49,13 @@ class FulfilOrder
                 if ($line->numbers) {
                     $options['numbers'] = $line->numbers;
                 }
+                if ($line->competition->cancelled_at !== null) {
+                    // Paid for just as the competition was cancelled: never entered, refunded as credit below.
+                    $line->update(['status' => 'refused', 'refused_reason' => 'The competition was cancelled']);
+                    $refund += $line->total_pence;
+
+                    continue;
+                }
                 try {
                     $group = Verity::addEntries($line->competition->verity_ref, $order->customer->ownerRef(), $line->quantity, $options);
                     $line->update(['status' => 'entered', 'entry_reference' => $group->reference, 'owner_tag' => $group->owner_tag]);

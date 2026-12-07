@@ -157,6 +157,8 @@
                     </div>
                 @elseif ($listing->status() === 'paused')
                     <div class="notice">Entries are paused for now. Check back soon.</div>
+                @elseif ($listing->status() === 'cancelled')
+                    <div class="notice">This competition was cancelled before its draw: {{ $c->cancel_reason }}. Everyone who entered has been refunded.</div>
                 @elseif ($listing->status() === 'void')
                     <div class="notice">This competition closed with no entries, so there was no draw.</div>
                 @elseif ($listing->status() === 'carried')

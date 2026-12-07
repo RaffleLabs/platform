@@ -71,7 +71,12 @@ class AccountController extends Controller
             'email' => ['required', 'email:rfc', 'max:255', Rule::unique('customers', 'email')->ignore($customer->id)],
             'phone' => ['nullable', 'string', 'max:30'],
             'marketing_opt_in' => ['boolean'],
-        ]);
+            // Only asked for once, from customers moved across from another platform without one on file.
+            'date_of_birth' => [$customer->date_of_birth === null ? 'required' : 'prohibited', 'date', 'before_or_equal:'.now()->subYears(18)->toDateString(), 'after:1900-01-01'],
+        ], ['date_of_birth.before_or_equal' => 'You need to be 18 or over to enter.']);
+        if ($customer->date_of_birth !== null) {
+            unset($data['date_of_birth']);
+        }
         // Changing the email (and so where password resets go) needs the current password, so a moment's access
         // to someone's unlocked phone isn't enough to take over their account.
         if (strcasecmp($data['email'], $customer->email) !== 0 && ! Hash::check((string) $request->input('current_password'), $customer->password)) {

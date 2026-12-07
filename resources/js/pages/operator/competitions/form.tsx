@@ -62,6 +62,7 @@ interface CompetitionForm {
     sale_ends_at: string;
     bundles: { quantity: number | string; price: string }[];
     image_url: string | null;
+    gallery: { path: string; url: string | null }[];
     prizes: PrizeInput[];
 }
 
@@ -120,6 +121,9 @@ export default function CompetitionFormPage({ competition, categories, games }: 
         sale_ends_at: competition?.sale_ends_at ?? '',
         bundles: competition?.bundles ?? ([] as { quantity: number | string; price: string }[]),
         image: null as File | null,
+        gallery_keep: (competition?.gallery ?? []).map((g) => g.path),
+        gallery_new: [] as File[],
+        gallery_changed: false as boolean,
         prizes: competition?.prizes ?? ([{ kind: 'end', name: '', description: '', value: '', quantity: 1, prize_type: 'item' }] as PrizeInput[]),
         publish_now: false,
     });
@@ -136,6 +140,18 @@ export default function CompetitionFormPage({ competition, categories, games }: 
 
         return () => URL.revokeObjectURL(url);
     }, [data.image]);
+
+    const galleryUrls = useMemo(() => Object.fromEntries((competition?.gallery ?? []).map((g) => [g.path, g.url])), [competition]);
+    const newPreviews = useMemo(() => data.gallery_new.map((f) => URL.createObjectURL(f)), [data.gallery_new]);
+    useEffect(() => () => newPreviews.forEach((u) => URL.revokeObjectURL(u)), [newPreviews]);
+    const galleryCount = data.gallery_keep.length + data.gallery_new.length;
+    const addGallery = (files: FileList | null) => {
+        const room = 8 - galleryCount;
+        if (!files || room <= 0) {
+            return;
+        }
+        form.setData((d) => ({ ...d, gallery_new: [...d.gallery_new, ...Array.from(files).slice(0, room)], gallery_changed: true }));
+    };
 
     const endPrizes = data.prizes.map((p, i) => ({ p, i })).filter(({ p }) => p.kind === 'end');
     const instantPrizes = data.prizes.map((p, i) => ({ p, i })).filter(({ p }) => p.kind === 'instant');
@@ -905,6 +921,60 @@ export default function CompetitionFormPage({ competition, categories, games }: 
                                     />
                                 </label>
                                 {err.image && <p className="mt-2 px-1 text-xs text-[#f87171]">{err.image}</p>}
+                                <div className="mt-2.5 px-1">
+                                    <div className="text-subtle mb-1.5 text-xs">More photos ({galleryCount}/8)</div>
+                                    <div className="grid grid-cols-4 gap-1.5">
+                                        {data.gallery_keep.map((path) => (
+                                            <GalleryThumb
+                                                key={path}
+                                                src={galleryUrls[path] ?? null}
+                                                onRemove={() =>
+                                                    form.setData((d) => ({
+                                                        ...d,
+                                                        gallery_keep: d.gallery_keep.filter((p) => p !== path),
+                                                        gallery_changed: true,
+                                                    }))
+                                                }
+                                            />
+                                        ))}
+                                        {data.gallery_new.map((file, i) => (
+                                            <GalleryThumb
+                                                key={`${file.name}-${i}`}
+                                                src={newPreviews[i] ?? null}
+                                                onRemove={() =>
+                                                    form.setData((d) => ({
+                                                        ...d,
+                                                        gallery_new: d.gallery_new.filter((_, j) => j !== i),
+                                                        gallery_changed: true,
+                                                    }))
+                                                }
+                                            />
+                                        ))}
+                                        {galleryCount < 8 && (
+                                            <label className="border-foreground/15 hover:border-primary text-subtle grid aspect-square cursor-pointer place-items-center rounded-lg border border-dashed transition-colors">
+                                                <ImagePlus className="size-4" />
+                                                <span className="sr-only">Add photos</span>
+                                                <input
+                                                    type="file"
+                                                    multiple
+                                                    accept="image/png,image/jpeg,image/webp,image/gif"
+                                                    className="sr-only"
+                                                    onChange={(e) => {
+                                                        addGallery(e.target.files);
+                                                        e.target.value = '';
+                                                    }}
+                                                />
+                                            </label>
+                                        )}
+                                    </div>
+                                    {Object.entries(err)
+                                        .filter(([k]) => k.startsWith('gallery'))
+                                        .map(([k, v]) => (
+                                            <p key={k} className="mt-1 text-xs text-[#f87171]">
+                                                {v}
+                                            </p>
+                                        ))}
+                                </div>
                                 <div className="text-subtle mt-2.5 flex items-center justify-between px-1 text-xs">
                                     <span>{money.price ? `${formatPence(money.price)} a ticket` : 'No price yet'}</span>
                                     <span>{money.tickets ? `${money.tickets.toLocaleString('en-GB')} tickets` : ''}</span>
@@ -985,6 +1055,22 @@ function Row({ label, value }: { label: string; value: string }) {
         <div className="flex items-center justify-between">
             <dt className="text-muted-foreground">{label}</dt>
             <dd className="font-medium tabular-nums">{value}</dd>
+        </div>
+    );
+}
+
+function GalleryThumb({ src, onRemove }: { src: string | null; onRemove: () => void }) {
+    return (
+        <div className="group relative aspect-square overflow-hidden rounded-lg bg-black/30">
+            {src && <img src={src} alt="" className="size-full object-cover" />}
+            <button
+                type="button"
+                onClick={onRemove}
+                className="absolute top-1 right-1 grid size-5 place-items-center rounded-full bg-black/70 text-[11px] text-white opacity-80 hover:opacity-100"
+                aria-label="Remove photo"
+            >
+                ×
+            </button>
         </div>
     );
 }

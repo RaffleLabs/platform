@@ -14,6 +14,7 @@ use App\Http\Controllers\Operator\BillingController;
 use App\Http\Controllers\Operator\CategoryController;
 use App\Http\Controllers\Operator\CompetitionController;
 use App\Http\Controllers\Operator\CustomerController;
+use App\Http\Controllers\Operator\CustomerImportController;
 use App\Http\Controllers\Operator\DesignController;
 use App\Http\Controllers\Operator\DomainController;
 use App\Http\Controllers\Operator\LiveDrawStatusController;
@@ -40,6 +41,7 @@ use App\Http\Controllers\Storefront\EngageController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\PageController;
 use App\Http\Controllers\Storefront\SeoController;
+use App\Http\Controllers\Storefront\WelcomeController;
 use App\Http\Controllers\TlsController;
 use App\Http\Middleware\CaptureReferral;
 use App\Http\Middleware\EnsurePlatformAdmin;
@@ -128,6 +130,7 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::post('competitions/{competition}', [CompetitionController::class, 'update'])->name('competitions.update'); // POST: the form can carry an image
             Route::delete('competitions/{competition}', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
             Route::post('competitions/{competition}/archive', [CompetitionController::class, 'archive'])->name('competitions.archive');
+            Route::post('competitions/{competition}/duplicate', [CompetitionController::class, 'duplicate'])->name('competitions.duplicate');
             Route::get('competitions/{competition}/live-status', LiveDrawStatusController::class)->name('competitions.live-status');
 
             Route::middleware('operator.admin:admin')->group(function () {
@@ -140,7 +143,7 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::get('orders', [OperatorOrderController::class, 'index'])->name('orders.index');
             Route::get('orders/{order}', [OperatorOrderController::class, 'show'])->name('orders.show');
             Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
-            Route::get('customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
+            Route::get('customers/{customer}', [CustomerController::class, 'show'])->whereNumber('customer')->name('customers.show');
 
             Route::get('setup', [SetupController::class, 'show'])->name('setup');
             Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
@@ -183,10 +186,17 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('settings/domains/{domain}/primary', [DomainController::class, 'primary'])->name('settings.domains.primary');
                 Route::delete('settings/domains/{domain}', [DomainController::class, 'destroy'])->name('settings.domains.destroy');
                 Route::post('competitions/{competition}/postal-entries', [PostalEntryController::class, 'store'])->name('competitions.postal');
+                Route::post('competitions/{competition}/cancel', [CompetitionController::class, 'cancel'])->name('competitions.cancel');
+                Route::get('competitions/{competition}/entries.csv', [CompetitionController::class, 'entries'])->name('competitions.entries');
+                Route::post('orders/{order}/refund', [OperatorOrderController::class, 'refund'])->middleware('throttle:30,1')->name('orders.refund');
                 Route::post('customers/{customer}/credit', [CustomerController::class, 'adjustCredit'])->name('customers.credit');
                 Route::post('customers/{customer}/restrict', [CustomerController::class, 'restrict'])->name('customers.restrict');
                 Route::post('customers/{customer}/lift', [CustomerController::class, 'lift'])->name('customers.lift');
                 Route::post('customers/{customer}/notes', [CustomerController::class, 'note'])->name('customers.note');
+                Route::get('customers/import', [CustomerImportController::class, 'index'])->name('customers.import');
+                Route::post('customers/import', [CustomerImportController::class, 'store'])->middleware('throttle:20,1')->name('customers.import.store');
+                Route::get('customers/import/{import}', [CustomerImportController::class, 'show'])->name('customers.import.show');
+                Route::post('customers/import/{import}/run', [CustomerImportController::class, 'run'])->name('customers.import.run');
                 Route::get('customers-marketing.csv', [CustomerController::class, 'exportMarketing'])->name('customers.export');
                 Route::get('settings/tracking', [TrackingSettingsController::class, 'edit'])->name('settings.tracking');
                 Route::put('settings/tracking', [TrackingSettingsController::class, 'update']);
@@ -279,6 +289,8 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::post('forgot-password', [AuthController::class, 'sendReset'])->middleware('throttle:5,1')->name('password.email');
         Route::get('reset-password/{token}', [AuthController::class, 'showReset'])->name('password.reset');
         Route::post('reset-password', [AuthController::class, 'reset'])->middleware('throttle:6,1')->name('password.store');
+        Route::get('welcome/{customer}', [WelcomeController::class, 'show'])->whereNumber('customer')->middleware('throttle:30,1')->name('welcome');
+        Route::post('welcome/{customer}', [WelcomeController::class, 'store'])->whereNumber('customer')->middleware('throttle:10,1');
     });
 
     Route::middleware('auth:customer')->group(function () {
