@@ -36,6 +36,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
     ];
 
     /**
@@ -48,7 +50,22 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'two_factor_secret' => 'encrypted',
+            'two_factor_recovery_codes' => 'encrypted:array',
+            'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    /** Signs in with a code from an authenticator app as well as a password. */
+    public function hasTwoFactor(): bool
+    {
+        return $this->two_factor_confirmed_at !== null && $this->two_factor_secret !== null;
+    }
+
+    /** RaffleLabs staff can see and change every operator, so they must use two-factor sign-in. */
+    public function mustUseTwoFactor(): bool
+    {
+        return $this->isPlatformAdmin() && (bool) config('platform.require_admin_two_factor', true);
     }
 
     /** Belongs to the RaffleLabs team (super-admin). */

@@ -44,6 +44,7 @@ use App\Http\Controllers\TlsController;
 use App\Http\Middleware\CaptureReferral;
 use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\MarketingTrailingSlash;
+use App\Http\Middleware\RequireTwoFactor;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use App\Storefront\InfoPages;
 use Illuminate\Http\Request;
@@ -93,7 +94,7 @@ Route::domain(config('platform.app_host'))->group(function () {
             ]);
         })->name('dashboard');
 
-        Route::middleware(EnsurePlatformAdmin::class)->prefix('admin')->name('admin.')->group(function () {
+        Route::middleware([EnsurePlatformAdmin::class, RequireTwoFactor::class])->prefix('admin')->name('admin.')->group(function () {
             Route::get('/', OverviewController::class)->name('overview');
             Route::get('catalog', [CatalogController::class, 'index'])->name('catalog');
             Route::put('catalog/plans/{plan}', [CatalogController::class, 'updatePlan'])->name('catalog.plans.update');
@@ -117,7 +118,7 @@ Route::domain(config('platform.app_host'))->group(function () {
         });
 
         // An operator's own admin. EnterOperatorAdmin checks the team and switches to the operator's database.
-        Route::prefix('sites/{operator}')->middleware('operator.admin')->name('operator.')->group(function () {
+        Route::prefix('sites/{operator}')->middleware(['operator.admin', RequireTwoFactor::class])->name('operator.')->group(function () {
             Route::get('/', [SiteController::class, 'show'])->name('overview');
             Route::get('competitions', [CompetitionController::class, 'index'])->name('competitions.index');
             Route::get('competitions/create', [CompetitionController::class, 'create'])->name('competitions.create');

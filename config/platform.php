@@ -18,6 +18,16 @@ return [
 
     'noindex' => (bool) env('PLATFORM_NOINDEX', false),
 
+    // The Caddy edge server(s) in front of operators' sites (deploy/README.md), comma-separated. Requests from these
+    // addresses may say they arrived over https. Empty: no proxy is trusted.
+    'trusted_proxies' => array_values(array_filter(array_map('trim', explode(',', (string) env('TRUSTED_PROXIES', ''))))),
+
+    // RaffleLabs staff (super-admin) must sign in with an authenticator app as well as their password.
+    'require_admin_two_factor' => (bool) env('PLATFORM_REQUIRE_ADMIN_2FA', true),
+
+    // Errors are emailed here (at most one email per distinct error every 30 minutes). Empty: not emailed.
+    'error_alert_emails' => array_values(array_filter(array_map('trim', explode(',', (string) env('PLATFORM_ERROR_ALERT_EMAILS', ''))))),
+
     // The marketing site's real address. `php artisan platform:launch-check` fails in production if
     // marketing_host isn't this, or if noindex is on.
     'live_marketing_host' => 'rafflelabs.co.uk',

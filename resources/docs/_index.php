@@ -47,6 +47,7 @@ return [
     ],
     'Your account' => [
         'team' => 'Your team',
+        'two-factor-sign-in' => 'Two-factor sign-in',
         'billing' => 'Billing',
     ],
     'Rules and compliance' => [

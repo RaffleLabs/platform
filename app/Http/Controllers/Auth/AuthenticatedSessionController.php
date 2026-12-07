@@ -31,6 +31,17 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
+        // Two-factor sign-in: the password was right, but nobody is signed in until the code is too.
+        $user = Auth::guard('web')->user();
+        if ($user?->hasTwoFactor()) {
+            Auth::guard('web')->logout();
+            $request->session()->regenerate();
+            $request->session()->put(TwoFactorChallengeController::SESSION_USER, $user->id);
+            $request->session()->put(TwoFactorChallengeController::SESSION_REMEMBER, $request->boolean('remember'));
+
+            return to_route('two-factor.login');
+        }
+
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard', absolute: false));

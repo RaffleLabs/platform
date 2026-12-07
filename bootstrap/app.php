@@ -6,12 +6,15 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\KeepOutOfSearch;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\TrustEdgeProxies;
+use App\Support\ErrorAlerts;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -24,6 +27,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Behind the Caddy edge that serves operators' sites (deploy/README.md): trust its https scheme.
+        $middleware->replace(TrustProxies::class, TrustEdgeProxies::class);
         $middleware->append(KeepOutOfSearch::class);
         $middleware->append(AllowDashboardFraming::class);
         $middleware->append(SecurityHeaders::class);
@@ -46,6 +51,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: ['payments/cashflows', 'payments/dna']);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        // Email RaffleLabs about errors (PLATFORM_ERROR_ALERT_EMAILS); logging carries on as normal.
+        $exceptions->report(fn (Throwable $e) => ErrorAlerts::report($e));
+
         // A form left open until its session expired: go back to it with what was typed, rather than "Page Expired".
         $exceptions->render(function (HttpException $e, Request $request) {
             if ($e->getStatusCode() !== 419 || ($request->expectsJson() && ! $request->header('X-Inertia'))) {

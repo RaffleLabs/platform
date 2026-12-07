@@ -14,3 +14,6 @@ Scheduler::command('orders:expire')->everyFiveMinutes()->withoutOverlapping();
 // RaffleLabs billing: last month's invoices on the 1st, then payment from saved cards (retried every hour).
 Scheduler::command('billing:invoice')->monthlyOn(1, '06:10')->timezone('Europe/London')->withoutOverlapping();
 Scheduler::command('billing:charge')->hourly()->withoutOverlapping();
+
+// Encrypted off-server backups of every database (BACKUP_KEY, config/backups.php).
+Scheduler::command('backups:run')->dailyAt('02:40')->timezone('Europe/London')->withoutOverlapping()->when(fn () => filled(config('backups.key')));
