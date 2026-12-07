@@ -14,6 +14,7 @@
             <x-sf.art :listing="$listing" />
         @endif
         <span class="cc-badges">
+            @if ($c->is_mystery_box && ! $soldOut)<span class="cc-badge is-accent"><x-sf.icon name="gift" :size="11" />Every ticket wins</span>@endif
             @if ($soldOut)<span class="cc-badge is-dark">Sold out</span>
             @elseif ($listing->wasPrice())<span class="cc-badge is-accent">Sale</span>@endif
             @if ($hot)<span class="cc-badge is-hot"><x-sf.icon name="flame" :size="11" />Selling fast</span>

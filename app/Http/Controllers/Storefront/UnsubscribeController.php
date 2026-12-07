@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Storefront;
 
+use App\Growth\MarketingSync;
 use App\Http\Controllers\Controller;
 use App\Models\Tenant\Customer;
 use App\Tenancy\CurrentOperator;
@@ -22,6 +23,7 @@ class UnsubscribeController extends Controller
     {
         abort_unless(hash_equals(self::signature($customer), (string) $request->query('signature')), 403);
         $customer->forceFill(['marketing_opt_in' => false])->save();
+        app(MarketingSync::class)->queue($customer);
 
         return view('storefront.unsubscribed');
     }

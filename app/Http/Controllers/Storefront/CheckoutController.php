@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Storefront;
 
+use App\Growth\Affiliates;
 use App\Http\Controllers\Controller;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
@@ -66,6 +67,7 @@ class CheckoutController extends Controller
         /** @var Customer $customer */
         $customer = $request->user('customer');
         $order = $startCheckout($customer, $basket, $request->boolean('use_credit', true), $request->ip());
+        app(Affiliates::class)->attribute($request->session(), $order, $customer);
         $basket->clear();
 
         if ($order->total_pence === 0) {

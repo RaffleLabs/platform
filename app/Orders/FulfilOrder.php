@@ -4,6 +4,9 @@ namespace App\Orders;
 
 use App\Billing\Terms;
 use App\Customers\Wallet;
+use App\Growth\Affiliates;
+use App\Growth\MarketingSync;
+use App\Growth\Webhooks;
 use App\Mail\OrderConfirmed;
 use App\Models\PlatformFee;
 use App\Models\Tenant\CreditTransaction;
@@ -11,6 +14,7 @@ use App\Models\Tenant\DiscountCode;
 use App\Models\Tenant\DiscountRedemption;
 use App\Models\Tenant\Order;
 use App\Storefront\Mailer;
+use App\Storefront\Trustpilot;
 use App\Storefront\Upsells;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Support\Facades\DB;
@@ -86,8 +90,11 @@ class FulfilOrder
         if ($fulfilled !== null) {
             $this->recordPlatformFee($fulfilled);
             app(Upsells::class)->purchased($fulfilled);
+            app(Affiliates::class)->paid($fulfilled);
+            app(Webhooks::class)->orderPaid($fulfilled);
+            app(MarketingSync::class)->queue($fulfilled->customer, $fulfilled);
             $this->rewardReferrer($fulfilled);
-            $this->mailer->send($fulfilled->customer->email, new OrderConfirmed($fulfilled->load('lines.competition')));
+            $this->mailer->send($fulfilled->customer->email, Trustpilot::invite(app(CurrentOperator::class)->get(), new OrderConfirmed($fulfilled->load('lines.competition')), 'order'));
 
             return $fulfilled;
         }

@@ -25,9 +25,11 @@ deploy script does).
    $FORGE_PHP artisan queue:restart
    ```
 
-5. Queue worker (Forge → Queue): connection `database`, queue `default`, 3 processes. Live draws need it.
+5. Queue worker (Forge → Queue): connection `database`, queue `default`, 3 processes. Live draws, cancellation refunds, customer
+   imports, webhooks and Klaviyo/Mailchimp syncing all run on it.
 6. Scheduler (Forge → Scheduler): `php artisan schedule:run` every minute. It closes and draws competitions, expires
-   unpaid orders, bills operators and runs the backups.
+   unpaid orders, bills operators, runs the backups, sends customer emails, renews members' club memberships and
+   re-syncs marketing lists.
 7. **robots.txt:** Forge's nginx config has a `location = /robots.txt` block that answers before Laravel. Delete it
    (Forge → site → Edit Nginx Configuration), or the marketing site's real robots.txt never reaches Google:
 
@@ -64,6 +66,7 @@ deploy script does).
 | `BUNNY_*`, `PLATFORM_MEDIA_DISK=bunny` | step 4 |
 | `BACKUP_*` | step 5 |
 | `RAFFLELABS_CASHFLOWS_*` | RaffleLabs' own Cashflows account, used to bill operators |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | push notifications: `php artisan push:keys` once, **never change them** |
 
 ## 3. Operators' websites: the edge server
 

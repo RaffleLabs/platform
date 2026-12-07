@@ -85,6 +85,7 @@ final class CompetitionPresenter
             'ticket_allocation' => $c->ticket_allocation,
             'cash_alternative' => self::pounds($c->cash_alternative_pence),
             'is_featured' => $c->is_featured,
+            'is_mystery_box' => $c->is_mystery_box,
             'instant_game' => $c->instant_game ?? '',
             'instant_game_skin' => $c->instant_game_skin ?? '',
             'sale_price' => self::pounds($c->sale_price_pence),

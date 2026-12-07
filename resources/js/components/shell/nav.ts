@@ -3,9 +3,11 @@ import {
     BadgePercent,
     Banknote,
     BarChart3,
+    BellRing,
     Building2,
     CalendarDays,
     CreditCard,
+    Crown,
     FileText,
     Gauge,
     Gift,
@@ -14,6 +16,7 @@ import {
     Inbox,
     LayoutTemplate,
     ListChecks,
+    Megaphone,
     Receipt,
     Settings,
     ShieldCheck,
@@ -57,7 +60,15 @@ export function siteSections(site: Site): NavSection[] {
 
     return [
         { label: null, links: run },
-        { label: 'Grow', links: [{ title: 'Promotions', url: `${base}/offers`, icon: BadgePercent }] },
+        {
+            label: 'Grow',
+            links: [
+                { title: 'Promotions', url: `${base}/offers`, icon: BadgePercent },
+                { title: 'Members’ club', url: `${base}/members`, icon: Crown },
+                { title: 'Influencers', url: `${base}/influencers`, icon: Megaphone },
+                { title: 'Notifications', url: `${base}/notifications`, icon: BellRing },
+            ],
+        },
         {
             label: 'Site',
             links: [

@@ -13,6 +13,7 @@ use App\Models\Tenant\Winner;
 use App\Storefront\Emails;
 use App\Storefront\Listing;
 use App\Storefront\Mailer;
+use App\Storefront\Push;
 use App\Support\LocalTime;
 use App\Tenancy\OperatorDatabase;
 use Illuminate\Console\Command;
@@ -75,6 +76,7 @@ class SendCustomerEmails extends Command
                     return;
                 }
                 $won = in_array($customer->id, $winnerIds, true);
+                app(Push::class)->toCustomer($customer, $won ? 'You’ve won! 🎉' : 'Draw result', $won ? "Your ticket won in {$competition->title}" : "{$competition->title} has been drawn. See the winning ticket.", $operator->url('/competitions/'.$competition->slug));
                 $mailer->send($customer->email, new CustomerNotice('draw_results', $won ? "You’ve won {$competition->title}!" : "Draw result: {$competition->title}", [
                     'competition' => $competition, 'winners' => $shown, 'won' => $won, 'next' => $next,
                     'verifyUrl' => $operator->url('/verify/'.$competition->verity_ref),

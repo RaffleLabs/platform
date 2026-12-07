@@ -36,6 +36,7 @@ interface PostalSummary {
 }
 
 interface Props {
+    resultPost: { caption: string; image: string } | null;
     competition: CompetitionDetail;
     stats: { turnover_pence: number; orders: number; entrants: number };
     liveScreenUrl: string | null;
@@ -622,7 +623,46 @@ function Reel({ spinning, winner, max }: { spinning: boolean; winner?: number; m
     );
 }
 
-export default function CompetitionShow({ competition: c, stats, liveScreenUrl, postal }: Props) {
+function ResultPostPanel({ post, verifyUrl }: { post: { caption: string; image: string }; verifyUrl: string | null }) {
+    const [copied, setCopied] = useState(false);
+
+    return (
+        <Panel title="Results post" sub="Ready to share on Facebook, Instagram or TikTok">
+            <div className="grid gap-3 text-[13px]">
+                <img src={post.image} alt="Winner announcement" className="w-full rounded-lg border" loading="lazy" />
+                <textarea readOnly rows={7} className="field font-mono text-xs" value={post.caption} />
+                <div className="flex flex-wrap gap-2">
+                    <button
+                        type="button"
+                        className="btn"
+                        onClick={() => {
+                            navigator.clipboard?.writeText(post.caption);
+                            setCopied(true);
+                            window.setTimeout(() => setCopied(false), 1500);
+                        }}
+                    >
+                        {copied ? <Check className="size-[15px]" /> : <Copy className="size-[15px]" />} Copy caption
+                    </button>
+                    <a href={post.image} download className="btn">
+                        <Download className="size-[15px]" /> Download image
+                    </a>
+                    {verifyUrl && (
+                        <a
+                            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(verifyUrl)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn btn-ghost"
+                        >
+                            Share to Facebook
+                        </a>
+                    )}
+                </div>
+            </div>
+        </Panel>
+    );
+}
+
+export default function CompetitionShow({ competition: c, stats, liveScreenUrl, postal, resultPost }: Props) {
     const site = usePage<SharedData>().props.site!;
     const base = `/sites/${site.slug}`;
     const url = `${base}/competitions/${c.id}`;
@@ -934,6 +974,7 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl, 
                             </Panel>
                         )}
                         {c.cancellation && <CancellationPanel cancellation={c.cancellation} />}
+                        {resultPost && <ResultPostPanel post={resultPost} verifyUrl={c.verify_url} />}
                         {published && site.canPublish && <PostalPanel url={url} postal={postal} open={['live', 'sold_out'].includes(c.status)} />}
                         <Panel title="Details">
                             <dl className="grid gap-2.5 text-[13px]">

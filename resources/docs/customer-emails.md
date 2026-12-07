@@ -22,3 +22,7 @@ Welcome and draw results are on to start with. Closing soon and basket reminders
 - Nobody gets the same email twice.
 
 Emails come from your site's name, and replies go to the contact email in **Settings → Site details**.
+
+## Trustpilot reviews
+
+If you use Trustpilot, it can invite customers to review you. In Trustpilot, go to **Get reviews → Invitation methods → Automatic Feedback Service** and copy your unique address. Paste it in **Settings → Emails → Trustpilot reviews**, then choose to invite after a win or after every order. Trustpilot gets a copy of that email and sends the invitation.

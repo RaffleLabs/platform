@@ -32,8 +32,15 @@ class CatalogController extends Controller
 
     public function updatePlan(Request $request, Plan $plan): RedirectResponse
     {
-        $data = $this->validated($request, ['monthly_price', 'per_order_fee']);
+        $data = $this->validated($request, ['monthly_price', 'per_order_fee', 'volume_fee'], ['volume_threshold' => 'nullable|integer|min:1|max:10000000']);
+        $volumeFee = $this->pence($data, 'volume_fee');
+        $threshold = $data['volume_threshold'] ?? null;
+        if (($volumeFee === null) !== ($threshold === null)) {
+            throw ValidationException::withMessages(['volume_fee' => 'Set both the number of orders and the lower fee, or leave both blank.']);
+        }
         $plan->update([
+            'volume_threshold_orders' => $threshold,
+            'volume_fee_pence' => $volumeFee,
             'name' => $data['name'], 'description' => $data['description'] ?? null, 'is_active' => $data['is_active'],
             'monthly_price_pence' => $this->pence($data, 'monthly_price'),
             'per_order_fee_pence' => $this->pence($data, 'per_order_fee'),

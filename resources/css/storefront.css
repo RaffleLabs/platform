@@ -4881,3 +4881,13 @@ a.banner:hover img {
     align-items: center;
     gap: 4px;
 }
+
+/* Members' club plans (App\Growth\Membership) */
+.member-plans {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.member-plan {
+    align-content: start;
+}

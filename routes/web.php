@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\DemoBookingController;
 use App\Http\Controllers\DocsController;
 use App\Http\Controllers\MarketingController;
+use App\Http\Controllers\Operator\AffiliateController;
 use App\Http\Controllers\Operator\BillingController;
 use App\Http\Controllers\Operator\CategoryController;
 use App\Http\Controllers\Operator\CompetitionController;
@@ -18,13 +19,16 @@ use App\Http\Controllers\Operator\CustomerImportController;
 use App\Http\Controllers\Operator\DesignController;
 use App\Http\Controllers\Operator\DomainController;
 use App\Http\Controllers\Operator\EmailSettingsController;
+use App\Http\Controllers\Operator\IntegrationController;
 use App\Http\Controllers\Operator\LiveController;
 use App\Http\Controllers\Operator\LiveDrawStatusController;
+use App\Http\Controllers\Operator\MembershipController;
 use App\Http\Controllers\Operator\OfferController;
 use App\Http\Controllers\Operator\OrderController as OperatorOrderController;
 use App\Http\Controllers\Operator\PagesController;
 use App\Http\Controllers\Operator\PaymentSettingsController;
 use App\Http\Controllers\Operator\PostalEntryController;
+use App\Http\Controllers\Operator\PushController;
 use App\Http\Controllers\Operator\ReportController;
 use App\Http\Controllers\Operator\SetupController;
 use App\Http\Controllers\Operator\SiteController;
@@ -36,11 +40,13 @@ use App\Http\Controllers\Operator\WithdrawalController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\SignupController;
 use App\Http\Controllers\Storefront\AccountController;
+use App\Http\Controllers\Storefront\AppController;
 use App\Http\Controllers\Storefront\AuthController;
 use App\Http\Controllers\Storefront\BasketController;
 use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\DrawController;
 use App\Http\Controllers\Storefront\EngageController;
+use App\Http\Controllers\Storefront\MembersController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\PageController;
 use App\Http\Controllers\Storefront\SeoController;
@@ -136,6 +142,7 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::delete('competitions/{competition}', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
             Route::post('competitions/{competition}/archive', [CompetitionController::class, 'archive'])->name('competitions.archive');
             Route::post('competitions/{competition}/duplicate', [CompetitionController::class, 'duplicate'])->name('competitions.duplicate');
+            Route::get('competitions/{competition}/result.png', [CompetitionController::class, 'resultImage'])->name('competitions.result-image');
             Route::get('competitions/{competition}/live-status', LiveDrawStatusController::class)->name('competitions.live-status');
 
             Route::middleware('operator.admin:admin')->group(function () {
@@ -176,6 +183,15 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::delete('offers/codes/{code}', [OfferController::class, 'destroy'])->name('offers.destroy');
                 Route::put('offers/referrals', [OfferController::class, 'referrals'])->name('offers.referrals');
                 Route::put('offers/upsells', [OfferController::class, 'upsells'])->name('offers.upsells');
+                Route::get('members', [MembershipController::class, 'index'])->name('members');
+                Route::post('members/plans', [MembershipController::class, 'store'])->name('members.plans.store');
+                Route::post('members/plans/{plan}/toggle', [MembershipController::class, 'toggle'])->name('members.plans.toggle');
+                Route::get('notifications', [PushController::class, 'index'])->name('notifications');
+                Route::post('notifications', [PushController::class, 'send'])->middleware('throttle:6,1')->name('notifications.send');
+                Route::get('influencers', [AffiliateController::class, 'index'])->name('affiliates');
+                Route::post('influencers', [AffiliateController::class, 'store'])->name('affiliates.store');
+                Route::post('influencers/{affiliate}/toggle', [AffiliateController::class, 'toggle'])->name('affiliates.toggle');
+                Route::post('influencers/{affiliate}/payouts', [AffiliateController::class, 'payout'])->name('affiliates.payout');
                 Route::get('reports', [ReportController::class, 'index'])->name('reports');
                 Route::get('pages', [PagesController::class, 'index'])->name('pages');
                 Route::post('pages/preview', [PagesController::class, 'preview'])->middleware('throttle:120,1')->name('pages.preview');
@@ -209,6 +225,11 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::get('customers/import/{import}', [CustomerImportController::class, 'show'])->name('customers.import.show');
                 Route::post('customers/import/{import}/run', [CustomerImportController::class, 'run'])->name('customers.import.run');
                 Route::get('customers-marketing.csv', [CustomerController::class, 'exportMarketing'])->name('customers.export');
+                Route::get('settings/integrations', [IntegrationController::class, 'edit'])->name('settings.integrations');
+                Route::post('settings/integrations', [IntegrationController::class, 'connect'])->middleware('throttle:10,1')->name('settings.integrations.connect');
+                Route::delete('settings/integrations', [IntegrationController::class, 'disconnect'])->name('settings.integrations.disconnect');
+                Route::post('settings/webhooks', [IntegrationController::class, 'storeWebhook'])->name('settings.webhooks.store');
+                Route::delete('settings/webhooks/{webhook}', [IntegrationController::class, 'destroyWebhook'])->name('settings.webhooks.destroy');
                 Route::get('settings/emails', [EmailSettingsController::class, 'edit'])->name('settings.emails');
                 Route::put('settings/emails', [EmailSettingsController::class, 'update']);
                 Route::get('settings/tracking', [TrackingSettingsController::class, 'edit'])->name('settings.tracking');
@@ -298,6 +319,11 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
     Route::post('payments/cashflows', [CheckoutController::class, 'cashflowsWebhook'])->middleware('throttle:120,1')->name('payments.cashflows');
     Route::post('payments/dna', [CheckoutController::class, 'dnaCallback'])->middleware('throttle:120,1')->name('payments.dna');
 
+    Route::get('manifest.webmanifest', [AppController::class, 'manifest'])->name('app.manifest');
+    Route::get('app-icon.png', [AppController::class, 'icon'])->name('app.icon');
+    Route::get('sw.js', [AppController::class, 'worker'])->name('app.worker');
+    Route::post('push/subscribe', [AppController::class, 'subscribe'])->middleware('throttle:20,1')->name('push.subscribe');
+    Route::post('push/unsubscribe', [AppController::class, 'unsubscribe'])->middleware('throttle:20,1')->name('push.unsubscribe');
     Route::get('unsubscribe/{customer}', UnsubscribeController::class)->whereNumber('customer')->middleware('throttle:30,1')->name('unsubscribe');
 
     Route::middleware('guest:customer')->group(function () {
@@ -313,7 +339,16 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::post('welcome/{customer}', [WelcomeController::class, 'store'])->whereNumber('customer')->middleware('throttle:10,1');
     });
 
+    Route::get('members', [MembersController::class, 'index'])->name('members');
+
     Route::middleware('auth:customer')->group(function () {
+        Route::post('members/{plan}/join', [MembersController::class, 'join'])->whereNumber('plan')->middleware('throttle:10,1')->name('members.join');
+        Route::get('members/return', [MembersController::class, 'return'])->name('members.return');
+        Route::get('members/test-pay/{membership}', [MembersController::class, 'testPay'])->whereNumber('membership')->name('members.test');
+        Route::post('members/test-pay/{membership}', [MembersController::class, 'completeTestPay'])->whereNumber('membership');
+        Route::get('account/membership', [MembersController::class, 'account'])->name('account.membership');
+        Route::post('account/membership/cancel', [MembersController::class, 'cancel'])->name('account.membership.cancel');
+        Route::post('account/membership/resume', [MembersController::class, 'resume'])->name('account.membership.resume');
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('checkout', [CheckoutController::class, 'show'])->name('checkout');
         Route::post('checkout', [CheckoutController::class, 'start'])->middleware('throttle:20,1')->name('checkout.start');

@@ -44,9 +44,13 @@ return [
     ],
     'Growing your site' => [
         'upsells' => 'Upsells',
+        'members-club' => 'Members’ club',
+        'influencers' => 'Influencer links',
+        'app-and-notifications' => 'Your app and notifications',
         'discount-codes' => 'Discount codes',
         'refer-a-friend' => 'Refer a friend',
         'tracking-and-ads' => 'Tracking and ad pixels',
+        'integrations' => 'Klaviyo, Mailchimp and webhooks',
         'reports' => 'Reports',
     ],
     'Your account' => [

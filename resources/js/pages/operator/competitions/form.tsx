@@ -56,6 +56,7 @@ interface CompetitionForm {
     ticket_allocation: 'random' | 'sequential' | 'chosen';
     cash_alternative: string;
     is_featured: boolean;
+    is_mystery_box: boolean;
     instant_game: string;
     instant_game_skin: string;
     sale_price: string;
@@ -115,6 +116,7 @@ export default function CompetitionFormPage({ competition, categories, games }: 
         ticket_allocation: competition?.ticket_allocation ?? 'random',
         cash_alternative: competition?.cash_alternative ?? '',
         is_featured: competition?.is_featured ?? false,
+        is_mystery_box: competition?.is_mystery_box ?? false,
         instant_game: competition?.instant_game ?? '',
         instant_game_skin: competition?.instant_game_skin ?? '',
         sale_price: competition?.sale_price ?? '',
@@ -591,6 +593,19 @@ export default function CompetitionFormPage({ competition, categories, games }: 
                                     ) : undefined
                                 }
                             >
+                                <div className="mb-3">
+                                    <Toggle
+                                        checked={data.is_mystery_box}
+                                        onChange={(v) => setData('is_mystery_box', v)}
+                                        disabled={locked}
+                                        label="Mystery box: every ticket wins"
+                                        sub={
+                                            data.is_mystery_box
+                                                ? `Every ticket wins one prize from the pool below, so the instant prizes must add up to exactly ${Number(data.max_tickets || 0).toLocaleString('en-GB')} (now ${instantPrizes.reduce((s, { p }) => s + (Number(p.quantity) || 0), 0).toLocaleString('en-GB')}).`
+                                                : 'A lucky-dip box: every ticket opens one prize from a pool you set, from small to big. An end prize is optional.'
+                                        }
+                                    />
+                                </div>
                                 {instantPrizes.length === 0 ? (
                                     <div className="border-foreground/10 flex flex-col items-center rounded-xl border border-dashed px-6 py-8 text-center">
                                         <Zap className="text-primary size-5" />

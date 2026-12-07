@@ -31,6 +31,7 @@ class Competition extends Model
         'draw_mode' => 'auto',
         'ticket_allocation' => 'random',
         'is_featured' => false,
+        'is_mystery_box' => false,
         'sort_order' => 0,
     ];
 
@@ -51,6 +52,7 @@ class Competition extends Model
             'sale_ends_at' => 'datetime',
             'bundles' => 'array',
             'cancelled_at' => 'datetime',
+            'is_mystery_box' => 'boolean',
             'cancel_report' => 'array',
         ];
     }

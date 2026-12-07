@@ -38,6 +38,8 @@
         <env name="PLATFORM_MIN_DRAW_HOURS" value="0" force="true"/>
         <env name="PLATFORM_INSTANT_WIN_SHARE_RULE" value="false" force="true"/>
         <env name="PLATFORM_REQUIRE_ADMIN_2FA" value="false" force="true"/>
+        <env name="VAPID_PUBLIC_KEY" value="" force="true"/>
+        <env name="VAPID_PRIVATE_KEY" value="" force="true"/>
         <env name="CACHE_STORE" value="array"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="DB_DATABASE" value=":memory:"/>

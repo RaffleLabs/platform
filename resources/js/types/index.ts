@@ -52,6 +52,8 @@ export interface Plan {
     description: string | null;
     monthly_price_pence: number | null;
     per_order_fee_pence: number | null;
+    volume_threshold_orders?: number | null;
+    volume_fee_pence?: number | null;
     features: string[] | null;
     is_active: boolean;
 }

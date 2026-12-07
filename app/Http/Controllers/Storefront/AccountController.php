@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Storefront;
 
 use App\Customers\CashWallet;
+use App\Growth\MarketingSync;
+use App\Growth\Membership;
 use App\Http\Controllers\Controller;
 use App\Models\Tenant\CashTransaction;
 use App\Models\Tenant\Competition;
@@ -116,6 +118,7 @@ class AccountController extends Controller
             throw ValidationException::withMessages(['current_password' => 'Enter your current password to change your email.']);
         }
         $customer->update($data + ['marketing_opt_in' => $request->boolean('marketing_opt_in')]);
+        app(MarketingSync::class)->queue($customer);
 
         return back()->with('status', 'Details saved.');
     }
@@ -161,6 +164,8 @@ class AccountController extends Controller
         if (! $customer->isTakingABreak() || $until->gt($customer->excluded_until)) {
             $customer->forceFill(['excluded_until' => $until])->save();
             $customer->notes()->create(['kind' => 'break', 'body' => 'Started a break until '.LocalTime::human($until).'.']);
+            app(MarketingSync::class)->queue($customer); // off the operator's marketing list during the break
+            app(Membership::class)->endNow($customer, 'paused because you’re taking a break');
         }
 
         return back()->with('status', 'You’re taking a break until '.LocalTime::human($customer->excluded_until).'. You won’t be able to enter until then.');
@@ -177,6 +182,8 @@ class AccountController extends Controller
         if (! $customer->isClosed()) {
             $customer->forceFill(['closed_at' => now(), 'marketing_opt_in' => false])->save();
             $customer->notes()->create(['kind' => 'closed', 'body' => 'Closed their account.']);
+            app(MarketingSync::class)->queue($customer);
+            app(Membership::class)->endNow($customer, 'cancelled because you closed your account');
         }
 
         return back()->with('status', 'Your account is closed. You can still sign in to see your tickets and orders.');

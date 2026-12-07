@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Operator;
 use App\Competitions\CancelCompetition;
 use App\Competitions\CompetitionPresenter;
 use App\Competitions\PublishCompetition;
+use App\Competitions\ResultPost;
 use App\Http\Controllers\Controller;
 use App\Media\Uploads;
 use App\Models\Operator;
@@ -159,6 +160,7 @@ class CompetitionController extends Controller
 
         return Inertia::render('operator/competitions/show', [
             'competition' => CompetitionPresenter::detail($competition, $operator),
+            'resultPost' => $competition->status() === 'drawn' ? ['caption' => app(ResultPost::class)->caption($operator, $competition), 'image' => "/sites/{$operator->slug}/competitions/{$competition->id}/result.png"] : null,
             'stats' => [
                 'turnover_pence' => (int) (clone $lines)->sum('order_lines.total_pence'),
                 'orders' => (clone $lines)->distinct()->count('order_lines.order_id'),
@@ -193,7 +195,7 @@ class CompetitionController extends Controller
             $fields = $this->fields($data);
             if ($competition->isPublished()) {
                 // The terms and prizes are Verity's now: only the listing can change.
-                $fields = array_diff_key($fields, array_flip([...Competition::TERMS, 'draw_mode']));
+                $fields = array_diff_key($fields, array_flip([...Competition::TERMS, 'draw_mode', 'is_mystery_box']));
                 $fields['title'] = $competition->title;
             } else {
                 $this->syncPrizes($competition, $data['prizes'] ?? []);
@@ -339,6 +341,18 @@ class CompetitionController extends Controller
         }), $competition->slug.'-entries-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv']);
     }
 
+    /** The ready-made results post image (App\Competitions\ResultPost). */
+    public function resultImage(Operator $operator, Competition $competition, ResultPost $post): \Illuminate\Http\Response
+    {
+        abort_unless($competition->status() === 'drawn', 404);
+
+        return response($post->image($operator, $competition), 200, [
+            'Content-Type' => 'image/png',
+            'Content-Disposition' => 'inline; filename="'.$competition->slug.'-winner.png"',
+            'Cache-Control' => 'private, max-age=300',
+        ]);
+    }
+
     private function copyMedia(Operator $operator, ?string $path): ?string
     {
         if (! $path) {
@@ -391,6 +405,7 @@ class CompetitionController extends Controller
             'ticket_allocation' => ['nullable', Rule::in(Competition::ALLOCATIONS)],
             'cash_alternative' => ['nullable', new Pounds],
             'is_featured' => ['boolean'],
+            'is_mystery_box' => ['boolean'],
             'instant_game' => ['nullable', Rule::in(Games::revealOptions())],
             'instant_game_skin' => ['nullable', 'string', 'max:20'],
             'sale_price' => ['nullable', new Pounds(100_000)],
@@ -459,6 +474,7 @@ class CompetitionController extends Controller
             'ticket_allocation' => $data['ticket_allocation'] ?? 'random',
             'cash_alternative_pence' => Money::parse($data['cash_alternative'] ?? null),
             'is_featured' => (bool) ($data['is_featured'] ?? false),
+            'is_mystery_box' => (bool) ($data['is_mystery_box'] ?? false),
             'instant_game' => $data['instant_game'] ?? null,
             'instant_game_skin' => Games::isGame($data['instant_game'] ?? null) ? Games::skin($data['instant_game'], $data['instant_game_skin'] ?? null) : null,
             'sale_price_pence' => Money::parse($data['sale_price'] ?? null),

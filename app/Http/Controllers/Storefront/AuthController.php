@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Storefront;
 
+use App\Growth\Affiliates;
+use App\Growth\MarketingSync;
+use App\Growth\Webhooks;
 use App\Http\Controllers\Controller;
 use App\Mail\CustomerNotice;
 use App\Models\Tenant\Customer;
@@ -84,6 +87,9 @@ class AuthController extends Controller
             'referred_by_id' => $referrer?->id,
         ]);
         $request->session()->forget('referral');
+        app(Affiliates::class)->onSignUp($request->session(), $customer);
+        app(Webhooks::class)->customerCreated($customer);
+        app(MarketingSync::class)->queue($customer);
         $operator = app(CurrentOperator::class)->get();
         if ($operator && Emails::on($operator, 'welcome') && Emails::claim($customer, 'welcome')) {
             app(Mailer::class)->send($customer->email, new CustomerNotice('welcome', 'Welcome to '.$operator->name, ['customer' => $customer]));

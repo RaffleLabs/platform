@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Customers\CashWallet;
 use App\Customers\Wallet;
+use App\Growth\Webhooks;
 use App\Mail\PrizeWon;
 use App\Models\Tenant\CashTransaction;
 use App\Models\Tenant\Competition;
@@ -12,6 +13,8 @@ use App\Models\Tenant\CreditTransaction;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\Winner;
 use App\Storefront\Mailer;
+use App\Storefront\Push;
+use App\Storefront\Trustpilot;
 use App\Tenancy\CurrentOperator;
 use RaffleLabs\Verity\Events\InstantWinRevealed;
 use RaffleLabs\Verity\Events\PrizeForfeited;
@@ -59,6 +62,7 @@ class RecordVerityWinner
             return;
         }
 
+        app(Webhooks::class)->winner($record);
         $customer = $record->customer_id ? Customer::find($record->customer_id) : null;
         $credited = false;
         if ($customer !== null && $this->prizeType($winner) === 'credit' && $record->prize_value_pence > 0) {
@@ -79,7 +83,8 @@ class RecordVerityWinner
             $credited = true;
         }
         if ($customer !== null) {
-            $this->mailer->send($customer->email, new PrizeWon($record->load('competition'), $credited));
+            app(Push::class)->toCustomer($customer, 'You’ve won! 🎉', $record->prize_name.' in '.($competition->title ?? 'a competition'), (string) app(CurrentOperator::class)->get()?->url('/account'));
+            $this->mailer->send($customer->email, Trustpilot::invite(app(CurrentOperator::class)->get(), new PrizeWon($record->load('competition'), $credited), 'win'));
         }
     }
 

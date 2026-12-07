@@ -89,6 +89,8 @@ function PlanCard({ plan }: { plan: Plan }) {
         is_active: plan.is_active,
         monthly_price: penceToInput(plan.monthly_price_pence),
         per_order_fee: penceToInput(plan.per_order_fee_pence),
+        volume_threshold: plan.volume_threshold_orders ? String(plan.volume_threshold_orders) : '',
+        volume_fee: penceToInput(plan.volume_fee_pence ?? null),
         features: plan.features ?? [],
     });
     const submit = (e: FormEvent) => {
@@ -122,6 +124,26 @@ function PlanCard({ plan }: { plan: Plan }) {
                     onChange={(v) => form.setData('per_order_fee', v)}
                     error={form.errors.per_order_fee}
                     hint="e.g. 0.05 for 5p"
+                />
+                <div className="grid content-start gap-1.5">
+                    <Label htmlFor={`plan-${plan.id}-volume-threshold`}>Volume rate after</Label>
+                    <Input
+                        id={`plan-${plan.id}-volume-threshold`}
+                        type="number"
+                        min={1}
+                        placeholder="Orders a month"
+                        value={form.data.volume_threshold}
+                        onChange={(e) => form.setData('volume_threshold', e.target.value)}
+                    />
+                    <p className="text-muted-foreground text-xs">Orders in a month. Blank: one rate.</p>
+                </div>
+                <Money
+                    id={`plan-${plan.id}-volume-fee`}
+                    label="Then per order"
+                    value={form.data.volume_fee}
+                    onChange={(v) => form.setData('volume_fee', v)}
+                    error={form.errors.volume_fee}
+                    hint="e.g. 0.05"
                 />
             </div>
             <Lines id={`plan-${plan.id}-features`} label="What’s included" value={form.data.features} onChange={(v) => form.setData('features', v)} />

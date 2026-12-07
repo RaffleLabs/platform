@@ -9,12 +9,15 @@ import { type FormEvent } from 'react';
 interface Props {
     kinds: { key: string; name: string; description: string }[];
     settings: Record<string, boolean>;
+    trustpilot: { bcc: string; when: string };
+    trustpilotWhen: Record<string, string>;
 }
 
-export default function EmailSettings({ kinds, settings }: Props) {
+export default function EmailSettings({ kinds, settings, trustpilot, trustpilotWhen }: Props) {
     const site = usePage<SharedData>().props.site!;
     const base = `/sites/${site.slug}`;
-    const form = useForm<Record<string, boolean>>({ ...settings });
+    const form = useForm<Record<string, boolean | string>>({ ...settings, trustpilot_bcc: trustpilot.bcc, trustpilot_when: trustpilot.when });
+    const errors = form.errors as Record<string, string>;
     const submit = (e: FormEvent) => {
         e.preventDefault();
         form.put(`${base}/settings/emails`, { preserveScroll: true });
@@ -43,7 +46,7 @@ export default function EmailSettings({ kinds, settings }: Props) {
                             <input
                                 type="checkbox"
                                 className="mt-1 size-4"
-                                checked={form.data[k.key]}
+                                checked={Boolean(form.data[k.key])}
                                 onChange={(e) => form.setData(k.key, e.target.checked)}
                             />
                             <span>
@@ -52,6 +55,42 @@ export default function EmailSettings({ kinds, settings }: Props) {
                             </span>
                         </label>
                     ))}
+                </section>
+                <section className="panel grid gap-3 p-5">
+                    <div>
+                        <h2 className="font-semibold">Trustpilot reviews</h2>
+                        <p className="text-muted-foreground text-sm">
+                            Trustpilot invites customers to review you when it gets a copy of their email. In Trustpilot, go to Get reviews →
+                            Invitation methods → Automatic Feedback Service and copy your unique address here.
+                        </p>
+                    </div>
+                    <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
+                        <label className="grid gap-1.5 text-sm">
+                            <span className="font-medium">Your Trustpilot invitation address</span>
+                            <input
+                                className="field"
+                                type="email"
+                                placeholder="yoursite+abc123@invite.trustpilot.com"
+                                value={String(form.data.trustpilot_bcc ?? '')}
+                                onChange={(e) => form.setData('trustpilot_bcc', e.target.value)}
+                            />
+                            {errors.trustpilot_bcc && <span className="text-xs text-[#f87171]">{errors.trustpilot_bcc}</span>}
+                        </label>
+                        <label className="grid gap-1.5 text-sm">
+                            <span className="font-medium">Invite</span>
+                            <select
+                                className="field"
+                                value={String(form.data.trustpilot_when)}
+                                onChange={(e) => form.setData('trustpilot_when', e.target.value)}
+                            >
+                                {Object.entries(trustpilotWhen).map(([k, v]) => (
+                                    <option key={k} value={k}>
+                                        {v}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                    </div>
                 </section>
                 <p className="text-muted-foreground text-xs">
                     Marketing emails (closing soon, basket reminders) only go to customers who opted in, never to anyone on a break or with a closed
