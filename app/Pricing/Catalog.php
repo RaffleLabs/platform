@@ -31,6 +31,9 @@ class Catalog
                 'monthly_price_pence' => $p->monthly_price_pence, 'per_order_fee_pence' => $p->per_order_fee_pence,
                 'monthly_price' => Money::format($p->monthly_price_pence),
                 'per_order_fee' => Money::format($p->per_order_fee_pence),
+                'volume_threshold_orders' => $p->volume_threshold_orders,
+                'volume_fee_pence' => $p->volume_fee_pence,
+                'volume_fee' => $p->volume_fee_pence !== null ? Money::format($p->volume_fee_pence) : null,
                 'features' => $p->features ?? [],
             ])->all(),
             'packages' => Package::where('is_active', true)->orderBy('sort_order')->get()->map(fn (Package $p) => [

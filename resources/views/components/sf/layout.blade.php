@@ -21,6 +21,11 @@
     <meta property="og:type" content="website">
     <link rel="canonical" href="{{ $operator->url(request()->path() === '/' ? '' : request()->path()) }}">
     <link rel="icon" href="{{ $logo ?? '/favicon.svg' }}">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/app-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="{{ $operator->name }}">
+    @if (\App\Storefront\Push::configured())<meta name="push-key" content="{{ config('services.webpush.public_key') }}">@endif
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="{{ $theme->fontsUrl() }}">
@@ -149,7 +154,7 @@
                         </div>
                     @endif
                 </div>
-                <div><b>Play</b><ul><li><a class="mu" href="{{ url('/competitions') }}">All competitions</a></li><li><a class="mu" href="{{ url('/competitions?instant=1') }}">Instant wins</a></li><li><a class="mu" href="{{ url('/results') }}">Draws &amp; results</a></li><li><a class="mu" href="{{ url('/winners') }}">Winners</a></li></ul></div>
+                <div><b>Play</b><ul><li><a class="mu" href="{{ url('/competitions') }}">All competitions</a></li><li><a class="mu" href="{{ url('/competitions?instant=1') }}">Instant wins</a></li><li><a class="mu" href="{{ url('/results') }}">Draws &amp; results</a></li><li><a class="mu" href="{{ url('/winners') }}">Winners</a></li>@if (\App\Models\Tenant\MembershipPlan::where('is_active', true)->exists())<li><a class="mu" href="{{ url('/members') }}">Members’ club</a></li>@endif</ul></div>
                 <div><b>Help</b><ul><li><a class="mu" href="{{ url('/how-it-works') }}">How it works</a></li><li><a class="mu" href="{{ url('/postal-entry') }}">Free postal entry</a></li><li><a class="mu" href="{{ url('/faq') }}">FAQs</a></li>@if ($operator->contact_email)<li><a class="mu" href="mailto:{{ $operator->contact_email }}">Contact us</a></li>@endif</ul></div>
                 <div><b>Legal</b><ul><li><a class="mu" href="{{ url('/terms') }}">Terms &amp; conditions</a></li><li><a class="mu" href="{{ url('/privacy') }}">Privacy policy</a></li><li><a class="mu" href="{{ url('/responsible-play') }}">Responsible play</a></li><li><a class="mu" href="{{ url('/player-protection') }}">Our commitments</a></li><li><a class="mu" href="{{ url('/complaints') }}">Complaints</a></li>@if ($tracking)<li><button type="button" class="mu link-btn" data-consent-open>Cookie settings</button></li>@endif</ul></div>
             </div>

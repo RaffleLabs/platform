@@ -3,6 +3,7 @@
 namespace App\Storefront;
 
 use App\Models\Tenant\Competition;
+use App\Models\Tenant\SavedBasket;
 use App\Orders\TicketPricing;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Support\Collection;
@@ -25,16 +26,34 @@ class Basket
         return (array) $this->session->get(self::KEY, []);
     }
 
-    /** @param list<int> $numbers */
-    public function put(int $competitionId, int $quantity, array $numbers = []): void
+    /**
+     * @param  list<int>  $numbers
+     * @param  string|null  $via  the upsell place it was added from (App\Storefront\Upsells), kept until checkout
+     */
+    public function put(int $competitionId, int $quantity, array $numbers = [], ?string $via = null): void
     {
         $lines = $this->raw();
         if ($quantity <= 0) {
             unset($lines[$competitionId]);
         } else {
-            $lines[$competitionId] = ['quantity' => $quantity, 'numbers' => array_values(array_map('intval', $numbers))];
+            $via ??= $lines[$competitionId]['via'] ?? null;
+            $lines[$competitionId] = ['quantity' => $quantity, 'numbers' => array_values(array_map('intval', $numbers))] + ($via ? ['via' => $via] : []);
         }
         $this->session->put(self::KEY, array_slice($lines, -self::MAX_LINES, null, true));
+        $this->remember();
+    }
+
+    /** Keeps a signed-in customer's basket for the basket reminder email (App\Storefront\Emails). */
+    private function remember(): void
+    {
+        $customer = auth('customer')->user();
+        if ($customer === null) {
+            return;
+        }
+        $lines = $this->raw();
+        $lines === []
+            ? SavedBasket::where('customer_id', $customer->id)->delete()
+            : SavedBasket::updateOrCreate(['customer_id' => $customer->id], ['lines' => $lines, 'reminded_at' => null]);
     }
 
     public function remove(int $competitionId): void
@@ -45,6 +64,9 @@ class Basket
     public function clear(): void
     {
         $this->session->forget([self::KEY, 'basket_discount']);
+        if ($customer = auth('customer')->user()) {
+            SavedBasket::where('customer_id', $customer->id)->delete();
+        }
     }
 
     public function discountCode(): ?string
@@ -81,6 +103,7 @@ class Basket
                 'competition' => $competitions[$id],
                 'quantity' => (int) $line['quantity'],
                 'numbers' => $line['numbers'] ?? [],
+                'via' => $line['via'] ?? null,
                 'unit_price_pence' => TicketPricing::unitPence($competitions[$id]),
                 'total_pence' => TicketPricing::linePence($competitions[$id], (int) $line['quantity']),
                 'full_price_pence' => (int) $line['quantity'] * $competitions[$id]->ticket_price_pence,

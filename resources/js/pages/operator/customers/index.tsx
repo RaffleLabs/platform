@@ -8,7 +8,7 @@ import { formatDate } from '@/lib/format';
 import { formatPence } from '@/lib/money';
 import { type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { Download } from 'lucide-react';
+import { Download, Upload } from 'lucide-react';
 
 interface CustomerRow {
     id: number;
@@ -41,6 +41,13 @@ export default function CustomersIndex({ customers, filters }: { customers: Pagi
                     <h1 className="font-display text-[26px] leading-8 font-bold">Customers</h1>
                     <div className="flex w-full flex-wrap gap-2 sm:w-auto">
                         <SearchBox url={`${base}/customers`} value={filters.q} placeholder="Name or email" />
+                        {site.canPublish && (
+                            <Button variant="outline" asChild>
+                                <Link href={`${base}/customers/import`}>
+                                    <Upload /> Import customers
+                                </Link>
+                            </Button>
+                        )}
                         {site.canPublish && (
                             <Button variant="outline" asChild>
                                 <a href={`${base}/customers-marketing.csv`}>

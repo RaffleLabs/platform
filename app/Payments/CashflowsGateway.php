@@ -175,10 +175,15 @@ class CashflowsGateway implements Gateway
         if (! $this->paymentReference($order, $client)) {
             return false;
         }
+        // Each refund needs its own number: an order can be refunded a part at a time.
+        $count = (int) (($order->gateway_data ?? [])['refunds'] ?? 0);
         $response = $client->send('POST', "/payment-jobs/{$order->gateway_reference}/payments/{$order->gateway_payment_reference}/refunds", [
             'amountToRefund' => CashflowsClient::amount($pence),
-            'refundNumber' => $order->reference.'-R',
+            'refundNumber' => $order->reference.'-R'.($count === 0 ? '' : $count + 1),
         ]);
+        if ($response->successful()) {
+            $order->forceFill(['gateway_data' => ['refunds' => $count + 1] + ($order->gateway_data ?? [])])->save();
+        }
 
         return $this->ok($order, 'refund', $response);
     }

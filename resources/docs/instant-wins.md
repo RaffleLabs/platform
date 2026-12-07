@@ -1,7 +1,7 @@
 ---
 title: Instant wins
 description: Hide cash, site credit or prizes among a competition's ticket numbers, revealed the moment a ticket is bought.
-updated: 2026-12-02
+updated: 2026-12-07
 ---
 
 Instant wins are prizes matched to ticket numbers before any ticket sells. When a player buys a winning number, they see it straight away.
@@ -33,3 +33,7 @@ After paying, players play an instant-win game with their tickets: Scratch Card,
 
 - **Credit cards** can't be used for competitions with instant wins while the credit card rules are on. See [Take payments](/docs/take-payments/).
 - **Instant-win competitions can't be more than half** of the competitions you're running, as the [prize draw code](/docs/prize-draw-code/) asks. If publishing would take you over half, you'll be asked to launch a competition without instant wins first.
+
+## Mystery boxes
+
+Turn on **Mystery box: every ticket wins** in the Instant wins section to make a lucky-dip box: every ticket opens one prize from the pool you set, from small to big. The instant prizes must add up to exactly the number of tickets, so every ticket has a prize. An end prize is optional. Your site shows "Every ticket wins" on the competition.

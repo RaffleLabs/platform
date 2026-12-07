@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Tenant\Winner;
+use App\Models\Tenant\Withdrawal;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
@@ -70,7 +71,9 @@ class HandleInertiaRequests extends Middleware
                     // Counts for the sidebar badges: things waiting on the operator.
                     'counts' => [
                         'winners' => Winner::whereIn('claim_status', ['unclaimed', 'claimed'])->count(),
+                        'withdrawals' => Withdrawal::where('status', 'requested')->count(),
                     ],
+                    'cashWallet' => (bool) $operator->cash_wallet,
                 ];
             },
             'sites' => fn () => $request->user('web')?->operators()->orderBy('name')->get(['operators.id', 'operators.slug', 'operators.name'])

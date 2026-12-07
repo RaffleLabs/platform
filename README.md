@@ -44,16 +44,9 @@ Point `app.rafflelabs.test`, `rafflelabs.test` and `*.rafflelabs.test` at 127.0.
 
 After pulling new operator migrations run `php artisan operators:migrate`.
 
-## Production checklist
+## Production
 
-- MySQL or MariaDB, with `OPERATOR_DB_DRIVER=mysql`. The database user needs `CREATE` (a database per operator) and `TRIGGER` (Verity's guards); see `packages/verity/INTEGRATION.md` §1.
-- `ext-gmp` on every server that runs the scheduler.
-- `VERITY_BEACON=drand`, plus `VERITY_SEED_KEY`, `VERITY_OWNER_PEPPER` (back both up offline), `VERITY_ALERT_EMAILS`, `VERITY_ANCHOR_EMAILS`, `VERITY_TSA_URL`.
-- `php artisan schedule:run` every minute and a queue worker (live draws).
-- Deploys run `php artisan migrate --force && php artisan operators:migrate`.
-- Marketing: point `rafflelabs.co.uk` and `www.rafflelabs.co.uk` at the app (set `PLATFORM_MARKETING_HOST=rafflelabs.co.uk`) and set `PLATFORM_ENQUIRIES_TO`. Remove the old site's `.htaccess` trailing-slash rules; Laravel handles them.
-- Images on Bunny: create a Storage Zone (primary region UK) and a Pull Zone linked to it, then set `BUNNY_STORAGE_ZONE`, `BUNNY_STORAGE_API_KEY` (the zone's password, not the account API key), `BUNNY_STORAGE_REGION=uk` and `BUNNY_PULL_ZONE_URL` (e.g. `https://rafflelabs-media.b-cdn.net`). Run `php artisan media:copy public bunny` (add `--dry-run` first to check), then set `PLATFORM_MEDIA_DISK=bunny`. Rerun `media:copy` once afterwards to pick up anything uploaded in between.
-- Operators' sites: point `*.rafflelabs.co.uk` and `sites.rafflelabs.co.uk` at the web server, and set `PLATFORM_SITE_IPS` to its public IPv4 address(es). Certificates for custom domains are issued on demand (e.g. Caddy `on_demand_tls` with `ask https://app.rafflelabs.co.uk/tls/allowed`), which only says yes to connected domains.
+Everything for the production servers (Forge, the Caddy edge for operators' domains, DNS, Bunny, backups, email, two-factor sign-in) is in [`deploy/README.md`](deploy/README.md), step by step.
 
 ## Tests
 

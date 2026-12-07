@@ -433,7 +433,85 @@ function previewLogo() {
     window.parent?.postMessage({ type: 'rl-preview-ready' }, '*');
 }
 
+/** "Who's on the site now" for the operator's live dashboard: a ping a minute while the page is visible. */
+function presence(): void {
+    if (document.documentElement.dataset.preview !== undefined || window.self !== window.top) {
+        return;
+    }
+    const ping = () => {
+        if (document.visibilityState === 'visible') {
+            fetch(`/presence?p=${encodeURIComponent(location.pathname)}`, { credentials: 'same-origin', keepalive: true }).catch(() => undefined);
+        }
+    };
+    ping();
+    window.setInterval(ping, 60_000);
+}
+
+/** The installable app: register the service worker, and the "turn on notifications" buttons ([data-push]). */
+function app(): void {
+    if (!('serviceWorker' in navigator) || window.self !== window.top) {
+        return;
+    }
+    const ready = navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => null);
+    const key = document.querySelector<HTMLMetaElement>('meta[name="push-key"]')?.content;
+    const buttons = document.querySelectorAll<HTMLElement>('[data-push]');
+    if (!key || buttons.length === 0) {
+        return;
+    }
+    const csrf = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
+    const decode = (b64: string) => {
+        const pad = '='.repeat((4 - (b64.length % 4)) % 4);
+        const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+        return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
+    };
+    const supported = 'PushManager' in window && 'Notification' in window;
+    const render = async () => {
+        const reg = await ready;
+        const sub = reg ? await reg.pushManager.getSubscription() : null;
+        buttons.forEach((el) => {
+            const label = el.querySelector<HTMLElement>('[data-push-label]') ?? el;
+            const hint = el.parentElement?.querySelector<HTMLElement>('[data-push-hint]');
+            if (!supported) {
+                label.textContent = 'Add this site to your home screen to get notifications';
+                el.setAttribute('aria-disabled', 'true');
+                if (hint) hint.hidden = false;
+                return;
+            }
+            el.dataset.on = sub ? '1' : '';
+            label.textContent = sub ? 'Notifications are on · turn off' : 'Turn on notifications';
+        });
+    };
+    buttons.forEach((el) =>
+        el.addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (!supported) return;
+            const reg = await ready;
+            if (!reg) return;
+            const existing = await reg.pushManager.getSubscription();
+            if (existing) {
+                await fetch('/push/unsubscribe', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf },
+                    body: JSON.stringify({ endpoint: existing.endpoint }),
+                });
+                await existing.unsubscribe();
+            } else if ((await Notification.requestPermission()) === 'granted') {
+                const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: decode(key) });
+                await fetch('/push/subscribe', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf },
+                    body: JSON.stringify(sub.toJSON()),
+                });
+            }
+            render();
+        }),
+    );
+    render();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    app();
+    presence();
     previewLogo();
     entrances();
     filters();

@@ -36,17 +36,26 @@ return [
     'Customers and orders' => [
         'orders' => 'Orders',
         'customers' => 'Customers',
+        'moving-from-another-platform' => 'Move from another platform',
         'site-credit' => 'Site credit',
+        'cash-wallet' => 'Cash wallet and withdrawals',
+        'customer-emails' => 'Customer emails',
         'responsible-play-tools' => 'Responsible play and wellbeing',
     ],
     'Growing your site' => [
+        'upsells' => 'Upsells',
+        'members-club' => 'Members’ club',
+        'influencers' => 'Influencer links',
+        'app-and-notifications' => 'Your app and notifications',
         'discount-codes' => 'Discount codes',
         'refer-a-friend' => 'Refer a friend',
         'tracking-and-ads' => 'Tracking and ad pixels',
+        'integrations' => 'Klaviyo, Mailchimp and webhooks',
         'reports' => 'Reports',
     ],
     'Your account' => [
         'team' => 'Your team',
+        'two-factor-sign-in' => 'Two-factor sign-in',
         'billing' => 'Billing',
     ],
     'Rules and compliance' => [

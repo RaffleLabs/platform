@@ -21,4 +21,4 @@ A chart of sales for each day in the period, to see what your launches, posts an
 
 Your competitions ranked by sales in the period, with tickets sold.
 
-> **Tip:** Your **Overview** shows today's takings, what needs you, competitions ending soon and live activity, updated every 30 seconds.
+> **Tip:** Your **Dashboard** shows who's on your site right now, what's selling in the last hour and today's takings (updated every 15 seconds), then what needs you, competitions ending soon and recent activity.

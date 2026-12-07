@@ -38,5 +38,8 @@
                 <p class="mu" style="font-size:12px;text-align:center"><x-sf.icon name="lock" :size="12" /> {{ $testMode ? 'Test mode: no money is taken.' : 'Card details go straight to our payment provider, never to us.' }}</p>
             </div>
         </form>
+        <div style="max-width:760px;margin-top:20px">
+            <x-sf.upsells :listings="$upsells" place="checkout" :headline="\App\Storefront\Upsells::settings(app(\App\Tenancy\CurrentOperator::class)->get())['headline']" />
+        </div>
     </div>
 </x-sf.layout>

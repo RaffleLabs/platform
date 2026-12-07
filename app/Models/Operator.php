@@ -19,11 +19,11 @@ class Operator extends Model
 
     protected $guarded = ['id'];
 
-    protected $hidden = ['payment_settings', 'billing_card_job', 'billing_card_pending_job'];
+    protected $hidden = ['payment_settings', 'billing_card_job', 'billing_card_pending_job', 'integrations'];
 
     protected function casts(): array
     {
-        return ['theme' => 'array', 'payment_settings' => 'encrypted:array', 'went_live_at' => 'datetime', 'billing_card_added_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
+        return ['theme' => 'array', 'upsell' => 'array', 'emails' => 'array', 'cash_wallet' => 'boolean', 'integrations' => 'encrypted:array', 'payment_settings' => 'encrypted:array', 'went_live_at' => 'datetime', 'billing_card_added_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
     }
 
     /** URLs use the slug: /sites/northstar, /admin/operators/northstar. */

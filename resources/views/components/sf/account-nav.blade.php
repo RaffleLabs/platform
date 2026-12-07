@@ -11,6 +11,9 @@
         <a href="{{ url('/account') }}" @class(['on' => $active === 'tickets'])>My tickets</a>
         <a href="{{ url('/account/orders') }}" @class(['on' => $active === 'orders'])>Orders</a>
         <a href="{{ url('/account/wallet') }}" @class(['on' => $active === 'wallet'])>Credit</a>
+        @if (\App\Models\Tenant\MembershipPlan::where('is_active', true)->exists() || \App\Models\Tenant\Membership::where('customer_id', auth('customer')->id())->exists())
+            <a href="{{ url('/account/membership') }}" @class(['on' => $active === 'membership'])>Membership</a>
+        @endif
         <a href="{{ url('/account/details') }}" @class(['on' => $active === 'details'])>Details</a>
         <a href="{{ url('/account/limits') }}" @class(['on' => $active === 'limits'])>Limits &amp; breaks</a>
         <form method="POST" action="{{ url('/logout') }}" style="display:contents">@csrf<button>Sign out</button></form>

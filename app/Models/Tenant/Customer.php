@@ -15,7 +15,7 @@ class Customer extends Authenticatable
 {
     use Notifiable;
 
-    protected $guarded = ['id', 'credit_pence', 'referral_code'];
+    protected $guarded = ['id', 'credit_pence', 'cash_pence', 'referral_code'];
 
     protected static function booted(): void
     {
@@ -38,6 +38,8 @@ class Customer extends Authenticatable
             'date_of_birth' => 'date',
             'marketing_opt_in' => 'boolean',
             'credit_pence' => 'integer',
+            'cash_pence' => 'integer',
+            'imported_at' => 'datetime',
             'last_login_at' => 'datetime',
             'monthly_limit_pence' => 'integer',
             'pending_limit_pence' => 'integer',
@@ -84,6 +86,7 @@ class Customer extends Authenticatable
             $this->isClosed() => 'This account is closed, so it can’t be used to enter.',
             $this->isRestricted() => 'Entries on this account are paused. Please contact us so we can talk it through.',
             $this->isTakingABreak() => 'You’re taking a break until '.LocalTime::human($this->excluded_until).', so you can’t enter until then.',
+            $this->date_of_birth === null => 'Please add your date of birth in My details before you enter: you need to be 18 or over.',
             default => null,
         };
     }

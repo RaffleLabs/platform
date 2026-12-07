@@ -1,0 +1,30 @@
+# The edge server for operators' websites: every {slug}.rafflelabs.co.uk address and every custom domain an
+# operator connects. Caddy gets each site's HTTPS certificate the first time it's visited, but only after
+# asking the platform (/tls/allowed) that the host is a real operator's, so nobody can make us issue
+# certificates for random domains. It then passes the request to the Forge app server.
+#
+# Replace APP_SERVER with the app server's private IP (or public IP, with its firewall only letting this edge
+# in on port 80), and set the app's TRUSTED_PROXIES to this edge's IP.
+
+{
+	email ops@rafflelabs.co.uk
+	on_demand_tls {
+		ask https://app.rafflelabs.co.uk/tls/allowed
+	}
+}
+
+https:// {
+	tls {
+		on_demand
+	}
+	encode zstd gzip
+	reverse_proxy http://APP_SERVER:80 {
+		header_up Host {host}
+		header_up X-Forwarded-Proto https
+		header_up X-Forwarded-For {remote_host}
+	}
+}
+
+http:// {
+	redir https://{host}{uri} permanent
+}

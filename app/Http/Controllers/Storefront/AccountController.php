@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers\Storefront;
 
+use App\Customers\CashWallet;
+use App\Growth\MarketingSync;
+use App\Growth\Membership;
 use App\Http\Controllers\Controller;
+use App\Models\Tenant\CashTransaction;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\OrderLine;
 use App\Models\Tenant\Winner;
+use App\Models\Tenant\Withdrawal;
 use App\Pricing\Money;
 use App\Rules\Pounds;
 use App\Support\LocalTime;
@@ -54,7 +59,37 @@ class AccountController extends Controller
         return view('storefront.account.wallet', [
             'customer' => $customer,
             'transactions' => $customer->creditTransactions()->paginate(30),
+            'cashOn' => (bool) app(CurrentOperator::class)->get()?->cash_wallet || $customer->cash_pence > 0,
+            'cashTransactions' => CashTransaction::where('customer_id', $customer->id)->latest('id')->take(20)->get(),
+            'withdrawals' => Withdrawal::where('customer_id', $customer->id)->where('status', 'requested')->get(),
         ]);
+    }
+
+    public function withdraw(Request $request, CashWallet $cash): RedirectResponse
+    {
+        $customer = $this->customer($request);
+        $data = $request->validate([
+            'amount' => ['required', new Pounds(10_000_000)],
+            'account_name' => ['required', 'string', 'max:60'],
+            'sort_code' => ['required', 'regex:/^\d{2}-?\d{2}-?\d{2}$/'],
+            'account_number' => ['required', 'regex:/^\d{8}$/'],
+        ], ['sort_code.regex' => 'Enter a 6-digit sort code, like 12-34-56.', 'account_number.regex' => 'Enter your 8-digit account number.']);
+        if ($block = $customer->entryBlock()) {
+            throw ValidationException::withMessages(['amount' => $block]);
+        }
+        $cash->requestWithdrawal($customer, (int) Money::parse($data['amount']), [
+            'name' => $data['account_name'], 'sort_code' => preg_replace('/\D/', '', $data['sort_code']), 'account_number' => $data['account_number'],
+        ]);
+
+        return back()->with('status', 'Withdrawal requested. We’ll pay it to your bank and email you when it’s on its way.');
+    }
+
+    public function cashToCredit(Request $request, CashWallet $cash): RedirectResponse
+    {
+        $data = $request->validate(['amount' => ['required', new Pounds(10_000_000)]]);
+        $cash->toSiteCredit($this->customer($request), (int) Money::parse($data['amount']));
+
+        return back()->with('status', 'Moved to your site credit.');
     }
 
     public function details(Request $request): View
@@ -71,13 +106,19 @@ class AccountController extends Controller
             'email' => ['required', 'email:rfc', 'max:255', Rule::unique('customers', 'email')->ignore($customer->id)],
             'phone' => ['nullable', 'string', 'max:30'],
             'marketing_opt_in' => ['boolean'],
-        ]);
+            // Only asked for once, from customers moved across from another platform without one on file.
+            'date_of_birth' => [$customer->date_of_birth === null ? 'required' : 'prohibited', 'date', 'before_or_equal:'.now()->subYears(18)->toDateString(), 'after:1900-01-01'],
+        ], ['date_of_birth.before_or_equal' => 'You need to be 18 or over to enter.']);
+        if ($customer->date_of_birth !== null) {
+            unset($data['date_of_birth']);
+        }
         // Changing the email (and so where password resets go) needs the current password, so a moment's access
         // to someone's unlocked phone isn't enough to take over their account.
         if (strcasecmp($data['email'], $customer->email) !== 0 && ! Hash::check((string) $request->input('current_password'), $customer->password)) {
             throw ValidationException::withMessages(['current_password' => 'Enter your current password to change your email.']);
         }
         $customer->update($data + ['marketing_opt_in' => $request->boolean('marketing_opt_in')]);
+        app(MarketingSync::class)->queue($customer);
 
         return back()->with('status', 'Details saved.');
     }
@@ -123,6 +164,8 @@ class AccountController extends Controller
         if (! $customer->isTakingABreak() || $until->gt($customer->excluded_until)) {
             $customer->forceFill(['excluded_until' => $until])->save();
             $customer->notes()->create(['kind' => 'break', 'body' => 'Started a break until '.LocalTime::human($until).'.']);
+            app(MarketingSync::class)->queue($customer); // off the operator's marketing list during the break
+            app(Membership::class)->endNow($customer, 'paused because you’re taking a break');
         }
 
         return back()->with('status', 'You’re taking a break until '.LocalTime::human($customer->excluded_until).'. You won’t be able to enter until then.');
@@ -139,6 +182,8 @@ class AccountController extends Controller
         if (! $customer->isClosed()) {
             $customer->forceFill(['closed_at' => now(), 'marketing_opt_in' => false])->save();
             $customer->notes()->create(['kind' => 'closed', 'body' => 'Closed their account.']);
+            app(MarketingSync::class)->queue($customer);
+            app(Membership::class)->endNow($customer, 'cancelled because you closed your account');
         }
 
         return back()->with('status', 'Your account is closed. You can still sign in to see your tickets and orders.');

@@ -1,7 +1,7 @@
 ---
 title: Winners and prize claims
 description: See every winner, track prize claims from to-sort to paid, and choose the name shown on your site.
-updated: 2026-12-02
+updated: 2026-12-07
 ---
 
 Go to **Winners**. End-draw winners appear when a competition is drawn; instant winners appear the moment a winning ticket is revealed.
@@ -28,3 +28,7 @@ Choose how each winner's name appears on your winners wall, for example "Alex S.
 Site credit is paid into the winner's account automatically. You don't need to do anything. See [Site credit](/docs/site-credit/).
 
 > **Important:** The [prize draw code](/docs/prize-draw-code/) asks you to give winners their prize promptly: the advertised prize, or a reasonable cash alternative.
+
+## Share the result
+
+After a draw, the competition's page in your dashboard has a ready-made **Results post**: a square image with the winning ticket and prize in your colours, and a caption with the link to the verification page. Press **Copy caption** and **Download image**, then post them on Facebook, Instagram or TikTok.

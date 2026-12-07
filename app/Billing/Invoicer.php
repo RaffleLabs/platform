@@ -36,7 +36,7 @@ class Invoicer
         $fees = PlatformFee::where('operator_id', $operator->id)
             ->whereBetween('charged_at', [$start->utc(), $until->utc()])
             ->selectRaw('count(*) as n, coalesce(sum(fee_pence), 0) as pence')->first();
-        $orderFees = (int) ($fees->pence ?? 0);
+        $orderFees = $terms->orderFees((int) ($fees->n ?? 0), (int) ($fees->pence ?? 0));
 
         return [
             'monthly_pence' => $monthly,

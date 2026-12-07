@@ -27,13 +27,31 @@ interface Code {
     discounted_pence: number;
 }
 
+interface UpsellSettings {
+    enabled: boolean;
+    headline: string;
+    mode: 'auto' | 'picked';
+    competitions: number[];
+}
+
+interface UpsellRow {
+    place: string;
+    label: string;
+    impressions: number;
+    clicks: number;
+    purchases: number;
+    revenue_pence: number;
+}
+
 interface Props {
     codes: Code[];
     competitions: { id: number; title: string }[];
     referralReward: string;
+    upsell: UpsellSettings;
+    upsellReport: UpsellRow[];
 }
 
-export default function Offers({ codes, competitions, referralReward }: Props) {
+export default function Offers({ codes, competitions, referralReward, upsell, upsellReport }: Props) {
     const { site, errors } = usePage<SharedData & { errors: Record<string, string> }>().props;
     const base = `/sites/${site!.slug}`;
     const form = useForm({
@@ -66,10 +84,11 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                 <div>
                     <h1 className="font-display text-[26px] leading-8 font-bold">Promotions</h1>
                     <p className="text-muted-foreground text-sm">
-                        Discount codes and refer a friend. Sale prices and multi-buy bundles are set on each competition.
+                        Upsells, discount codes and refer a friend. Sale prices and multi-buy bundles are set on each competition.
                     </p>
                 </div>
                 <Flash />
+                <UpsellPanel action={`${base}/offers/upsells`} settings={upsell} report={upsellReport} competitions={competitions} />
                 <InputError message={errors?.code} />
                 <section className="panel overflow-x-auto">
                     <table className="tbl w-full">
@@ -276,5 +295,120 @@ export default function Offers({ codes, competitions, referralReward }: Props) {
                 </form>
             </div>
         </AppLayout>
+    );
+}
+
+/** "Fancy another go?" offers in the basket, at checkout and on the order page, with the last 30 days' figures. */
+function UpsellPanel({
+    action,
+    settings,
+    report,
+    competitions,
+}: {
+    action: string;
+    settings: UpsellSettings;
+    report: UpsellRow[];
+    competitions: { id: number; title: string }[];
+}) {
+    const form = useForm({ ...settings });
+    const toggle = (id: number) =>
+        form.setData(
+            'competitions',
+            form.data.competitions.includes(id) ? form.data.competitions.filter((x) => x !== id) : [...form.data.competitions, id],
+        );
+    const pct = (a: number, b: number) => (b > 0 ? `${((a / b) * 100).toFixed(1)}%` : '—');
+
+    return (
+        <form
+            onSubmit={(e) => {
+                e.preventDefault();
+                form.put(action, { preserveScroll: true });
+            }}
+            className="panel grid gap-4 p-5"
+        >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <h2 className="font-semibold">Upsells</h2>
+                    <p className="text-muted-foreground text-sm">
+                        Offer up to three more competitions in the basket, at checkout and after an order. Customers add a ticket in one tap.
+                    </p>
+                </div>
+                <label className="flex items-center gap-2 text-sm font-medium">
+                    <input
+                        type="checkbox"
+                        className="size-4"
+                        checked={form.data.enabled}
+                        onChange={(e) => form.setData('enabled', e.target.checked)}
+                    />
+                    On
+                </label>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid content-start gap-1.5">
+                    <Label htmlFor="upsell-headline">Headline</Label>
+                    <Input
+                        id="upsell-headline"
+                        value={form.data.headline}
+                        onChange={(e) => form.setData('headline', e.target.value)}
+                        placeholder="Fancy another go?"
+                    />
+                    <InputError message={form.errors.headline} />
+                </div>
+                <fieldset className="grid content-start gap-1.5 text-sm">
+                    <legend className="mb-1.5 text-sm font-medium">What to offer</legend>
+                    <label className="flex items-center gap-2">
+                        <input type="radio" checked={form.data.mode === 'auto'} onChange={() => form.setData('mode', 'auto')} />
+                        The ones closing soonest
+                    </label>
+                    <label className="flex items-center gap-2">
+                        <input type="radio" checked={form.data.mode === 'picked'} onChange={() => form.setData('mode', 'picked')} />
+                        Ones I choose
+                    </label>
+                </fieldset>
+            </div>
+            {form.data.mode === 'picked' && (
+                <div className="grid max-h-56 gap-1.5 overflow-y-auto rounded-lg border p-3 text-sm">
+                    {competitions.length === 0 && <p className="text-muted-foreground">No published competitions yet.</p>}
+                    {competitions.map((c) => (
+                        <label key={c.id} className="flex items-center gap-2">
+                            <input type="checkbox" checked={form.data.competitions.includes(c.id)} onChange={() => toggle(c.id)} />
+                            {c.title}
+                            {form.data.competitions.includes(c.id) && (
+                                <span className="text-muted-foreground text-xs">#{form.data.competitions.indexOf(c.id) + 1}</span>
+                            )}
+                        </label>
+                    ))}
+                </div>
+            )}
+            <div className="overflow-x-auto">
+                <table className="tbl w-full text-sm">
+                    <thead>
+                        <tr>
+                            <th>Last 30 days</th>
+                            <th className="text-right">Shown</th>
+                            <th className="text-right">Added</th>
+                            <th className="text-right">Bought</th>
+                            <th className="text-right">Conversion</th>
+                            <th className="text-right">Sales</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {report.map((r) => (
+                            <tr key={r.place}>
+                                <td>{r.label}</td>
+                                <td className="text-right tabular-nums">{r.impressions.toLocaleString('en-GB')}</td>
+                                <td className="text-right tabular-nums">{r.clicks.toLocaleString('en-GB')}</td>
+                                <td className="text-right tabular-nums">{r.purchases.toLocaleString('en-GB')}</td>
+                                <td className="text-right tabular-nums">{pct(r.purchases, r.impressions)}</td>
+                                <td className="text-right tabular-nums">{formatPence(r.revenue_pence, '£0')}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <Button className="justify-self-start" disabled={form.processing}>
+                Save upsells
+            </Button>
+        </form>
     );
 }

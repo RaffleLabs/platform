@@ -50,6 +50,7 @@
 
                 <div class="row wrap" style="--gap:6px">
                     <span class="cc-badge is-tint">@if ($c->draw_mode === 'live')<span class="dot live"></span>Live draw @else<x-sf.icon name="shield" :size="11" />Auto draw @endif</span>
+                    @if ($c->is_mystery_box)<span class="cc-badge is-accent"><x-sf.icon name="gift" :size="11" />Mystery box: every ticket wins</span>@endif
                     @if ($instantPrizes->isNotEmpty())<span class="cc-badge is-tint"><x-sf.icon name="bolt" :size="11" />{{ number_format($instantLeft) }} instant prizes left</span>@endif
                     <button type="button" class="cc-badge is-ghost" data-share data-title="{{ $c->title }}"><x-sf.icon name="share" :size="11" />Share</button>
                 </div>
@@ -157,6 +158,8 @@
                     </div>
                 @elseif ($listing->status() === 'paused')
                     <div class="notice">Entries are paused for now. Check back soon.</div>
+                @elseif ($listing->status() === 'cancelled')
+                    <div class="notice">This competition was cancelled before its draw: {{ $c->cancel_reason }}. Everyone who entered has been refunded.</div>
                 @elseif ($listing->status() === 'void')
                     <div class="notice">This competition closed with no entries, so there was no draw.</div>
                 @elseif ($listing->status() === 'carried')
@@ -223,6 +226,9 @@
                 <ul class="prose cp-rules">
                     <li>Prizes are awarded by chance, in line with the laws of chance. Every entry, paid or free by post, has the same chance of winning.</li>
                     <li>No more than {{ number_format($c->max_tickets) }} tickets are available@if ($c->max_per_person), with a limit of {{ number_format($c->max_per_person) }} per person@endif. If every ticket sells, each ticket has a 1 in {{ number_format($c->max_tickets) }} chance{{ $endPrizes->sum('quantity') > 1 ? ' of each prize in the draw' : ' of winning the draw' }}; if fewer sell, your chance is better.</li>
+                    @if ($c->is_mystery_box)
+                        <li>This is a mystery box: every ticket wins one of the prizes listed, matched to ticket numbers before any ticket was sold.</li>
+                    @endif
                     @if ($instantPrizes->isNotEmpty())
                         <li>{{ number_format($instantPrizes->sum('quantity')) }} instant-win {{ $instantPrizes->sum('quantity') === 1 ? 'prize is' : 'prizes are' }} matched to ticket numbers before any ticket is sold. If you buy a winning number you see it straight away.</li>
                     @endif

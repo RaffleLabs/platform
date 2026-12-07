@@ -57,6 +57,23 @@ return [
             'throw' => false,
         ],
 
+        // Encrypted database backups (config/backups.php). In production a private Bunny storage zone with no
+        // pull zone, so the files can't be fetched from the web.
+        'bunny_backups' => [
+            'driver' => 'bunny',
+            'storage_zone' => env('BACKUP_BUNNY_STORAGE_ZONE'),
+            'api_key' => env('BACKUP_BUNNY_STORAGE_API_KEY'),
+            'region' => env('BACKUP_BUNNY_STORAGE_REGION', 'uk'),
+            'root' => 'backups',
+            'throw' => true,
+        ],
+
+        'local_backups' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/backups'),
+            'throw' => true,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

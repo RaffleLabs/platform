@@ -52,6 +52,8 @@ export interface Plan {
     description: string | null;
     monthly_price_pence: number | null;
     per_order_fee_pence: number | null;
+    volume_threshold_orders?: number | null;
+    volume_fee_pence?: number | null;
     features: string[] | null;
     is_active: boolean;
 }
@@ -102,10 +104,11 @@ export interface Site {
     url: string;
     plan: string | null;
     colour: string;
-    counts: { winners: number };
+    counts: { winners: number; withdrawals: number };
+    cashWallet: boolean;
 }
 
-export type CompetitionStatus = 'draft' | 'scheduled' | 'live' | 'sold_out' | 'paused' | 'closed' | 'drawn' | 'carried' | 'void';
+export type CompetitionStatus = 'draft' | 'scheduled' | 'live' | 'sold_out' | 'paused' | 'closed' | 'drawn' | 'carried' | 'void' | 'cancelled';
 
 export interface CompetitionRow {
     id: number;
@@ -157,4 +160,18 @@ export interface CompetitionDetail extends CompetitionRow {
     verify_url: string | null;
     prizes: { id: number; kind: 'end' | 'instant'; name: string; value_pence: number; quantity: number }[];
     winners: WinnerRow[];
+    cancellable: boolean;
+    cancellation: {
+        at: string;
+        reason: string;
+        method: 'original' | 'credit';
+        report: {
+            state: 'refunding' | 'done' | 'needs_attention';
+            refunded_lines: number;
+            to_card_pence: number;
+            to_credit_pence: number;
+            fell_back: number;
+            problems: string[];
+        } | null;
+    } | null;
 }

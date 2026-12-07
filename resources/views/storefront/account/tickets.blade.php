@@ -1,6 +1,16 @@
 <x-sf.layout title="My tickets">
     <div class="w">
         <x-sf.account-nav active="tickets" />
+        @if (\App\Storefront\Push::configured())
+            <section class="card panel row between app-card" style="flex-wrap:wrap;gap:12px;margin-bottom:18px">
+                <div class="stack" style="--gap:2px">
+                    <b class="hf" style="font-size:16px">Get the app</b>
+                    <span class="mu" style="font-size:13px">Add {{ $operator->name }} to your home screen and get a notification when you win or a draw happens.</span>
+                    <span class="mu" style="font-size:12px" data-push-hint hidden>On iPhone: tap Share, then Add to Home Screen, then open it from there.</span>
+                </div>
+                <button type="button" class="btn" data-push><x-sf.icon name="bell" :size="15" /><span data-push-label>Turn on notifications</span></button>
+            </section>
+        @endif
         @if ($theme->get('vip') || $theme->get('daily_spin'))
             <div class="acct-perks">
                 @if ($theme->get('vip'))

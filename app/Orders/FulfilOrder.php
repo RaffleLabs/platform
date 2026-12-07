@@ -4,6 +4,9 @@ namespace App\Orders;
 
 use App\Billing\Terms;
 use App\Customers\Wallet;
+use App\Growth\Affiliates;
+use App\Growth\MarketingSync;
+use App\Growth\Webhooks;
 use App\Mail\OrderConfirmed;
 use App\Models\PlatformFee;
 use App\Models\Tenant\CreditTransaction;
@@ -11,6 +14,8 @@ use App\Models\Tenant\DiscountCode;
 use App\Models\Tenant\DiscountRedemption;
 use App\Models\Tenant\Order;
 use App\Storefront\Mailer;
+use App\Storefront\Trustpilot;
+use App\Storefront\Upsells;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Support\Facades\DB;
 use RaffleLabs\Verity\Engine\VerityException;
@@ -49,6 +54,13 @@ class FulfilOrder
                 if ($line->numbers) {
                     $options['numbers'] = $line->numbers;
                 }
+                if ($line->competition->cancelled_at !== null) {
+                    // Paid for just as the competition was cancelled: never entered, refunded as credit below.
+                    $line->update(['status' => 'refused', 'refused_reason' => 'The competition was cancelled']);
+                    $refund += $line->total_pence;
+
+                    continue;
+                }
                 try {
                     $group = Verity::addEntries($line->competition->verity_ref, $order->customer->ownerRef(), $line->quantity, $options);
                     $line->update(['status' => 'entered', 'entry_reference' => $group->reference, 'owner_tag' => $group->owner_tag]);
@@ -77,8 +89,12 @@ class FulfilOrder
 
         if ($fulfilled !== null) {
             $this->recordPlatformFee($fulfilled);
+            app(Upsells::class)->purchased($fulfilled);
+            app(Affiliates::class)->paid($fulfilled);
+            app(Webhooks::class)->orderPaid($fulfilled);
+            app(MarketingSync::class)->queue($fulfilled->customer, $fulfilled);
             $this->rewardReferrer($fulfilled);
-            $this->mailer->send($fulfilled->customer->email, new OrderConfirmed($fulfilled->load('lines.competition')));
+            $this->mailer->send($fulfilled->customer->email, Trustpilot::invite(app(CurrentOperator::class)->get(), new OrderConfirmed($fulfilled->load('lines.competition')), 'order'));
 
             return $fulfilled;
         }

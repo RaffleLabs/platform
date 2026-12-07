@@ -97,6 +97,10 @@ class PublishCompetition
         }
         if ($instant->sum('quantity') > $c->max_tickets) {
             $errors['prizes'] = 'There are more instant wins than tickets.';
+        } elseif ($c->is_mystery_box && $instant->sum('quantity') !== $c->max_tickets) {
+            // Mystery box: every ticket wins one prize from the pool, so the pool must match the tickets exactly.
+            $errors['prizes'] = 'In a mystery box every ticket wins, so the instant prizes must add up to exactly '.number_format($c->max_tickets)
+                .' (you have '.number_format($instant->sum('quantity')).').';
         }
         // Voluntary Code 1.10: instant-win competitions must never be the majority of what's running.
         if ($instant->isNotEmpty() && config('platform.instant_win_share_rule')) {

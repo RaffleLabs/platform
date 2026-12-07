@@ -31,6 +31,7 @@ class Competition extends Model
         'draw_mode' => 'auto',
         'ticket_allocation' => 'random',
         'is_featured' => false,
+        'is_mystery_box' => false,
         'sort_order' => 0,
     ];
 
@@ -50,6 +51,9 @@ class Competition extends Model
             'sale_price_pence' => 'integer',
             'sale_ends_at' => 'datetime',
             'bundles' => 'array',
+            'cancelled_at' => 'datetime',
+            'is_mystery_box' => 'boolean',
+            'cancel_report' => 'array',
         ];
     }
 
@@ -95,12 +99,16 @@ class Competition extends Model
 
     /**
      * draft (not published) · scheduled (published, opens later) · live · sold_out · paused · closed (awaiting
-     * the draw) · drawn · carried (below its minimum, entries moved on) · void (closed with no entries).
+     * the draw) · drawn · carried (below its minimum, entries moved on) · void (closed with no entries) ·
+     * cancelled (cancelled by the operator before its draw, everyone refunded: App\Competitions\CancelCompetition).
      */
     public function status(): string
     {
         if (! $this->isPublished()) {
             return 'draft';
+        }
+        if ($this->cancelled_at !== null) {
+            return 'cancelled';
         }
         $v = $this->verity;
         if ($v === null) {

@@ -10,7 +10,7 @@
                 <div class="stack" style="--gap:6px">
                     <a href="{{ url('/competitions/'.$c->slug) }}" class="hf" style="font-size:17px">{{ $c->title }}</a>
                     <span class="mu" style="font-size:13px">
-                        @if ($c->status() === 'drawn') Drawn {{ \App\Support\LocalTime::human($c->verity?->drawn_at) }} @elseif ($c->status() === 'void') Closed with no entries @elseif ($c->status() === 'carried') Moved to the next round @else Closed, drawing now @endif
+                        @if ($c->status() === 'drawn') Drawn {{ \App\Support\LocalTime::human($c->verity?->drawn_at) }} @elseif ($c->status() === 'void') Closed with no entries @elseif ($c->status() === 'cancelled') Cancelled, everyone refunded @elseif ($c->status() === 'carried') Moved to the next round @else Closed, drawing now @endif
                         · <span class="mono">{{ $c->verity_ref }}</span>
                     </span>
                     <div class="tickets">

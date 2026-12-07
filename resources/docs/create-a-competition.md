@@ -1,7 +1,7 @@
 ---
 title: Create a competition
 description: Set up a competition step by step: the basics, prizes, how it's drawn, instant wins, tickets, and how it looks on your site.
-updated: 2026-12-02
+updated: 2026-12-07
 ---
 
 Go to **Competitions** and press **New competition**. The form is split into sections down the left. Your work is saved as a private draft until you publish.
@@ -43,7 +43,7 @@ Optional prizes hidden among the ticket numbers and revealed the moment a ticket
 
 - **Subtitle** and **description:** what's included, delivery details and anything entrants should know.
 - **Sale price** and **multi-buy bundles:** see [Sale prices and bundles](/docs/sale-prices-and-bundles/).
-- **Image and summary:** the picture and short text on cards and the competition page.
+- **Image and summary:** the picture and short text on cards and the competition page. Under the picture, add up to 8 more photos with **More photos**; they appear as a gallery on the competition page.
 
 The **Profit preview** shows your maximum revenue and margin at sell-out, before card fees and VAT.
 

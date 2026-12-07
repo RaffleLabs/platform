@@ -143,7 +143,7 @@ class PageController extends Controller
     public function results(): View
     {
         $drawn = Competition::with('verity', 'prizes')->listed()->get()
-            ->filter(fn (Competition $c) => in_array($c->status(), ['drawn', 'closed', 'void'], true))
+            ->filter(fn (Competition $c) => in_array($c->status(), ['drawn', 'closed', 'void', 'cancelled'], true))
             ->sortByDesc(fn (Competition $c) => $c->verity?->drawn_at ?? $c->closes_at)->values();
 
         return view('storefront.results', [

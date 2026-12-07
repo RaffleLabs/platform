@@ -36,7 +36,7 @@ class StartCheckout
         foreach ($lines as $line) {
             $c = $line['competition'];
             $v = $c->verity;
-            if ($v === null || ! $v->isOpenForEntries()) {
+            if ($v === null || $c->cancelled_at !== null || ! $v->isOpenForEntries()) {
                 $errors["line.{$c->id}"] = "{$c->title} has closed.";
 
                 continue;
@@ -101,6 +101,7 @@ class StartCheckout
                     'unit_price_pence' => $line['unit_price_pence'],
                     'total_pence' => $line['total_pence'],
                     'numbers' => $line['numbers'] ?: null,
+                    'via' => $line['via'] ?? null,
                 ]);
             }
             if ($credit > 0) {

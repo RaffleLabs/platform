@@ -1,10 +1,13 @@
 import { type SharedData, type Site } from '@/types';
 import {
     BadgePercent,
+    Banknote,
     BarChart3,
+    BellRing,
     Building2,
     CalendarDays,
     CreditCard,
+    Crown,
     FileText,
     Gauge,
     Gift,
@@ -13,6 +16,7 @@ import {
     Inbox,
     LayoutTemplate,
     ListChecks,
+    Megaphone,
     Receipt,
     Settings,
     ShieldCheck,
@@ -46,6 +50,9 @@ export function siteSections(site: Site): NavSection[] {
         { title: 'Orders', url: `${base}/orders`, icon: ShoppingCart },
         { title: 'Customers', url: `${base}/customers`, icon: Users },
         { title: 'Winners', url: `${base}/winners`, icon: Gift, badge: site.counts?.winners || null },
+        ...(site.canPublish && (site.cashWallet || site.counts?.withdrawals)
+            ? [{ title: 'Withdrawals', url: `${base}/withdrawals`, icon: Banknote, badge: site.counts?.withdrawals || null }]
+            : []),
     ];
     if (!site.canPublish) {
         return [{ label: null, links: run }];
@@ -53,7 +60,15 @@ export function siteSections(site: Site): NavSection[] {
 
     return [
         { label: null, links: run },
-        { label: 'Grow', links: [{ title: 'Promotions', url: `${base}/offers`, icon: BadgePercent }] },
+        {
+            label: 'Grow',
+            links: [
+                { title: 'Promotions', url: `${base}/offers`, icon: BadgePercent },
+                { title: 'Members’ club', url: `${base}/members`, icon: Crown },
+                { title: 'Influencers', url: `${base}/influencers`, icon: Megaphone },
+                { title: 'Notifications', url: `${base}/notifications`, icon: BellRing },
+            ],
+        },
         {
             label: 'Site',
             links: [

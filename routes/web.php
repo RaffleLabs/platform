@@ -10,18 +10,25 @@ use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\DemoBookingController;
 use App\Http\Controllers\DocsController;
 use App\Http\Controllers\MarketingController;
+use App\Http\Controllers\Operator\AffiliateController;
 use App\Http\Controllers\Operator\BillingController;
 use App\Http\Controllers\Operator\CategoryController;
 use App\Http\Controllers\Operator\CompetitionController;
 use App\Http\Controllers\Operator\CustomerController;
+use App\Http\Controllers\Operator\CustomerImportController;
 use App\Http\Controllers\Operator\DesignController;
 use App\Http\Controllers\Operator\DomainController;
+use App\Http\Controllers\Operator\EmailSettingsController;
+use App\Http\Controllers\Operator\IntegrationController;
+use App\Http\Controllers\Operator\LiveController;
 use App\Http\Controllers\Operator\LiveDrawStatusController;
+use App\Http\Controllers\Operator\MembershipController;
 use App\Http\Controllers\Operator\OfferController;
 use App\Http\Controllers\Operator\OrderController as OperatorOrderController;
 use App\Http\Controllers\Operator\PagesController;
 use App\Http\Controllers\Operator\PaymentSettingsController;
 use App\Http\Controllers\Operator\PostalEntryController;
+use App\Http\Controllers\Operator\PushController;
 use App\Http\Controllers\Operator\ReportController;
 use App\Http\Controllers\Operator\SetupController;
 use App\Http\Controllers\Operator\SiteController;
@@ -29,23 +36,30 @@ use App\Http\Controllers\Operator\SiteDetailsController;
 use App\Http\Controllers\Operator\TeamController;
 use App\Http\Controllers\Operator\TrackingSettingsController;
 use App\Http\Controllers\Operator\WinnerController;
+use App\Http\Controllers\Operator\WithdrawalController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\SignupController;
 use App\Http\Controllers\Storefront\AccountController;
+use App\Http\Controllers\Storefront\AppController;
 use App\Http\Controllers\Storefront\AuthController;
 use App\Http\Controllers\Storefront\BasketController;
 use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\DrawController;
 use App\Http\Controllers\Storefront\EngageController;
+use App\Http\Controllers\Storefront\MembersController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\PageController;
 use App\Http\Controllers\Storefront\SeoController;
+use App\Http\Controllers\Storefront\UnsubscribeController;
+use App\Http\Controllers\Storefront\WelcomeController;
 use App\Http\Controllers\TlsController;
 use App\Http\Middleware\CaptureReferral;
 use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\MarketingTrailingSlash;
+use App\Http\Middleware\RequireTwoFactor;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use App\Storefront\InfoPages;
+use App\Storefront\Presence;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -93,7 +107,7 @@ Route::domain(config('platform.app_host'))->group(function () {
             ]);
         })->name('dashboard');
 
-        Route::middleware(EnsurePlatformAdmin::class)->prefix('admin')->name('admin.')->group(function () {
+        Route::middleware([EnsurePlatformAdmin::class, RequireTwoFactor::class])->prefix('admin')->name('admin.')->group(function () {
             Route::get('/', OverviewController::class)->name('overview');
             Route::get('catalog', [CatalogController::class, 'index'])->name('catalog');
             Route::put('catalog/plans/{plan}', [CatalogController::class, 'updatePlan'])->name('catalog.plans.update');
@@ -117,7 +131,7 @@ Route::domain(config('platform.app_host'))->group(function () {
         });
 
         // An operator's own admin. EnterOperatorAdmin checks the team and switches to the operator's database.
-        Route::prefix('sites/{operator}')->middleware('operator.admin')->name('operator.')->group(function () {
+        Route::prefix('sites/{operator}')->middleware(['operator.admin', RequireTwoFactor::class])->name('operator.')->group(function () {
             Route::get('/', [SiteController::class, 'show'])->name('overview');
             Route::get('competitions', [CompetitionController::class, 'index'])->name('competitions.index');
             Route::get('competitions/create', [CompetitionController::class, 'create'])->name('competitions.create');
@@ -127,6 +141,8 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::post('competitions/{competition}', [CompetitionController::class, 'update'])->name('competitions.update'); // POST: the form can carry an image
             Route::delete('competitions/{competition}', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
             Route::post('competitions/{competition}/archive', [CompetitionController::class, 'archive'])->name('competitions.archive');
+            Route::post('competitions/{competition}/duplicate', [CompetitionController::class, 'duplicate'])->name('competitions.duplicate');
+            Route::get('competitions/{competition}/result.png', [CompetitionController::class, 'resultImage'])->name('competitions.result-image');
             Route::get('competitions/{competition}/live-status', LiveDrawStatusController::class)->name('competitions.live-status');
 
             Route::middleware('operator.admin:admin')->group(function () {
@@ -136,10 +152,11 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('competitions/{competition}/extend', [CompetitionController::class, 'extend'])->name('competitions.extend');
             });
 
+            Route::get('live.json', LiveController::class)->name('live');
             Route::get('orders', [OperatorOrderController::class, 'index'])->name('orders.index');
             Route::get('orders/{order}', [OperatorOrderController::class, 'show'])->name('orders.show');
             Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
-            Route::get('customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
+            Route::get('customers/{customer}', [CustomerController::class, 'show'])->whereNumber('customer')->name('customers.show');
 
             Route::get('setup', [SetupController::class, 'show'])->name('setup');
             Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
@@ -165,6 +182,16 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('offers/codes/{code}/toggle', [OfferController::class, 'toggle'])->name('offers.toggle');
                 Route::delete('offers/codes/{code}', [OfferController::class, 'destroy'])->name('offers.destroy');
                 Route::put('offers/referrals', [OfferController::class, 'referrals'])->name('offers.referrals');
+                Route::put('offers/upsells', [OfferController::class, 'upsells'])->name('offers.upsells');
+                Route::get('members', [MembershipController::class, 'index'])->name('members');
+                Route::post('members/plans', [MembershipController::class, 'store'])->name('members.plans.store');
+                Route::post('members/plans/{plan}/toggle', [MembershipController::class, 'toggle'])->name('members.plans.toggle');
+                Route::get('notifications', [PushController::class, 'index'])->name('notifications');
+                Route::post('notifications', [PushController::class, 'send'])->middleware('throttle:6,1')->name('notifications.send');
+                Route::get('influencers', [AffiliateController::class, 'index'])->name('affiliates');
+                Route::post('influencers', [AffiliateController::class, 'store'])->name('affiliates.store');
+                Route::post('influencers/{affiliate}/toggle', [AffiliateController::class, 'toggle'])->name('affiliates.toggle');
+                Route::post('influencers/{affiliate}/payouts', [AffiliateController::class, 'payout'])->name('affiliates.payout');
                 Route::get('reports', [ReportController::class, 'index'])->name('reports');
                 Route::get('pages', [PagesController::class, 'index'])->name('pages');
                 Route::post('pages/preview', [PagesController::class, 'preview'])->middleware('throttle:120,1')->name('pages.preview');
@@ -182,11 +209,29 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('settings/domains/{domain}/primary', [DomainController::class, 'primary'])->name('settings.domains.primary');
                 Route::delete('settings/domains/{domain}', [DomainController::class, 'destroy'])->name('settings.domains.destroy');
                 Route::post('competitions/{competition}/postal-entries', [PostalEntryController::class, 'store'])->name('competitions.postal');
+                Route::post('competitions/{competition}/cancel', [CompetitionController::class, 'cancel'])->name('competitions.cancel');
+                Route::get('competitions/{competition}/entries.csv', [CompetitionController::class, 'entries'])->name('competitions.entries');
+                Route::post('orders/{order}/refund', [OperatorOrderController::class, 'refund'])->middleware('throttle:30,1')->name('orders.refund');
                 Route::post('customers/{customer}/credit', [CustomerController::class, 'adjustCredit'])->name('customers.credit');
                 Route::post('customers/{customer}/restrict', [CustomerController::class, 'restrict'])->name('customers.restrict');
                 Route::post('customers/{customer}/lift', [CustomerController::class, 'lift'])->name('customers.lift');
                 Route::post('customers/{customer}/notes', [CustomerController::class, 'note'])->name('customers.note');
+                Route::get('withdrawals', [WithdrawalController::class, 'index'])->name('withdrawals');
+                Route::put('withdrawals/settings', [WithdrawalController::class, 'settings'])->name('withdrawals.settings');
+                Route::post('withdrawals/{withdrawal}/paid', [WithdrawalController::class, 'paid'])->name('withdrawals.paid');
+                Route::post('withdrawals/{withdrawal}/reject', [WithdrawalController::class, 'reject'])->name('withdrawals.reject');
+                Route::get('customers/import', [CustomerImportController::class, 'index'])->name('customers.import');
+                Route::post('customers/import', [CustomerImportController::class, 'store'])->middleware('throttle:20,1')->name('customers.import.store');
+                Route::get('customers/import/{import}', [CustomerImportController::class, 'show'])->name('customers.import.show');
+                Route::post('customers/import/{import}/run', [CustomerImportController::class, 'run'])->name('customers.import.run');
                 Route::get('customers-marketing.csv', [CustomerController::class, 'exportMarketing'])->name('customers.export');
+                Route::get('settings/integrations', [IntegrationController::class, 'edit'])->name('settings.integrations');
+                Route::post('settings/integrations', [IntegrationController::class, 'connect'])->middleware('throttle:10,1')->name('settings.integrations.connect');
+                Route::delete('settings/integrations', [IntegrationController::class, 'disconnect'])->name('settings.integrations.disconnect');
+                Route::post('settings/webhooks', [IntegrationController::class, 'storeWebhook'])->name('settings.webhooks.store');
+                Route::delete('settings/webhooks/{webhook}', [IntegrationController::class, 'destroyWebhook'])->name('settings.webhooks.destroy');
+                Route::get('settings/emails', [EmailSettingsController::class, 'edit'])->name('settings.emails');
+                Route::put('settings/emails', [EmailSettingsController::class, 'update']);
                 Route::get('settings/tracking', [TrackingSettingsController::class, 'edit'])->name('settings.tracking');
                 Route::put('settings/tracking', [TrackingSettingsController::class, 'update']);
                 Route::get('settings/payments', [PaymentSettingsController::class, 'edit'])->name('settings.payments');
@@ -255,6 +300,11 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
     Route::get('draws/{ref}/live', [DrawController::class, 'live'])->where('ref', '[A-Za-z0-9-]+')->name('draw.live');
     Route::get('draws/{ref}/status', [DrawController::class, 'status'])->where('ref', '[A-Za-z0-9-]+')->middleware('throttle:120,1')->name('draw.status');
     Route::get('activity', [EngageController::class, 'activity'])->middleware('throttle:120,1')->name('activity');
+    Route::get('presence', function (Request $request, Presence $presence) {
+        $presence->seen($request->session()->getId(), '/'.ltrim((string) $request->query('p', '/'), '/'));
+
+        return response()->noContent();
+    })->middleware('throttle:30,1')->name('presence');
     Route::get('spin', [EngageController::class, 'spinPage'])->name('spin');
     Route::get('{page}', [PageController::class, 'info'])->whereIn('page', array_keys(InfoPages::PAGES))->name('info');
 
@@ -269,6 +319,13 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
     Route::post('payments/cashflows', [CheckoutController::class, 'cashflowsWebhook'])->middleware('throttle:120,1')->name('payments.cashflows');
     Route::post('payments/dna', [CheckoutController::class, 'dnaCallback'])->middleware('throttle:120,1')->name('payments.dna');
 
+    Route::get('manifest.webmanifest', [AppController::class, 'manifest'])->name('app.manifest');
+    Route::get('app-icon.png', [AppController::class, 'icon'])->name('app.icon');
+    Route::get('sw.js', [AppController::class, 'worker'])->name('app.worker');
+    Route::post('push/subscribe', [AppController::class, 'subscribe'])->middleware('throttle:20,1')->name('push.subscribe');
+    Route::post('push/unsubscribe', [AppController::class, 'unsubscribe'])->middleware('throttle:20,1')->name('push.unsubscribe');
+    Route::get('unsubscribe/{customer}', UnsubscribeController::class)->whereNumber('customer')->middleware('throttle:30,1')->name('unsubscribe');
+
     Route::middleware('guest:customer')->group(function () {
         Route::get('login', [AuthController::class, 'showLogin'])->name('login');
         Route::post('login', [AuthController::class, 'login']);
@@ -278,9 +335,20 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::post('forgot-password', [AuthController::class, 'sendReset'])->middleware('throttle:5,1')->name('password.email');
         Route::get('reset-password/{token}', [AuthController::class, 'showReset'])->name('password.reset');
         Route::post('reset-password', [AuthController::class, 'reset'])->middleware('throttle:6,1')->name('password.store');
+        Route::get('welcome/{customer}', [WelcomeController::class, 'show'])->whereNumber('customer')->middleware('throttle:30,1')->name('welcome');
+        Route::post('welcome/{customer}', [WelcomeController::class, 'store'])->whereNumber('customer')->middleware('throttle:10,1');
     });
 
+    Route::get('members', [MembersController::class, 'index'])->name('members');
+
     Route::middleware('auth:customer')->group(function () {
+        Route::post('members/{plan}/join', [MembersController::class, 'join'])->whereNumber('plan')->middleware('throttle:10,1')->name('members.join');
+        Route::get('members/return', [MembersController::class, 'return'])->name('members.return');
+        Route::get('members/test-pay/{membership}', [MembersController::class, 'testPay'])->whereNumber('membership')->name('members.test');
+        Route::post('members/test-pay/{membership}', [MembersController::class, 'completeTestPay'])->whereNumber('membership');
+        Route::get('account/membership', [MembersController::class, 'account'])->name('account.membership');
+        Route::post('account/membership/cancel', [MembersController::class, 'cancel'])->name('account.membership.cancel');
+        Route::post('account/membership/resume', [MembersController::class, 'resume'])->name('account.membership.resume');
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('checkout', [CheckoutController::class, 'show'])->name('checkout');
         Route::post('checkout', [CheckoutController::class, 'start'])->middleware('throttle:20,1')->name('checkout.start');
@@ -298,6 +366,8 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::put('account/details', [AccountController::class, 'updateDetails'])->middleware('throttle:10,1');
         Route::get('account/limits', [AccountController::class, 'limits'])->name('account.limits');
         Route::put('account/limits', [AccountController::class, 'updateLimit']);
+        Route::post('account/cash/withdraw', [AccountController::class, 'withdraw'])->middleware('throttle:6,1')->name('account.withdraw');
+        Route::post('account/cash/to-credit', [AccountController::class, 'cashToCredit'])->middleware('throttle:10,1')->name('account.cash-to-credit');
         Route::post('account/break', [AccountController::class, 'takeABreak'])->name('account.break');
         Route::post('account/close', [AccountController::class, 'close'])->middleware('throttle:5,1')->name('account.close');
         Route::post('spin', [EngageController::class, 'spin'])->middleware('throttle:10,1')->name('spin.go');
