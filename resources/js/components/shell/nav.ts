@@ -1,6 +1,7 @@
 import { type SharedData, type Site } from '@/types';
 import {
     BadgePercent,
+    Banknote,
     BarChart3,
     Building2,
     CalendarDays,
@@ -46,6 +47,9 @@ export function siteSections(site: Site): NavSection[] {
         { title: 'Orders', url: `${base}/orders`, icon: ShoppingCart },
         { title: 'Customers', url: `${base}/customers`, icon: Users },
         { title: 'Winners', url: `${base}/winners`, icon: Gift, badge: site.counts?.winners || null },
+        ...(site.canPublish && (site.cashWallet || site.counts?.withdrawals)
+            ? [{ title: 'Withdrawals', url: `${base}/withdrawals`, icon: Banknote, badge: site.counts?.withdrawals || null }]
+            : []),
     ];
     if (!site.canPublish) {
         return [{ label: null, links: run }];

@@ -38,9 +38,12 @@ return [
         'customers' => 'Customers',
         'moving-from-another-platform' => 'Move from another platform',
         'site-credit' => 'Site credit',
+        'cash-wallet' => 'Cash wallet and withdrawals',
+        'customer-emails' => 'Customer emails',
         'responsible-play-tools' => 'Responsible play and wellbeing',
     ],
     'Growing your site' => [
+        'upsells' => 'Upsells',
         'discount-codes' => 'Discount codes',
         'refer-a-friend' => 'Refer a friend',
         'tracking-and-ads' => 'Tracking and ad pixels',

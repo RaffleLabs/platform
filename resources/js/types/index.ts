@@ -102,7 +102,8 @@ export interface Site {
     url: string;
     plan: string | null;
     colour: string;
-    counts: { winners: number };
+    counts: { winners: number; withdrawals: number };
+    cashWallet: boolean;
 }
 
 export type CompetitionStatus = 'draft' | 'scheduled' | 'live' | 'sold_out' | 'paused' | 'closed' | 'drawn' | 'carried' | 'void' | 'cancelled';

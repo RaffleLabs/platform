@@ -17,6 +17,8 @@ use App\Http\Controllers\Operator\CustomerController;
 use App\Http\Controllers\Operator\CustomerImportController;
 use App\Http\Controllers\Operator\DesignController;
 use App\Http\Controllers\Operator\DomainController;
+use App\Http\Controllers\Operator\EmailSettingsController;
+use App\Http\Controllers\Operator\LiveController;
 use App\Http\Controllers\Operator\LiveDrawStatusController;
 use App\Http\Controllers\Operator\OfferController;
 use App\Http\Controllers\Operator\OrderController as OperatorOrderController;
@@ -30,6 +32,7 @@ use App\Http\Controllers\Operator\SiteDetailsController;
 use App\Http\Controllers\Operator\TeamController;
 use App\Http\Controllers\Operator\TrackingSettingsController;
 use App\Http\Controllers\Operator\WinnerController;
+use App\Http\Controllers\Operator\WithdrawalController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\SignupController;
 use App\Http\Controllers\Storefront\AccountController;
@@ -41,6 +44,7 @@ use App\Http\Controllers\Storefront\EngageController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\PageController;
 use App\Http\Controllers\Storefront\SeoController;
+use App\Http\Controllers\Storefront\UnsubscribeController;
 use App\Http\Controllers\Storefront\WelcomeController;
 use App\Http\Controllers\TlsController;
 use App\Http\Middleware\CaptureReferral;
@@ -49,6 +53,7 @@ use App\Http\Middleware\MarketingTrailingSlash;
 use App\Http\Middleware\RequireTwoFactor;
 use App\Http\Middleware\ResolveOperatorFromHost;
 use App\Storefront\InfoPages;
+use App\Storefront\Presence;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -140,6 +145,7 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('competitions/{competition}/extend', [CompetitionController::class, 'extend'])->name('competitions.extend');
             });
 
+            Route::get('live.json', LiveController::class)->name('live');
             Route::get('orders', [OperatorOrderController::class, 'index'])->name('orders.index');
             Route::get('orders/{order}', [OperatorOrderController::class, 'show'])->name('orders.show');
             Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
@@ -169,6 +175,7 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('offers/codes/{code}/toggle', [OfferController::class, 'toggle'])->name('offers.toggle');
                 Route::delete('offers/codes/{code}', [OfferController::class, 'destroy'])->name('offers.destroy');
                 Route::put('offers/referrals', [OfferController::class, 'referrals'])->name('offers.referrals');
+                Route::put('offers/upsells', [OfferController::class, 'upsells'])->name('offers.upsells');
                 Route::get('reports', [ReportController::class, 'index'])->name('reports');
                 Route::get('pages', [PagesController::class, 'index'])->name('pages');
                 Route::post('pages/preview', [PagesController::class, 'preview'])->middleware('throttle:120,1')->name('pages.preview');
@@ -193,11 +200,17 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('customers/{customer}/restrict', [CustomerController::class, 'restrict'])->name('customers.restrict');
                 Route::post('customers/{customer}/lift', [CustomerController::class, 'lift'])->name('customers.lift');
                 Route::post('customers/{customer}/notes', [CustomerController::class, 'note'])->name('customers.note');
+                Route::get('withdrawals', [WithdrawalController::class, 'index'])->name('withdrawals');
+                Route::put('withdrawals/settings', [WithdrawalController::class, 'settings'])->name('withdrawals.settings');
+                Route::post('withdrawals/{withdrawal}/paid', [WithdrawalController::class, 'paid'])->name('withdrawals.paid');
+                Route::post('withdrawals/{withdrawal}/reject', [WithdrawalController::class, 'reject'])->name('withdrawals.reject');
                 Route::get('customers/import', [CustomerImportController::class, 'index'])->name('customers.import');
                 Route::post('customers/import', [CustomerImportController::class, 'store'])->middleware('throttle:20,1')->name('customers.import.store');
                 Route::get('customers/import/{import}', [CustomerImportController::class, 'show'])->name('customers.import.show');
                 Route::post('customers/import/{import}/run', [CustomerImportController::class, 'run'])->name('customers.import.run');
                 Route::get('customers-marketing.csv', [CustomerController::class, 'exportMarketing'])->name('customers.export');
+                Route::get('settings/emails', [EmailSettingsController::class, 'edit'])->name('settings.emails');
+                Route::put('settings/emails', [EmailSettingsController::class, 'update']);
                 Route::get('settings/tracking', [TrackingSettingsController::class, 'edit'])->name('settings.tracking');
                 Route::put('settings/tracking', [TrackingSettingsController::class, 'update']);
                 Route::get('settings/payments', [PaymentSettingsController::class, 'edit'])->name('settings.payments');
@@ -266,6 +279,11 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
     Route::get('draws/{ref}/live', [DrawController::class, 'live'])->where('ref', '[A-Za-z0-9-]+')->name('draw.live');
     Route::get('draws/{ref}/status', [DrawController::class, 'status'])->where('ref', '[A-Za-z0-9-]+')->middleware('throttle:120,1')->name('draw.status');
     Route::get('activity', [EngageController::class, 'activity'])->middleware('throttle:120,1')->name('activity');
+    Route::get('presence', function (Request $request, Presence $presence) {
+        $presence->seen($request->session()->getId(), '/'.ltrim((string) $request->query('p', '/'), '/'));
+
+        return response()->noContent();
+    })->middleware('throttle:30,1')->name('presence');
     Route::get('spin', [EngageController::class, 'spinPage'])->name('spin');
     Route::get('{page}', [PageController::class, 'info'])->whereIn('page', array_keys(InfoPages::PAGES))->name('info');
 
@@ -279,6 +297,8 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
     // Cashflows' status notifications (no CSRF: see bootstrap/app.php). Only a prompt to check the payment.
     Route::post('payments/cashflows', [CheckoutController::class, 'cashflowsWebhook'])->middleware('throttle:120,1')->name('payments.cashflows');
     Route::post('payments/dna', [CheckoutController::class, 'dnaCallback'])->middleware('throttle:120,1')->name('payments.dna');
+
+    Route::get('unsubscribe/{customer}', UnsubscribeController::class)->whereNumber('customer')->middleware('throttle:30,1')->name('unsubscribe');
 
     Route::middleware('guest:customer')->group(function () {
         Route::get('login', [AuthController::class, 'showLogin'])->name('login');
@@ -311,6 +331,8 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
         Route::put('account/details', [AccountController::class, 'updateDetails'])->middleware('throttle:10,1');
         Route::get('account/limits', [AccountController::class, 'limits'])->name('account.limits');
         Route::put('account/limits', [AccountController::class, 'updateLimit']);
+        Route::post('account/cash/withdraw', [AccountController::class, 'withdraw'])->middleware('throttle:6,1')->name('account.withdraw');
+        Route::post('account/cash/to-credit', [AccountController::class, 'cashToCredit'])->middleware('throttle:10,1')->name('account.cash-to-credit');
         Route::post('account/break', [AccountController::class, 'takeABreak'])->name('account.break');
         Route::post('account/close', [AccountController::class, 'close'])->middleware('throttle:5,1')->name('account.close');
         Route::post('spin', [EngageController::class, 'spin'])->middleware('throttle:10,1')->name('spin.go');

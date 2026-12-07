@@ -2,14 +2,17 @@
 
 namespace App\Listeners;
 
+use App\Customers\CashWallet;
 use App\Customers\Wallet;
 use App\Mail\PrizeWon;
+use App\Models\Tenant\CashTransaction;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\CompetitionPrize;
 use App\Models\Tenant\CreditTransaction;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\Winner;
 use App\Storefront\Mailer;
+use App\Tenancy\CurrentOperator;
 use RaffleLabs\Verity\Events\InstantWinRevealed;
 use RaffleLabs\Verity\Events\PrizeForfeited;
 use RaffleLabs\Verity\Events\WinnerDrawn;
@@ -62,6 +65,15 @@ class RecordVerityWinner
             $reference = 'win:'.$winner->id;
             if (! CreditTransaction::where('reference', $reference)->exists()) {
                 $this->wallet->credit($customer, $record->prize_value_pence, 'instant_win', $reference, $record->prize_name);
+            }
+            $record->update(['claim_status' => 'paid']);
+            $credited = true;
+        } elseif ($customer !== null && $this->prizeType($winner) === 'cash' && $record->kind === 'instant' && $record->prize_value_pence > 0
+            && app(CurrentOperator::class)->get()?->cash_wallet) {
+            // Cash wallet on: instant cash wins are paid into it, ready to withdraw.
+            $reference = 'win:'.$winner->id;
+            if (! CashTransaction::where('reference', $reference)->exists()) {
+                app(CashWallet::class)->credit($customer, $record->prize_value_pence, 'instant_win', $reference, $record->prize_name);
             }
             $record->update(['claim_status' => 'paid']);
             $credited = true;

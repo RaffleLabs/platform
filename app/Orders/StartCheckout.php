@@ -101,6 +101,7 @@ class StartCheckout
                     'unit_price_pence' => $line['unit_price_pence'],
                     'total_pence' => $line['total_pence'],
                     'numbers' => $line['numbers'] ?: null,
+                    'via' => $line['via'] ?? null,
                 ]);
             }
             if ($credit > 0) {

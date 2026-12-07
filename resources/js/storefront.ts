@@ -433,7 +433,22 @@ function previewLogo() {
     window.parent?.postMessage({ type: 'rl-preview-ready' }, '*');
 }
 
+/** "Who's on the site now" for the operator's live dashboard: a ping a minute while the page is visible. */
+function presence(): void {
+    if (document.documentElement.dataset.preview !== undefined || window.self !== window.top) {
+        return;
+    }
+    const ping = () => {
+        if (document.visibilityState === 'visible') {
+            fetch(`/presence?p=${encodeURIComponent(location.pathname)}`, { credentials: 'same-origin', keepalive: true }).catch(() => undefined);
+        }
+    };
+    ping();
+    window.setInterval(ping, 60_000);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    presence();
     previewLogo();
     entrances();
     filters();

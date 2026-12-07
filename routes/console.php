@@ -17,3 +17,6 @@ Scheduler::command('billing:charge')->hourly()->withoutOverlapping();
 
 // Encrypted off-server backups of every database (BACKUP_KEY, config/backups.php).
 Scheduler::command('backups:run')->dailyAt('02:40')->timezone('Europe/London')->withoutOverlapping()->when(fn () => filled(config('backups.key')));
+
+// Draw results, closing-soon and basket reminder emails to customers (App\Storefront\Emails).
+Scheduler::command('emails:customers')->everyTenMinutes()->withoutOverlapping(30);

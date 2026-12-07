@@ -9,9 +9,12 @@ use App\Models\Tenant\DiscountCode;
 use App\Orders\DiscountCalculator;
 use App\Storefront\Basket;
 use App\Storefront\Listing;
+use App\Storefront\Upsells;
+use App\Tenancy\CurrentOperator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -24,6 +27,7 @@ class BasketController extends Controller
 
         return view('storefront.basket', [
             'lines' => $lines,
+            'upsells' => app(Upsells::class)->offer(app(CurrentOperator::class)->get(), 'basket', $lines->pluck('competition.id')->all()),
             'subtotal' => (int) $lines->sum('total_pence'),
             'saving' => (int) $lines->sum('full_price_pence') - (int) $lines->sum('total_pence'),
             'code' => $code,
@@ -78,6 +82,7 @@ class BasketController extends Controller
             'numbers' => ['array', 'max:5000'],
             'numbers.*' => ['integer', 'min:1'],
             'skill_answer' => ['nullable', 'string'],
+            'via' => ['nullable', Rule::in(array_keys(Upsells::PLACES))],
         ]);
         $competition = Competition::with('verity')->listed()->findOrFail($data['competition']);
         $listing = new Listing($competition);
@@ -91,9 +96,12 @@ class BasketController extends Controller
         } elseif ($numbers !== [] && count($numbers) !== $quantity) {
             throw ValidationException::withMessages(['numbers' => "Pick {$quantity} numbers, or clear them for a lucky dip."]);
         }
-        $basket->put($competition->id, $quantity, $numbers);
+        $basket->put($competition->id, $quantity, $numbers, $data['via'] ?? null);
+        if (! empty($data['via'])) {
+            app(Upsells::class)->clicked($data['via'], $competition->id);
+        }
 
-        return $request->boolean('buy_now')
+        return $request->boolean('buy_now') || ($data['via'] ?? null) === 'checkout'
             ? to_route('store.checkout')
             : to_route('store.basket')->with('status', "{$quantity} ".($quantity === 1 ? 'ticket' : 'tickets')." for {$competition->title} added to your basket.");
     }

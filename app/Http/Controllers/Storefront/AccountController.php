@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Storefront;
 
+use App\Customers\CashWallet;
 use App\Http\Controllers\Controller;
+use App\Models\Tenant\CashTransaction;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\OrderLine;
 use App\Models\Tenant\Winner;
+use App\Models\Tenant\Withdrawal;
 use App\Pricing\Money;
 use App\Rules\Pounds;
 use App\Support\LocalTime;
@@ -54,7 +57,37 @@ class AccountController extends Controller
         return view('storefront.account.wallet', [
             'customer' => $customer,
             'transactions' => $customer->creditTransactions()->paginate(30),
+            'cashOn' => (bool) app(CurrentOperator::class)->get()?->cash_wallet || $customer->cash_pence > 0,
+            'cashTransactions' => CashTransaction::where('customer_id', $customer->id)->latest('id')->take(20)->get(),
+            'withdrawals' => Withdrawal::where('customer_id', $customer->id)->where('status', 'requested')->get(),
         ]);
+    }
+
+    public function withdraw(Request $request, CashWallet $cash): RedirectResponse
+    {
+        $customer = $this->customer($request);
+        $data = $request->validate([
+            'amount' => ['required', new Pounds(10_000_000)],
+            'account_name' => ['required', 'string', 'max:60'],
+            'sort_code' => ['required', 'regex:/^\d{2}-?\d{2}-?\d{2}$/'],
+            'account_number' => ['required', 'regex:/^\d{8}$/'],
+        ], ['sort_code.regex' => 'Enter a 6-digit sort code, like 12-34-56.', 'account_number.regex' => 'Enter your 8-digit account number.']);
+        if ($block = $customer->entryBlock()) {
+            throw ValidationException::withMessages(['amount' => $block]);
+        }
+        $cash->requestWithdrawal($customer, (int) Money::parse($data['amount']), [
+            'name' => $data['account_name'], 'sort_code' => preg_replace('/\D/', '', $data['sort_code']), 'account_number' => $data['account_number'],
+        ]);
+
+        return back()->with('status', 'Withdrawal requested. We’ll pay it to your bank and email you when it’s on its way.');
+    }
+
+    public function cashToCredit(Request $request, CashWallet $cash): RedirectResponse
+    {
+        $data = $request->validate(['amount' => ['required', new Pounds(10_000_000)]]);
+        $cash->toSiteCredit($this->customer($request), (int) Money::parse($data['amount']));
+
+        return back()->with('status', 'Moved to your site credit.');
     }
 
     public function details(Request $request): View

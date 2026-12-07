@@ -16,6 +16,7 @@ use App\Payments\Gateways;
 use App\Payments\PaymentFailed;
 use App\Payments\TestGateway;
 use App\Storefront\Basket;
+use App\Storefront\Upsells;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\JsonResponse;
@@ -45,6 +46,7 @@ class CheckoutController extends Controller
 
         return view('storefront.checkout', [
             'lines' => $lines,
+            'upsells' => app(Upsells::class)->offer($this->current->get(), 'checkout', $lines->pluck('competition.id')->all()),
             'code' => $code,
             'discount' => $discount,
             'subtotal' => (int) $lines->sum('total_pence'),

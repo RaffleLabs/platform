@@ -9,6 +9,7 @@ use App\Models\Tenant\OrderLine;
 use App\Pricing\Money;
 use App\Storefront\Games;
 use App\Storefront\Theme;
+use App\Storefront\Upsells;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -40,7 +41,11 @@ class OrderController extends Controller
             ];
         });
 
-        return view('storefront.order', ['order' => $order, 'lines' => $lines]);
+        $upsells = $order->isComplete()
+            ? app(Upsells::class)->offer(app(CurrentOperator::class)->get(), 'order', $order->lines->pluck('competition_id')->all())
+            : collect();
+
+        return view('storefront.order', ['order' => $order, 'lines' => $lines, 'upsells' => $upsells]);
     }
 
     /**

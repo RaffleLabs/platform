@@ -11,6 +11,7 @@ use App\Models\Tenant\DiscountCode;
 use App\Models\Tenant\DiscountRedemption;
 use App\Models\Tenant\Order;
 use App\Storefront\Mailer;
+use App\Storefront\Upsells;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Support\Facades\DB;
 use RaffleLabs\Verity\Engine\VerityException;
@@ -84,6 +85,7 @@ class FulfilOrder
 
         if ($fulfilled !== null) {
             $this->recordPlatformFee($fulfilled);
+            app(Upsells::class)->purchased($fulfilled);
             $this->rewardReferrer($fulfilled);
             $this->mailer->send($fulfilled->customer->email, new OrderConfirmed($fulfilled->load('lines.competition')));
 

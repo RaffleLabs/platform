@@ -82,6 +82,7 @@
                     @if ($order->credit_applied_pence)<div><span class="mu">Site credit</span><span>−{{ $M::format($order->credit_applied_pence) }}</span></div>@endif
                     <div class="grand"><span>{{ $order->isPending() ? 'Total' : 'Paid' }}</span><span>{{ $M::format($order->total_pence) }}</span></div>
                 </div>
+                <x-sf.upsells :listings="$upsells" place="order" :headline="\App\Storefront\Upsells::settings(app(\App\Tenancy\CurrentOperator::class)->get())['headline']" />
                 <a href="{{ url('/account') }}" class="ghost btn-block">My tickets</a>
                 <a href="{{ url('/competitions') }}" class="btn btn-block">More competitions</a>
             </aside>

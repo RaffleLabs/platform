@@ -8,6 +8,7 @@ use App\Models\Tenant\Competition;
 use App\Models\Tenant\DiscountCode;
 use App\Pricing\Money;
 use App\Rules\Pounds;
+use App\Storefront\Upsells;
 use App\Support\LocalTime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -32,7 +33,28 @@ class OfferController extends Controller
             ]),
             'competitions' => Competition::whereNotNull('verity_ref')->whereNull('archived_at')->orderByDesc('closes_at')->get(['id', 'title']),
             'referralReward' => $operator->referral_reward_pence ? Money::format($operator->referral_reward_pence) : '',
+            'upsell' => Upsells::settings($operator),
+            'upsellReport' => app(Upsells::class)->report(30),
         ]);
+    }
+
+    public function upsells(Request $request, Operator $operator): RedirectResponse
+    {
+        $data = $request->validate([
+            'enabled' => ['boolean'],
+            'headline' => ['nullable', 'string', 'max:60'],
+            'mode' => ['required', Rule::in(['auto', 'picked'])],
+            'competitions' => ['array', 'max:12'],
+            'competitions.*' => ['integer', Rule::exists('competitions', 'id')],
+        ]);
+        $operator->forceFill(['upsell' => [
+            'enabled' => (bool) ($data['enabled'] ?? false),
+            'headline' => trim((string) ($data['headline'] ?? '')),
+            'mode' => $data['mode'],
+            'competitions' => array_values(array_unique(array_map('intval', $data['competitions'] ?? []))),
+        ]])->save();
+
+        return back()->with('success', $data['enabled'] ?? false ? 'Upsells are on.' : 'Upsells are off.');
     }
 
     public function store(Request $request, Operator $operator): RedirectResponse

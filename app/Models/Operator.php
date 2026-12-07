@@ -23,7 +23,7 @@ class Operator extends Model
 
     protected function casts(): array
     {
-        return ['theme' => 'array', 'payment_settings' => 'encrypted:array', 'went_live_at' => 'datetime', 'billing_card_added_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
+        return ['theme' => 'array', 'upsell' => 'array', 'emails' => 'array', 'cash_wallet' => 'boolean', 'payment_settings' => 'encrypted:array', 'went_live_at' => 'datetime', 'billing_card_added_at' => 'datetime', 'database_provisioned_at' => 'datetime'];
     }
 
     /** URLs use the slug: /sites/northstar, /admin/operators/northstar. */

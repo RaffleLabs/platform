@@ -3,9 +3,13 @@
 namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
+use App\Mail\CustomerNotice;
 use App\Models\Tenant\Customer;
 use App\Pricing\Money;
 use App\Rules\Pounds;
+use App\Storefront\Emails;
+use App\Storefront\Mailer;
+use App\Tenancy\CurrentOperator;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -80,6 +84,10 @@ class AuthController extends Controller
             'referred_by_id' => $referrer?->id,
         ]);
         $request->session()->forget('referral');
+        $operator = app(CurrentOperator::class)->get();
+        if ($operator && Emails::on($operator, 'welcome') && Emails::claim($customer, 'welcome')) {
+            app(Mailer::class)->send($customer->email, new CustomerNotice('welcome', 'Welcome to '.$operator->name, ['customer' => $customer]));
+        }
         Auth::guard('customer')->login($customer, true);
         $request->session()->regenerate();
 

@@ -34,6 +34,7 @@
                             <b class="hf">{{ $M::format($line['total_pence']) }}</b>
                         </div>
                     @endforeach
+                    <x-sf.upsells :listings="$upsells" place="basket" :headline="\App\Storefront\Upsells::settings(app(\App\Tenancy\CurrentOperator::class)->get())['headline']" />
                 </div>
                 <div class="card panel stack" style="--gap:14px">
                     <div class="totals">

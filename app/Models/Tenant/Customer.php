@@ -15,7 +15,7 @@ class Customer extends Authenticatable
 {
     use Notifiable;
 
-    protected $guarded = ['id', 'credit_pence', 'referral_code'];
+    protected $guarded = ['id', 'credit_pence', 'cash_pence', 'referral_code'];
 
     protected static function booted(): void
     {
@@ -38,6 +38,7 @@ class Customer extends Authenticatable
             'date_of_birth' => 'date',
             'marketing_opt_in' => 'boolean',
             'credit_pence' => 'integer',
+            'cash_pence' => 'integer',
             'imported_at' => 'datetime',
             'last_login_at' => 'datetime',
             'monthly_limit_pence' => 'integer',

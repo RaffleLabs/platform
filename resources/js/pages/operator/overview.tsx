@@ -3,6 +3,7 @@ import { EmptyState, Page, PageHeader, Panel } from '@/components/dash/page';
 import { hash, Thumb } from '@/components/dash/thumb';
 import { Flash } from '@/components/flash';
 import AppLayout from '@/layouts/app-layout';
+import { formatDateTime } from '@/lib/format';
 import { formatPence } from '@/lib/money';
 import { cn } from '@/lib/utils';
 import { type CompetitionRow, type SharedData } from '@/types';
@@ -106,6 +107,8 @@ export default function Overview({ dashboard, firstName, siteUrl, testMode, isLi
                         </Link>
                     </div>
                 )}
+
+                {isLive && <LivePanel url={`${base}/live.json`} base={base} />}
 
                 <div className="stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     {dashboard.kpis.map((k) => (
@@ -320,5 +323,102 @@ export default function Overview({ dashboard, firstName, siteUrl, testMode, isLi
                 </div>
             </Page>
         </AppLayout>
+    );
+}
+
+interface Live {
+    presence: { online: number; pages: { path: string; count: number }[] };
+    today: { takings_pence: number; orders: number; last_hour_pence: number };
+    selling: { title: string; tickets: number; pence: number }[];
+    latest: { reference: string; name: string; pence: number; at: string }[];
+    test: boolean;
+}
+
+/** Right now: visitors on the site, today's sales and what's selling in the last hour, every 15 seconds. */
+function LivePanel({ url, base }: { url: string; base: string }) {
+    const [live, setLive] = useState<Live | null>(null);
+    useEffect(() => {
+        let stop = false;
+        const load = async () => {
+            if (document.visibilityState !== 'visible') {
+                return;
+            }
+            try {
+                const res = await fetch(url, { headers: { Accept: 'application/json' } });
+                if (res.ok && !stop) {
+                    setLive(await res.json());
+                }
+            } catch {
+                // try again on the next tick
+            }
+        };
+        load();
+        const t = window.setInterval(load, 15_000);
+
+        return () => {
+            stop = true;
+            window.clearInterval(t);
+        };
+    }, [url]);
+
+    if (!live) {
+        return null;
+    }
+
+    return (
+        <section className="panel grid gap-4 p-[18px] md:grid-cols-[auto_1fr_1fr]" aria-live="polite">
+            <div className="flex items-center gap-4 md:border-r md:pr-6">
+                <span className="relative flex size-3">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#4ade80] opacity-60" />
+                    <span className="relative inline-flex size-3 rounded-full bg-[#4ade80]" />
+                </span>
+                <div>
+                    <div className="font-display text-[34px] leading-9 font-bold tabular-nums">{live.presence.online.toLocaleString('en-GB')}</div>
+                    <div className="text-muted-foreground text-[13px]">on your site now</div>
+                </div>
+            </div>
+            <div className="grid content-start gap-1.5 text-[13px]">
+                <div className="text-muted-foreground">
+                    Last hour <b className="text-foreground tabular-nums">{formatPence(live.today.last_hour_pence, '£0')}</b> · today{' '}
+                    <b className="text-foreground tabular-nums">{formatPence(live.today.takings_pence, '£0')}</b> from{' '}
+                    {live.today.orders.toLocaleString('en-GB')} {live.today.orders === 1 ? 'order' : 'orders'}
+                    {live.test ? ' (test orders)' : ''}
+                </div>
+                {live.selling.length > 0 ? (
+                    <ul className="grid gap-1">
+                        {live.selling.map((s) => (
+                            <li key={s.title} className="flex justify-between gap-3">
+                                <span className="truncate">{s.title}</span>
+                                <span className="text-muted-foreground tabular-nums">
+                                    {s.tickets.toLocaleString('en-GB')} tickets · {formatPence(s.pence)}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="text-subtle">No sales in the last hour.</p>
+                )}
+            </div>
+            <div className="grid content-start gap-1.5 text-[13px]">
+                <div className="text-muted-foreground">Where they are</div>
+                {live.presence.pages.length > 0 ? (
+                    <ul className="grid gap-1">
+                        {live.presence.pages.map((p) => (
+                            <li key={p.path} className="flex justify-between gap-3">
+                                <span className="truncate font-mono text-xs">{p.path}</span>
+                                <span className="text-muted-foreground tabular-nums">{p.count}</span>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="text-subtle">Nobody browsing right now.</p>
+                )}
+                {live.latest[0] && (
+                    <Link href={`${base}/orders/${live.latest[0].reference}`} className="text-subtle mt-1 text-xs hover:underline">
+                        Latest order: {live.latest[0].name} · {formatPence(live.latest[0].pence)} · {formatDateTime(live.latest[0].at)}
+                    </Link>
+                )}
+            </div>
+        </section>
     );
 }
