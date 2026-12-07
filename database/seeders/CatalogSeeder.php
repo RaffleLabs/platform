@@ -18,12 +18,12 @@ class CatalogSeeder extends Seeder
     public function run(): void
     {
         Plan::firstOrCreate(['key' => DefaultCatalog::PLAN['key']], DefaultCatalog::PLAN);
-        foreach (DefaultCatalog::PACKAGES as $row) {
+        foreach ([...DefaultCatalog::BUILD_PACKAGES, ...DefaultCatalog::PACKAGES] as $row) {
             Package::firstOrCreate(['key' => $row['key']], $row + ['is_active' => true, 'hosting_monthly_pence' => null, 'per_order_fee_pence' => 0, 'was_price_pence' => null]);
         }
 
         foreach ([
-            ['key' => 'rmg_licensing', 'name' => 'META RMG licensing', 'price_pence' => 50000, 'billing' => 'one_off'],
+            ['key' => 'rmg_licensing', 'name' => 'META RMG licensing', 'price_pence' => DefaultCatalog::RMG_LICENSING_PENCE, 'billing' => 'one_off'],
             ['key' => 'priority_build', 'name' => 'Priority build', 'price_pence' => null, 'billing' => 'one_off'],
             ['key' => 'chargeback_tool', 'name' => 'Chargeback assistance tool', 'price_pence' => 20000, 'billing' => 'one_off'],
             ['key' => 'extra_game', 'name' => 'Extra instant-win game', 'price_pence' => 35000, 'billing' => 'one_off'],
