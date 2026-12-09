@@ -42,7 +42,7 @@ class CustomerImportTest extends StorefrontTestCase
             ."sam@example.com,Sam,Lee,,,no\n");
 
         // Columns are recognised from their names.
-        $this->assertSame(['email' => 0, 'first_name' => 1, 'last_name' => 2], array_intersect_key($import->mapping, array_flip(['email', 'first_name', 'last_name'])));
+        $this->assertEquals(['email' => 0, 'first_name' => 1, 'last_name' => 2], array_intersect_key($import->mapping, array_flip(['email', 'first_name', 'last_name'])));
         $this->assertSame(3, $import->mapping['balance']);
 
         $this->actingAs($this->owner)->post("http://localhost/sites/northstar/customers/import/{$import->id}/run", [

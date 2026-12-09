@@ -20,6 +20,9 @@ class OperatorDatabaseTest extends TestCase
 
     public function test_provisioning_creates_a_database_with_the_competition_and_verity_tables(): void
     {
+        if (config('platform.operator_database.driver') !== 'sqlite') {
+            $this->markTestSkipped('Checks the SQLite files; MySQL databases are covered by the rest of the suite.');
+        }
         $operator = Operator::create(['name' => 'Northstar', 'slug' => 'northstar']);
         app(OperatorDatabase::class)->provision($operator);
 

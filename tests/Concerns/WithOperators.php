@@ -16,11 +16,25 @@ trait WithOperators
 {
     private static ?string $operatorTemplate = null;
 
+    /** @var list<string> MySQL operator databases made by this test, dropped when it ends */
+    public static array $mysqlOperatorDatabases = [];
+
     /** @param array<string, mixed> $attributes */
     protected function makeOperator(array $attributes = []): Operator
     {
         $operator = Operator::create($attributes + ['name' => 'Northstar Prizes', 'slug' => 'northstar', 'status' => 'live']);
-        File::copy($this->operatorTemplate(), app(OperatorDatabase::class)->sqlitePath($operator));
+        if (config('platform.operator_database.driver') === 'sqlite') {
+            File::copy($this->operatorTemplate(), app(OperatorDatabase::class)->sqlitePath($operator));
+        } else {
+            // MySQL/MariaDB (OPERATOR_DB_DRIVER=mysql, to run the suite against production's database engine): a fresh
+            // database per operator. Created on its own connection, as CREATE DATABASE would commit the test's transaction.
+            $name = app(OperatorDatabase::class)->databaseName($operator);
+            config(['database.connections.operator_provisioner' => config('database.connections.'.config('platform.central_connection'))]);
+            DB::connection('operator_provisioner')->statement("DROP DATABASE IF EXISTS `{$name}`");
+            DB::connection('operator_provisioner')->statement("CREATE DATABASE `{$name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            app(OperatorDatabase::class)->migrate($operator);
+            self::$mysqlOperatorDatabases[] = $name;
+        }
         $operator->forceFill(['database_provisioned_at' => now()])->save();
 
         return $operator;

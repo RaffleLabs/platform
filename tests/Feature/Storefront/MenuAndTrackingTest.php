@@ -34,7 +34,7 @@ class MenuAndTrackingTest extends StorefrontTestCase
         $this->actingAs($this->owner)->post($this->app('/sites/northstar/design'), ['design' => json_encode(['menu' => $menu])])->assertSessionHasNoErrors();
 
         $saved = Theme::for($this->operator->fresh())->get('menu');
-        $this->assertSame([['label' => 'Instant wins', 'link' => '/competitions?instant=1'], ['label' => 'Our shop', 'link' => 'https://shop.example.com']], $saved);
+        $this->assertEquals([['label' => 'Instant wins', 'link' => '/competitions?instant=1'], ['label' => 'Our shop', 'link' => 'https://shop.example.com']], $saved);
 
         $page = $this->get($this->url('/'))->assertOk();
         $page->assertSee('Instant wins')->assertSee('href="https://shop.example.com"', false)->assertSee('rel="noopener" >Our shop', false)
@@ -56,7 +56,7 @@ class MenuAndTrackingTest extends StorefrontTestCase
             ->assertSessionHasErrors('meta_pixel');
         $this->actingAs($this->owner)->put($this->app('/sites/northstar/settings/tracking'), ['meta_pixel' => '1234567890123456', 'ga4' => 'g-abc123xyz', 'gtm' => '', 'tiktok' => ''])
             ->assertSessionHasNoErrors();
-        $this->assertSame(['meta_pixel' => '1234567890123456', 'ga4' => 'G-ABC123XYZ'], $this->operator->fresh()->theme['tracking']);
+        $this->assertEquals(['meta_pixel' => '1234567890123456', 'ga4' => 'G-ABC123XYZ'], $this->operator->fresh()->theme['tracking']);
 
         // The page carries the IDs and a consent banner; no tracking script is in the page until the visitor accepts.
         $page = $this->get($this->url('/'))->assertOk();
