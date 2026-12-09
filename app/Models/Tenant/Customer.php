@@ -107,8 +107,13 @@ class Customer extends Authenticatable
     {
         $start = now()->setTimezone(config('platform.timezone'))->startOfMonth()->utc();
 
-        return (int) $this->orders()->getQuery()->reorder()->where('status', 'fulfilled')->where('created_at', '>=', $start)
+        $orders = (int) $this->orders()->getQuery()->reorder()->where('status', 'fulfilled')->where('created_at', '>=', $start)
             ->selectRaw('coalesce(sum(subtotal_pence - discount_pence), 0) as spent')->value('spent');
+        // Members' club payments are money spent too (prize draw code 1.4).
+        $memberships = (int) MembershipPayment::whereIn('membership_id', Membership::where('customer_id', $this->id)->select('id'))
+            ->where('status', 'paid')->where('created_at', '>=', $start)->sum('amount_pence');
+
+        return $orders + $memberships;
     }
 
     public function referredBy(): BelongsTo

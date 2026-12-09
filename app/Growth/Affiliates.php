@@ -71,7 +71,7 @@ class Affiliates
     {
         $orders = Order::whereNotNull('affiliate_id')->whereIn('status', ['paid', 'fulfilled'])
             ->groupBy('affiliate_id')
-            ->selectRaw('affiliate_id, COUNT(*) n, SUM(subtotal_pence - discount_pence) sales, SUM(affiliate_commission_pence) earned')
+            ->selectRaw('affiliate_id, COUNT(*) n, SUM(subtotal_pence - discount_pence - refunded_pence) sales, SUM(affiliate_commission_pence) earned')
             ->get()->keyBy('affiliate_id');
         $signups = Customer::whereNotNull('affiliate_id')->groupBy('affiliate_id')->selectRaw('affiliate_id, COUNT(*) n')->pluck('n', 'affiliate_id');
         $paid = DB::table('affiliate_payouts')->groupBy('affiliate_id')->selectRaw('affiliate_id, SUM(amount_pence) p')->pluck('p', 'affiliate_id');

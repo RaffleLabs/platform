@@ -110,10 +110,21 @@ class Membership
             [, $last4] = CardDetails::fromMasked((string) CashflowsClient::find($response->json(), ['TruncatedCardNumber', 'truncatedCardNumber', 'maskedCardNumber']));
         }
 
-        DB::transaction(function () use ($membership, $last4) {
-            $membership->forceFill(['status' => 'active', 'card_last4' => $last4, 'current_period_ends_at' => now()->addMonthNoOverflow()])->save();
+        $activated = DB::transaction(function () use ($membership, $last4) {
+            // The return page and a refresh can both get here: only the first activates it (and adds the credit).
+            $locked = MembershipModel::whereKey($membership->id)->lockForUpdate()->firstOrFail();
+            if ($locked->status !== 'pending') {
+                return false;
+            }
+            $locked->forceFill(['status' => 'active', 'card_last4' => $last4, 'current_period_ends_at' => now()->addMonthNoOverflow()])->save();
+            $membership->setRawAttributes($locked->getAttributes(), true);
             $this->paid($membership, 'first');
+
+            return true;
         });
+        if (! $activated) {
+            return $membership->refresh()->isCurrent();
+        }
         $this->mailer->send($membership->customer->email, new CustomerNotice('membership', 'Welcome to the '.$membership->plan->name, [
             'membership' => $membership->fresh('plan'), 'event' => 'joined',
         ]));
@@ -124,6 +135,17 @@ class Membership
     /** Monthly: take the next payment for memberships whose month has ended (safe to run every hour). */
     public function renew(Operator $operator): int
     {
+        // Joins whose first payment hadn't settled when the customer came back: finish them now, or give up after two days.
+        MembershipModel::where('status', 'pending')->where('gateway', '!=', 'test')->each(function (MembershipModel $m) use ($operator) {
+            try {
+                if (! $this->complete($operator, $m) && $m->refresh()->status === 'pending' && $m->created_at->lt(now()->subDays(2))) {
+                    $m->forceFill(['status' => 'cancelled'])->save();
+                }
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        });
+
         $done = 0;
         MembershipModel::with('plan', 'customer')->whereIn('status', ['active', 'past_due'])->where('current_period_ends_at', '<=', now())
             ->each(function (MembershipModel $m) use ($operator, &$done) {

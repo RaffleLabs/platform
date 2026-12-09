@@ -168,4 +168,17 @@ class BugSweepTest extends StorefrontTestCase
             $this->assertTrue(collect(Verity::entriesFor($c->verity_ref, $customer->ownerRef()))->every(fn ($e) => ! $e['revealed']));
         });
     }
+
+    public function test_a_session_from_one_site_never_signs_anyone_in_on_another(): void
+    {
+        $other = $this->makeOperator(['name' => 'Other Prizes', 'slug' => 'otherprizes']);
+        $this->inOperator($other, fn () => Customer::create(['first_name' => 'Victim', 'last_name' => 'Other', 'email' => 'victim@example.com', 'password' => 'password123', 'date_of_birth' => '1990-01-01']));
+        $this->customer(); // customer 1 on Northstar too
+
+        $this->post($this->url('/login'), ['email' => 'alex@example.com', 'password' => 'password123'])->assertRedirect();
+        $this->get($this->url('/account/details'))->assertOk()->assertSee('alex@example.com');
+
+        // The same session presented to another site: not signed in there as its customer 1.
+        $this->get('http://otherprizes.rafflelabs.test/account/details')->assertRedirect('http://otherprizes.rafflelabs.test/login');
+    }
 }

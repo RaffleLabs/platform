@@ -325,6 +325,7 @@ Route::middleware([ResolveOperatorFromHost::class, CaptureReferral::class])->nam
     Route::post('push/subscribe', [AppController::class, 'subscribe'])->middleware('throttle:20,1')->name('push.subscribe');
     Route::post('push/unsubscribe', [AppController::class, 'unsubscribe'])->middleware('throttle:20,1')->name('push.unsubscribe');
     Route::get('unsubscribe/{customer}', UnsubscribeController::class)->whereNumber('customer')->middleware('throttle:30,1')->name('unsubscribe');
+    Route::post('unsubscribe/{customer}', UnsubscribeController::class)->whereNumber('customer')->middleware('throttle:30,1')->name('unsubscribe.one-click');
 
     Route::middleware('guest:customer')->group(function () {
         Route::get('login', [AuthController::class, 'showLogin'])->name('login');

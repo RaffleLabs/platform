@@ -45,6 +45,10 @@ class MembersController extends Controller
     {
         $m = MembershipModel::where('customer_id', $request->user('customer')->id)->latest('id')->firstOrFail();
         $ok = $this->membership->complete($this->current->get(), $m);
+        if (! $ok && $m->refresh()->status === 'pending') {
+            // Not settled yet: memberships:renew finishes it within the hour, and the welcome email says so.
+            return redirect('/account/membership')->with('status', 'We’re just confirming your payment. You’ll get an email as soon as you’re in.');
+        }
 
         return $ok
             ? redirect('/account/membership')->with('status', 'Welcome to the club! Your first credit is in your account.')

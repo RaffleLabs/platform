@@ -224,7 +224,7 @@ class ImportCustomers
         if ($value === '') {
             return null;
         }
-        foreach (['Y-m-d', 'Y-m-d H:i:s', 'd/m/Y', 'd/m/Y H:i', 'd-m-Y', 'd.m.Y', 'Y/m/d', 'd/m/y'] as $format) {
+        foreach (['Y-m-d', 'Y-m-d H:i:s', 'd/m/Y', 'd/m/Y H:i', 'd/m/Y H:i:s', 'j/n/Y', 'd-m-Y', 'j-n-Y', 'd.m.Y', 'j.n.Y', 'Y/m/d', 'd/m/y', 'j/n/y'] as $format) {
             try {
                 $date = CarbonImmutable::createFromFormat('!'.$format, $value, 'Europe/London');
             } catch (Throwable) {
@@ -233,6 +233,9 @@ class ImportCustomers
             if ($date !== false && $date !== null && $date->format($format) === $value) {
                 return $date->year > 1900 && $date->isPast() ? $date : null;
             }
+        }
+        if (preg_match('#^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}#', $value)) {
+            return null; // day-first UK dates only: never guess "1/2/1990" the American way
         }
         try {
             $date = CarbonImmutable::parse($value, 'Europe/London');

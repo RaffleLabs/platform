@@ -43,16 +43,21 @@ class TwoFactorChallengeController extends Controller
         $request->validate(['code' => ['nullable', 'string', 'max:12'], 'recovery_code' => ['nullable', 'string', 'max:40']]);
 
         $key = 'two-factor:'.$user->id.'|'.$request->ip();
-        if (RateLimiter::tooManyAttempts($key, 5)) {
-            throw ValidationException::withMessages(['code' => 'Too many attempts. Try again in '.RateLimiter::availableIn($key).' seconds.']);
+        $userKey = 'two-factor:'.$user->id; // across every address, so spreading guesses over many IPs doesn't help
+        foreach ([[$key, 5], [$userKey, 20]] as [$k, $max]) {
+            if (RateLimiter::tooManyAttempts($k, $max)) {
+                throw ValidationException::withMessages(['code' => 'Too many attempts. Try again in '.RateLimiter::availableIn($k).' seconds.']);
+            }
         }
 
         if (! $this->passes($request, $user)) {
             RateLimiter::hit($key, 120);
+            RateLimiter::hit($userKey, 3600);
             $field = $request->filled('recovery_code') ? 'recovery_code' : 'code';
             throw ValidationException::withMessages([$field => $field === 'code' ? 'That code didn’t match. Try the newest code in your app.' : 'That recovery code isn’t right, or has been used.']);
         }
         RateLimiter::clear($key);
+        RateLimiter::clear($userKey);
 
         $remember = (bool) $request->session()->pull(self::SESSION_REMEMBER, false);
         $request->session()->forget(self::SESSION_USER);

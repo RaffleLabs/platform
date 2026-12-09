@@ -48,7 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Both the dashboard and every storefront sign people in at /login on their own host.
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo(fn (Request $request) => $request->getHost() === config('platform.app_host') ? '/dashboard' : '/account');
-        $middleware->validateCsrfTokens(except: ['payments/cashflows', 'payments/dna']);
+        $middleware->validateCsrfTokens(except: ['payments/cashflows', 'payments/dna', 'unsubscribe/*']); // unsubscribe: mail apps' one-click POST (RFC 8058)
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // Email RaffleLabs about errors (PLATFORM_ERROR_ALERT_EMAILS); logging carries on as normal.
