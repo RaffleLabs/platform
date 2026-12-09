@@ -27,12 +27,15 @@ class ExpireOrders extends Command
                 Order::where('status', 'pending')->where('created_at', '<', $cutoff)->orderBy('id')
                     ->each(function (Order $order) use ($operator, $confirm, $release) {
                         try {
-                            $order = $confirm($order, $operator);
+                            $order = $confirm->expire($order, $operator, 'The payment wasn’t completed in time.');
                         } catch (\Throwable $e) {
+                            // The provider couldn't be asked (or another check holds the order): never cancel an
+                            // order we couldn't check, as it may have been paid. Try again next run, for a day.
                             report($e);
-                        }
-                        if ($order->isPending()) {
-                            $release($order, 'cancelled', 'The payment wasn’t completed in time.');
+                            if ($order->created_at->gt(now()->subDay())) {
+                                return;
+                            }
+                            $order = $release($order, 'cancelled', 'The payment wasn’t completed in time.');
                         }
                         $this->line("{$operator->slug} {$order->reference}: {$order->status}");
                     });

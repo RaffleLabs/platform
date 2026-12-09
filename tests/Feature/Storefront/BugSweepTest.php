@@ -3,12 +3,19 @@
 namespace Tests\Feature\Storefront;
 
 use App\Customers\CashWallet;
+use App\Growth\Membership as MembershipActions;
+use App\Models\Operator;
 use App\Models\Tenant\Competition;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\DiscountCode;
+use App\Models\Tenant\Membership;
+use App\Models\Tenant\MembershipPlan;
 use App\Models\Tenant\Order;
 use App\Models\Tenant\Withdrawal;
 use App\Models\User;
+use App\Payments\PaymentFailed;
+use App\Payments\PaymentStatus;
+use App\Payments\TestGateway;
 use App\Support\OutboundUrl;
 use Illuminate\Support\Facades\Mail;
 use RaffleLabs\Verity\Facades\Verity;
@@ -180,5 +187,49 @@ class BugSweepTest extends StorefrontTestCase
 
         // The same session presented to another site: not signed in there as its customer 1.
         $this->get('http://otherprizes.rafflelabs.test/account/details')->assertRedirect('http://otherprizes.rafflelabs.test/login');
+    }
+
+    public function test_an_unpaid_order_isnt_cancelled_while_its_payment_cant_be_checked(): void
+    {
+        $c = $this->competition();
+        $customer = $this->customer();
+        $this->signIn($customer)->post($this->url('/basket'), ['competition' => $c->id, 'quantity' => 1]);
+        $this->post($this->url('/checkout'), ['terms' => '1']);
+        $order = $this->inOperator($this->operator, fn () => Order::latest('id')->firstOrFail());
+        $this->travel(61)->minutes();
+
+        // The provider can't be reached: the order may have been paid, so it stays open to be checked again.
+        $this->app->bind(TestGateway::class, fn () => new class extends TestGateway
+        {
+            public function check(Order $order, Operator $operator): PaymentStatus
+            {
+                throw new PaymentFailed('Provider unavailable');
+            }
+        });
+        $this->artisan('orders:expire')->assertSuccessful();
+        $this->assertSame('pending', $this->inOperator($this->operator, fn () => $order->refresh()->status));
+
+        // A day on and still unreachable: closed.
+        $this->travel(1)->days();
+        $this->artisan('orders:expire')->assertSuccessful();
+        $this->assertSame('cancelled', $this->inOperator($this->operator, fn () => $order->refresh()->status));
+    }
+
+    public function test_a_membership_is_credited_once_and_counts_toward_the_spending_limit(): void
+    {
+        $plan = $this->inOperator($this->operator, fn () => MembershipPlan::create(['name' => 'Club', 'price_pence' => 1000, 'credit_pence' => 1200]));
+        $customer = $this->customer(['monthly_limit_pence' => 1500]);
+        $this->signIn($customer)->post($this->url("/members/{$plan->id}/join"));
+        $m = $this->inOperator($this->operator, fn () => Membership::sole());
+
+        $this->inOperator($this->operator, function () use ($m) {
+            $stale = Membership::find($m->id); // the return page and a refresh, both holding the pending membership
+            $this->assertTrue(app(MembershipActions::class)->complete($this->operator, $m, 'pay'));
+            $this->assertTrue(app(MembershipActions::class)->complete($this->operator, $stale->forceFill(['status' => 'pending']), 'pay'));
+        });
+        $this->inOperator($this->operator, function () use ($customer) {
+            $this->assertSame(1200, $customer->refresh()->credit_pence); // credited once
+            $this->assertSame(1000, $customer->spentThisMonth()); // the membership payment counts
+        });
     }
 }
