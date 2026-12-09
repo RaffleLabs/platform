@@ -55,7 +55,7 @@ export function siteSections(site: Site): NavSection[] {
             : []),
     ];
     if (!site.canPublish) {
-        return [{ label: null, links: run }];
+        return [{ label: null, links: [...run, { title: 'Reports', url: `${base}/reports`, icon: BarChart3 }] }];
     }
 
     return [

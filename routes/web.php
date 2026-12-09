@@ -140,7 +140,6 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::get('competitions/{competition}/edit', [CompetitionController::class, 'edit'])->name('competitions.edit');
             Route::post('competitions/{competition}', [CompetitionController::class, 'update'])->name('competitions.update'); // POST: the form can carry an image
             Route::delete('competitions/{competition}', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
-            Route::post('competitions/{competition}/archive', [CompetitionController::class, 'archive'])->name('competitions.archive');
             Route::post('competitions/{competition}/duplicate', [CompetitionController::class, 'duplicate'])->name('competitions.duplicate');
             Route::get('competitions/{competition}/result.png', [CompetitionController::class, 'resultImage'])->name('competitions.result-image');
             Route::get('competitions/{competition}/live-status', LiveDrawStatusController::class)->name('competitions.live-status');
@@ -158,11 +157,9 @@ Route::domain(config('platform.app_host'))->group(function () {
             Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
             Route::get('customers/{customer}', [CustomerController::class, 'show'])->whereNumber('customer')->name('customers.show');
 
+            Route::get('reports', [ReportController::class, 'index'])->name('reports');
             Route::get('setup', [SetupController::class, 'show'])->name('setup');
             Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
-            Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
-            Route::put('categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
-            Route::delete('categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
             Route::get('settings/team', [TeamController::class, 'index'])->name('settings.team');
 
             Route::middleware('operator.admin:owner')->group(function () {
@@ -177,6 +174,11 @@ Route::domain(config('platform.app_host'))->group(function () {
 
             Route::middleware('operator.admin:admin')->group(function () {
                 Route::post('setup/go-live', [SetupController::class, 'goLive'])->name('setup.go-live');
+                Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
+                Route::put('categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+                Route::delete('categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+                Route::post('competitions/{competition}/archive', [CompetitionController::class, 'archive'])->name('competitions.archive');
+                Route::put('winners/{winner}', [WinnerController::class, 'update'])->name('winners.update');
                 Route::get('offers', [OfferController::class, 'index'])->name('offers');
                 Route::post('offers/codes', [OfferController::class, 'store'])->name('offers.store');
                 Route::post('offers/codes/{code}/toggle', [OfferController::class, 'toggle'])->name('offers.toggle');
@@ -192,7 +194,6 @@ Route::domain(config('platform.app_host'))->group(function () {
                 Route::post('influencers', [AffiliateController::class, 'store'])->name('affiliates.store');
                 Route::post('influencers/{affiliate}/toggle', [AffiliateController::class, 'toggle'])->name('affiliates.toggle');
                 Route::post('influencers/{affiliate}/payouts', [AffiliateController::class, 'payout'])->name('affiliates.payout');
-                Route::get('reports', [ReportController::class, 'index'])->name('reports');
                 Route::get('pages', [PagesController::class, 'index'])->name('pages');
                 Route::post('pages/preview', [PagesController::class, 'preview'])->middleware('throttle:120,1')->name('pages.preview');
                 Route::get('pages/{page}', [PagesController::class, 'edit'])->name('pages.edit');
@@ -239,7 +240,6 @@ Route::domain(config('platform.app_host'))->group(function () {
             });
 
             Route::get('winners', [WinnerController::class, 'index'])->name('winners.index');
-            Route::put('winners/{winner}', [WinnerController::class, 'update'])->name('winners.update');
         });
     });
 

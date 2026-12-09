@@ -23,7 +23,7 @@ const statuses = [
     ['forfeited', 'Forfeited'],
 ] as const;
 
-function WinnerRowForm({ w, base }: { w: WinnerRow; base: string }) {
+function WinnerRowForm({ w, base, canEdit }: { w: WinnerRow; base: string; canEdit: boolean }) {
     const form = useForm({
         claim_status: w.claim_status === 'forfeited' ? 'unclaimed' : w.claim_status,
         display_name: w.display_name ?? '',
@@ -75,6 +75,8 @@ function WinnerRowForm({ w, base }: { w: WinnerRow; base: string }) {
             <td className="" colSpan={forfeited ? 2 : 1}>
                 {forfeited ? (
                     <span className="text-muted-foreground">Forfeited</span>
+                ) : !canEdit ? (
+                    <span className="text-muted-foreground">{statuses.find(([k]) => k === w.claim_status)?.[1] ?? w.claim_status}</span>
                 ) : (
                     <form onSubmit={submit} className="flex flex-wrap items-center gap-2">
                         <select
@@ -148,7 +150,7 @@ export default function Winners({ winners, filters }: { winners: Paginated<Winne
                                 </tr>
                             )}
                             {winners.data.map((w) => (
-                                <WinnerRowForm key={w.id} w={w} base={base} />
+                                <WinnerRowForm key={w.id} w={w} base={base} canEdit={site.canPublish} />
                             ))}
                         </tbody>
                     </table>

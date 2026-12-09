@@ -5,6 +5,7 @@ namespace App\Storefront;
 use App\Models\Operator;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\PushSubscription;
+use App\Support\OutboundUrl;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Support\Facades\Log;
 use Minishlink\WebPush\Subscription;
@@ -56,6 +57,9 @@ class Push
             $push = $this->client();
             $byEndpoint = [];
             foreach ($subscriptions as $s) {
+                if (! OutboundUrl::isPushEndpoint($s->endpoint)) {
+                    continue; // only ever the browsers' push services
+                }
                 $byEndpoint[$s->endpoint] = $s;
                 $push->queueNotification(Subscription::create(['endpoint' => $s->endpoint, 'publicKey' => $s->p256dh, 'authToken' => $s->auth]), $payload, ['TTL' => 3600]);
             }

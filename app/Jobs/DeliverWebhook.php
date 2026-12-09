@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\Operator;
 use App\Models\Tenant\Webhook;
+use App\Support\OutboundUrl;
 use App\Tenancy\OperatorDatabase;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -35,7 +36,16 @@ class DeliverWebhook implements ShouldQueue
             }
             $body = (string) json_encode($this->payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
             try {
-                $response = Http::timeout(10)->withBody($body, 'application/json')->withHeaders([
+                if (! OutboundUrl::isPublic($hook->url)) {
+                    throw new RuntimeException('Not sent: the address points at a private network.');
+                }
+                $request = Http::timeout(10)->withoutRedirecting();
+                if (($ip = OutboundUrl::pinnedIp($hook->url)) !== null) {
+                    // Connect to the address we just checked, not whatever a second DNS lookup says.
+                    $parts = parse_url($hook->url);
+                    $request = $request->withOptions(['curl' => [CURLOPT_RESOLVE => [$parts['host'].':'.($parts['port'] ?? 443).':'.(str_contains($ip, ':') ? '['.$ip.']' : $ip)]]]);
+                }
+                $response = $request->withBody($body, 'application/json')->withHeaders([
                     'User-Agent' => 'RaffleLabs-Webhooks/1',
                     'X-RaffleLabs-Event' => (string) $this->payload['event'],
                     'X-RaffleLabs-Signature' => 'sha256='.hash_hmac('sha256', $body, $hook->secret),

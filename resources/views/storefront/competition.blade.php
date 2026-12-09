@@ -225,7 +225,7 @@
                 <h2 class="hf cp-h2">How this competition works</h2>
                 <ul class="prose cp-rules">
                     <li>Prizes are awarded by chance, in line with the laws of chance. Every entry, paid or free by post, has the same chance of winning.</li>
-                    <li>No more than {{ number_format($c->max_tickets) }} tickets are available@if ($c->max_per_person), with a limit of {{ number_format($c->max_per_person) }} per person@endif. If every ticket sells, each ticket has a 1 in {{ number_format($c->max_tickets) }} chance{{ $endPrizes->sum('quantity') > 1 ? ' of each prize in the draw' : ' of winning the draw' }}; if fewer sell, your chance is better.</li>
+                    <li>No more than {{ number_format($c->max_tickets) }} tickets are available{{ $c->max_per_person ? ', with a limit of '.number_format($c->max_per_person).' per person' : '' }}. If every ticket sells, each ticket has a 1 in {{ number_format($c->max_tickets) }} chance{{ $endPrizes->sum('quantity') > 1 ? ' of each prize in the draw' : ' of winning the draw' }}; if fewer sell, your chance is better.</li>
                     @if ($c->is_mystery_box)
                         <li>This is a mystery box: every ticket wins one of the prizes listed, matched to ticket numbers before any ticket was sold.</li>
                     @endif

@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Operator;
 use App\Models\Tenant\Webhook;
 use App\Support\LocalTime;
+use App\Support\OutboundUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -68,7 +69,11 @@ class IntegrationController extends Controller
     public function storeWebhook(Request $request, Operator $operator): RedirectResponse
     {
         $data = $request->validate([
-            'url' => ['required', 'url', 'max:500', 'starts_with:https://'],
+            'url' => ['required', 'url', 'max:500', 'starts_with:https://', function (string $attribute, mixed $value, \Closure $fail) {
+                if (! OutboundUrl::isPublic((string) $value)) {
+                    $fail('Use a public internet address. Webhooks can’t be sent to private or local networks.');
+                }
+            }],
             'events' => ['required', 'array', 'min:1'],
             'events.*' => [Rule::in(array_keys(Webhooks::EVENTS))],
         ], ['url.starts_with' => 'Use an https:// address.']);

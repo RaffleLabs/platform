@@ -730,9 +730,11 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl, 
                                     <ExternalLink className="size-[15px]" /> View on site
                                 </a>
                             )}
-                            <Link href={`${url}/edit`} className={cn('btn', published && 'btn')}>
-                                <Pencil className="size-[15px]" /> Edit
-                            </Link>
+                            {(!published || site.canPublish) && (
+                                <Link href={`${url}/edit`} className="btn">
+                                    <Pencil className="size-[15px]" /> Edit
+                                </Link>
+                            )}
                             <button
                                 type="button"
                                 className="btn"
@@ -1014,14 +1016,16 @@ export default function CompetitionShow({ competition: c, stats, liveScreenUrl, 
                                 </>
                             )}
                             {c.cancellable && site.canPublish && <CancelDialog action={`${url}/cancel`} />}
-                            <button
-                                type="button"
-                                className="btn btn-ghost"
-                                onClick={() => router.post(`${url}/archive`, {}, { preserveScroll: true })}
-                            >
-                                {c.archived ? <Eye className="size-[15px]" /> : <EyeOff className="size-[15px]" />}{' '}
-                                {c.archived ? 'Show on site' : 'Hide from site'}
-                            </button>
+                            {site.canPublish && (
+                                <button
+                                    type="button"
+                                    className="btn btn-ghost"
+                                    onClick={() => router.post(`${url}/archive`, {}, { preserveScroll: true })}
+                                >
+                                    {c.archived ? <Eye className="size-[15px]" /> : <EyeOff className="size-[15px]" />}{' '}
+                                    {c.archived ? 'Show on site' : 'Hide from site'}
+                                </button>
+                            )}
                             {!published && (
                                 <button
                                     type="button"

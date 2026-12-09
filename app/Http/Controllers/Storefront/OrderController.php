@@ -29,7 +29,8 @@ class OrderController extends Controller
             $entries = $line->status === 'entered'
                 ? collect(Verity::entriesFor($line->competition->verity_ref, $owner))->where('group', $line->entry_reference)->values()
                 : collect();
-            $hasInstant = $line->competition->prizes->contains('kind', 'instant');
+            // A cancelled competition's tickets are being refunded: nothing left to play.
+            $hasInstant = $line->competition->prizes->contains('kind', 'instant') && $line->competition->cancelled_at === null;
             $unrevealed = $entries->where('revealed', false);
 
             return [
@@ -97,6 +98,8 @@ class OrderController extends Controller
         abort_unless($order->customer_id === $request->user('customer')->id, 404);
         $orderLine = $order->lines()->with('competition.prizes')->where('status', 'entered')->findOrFail($line);
         abort_unless($orderLine->competition->prizes->contains('kind', 'instant'), 404);
+        // Being cancelled and refunded: a played entry could no longer be withdrawn.
+        abort_if($orderLine->competition->cancelled_at !== null, 409, 'This competition has been cancelled and refunded.');
         $wanted = collect((array) $request->input('ticketIds', []))->filter(fn ($id) => is_string($id) && preg_match('/^e\d+$/', $id))->flip();
 
         do {
@@ -118,7 +121,7 @@ class OrderController extends Controller
         abort_unless($order->customer_id === $request->user('customer')->id, 404);
         $results = [];
         foreach ($order->lines()->with('competition.prizes')->where('status', 'entered')->get() as $line) {
-            if (! $line->competition->prizes->contains('kind', 'instant')) {
+            if (! $line->competition->prizes->contains('kind', 'instant') || $line->competition->cancelled_at !== null) {
                 continue;
             }
             // Verity plays a batch at a time; keep going until the order's tickets are all revealed.
