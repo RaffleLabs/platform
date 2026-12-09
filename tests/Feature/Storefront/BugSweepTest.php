@@ -232,4 +232,12 @@ class BugSweepTest extends StorefrontTestCase
             $this->assertSame(1000, $customer->spentThisMonth()); // the membership payment counts
         });
     }
+
+    public function test_exports_dont_let_a_customer_name_run_as_a_spreadsheet_formula(): void
+    {
+        $this->customer(['first_name' => '=HYPERLINK("https://evil.example","Click")', 'marketing_opt_in' => true]);
+        $csv = $this->actingAs($this->owner)->get($this->admin('/customers-marketing.csv'))->assertOk()->streamedContent();
+        $this->assertStringContainsString("'=HYPERLINK", $csv);
+        $this->assertStringNotContainsString(',=HYPERLINK', "\n".$csv);
+    }
 }

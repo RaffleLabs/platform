@@ -14,6 +14,7 @@ use App\Models\Tenant\Order;
 use App\Models\User;
 use App\Pricing\Money;
 use App\Rules\Pounds;
+use App\Support\Csv;
 use App\Support\LocalTime;
 use App\Tenancy\OperatorDatabase;
 use Illuminate\Http\RedirectResponse;
@@ -139,13 +140,13 @@ class CustomerController extends Controller
         // The body is streamed after the request has finished, so switch back into the operator's database.
         return response()->streamDownload(fn () => app(OperatorDatabase::class)->run($operator, function () {
             $out = fopen('php://output', 'w');
-            fputcsv($out, ['first_name', 'last_name', 'email', 'joined']);
+            Csv::put($out, ['first_name', 'last_name', 'email', 'joined']);
             // Nobody on a break, with a closed account or with entries restricted (Voluntary Code 1.5).
             Customer::where('marketing_opt_in', true)->orderBy('id')->each(function (Customer $c) use ($out) {
                 if (! $c->canBeMarketedTo()) {
                     return;
                 }
-                fputcsv($out, [$c->first_name, $c->last_name, $c->email, $c->created_at?->toDateString()]);
+                Csv::put($out, [$c->first_name, $c->last_name, $c->email, $c->created_at?->toDateString()]);
             });
             fclose($out);
         }), $operator->slug.'-marketing-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv']);

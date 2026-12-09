@@ -15,6 +15,9 @@ return [
 
     'default' => env('QUEUE_CONNECTION', 'database'),
 
+    // Where long jobs go (see 'database-long' below). Runs them straight away when the default does (tests, sync).
+    'long_connection' => env('QUEUE_LONG_CONNECTION', env('QUEUE_CONNECTION', 'database') === 'sync' ? 'sync' : 'database-long'),
+
     /*
     |--------------------------------------------------------------------------
     | Queue Connections
@@ -40,6 +43,18 @@ return [
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
             'queue' => env('DB_QUEUE', 'default'),
             'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 90),
+            'after_commit' => false,
+        ],
+
+        // Long jobs (a cancelled competition's refunds, customer imports) on their own queue and worker, so a job
+        // that runs for many minutes isn't handed to a second worker half way through (retry_after must be
+        // longer than the job may run). Worker: queue:work database-long --queue=long --timeout=3600.
+        'database-long' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION', env('DB_CONNECTION', 'sqlite')),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'long',
+            'retry_after' => (int) env('DB_LONG_QUEUE_RETRY_AFTER', 3900),
             'after_commit' => false,
         ],
 

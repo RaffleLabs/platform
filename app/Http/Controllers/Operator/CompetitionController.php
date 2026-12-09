@@ -21,6 +21,7 @@ use App\Pricing\Money;
 use App\Rules\Pounds;
 use App\Storefront\Games;
 use App\Storefront\Theme;
+use App\Support\Csv;
 use App\Support\LocalTime;
 use App\Tenancy\OperatorDatabase;
 use Illuminate\Http\RedirectResponse;
@@ -314,7 +315,7 @@ class CompetitionController extends Controller
 
         return response()->streamDownload(fn () => app(OperatorDatabase::class)->run($operator, function () use ($competition) {
             $out = fopen('php://output', 'w');
-            fputcsv($out, ['ticket', 'name', 'email', 'source', 'order', 'entry_code', 'entered_at']);
+            Csv::put($out, ['ticket', 'name', 'email', 'source', 'order', 'entry_code', 'entered_at']);
             $verityId = Verity::competition($competition->verity_ref)->id;
             // Reading Verity's tables is allowed; writing to them never is (INTEGRATION.md §16).
             $rows = DB::table('verity_entries as e')->join('verity_entry_groups as g', 'g.id', '=', 'e.entry_group_id')
@@ -334,7 +335,7 @@ class CompetitionController extends Controller
                 foreach ($chunk as $r) {
                     $c = str_starts_with($r->owner_ref, 'customer:') ? ($customers[(int) substr($r->owner_ref, 9)] ?? null) : null;
                     $orderId = preg_match('/^order:(\d+):/', (string) $r->host_ref, $m) ? (int) $m[1] : null;
-                    fputcsv($out, [
+                    Csv::put($out, [
                         $r->number,
                         $c ? $c->name() : ($r->source === 'postal' ? 'Postal entry' : ''),
                         $c?->email ?? '',

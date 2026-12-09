@@ -17,7 +17,10 @@ class RunCustomerImport implements ShouldQueue
 
     public int $timeout = 3600;
 
-    public function __construct(public int $operatorId, public int $importId) {}
+    public function __construct(public int $operatorId, public int $importId)
+    {
+        $this->onConnection(config('queue.long_connection'))->onQueue('long');
+    }
 
     public function handle(OperatorDatabase $databases, ImportCustomers $importer): void
     {

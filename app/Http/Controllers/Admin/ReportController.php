@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Operator;
 use App\Models\PlatformFee;
+use App\Support\Csv;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Inertia\Inertia;
@@ -40,9 +41,9 @@ class ReportController extends Controller
 
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
-            fputcsv($out, ['operator', 'slug', 'billing', 'plan_or_package', 'orders', 'sales_gbp', 'fees_gbp']);
+            Csv::put($out, ['operator', 'slug', 'billing', 'plan_or_package', 'orders', 'sales_gbp', 'fees_gbp']);
             foreach ($rows as $r) {
-                fputcsv($out, [$r['name'], $r['slug'], $r['billing_model'], $r['plan'], $r['orders'], number_format($r['sales_pence'] / 100, 2, '.', ''), number_format($r['fees_pence'] / 100, 2, '.', '')]);
+                Csv::put($out, [$r['name'], $r['slug'], $r['billing_model'], $r['plan'], $r['orders'], number_format($r['sales_pence'] / 100, 2, '.', ''), number_format($r['fees_pence'] / 100, 2, '.', '')]);
             }
             fclose($out);
         }, "rafflelabs-fees-{$month}.csv", ['Content-Type' => 'text/csv']);

@@ -25,8 +25,11 @@ deploy script does).
    $FORGE_PHP artisan queue:restart
    ```
 
-5. Queue worker (Forge → Queue): connection `database`, queue `default`, 3 processes. Live draws, cancellation refunds, customer
-   imports, webhooks and Klaviyo/Mailchimp syncing all run on it.
+5. Queue workers (Forge → Queue), two of them:
+   - connection `database`, queue `default`, 3 processes, timeout 60. Live draws, webhooks, emails and Klaviyo/Mailchimp
+     syncing run on it.
+   - connection `database-long`, queue `long`, 1 process, timeout 3600. Cancelled-competition refunds and customer imports
+     run on it: they can take many minutes, and this connection waits long enough before handing a job to another worker.
 6. Scheduler (Forge → Scheduler): `php artisan schedule:run` every minute. It closes and draws competitions, expires
    unpaid orders, bills operators, runs the backups, sends customer emails, renews members' club memberships and
    re-syncs marketing lists.
