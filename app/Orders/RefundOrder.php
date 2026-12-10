@@ -4,6 +4,7 @@ namespace App\Orders;
 
 use App\Customers\Wallet;
 use App\Mail\OrderRefunded;
+use App\Models\Tenant\Affiliate;
 use App\Models\Tenant\Order;
 use App\Models\Tenant\OrderLine;
 use App\Payments\Gateways;
@@ -85,6 +86,11 @@ class RefundOrder
                 }
                 if ($credit > 0) {
                     $this->wallet->credit($order->customer, $credit, 'refund', $order->reference, mb_substr('Refund: '.$reason, 0, 190));
+                }
+                // An influencer's commission follows what the customer kept: none once it's all refunded.
+                if ($order->affiliate_commission_pence > 0 && ($affiliate = Affiliate::find($order->affiliate_id))) {
+                    $kept = max(0, $order->subtotal_pence - $order->discount_pence - ($order->refunded_pence + $card + $credit));
+                    $order->affiliate_commission_pence = $kept > 0 ? min($order->affiliate_commission_pence, $affiliate->commissionFor($kept)) : 0;
                 }
                 $order->forceFill([
                     'refunded_pence' => $order->refunded_pence + $card + $credit,

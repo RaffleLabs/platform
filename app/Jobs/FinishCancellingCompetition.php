@@ -18,7 +18,10 @@ class FinishCancellingCompetition implements ShouldQueue
 
     public int $timeout = 1800;
 
-    public function __construct(public int $operatorId, public int $competitionId) {}
+    public function __construct(public int $operatorId, public int $competitionId)
+    {
+        $this->onConnection(config('queue.long_connection'))->onQueue('long');
+    }
 
     public function handle(OperatorDatabase $databases, CancelCompetition $cancel): void
     {

@@ -3,6 +3,8 @@
 namespace App\Storefront;
 
 use App\Models\Tenant\Competition;
+use App\Models\Tenant\DiscountCode;
+use App\Models\Tenant\Order;
 use App\Models\Tenant\SavedBasket;
 use App\Orders\TicketPricing;
 use Illuminate\Contracts\Session\Session;
@@ -66,6 +68,19 @@ class Basket
         $this->session->forget([self::KEY, 'basket_discount']);
         if ($customer = auth('customer')->user()) {
             SavedBasket::where('customer_id', $customer->id)->delete();
+        }
+    }
+
+    /** Puts a failed or abandoned order's tickets (and its discount code) back, so the customer can try again. */
+    public function restoreFrom(Order $order): void
+    {
+        foreach ($order->lines()->get() as $line) {
+            if (! isset($this->raw()[$line->competition_id])) {
+                $this->put((int) $line->competition_id, (int) $line->quantity, (array) ($line->numbers ?? []), $line->via);
+            }
+        }
+        if ($order->discount_code_id && $this->discountCode() === null) {
+            $this->setDiscountCode(DiscountCode::whereKey($order->discount_code_id)->value('code'));
         }
     }
 

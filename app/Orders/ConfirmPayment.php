@@ -38,20 +38,46 @@ class ConfirmPayment
     public function __invoke(Order $order, Operator $operator): Order
     {
         // The customer's return and the provider's notification can arrive together: only one may act.
-        return Cache::lock("confirm-payment:{$operator->id}:{$order->id}", 60)->block(15, function () use ($order, $operator) {
-            $order = $order->fresh() ?? $order;
-            $gateway = $this->gateways->forOrder($operator, (string) $order->gateway);
-            if (! $order->isPending()) {
-                return $this->isClosedUnpaid($order) ? $this->settleLatePayment($order, $operator, $gateway) : $order;
-            }
+        return $this->locked($order, $operator, fn () => $this->check($order->fresh() ?? $order, $operator));
+    }
 
-            return match ($gateway->check($order, $operator)) {
-                PaymentStatus::Authorised => $this->decide($order, $operator, $gateway, authorised: true),
-                PaymentStatus::Paid => $this->decide($order, $operator, $gateway, authorised: false),
-                PaymentStatus::Failed => ($this->release)($order, 'failed', 'The payment was declined or cancelled.'),
-                PaymentStatus::Pending => $order,
-            };
+    /**
+     * An order left unpaid too long: a last check with the provider, then (still unpaid) it is closed and any
+     * reserved credit returned, all under the same lock, so a payment confirmed at that moment can't be lost.
+     */
+    public function expire(Order $order, Operator $operator, string $reason): Order
+    {
+        return $this->locked($order, $operator, function () use ($order, $operator, $reason) {
+            $order = $this->check($order->fresh() ?? $order, $operator);
+
+            return $order->isPending() ? ($this->release)($order, 'cancelled', $reason) : $order;
         });
+    }
+
+    /**
+     * @template T
+     *
+     * @param  callable(): T  $callback
+     * @return T
+     */
+    private function locked(Order $order, Operator $operator, callable $callback): mixed
+    {
+        return Cache::lock("confirm-payment:{$operator->id}:{$order->id}", 60)->block(15, $callback);
+    }
+
+    private function check(Order $order, Operator $operator): Order
+    {
+        $gateway = $this->gateways->forOrder($operator, (string) $order->gateway);
+        if (! $order->isPending()) {
+            return $this->isClosedUnpaid($order) ? $this->settleLatePayment($order, $operator, $gateway) : $order;
+        }
+
+        return match ($gateway->check($order, $operator)) {
+            PaymentStatus::Authorised => $this->decide($order, $operator, $gateway, authorised: true),
+            PaymentStatus::Paid => $this->decide($order, $operator, $gateway, authorised: false),
+            PaymentStatus::Failed => ($this->release)($order, 'failed', 'The payment was declined or cancelled.'),
+            PaymentStatus::Pending => $order,
+        };
     }
 
     private function decide(Order $order, Operator $operator, Gateway $gateway, bool $authorised): Order

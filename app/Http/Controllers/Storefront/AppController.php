@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Tenant\PushSubscription;
 use App\Storefront\Push;
 use App\Storefront\Theme;
+use App\Support\OutboundUrl;
 use App\Tenancy\CurrentOperator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -95,7 +96,11 @@ class AppController extends Controller
     {
         abort_unless(Push::configured(), 404);
         $data = $request->validate([
-            'endpoint' => ['required', 'url', 'max:500', 'starts_with:https://'],
+            'endpoint' => ['required', 'url', 'max:500', 'starts_with:https://', function (string $attribute, mixed $value, \Closure $fail) {
+                if (! OutboundUrl::isPushEndpoint((string) $value)) {
+                    $fail('That isn’t a browser push service.'); // so nobody can make us send requests anywhere else
+                }
+            }],
             'keys.p256dh' => ['required', 'string', 'max:120'],
             'keys.auth' => ['required', 'string', 'max:60'],
         ]);

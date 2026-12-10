@@ -21,6 +21,7 @@ use App\Pricing\Money;
 use App\Rules\Pounds;
 use App\Storefront\Games;
 use App\Storefront\Theme;
+use App\Support\Csv;
 use App\Support\LocalTime;
 use App\Tenancy\OperatorDatabase;
 use Illuminate\Http\RedirectResponse;
@@ -129,9 +130,14 @@ class CompetitionController extends Controller
     private function authorisePublishIfAsked(Request $request, Operator $operator): void
     {
         if ($request->boolean('publish_now')) {
-            $user = $request->user();
-            abort_unless($user->isPlatformAdmin() || in_array($user->roleAt($operator), ['owner', 'admin'], true), 403);
+            $this->authoriseAdmin($request, $operator);
         }
+    }
+
+    private function authoriseAdmin(Request $request, Operator $operator): void
+    {
+        $user = $request->user();
+        abort_unless($user->isPlatformAdmin() || in_array($user->roleAt($operator), ['owner', 'admin'], true), 403);
     }
 
     /** The builder's Publish button saves the draft, then publishes it. If it can't be published yet, the draft stays saved. */
@@ -190,6 +196,9 @@ class CompetitionController extends Controller
     public function update(Request $request, Operator $operator, Competition $competition, PublishCompetition $publish): RedirectResponse
     {
         $this->authorisePublishIfAsked($request, $operator);
+        if ($competition->isPublished()) {
+            $this->authoriseAdmin($request, $operator); // staff edit drafts only
+        }
         $data = $this->validated($request, $competition);
         DB::transaction(function () use ($data, $competition, $request, $operator) {
             $fields = $this->fields($data);
@@ -306,7 +315,7 @@ class CompetitionController extends Controller
 
         return response()->streamDownload(fn () => app(OperatorDatabase::class)->run($operator, function () use ($competition) {
             $out = fopen('php://output', 'w');
-            fputcsv($out, ['ticket', 'name', 'email', 'source', 'order', 'entry_code', 'entered_at']);
+            Csv::put($out, ['ticket', 'name', 'email', 'source', 'order', 'entry_code', 'entered_at']);
             $verityId = Verity::competition($competition->verity_ref)->id;
             // Reading Verity's tables is allowed; writing to them never is (INTEGRATION.md §16).
             $rows = DB::table('verity_entries as e')->join('verity_entry_groups as g', 'g.id', '=', 'e.entry_group_id')
@@ -326,7 +335,7 @@ class CompetitionController extends Controller
                 foreach ($chunk as $r) {
                     $c = str_starts_with($r->owner_ref, 'customer:') ? ($customers[(int) substr($r->owner_ref, 9)] ?? null) : null;
                     $orderId = preg_match('/^order:(\d+):/', (string) $r->host_ref, $m) ? (int) $m[1] : null;
-                    fputcsv($out, [
+                    Csv::put($out, [
                         $r->number,
                         $c ? $c->name() : ($r->source === 'postal' ? 'Postal entry' : ''),
                         $c?->email ?? '',
@@ -376,13 +385,14 @@ class CompetitionController extends Controller
 
     public function destroy(Operator $operator, Competition $competition): RedirectResponse
     {
+        // Drafts only (staff may delete their own drafts); prize and gallery photos go with it.
         if ($competition->isPublished()) {
             throw ValidationException::withMessages(['competition' => 'A published competition can’t be deleted. Hide it from your site instead.']);
         }
-        if ($competition->image_path) {
-            Storage::disk(config('platform.media_disk'))->delete($competition->image_path);
-        }
+        $disk = Storage::disk(config('platform.media_disk'));
+        $photos = array_filter([$competition->image_path, ...(array) $competition->gallery, ...$competition->prizes()->pluck('image_path')->all()]);
         $competition->delete();
+        $disk->delete($photos);
 
         return to_route('operator.competitions.index', $operator)->with('success', 'Draft deleted.');
     }

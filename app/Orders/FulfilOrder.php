@@ -45,7 +45,7 @@ class FulfilOrder
             }
             $order->load('lines.competition', 'customer');
 
-            $refund = 0;
+            $refused = [];
             foreach ($order->lines as $line) {
                 if ($line->status !== 'pending') {
                     continue;
@@ -57,7 +57,7 @@ class FulfilOrder
                 if ($line->competition->cancelled_at !== null) {
                     // Paid for just as the competition was cancelled: never entered, refunded as credit below.
                     $line->update(['status' => 'refused', 'refused_reason' => 'The competition was cancelled']);
-                    $refund += $line->total_pence;
+                    $refused[] = $line->id;
 
                     continue;
                 }
@@ -66,7 +66,7 @@ class FulfilOrder
                     $line->update(['status' => 'entered', 'entry_reference' => $group->reference, 'owner_tag' => $group->owner_tag]);
                 } catch (VerityException $e) {
                     $line->update(['status' => 'refused', 'refused_reason' => $e->getMessage()]);
-                    $refund += $line->total_pence;
+                    $refused[] = $line->id;
                 }
             }
             if ($order->discount_code_id) {
@@ -75,6 +75,8 @@ class FulfilOrder
                 ]);
                 DiscountCode::whereKey($order->discount_code_id)->increment('uses');
             }
+            // What the customer actually paid for those lines (after any discount), not their list price.
+            $refund = $refused ? array_sum(app(RefundOrder::class)->amounts($order, $refused)) : 0;
             if ($refund > 0) {
                 $this->wallet->credit($order->customer, $refund, 'refund', $order->reference, 'Tickets that couldn’t be entered');
             }
@@ -119,12 +121,12 @@ class FulfilOrder
 
     /**
      * RaffleLabs' per-order fee, for monthly billing. Only orders a customer actually paid for count: not test
-     * orders, and not orders paid entirely with site credit.
+     * orders, not orders paid entirely with site credit, and not orders where no tickets could be entered.
      */
     private function recordPlatformFee(Order $order): void
     {
         $operator = app(CurrentOperator::class)->get();
-        if ($operator === null || $order->gateway === 'test' || $order->total_pence <= 0) {
+        if ($operator === null || $order->gateway === 'test' || $order->total_pence <= 0 || ! $order->lines->contains('status', 'entered')) {
             return;
         }
         PlatformFee::firstOrCreate(

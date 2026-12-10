@@ -49,17 +49,30 @@ class CashWallet
 
     public function markPaid(Withdrawal $withdrawal, int $userId, ?string $note): void
     {
-        abort_unless($withdrawal->status === 'requested', 409);
-        $withdrawal->forceFill(['status' => 'paid', 'handled_by' => $userId, 'handled_at' => now(), 'note' => $note, 'payout_details' => null])->save();
+        DB::transaction(function () use ($withdrawal, $userId, $note) {
+            $locked = $this->lockRequested($withdrawal);
+            $locked->forceFill(['status' => 'paid', 'handled_by' => $userId, 'handled_at' => now(), 'note' => $note, 'payout_details' => null])->save();
+            $withdrawal->setRawAttributes($locked->getAttributes(), true);
+        });
     }
 
     public function reject(Withdrawal $withdrawal, int $userId, string $note): void
     {
-        abort_unless($withdrawal->status === 'requested', 409);
         DB::transaction(function () use ($withdrawal, $userId, $note) {
-            $withdrawal->forceFill(['status' => 'rejected', 'handled_by' => $userId, 'handled_at' => now(), 'note' => $note, 'payout_details' => null])->save();
-            $this->move($withdrawal->customer, $withdrawal->amount_pence, 'withdrawal_returned', 'withdrawal:'.$withdrawal->id, $note);
+            $locked = $this->lockRequested($withdrawal);
+            $locked->forceFill(['status' => 'rejected', 'handled_by' => $userId, 'handled_at' => now(), 'note' => $note, 'payout_details' => null])->save();
+            $withdrawal->setRawAttributes($locked->getAttributes(), true);
+            $this->move($locked->customer, $locked->amount_pence, 'withdrawal_returned', 'withdrawal:'.$locked->id, $note);
         });
+    }
+
+    /** The withdrawal, locked, if it is still waiting: two people pressing at once can't both pay or both return it. */
+    private function lockRequested(Withdrawal $withdrawal): Withdrawal
+    {
+        $locked = Withdrawal::whereKey($withdrawal->id)->lockForUpdate()->firstOrFail();
+        abort_unless($locked->status === 'requested', 409, 'This withdrawal has already been handled.');
+
+        return $locked;
     }
 
     /** Move cash into site credit (one way: site credit can't become cash). */

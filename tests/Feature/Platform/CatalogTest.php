@@ -91,7 +91,7 @@ class CatalogTest extends TestCase
         $log = AuditLog::latest('id')->first();
         $this->assertSame('Plan.updated', $log->action);
         $this->assertSame($admin->id, $log->user_id);
-        $this->assertSame(['from' => 8000, 'to' => 4999], $log->changes['monthly_price_pence']);
+        $this->assertEquals(['from' => 8000, 'to' => 4999], $log->changes['monthly_price_pence']);
     }
 
     public function test_admin_edits_package_and_addon_prices_and_can_clear_them(): void

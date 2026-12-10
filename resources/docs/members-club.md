@@ -1,7 +1,7 @@
 ---
 title: Members' club
 description: Monthly memberships that give customers site credit every month and you steady income.
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 The members' club lets customers pay a set amount each month and get site credit every month, usually a bit more than they pay. You get regular, predictable income; they get better value.
@@ -16,12 +16,12 @@ You can run several plans (Silver, Gold…). Price and credit can't change once 
 
 ## What members get
 
-- Their first month's credit as soon as they join, then each month on the same date.
+- Their first month's credit as soon as they join, then each month on the same date. If their bank is still confirming the first payment when they come back to your site, the membership starts as soon as it's confirmed (we check every hour) and they get the welcome email then.
 - A **Membership** page in their account showing their plan, card and next payment, with a **Cancel** button. Cancelling keeps the membership until the end of the month they've paid for.
 
 ## Safe play
 
-- A membership payment is never taken if it would go over the customer's monthly spending limit.
+- A membership payment is never taken if it would go over the customer's monthly spending limit, and it counts towards that limit like any other spending.
 - If a customer takes a break or closes their account, their membership ends straight away, with no more payments.
 - If a payment fails, we try again two days later, up to three times, then end the membership and email them.
 

@@ -24,7 +24,8 @@ class CustomerNotice extends Mailable
 
     public function headers(): Headers
     {
-        return new Headers(text: $this->unsubscribeUrl ? ['List-Unsubscribe' => '<'.$this->unsubscribeUrl.'>'] : []);
+        // Both headers: Gmail and Yahoo ask bulk senders for one-click unsubscribe (a POST to the same link).
+        return new Headers(text: $this->unsubscribeUrl ? ['List-Unsubscribe' => '<'.$this->unsubscribeUrl.'>', 'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click'] : []);
     }
 
     public function content(): Content

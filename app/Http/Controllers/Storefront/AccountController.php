@@ -19,6 +19,7 @@ use App\Tenancy\CurrentOperator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -100,6 +101,7 @@ class AccountController extends Controller
     public function updateDetails(Request $request): RedirectResponse
     {
         $customer = $this->customer($request);
+        $request->merge(['email' => Str::lower(trim((string) $request->input('email')))]); // sign-in looks emails up in lower case
         $data = $request->validate([
             'first_name' => ['required', 'string', 'max:60'],
             'last_name' => ['required', 'string', 'max:60'],

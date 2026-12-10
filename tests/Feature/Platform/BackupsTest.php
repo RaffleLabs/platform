@@ -14,6 +14,9 @@ class BackupsTest extends TestCase
 
     public function test_every_operator_database_is_backed_up_encrypted_and_can_be_restored(): void
     {
+        if (config('platform.operator_database.driver') !== 'sqlite') {
+            $this->markTestSkipped('Checks the SQLite files; MySQL databases are covered by the rest of the suite.');
+        }
         Storage::fake('local_backups');
         config(['backups.disk' => 'local_backups', 'backups.key' => BackupCrypto::newKey()]);
         $operator = $this->makeOperator();

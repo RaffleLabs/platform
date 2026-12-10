@@ -82,6 +82,7 @@ class CheckoutController extends Controller
             $url = $gateways->for($operator)->start($order, $operator, url('/checkout/return/'.$order->reference));
         } catch (PaymentFailed $e) {
             $release($order, 'failed', $e->getMessage());
+            $basket->restoreFrom($order);
 
             return to_route('store.basket')->withErrors(['basket' => $e->getMessage()]);
         }
@@ -117,7 +118,7 @@ class CheckoutController extends Controller
     }
 
     /** The customer is back from the payment page: check with the provider (never trust the redirect alone). */
-    public function return(Request $request, Order $order, ConfirmPayment $confirm): RedirectResponse
+    public function return(Request $request, Order $order, ConfirmPayment $confirm, Basket $basket): RedirectResponse
     {
         $this->authorizeOrder($request, $order);
         try {
@@ -132,6 +133,7 @@ class CheckoutController extends Controller
             $message = $order->card_funding !== null && $order->failure_reason
                 ? $order->failure_reason // refused under the credit card rules: say why
                 : 'Your payment didn’t go through, so you haven’t been charged. Please try again.';
+            $basket->restoreFrom($order); // their tickets are still in the basket to try again
 
             return to_route('store.basket')->withErrors(['basket' => $message]);
         }
